@@ -1,6 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import TouchTester from '../components/TouchTester.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 
 const title = "Touch Screen Test Online — Free Touchscreen Tester";
 const description = "Test your touchscreen online for touch responsiveness, multi-touch support, and dead zones. Free, no download, works directly in your browser.";
@@ -45,18 +47,13 @@ const faqSchema = {
 };
 ---
 
-<Layout title={title} description={description}>
+<Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/">
 	
 	<!-- JSON-LD Structured Data -->
 	<script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
 
 	<!-- Header / Nav -->
-	<header class="w-full flex items-center justify-between px-lg h-16 border-b border-hairline bg-canvas sticky top-0 z-50">
-		<a href="/" class="font-bold display-sm text-ink tracking-tight">TouchScreenTester</a>
-		<div class="flex items-center gap-sm">
-			<span class="caption-mono text-mute hidden sm:inline-block">CLIENT-SIDE ONLY</span>
-		</div>
-	</header>
+	<Header />
 
 	<main class="flex-1 w-full flex flex-col items-center">
 		
@@ -207,10 +204,7 @@ const faqSchema = {
 	</main>
 
 	<!-- Footer -->
-	<footer class="w-full bg-canvas py-xl px-lg border-t border-hairline flex flex-col md:flex-row items-center justify-between mt-auto">
-		<p class="caption text-mute">&copy; {new Date().getFullYear()} TouchScreenTester.com. All rights reserved.</p>
-		<p class="caption text-mute mt-2 md:mt-0">Private & Client-Side Only</p>
-	</footer>
+	<Footer />
 
 	<script>
 		// Device Information Script

@@ -1,0 +1,111 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TouchTester from '../components/TouchTester.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const title = "Touch Screen Sensitivity & Tracking Test";
+const description = "Test your touch screen sensitivity, tracking accuracy, and responsiveness. Draw touch trails to see how well your device follows your finger.";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can an online test measure physical screen sensitivity?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Browser APIs can only measure how fast and accurately touch events are reported to the software. True physical actuation force (how hard you press) cannot be measured by standard web browsers unless the device explicitly supports force-touch APIs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my touch tracking jittery?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Jittery touch tracking (where straight lines appear wavy) often indicates a low-quality digitizer, screen damage, or interference from a cheap screen protector."
+      }
+    }
+  ]
+};
+---
+
+<Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/touch-screen-sensitivity-test">
+	<script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
+	<Header />
+
+	<main class="flex-1 w-full flex flex-col items-center">
+		
+		<section class="w-full max-w-[1400px] flex flex-col items-center text-center px-lg pt-5xl pb-xl relative">
+			<div class="absolute inset-0 pointer-events-none -z-10 bg-gradient-to-b from-[#f5a623]/5 to-transparent"></div>
+			<h1 class="display-xl text-ink mb-md">Touch Sensitivity & Tracking Test.</h1>
+			<p class="body-lg text-body max-w-[42rem] mb-xl">
+				Evaluate your screen's tracking accuracy and input latency. Draw continuously to see if the trail stutters or drops.
+			</p>
+			
+			<div class="flex items-center gap-md">
+				<a href="#test-area" class="btn-primary">Start Tracking Test</a>
+			</div>
+		</section>
+
+		<!-- Interactive Tester Component initialized to 'trail' mode -->
+		<section id="tester-section" class="w-full max-w-[1400px] px-md md:px-lg py-xl flex justify-center">
+			<TouchTester initialMode="trail" />
+		</section>
+
+		<section class="w-full text-center py-md">
+			<p class="caption text-mute max-w-[28rem] mx-auto">
+				Note: The browser cannot measure hardware latency perfectly due to software rendering overhead.
+			</p>
+		</section>
+
+		<section class="w-full bg-canvas-soft border-t border-b border-hairline py-4xl mt-xl">
+			<div class="w-full max-w-[1400px] mx-auto px-lg flex flex-col md:flex-row gap-2xl">
+				<div class="flex-1">
+					<h2 class="display-lg mb-lg">What Are We Testing?</h2>
+					<p class="body-md text-body mb-md">While we can't test hardware force (how hard you press), we can test tracking accuracy and software responsiveness.</p>
+					<ul class="flex flex-col gap-sm body-sm text-body list-disc pl-5">
+						<li><strong>Jitter Check:</strong> Draw straight diagonal lines. If they appear wavy, your digitizer has poor tracking interpolation.</li>
+						<li><strong>Drop Check:</strong> Draw quick circles. If the line breaks, your screen is dropping touch inputs.</li>
+						<li><strong>Edge Sensitivity:</strong> Draw as close to the bezels as possible to ensure the edges are just as sensitive as the center.</li>
+					</ul>
+				</div>
+				<div class="flex-1">
+					<div class="mt-md p-md bg-canvas border border-hairline rounded-md">
+						<h3 class="body-md-strong text-ink mb-2">Browser Limitations</h3>
+						<p class="body-sm text-body">
+							Be aware that "touch sensitivity" in a physical hardware sense cannot be diagnosed in a web browser. If you press lightly and the browser draws a line, your screen works. If you feel you have to press unusually hard, it is a hardware digitizer calibration issue that software cannot detect.
+						</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="w-full max-w-[1400px] px-lg py-4xl">
+			<div class="max-w-[48rem] mx-auto">
+				<h2 class="display-lg text-center mb-2xl">Frequently Asked Questions</h2>
+				<div class="flex flex-col gap-md">
+					<details class="bg-canvas border border-hairline rounded-md p-md group" open>
+						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+							Can an online test measure physical screen sensitivity?
+							<span class="transform group-open:rotate-180 transition-transform">▼</span>
+						</summary>
+						<p class="body-sm text-body mt-4">No. Browser APIs can only measure how fast and accurately touch events are reported to the software. True physical actuation force (how hard you press) cannot be measured by standard web browsers unless the device explicitly supports force-touch APIs.</p>
+					</details>
+					<details class="bg-canvas border border-hairline rounded-md p-md group">
+						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+							Why is my touch tracking jittery?
+							<span class="transform group-open:rotate-180 transition-transform">▼</span>
+						</summary>
+						<p class="body-sm text-body mt-4">Jittery touch tracking (where straight lines appear wavy) often indicates a low-quality digitizer, screen damage, or interference from a cheap screen protector.</p>
+					</details>
+				</div>
+			</div>
+		</section>
+
+	</main>
+
+	<Footer />
+
+</Layout>

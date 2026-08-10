@@ -1,0 +1,95 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TouchTester from '../components/TouchTester.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const title = "iPhone Touch Screen Test — Check iOS Displays";
+const description = "Test your iPhone's touchscreen online. Verify responsiveness, multi-touch, and check for dead zones in Safari.";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I test my iPhone touchscreen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can use this free online tool via Safari to check for touch responsiveness and dead zones on your iPhone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does multi-touch stop at 3 fingers on my iPhone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "iOS often reserves 3-finger and 4-finger swipes for system gestures (like undo, copy/paste, or app switching). When you trigger these gestures, Safari stops receiving the touch events."
+      }
+    }
+  ]
+};
+---
+
+<Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/iphone-touch-screen-test">
+	<script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
+	<Header />
+
+	<main class="flex-1 w-full flex flex-col items-center">
+		
+		<section class="w-full max-w-[1400px] flex flex-col items-center text-center px-lg pt-5xl pb-xl relative">
+			<h1 class="display-xl text-ink mb-md">iPhone Touch Screen Test.</h1>
+			<p class="body-lg text-body max-w-[42rem] mb-xl">
+				Verify your iPhone's touch responsiveness directly in Safari.
+			</p>
+			
+			<div class="flex items-center gap-md">
+				<a href="#test-area" class="btn-primary">Start iPhone Test</a>
+			</div>
+		</section>
+
+		<section id="tester-section" class="w-full max-w-[1400px] px-md md:px-lg py-xl flex justify-center">
+			<TouchTester initialMode="basic" />
+		</section>
+
+		<section class="w-full bg-canvas-soft border-t border-b border-hairline py-4xl mt-xl">
+			<div class="w-full max-w-[1400px] mx-auto px-lg flex flex-col md:flex-row gap-2xl">
+				<div class="flex-1">
+					<h2 class="display-lg mb-lg">Testing on iOS & Safari</h2>
+					<p class="body-md text-body mb-md">When testing an iPhone touchscreen in the browser, keep the following in mind:</p>
+					<ul class="flex flex-col gap-sm body-sm text-body list-disc pl-5">
+						<li><strong>Hardware Diagnostics:</strong> We do not have access to private iOS hardware diagnostics. This tool checks what inputs your iPhone's browser successfully receives.</li>
+						<li><strong>System Gestures:</strong> iOS system gestures (like swiping up from the bottom or swiping down from the corners) will interrupt the test.</li>
+						<li><strong>Touch Accommodations:</strong> If you have "Touch Accommodations" enabled in iOS Accessibility settings, it will artificially delay or alter the test results.</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<section class="w-full max-w-[1400px] px-lg py-4xl">
+			<div class="max-w-[48rem] mx-auto">
+				<h2 class="display-lg text-center mb-2xl">Frequently Asked Questions</h2>
+				<div class="flex flex-col gap-md">
+					<details class="bg-canvas border border-hairline rounded-md p-md group" open>
+						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+							How do I test my iPhone touchscreen?
+							<span class="transform group-open:rotate-180 transition-transform">▼</span>
+						</summary>
+						<p class="body-sm text-body mt-4">You can use this free online tool via Safari to check for touch responsiveness and dead zones on your iPhone.</p>
+					</details>
+					<details class="bg-canvas border border-hairline rounded-md p-md group">
+						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+							Why does multi-touch stop at 3 fingers on my iPhone?
+							<span class="transform group-open:rotate-180 transition-transform">▼</span>
+						</summary>
+						<p class="body-sm text-body mt-4">iOS often reserves 3-finger and 4-finger swipes for system gestures (like undo, copy/paste, or app switching). When you trigger these gestures, Safari stops receiving the touch events.</p>
+					</details>
+				</div>
+			</div>
+		</section>
+
+	</main>
+
+	<Footer />
+
+</Layout>

@@ -1,0 +1,128 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TouchTester from '../components/TouchTester.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const title = "Touch Screen Dead Zone Test — Find Unresponsive Areas";
+const description = "Use our dead zone test grid to find unresponsive areas on your smartphone or tablet touchscreen. Free, browser-based diagnostic tool.";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a touchscreen dead zone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A dead zone is a physical area on your device's screen where the touch digitizer no longer registers input, often caused by hardware damage, drops, or water exposure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I fix a dead zone on my touchscreen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If a dead zone is caused by physical hardware damage to the digitizer, the only permanent fix is replacing the screen assembly. If it is a software glitch, a hard restart or factory reset might resolve the issue."
+      }
+    }
+  ]
+};
+---
+
+<Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/touch-screen-dead-zone-test">
+	<script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
+	<Header />
+
+	<main class="flex-1 w-full flex flex-col items-center">
+		
+		<section class="w-full max-w-[1400px] flex flex-col items-center text-center px-lg pt-5xl pb-xl relative">
+			<div class="absolute inset-0 pointer-events-none -z-10 bg-gradient-to-b from-[#ee0000]/5 to-transparent"></div>
+			<div class="banner-marketing mb-lg border border-hairline bg-canvas-soft inline-flex items-center">
+				<span class="badge-secondary mr-2 px-2 py-1 text-[10px] uppercase font-mono bg-canvas border border-hairline rounded-full">Diagnostic</span>
+				<span class="body-sm text-body">Digitizer Health Check</span>
+			</div>
+			<h1 class="display-xl text-ink mb-md">Touch Screen Dead Zone Test.</h1>
+			<p class="body-lg text-body max-w-[42rem] mb-xl">
+				Systematically swipe across the grid to identify unresponsive areas (dead zones) on your device's display.
+			</p>
+			
+			<div class="flex items-center gap-md">
+				<a href="#test-area" class="btn-primary">Start Dead Zone Test</a>
+			</div>
+		</section>
+
+		<!-- Interactive Tester Component initialized to 'deadzone' mode -->
+		<section id="tester-section" class="w-full max-w-[1400px] px-md md:px-lg py-xl flex justify-center">
+			<TouchTester initialMode="deadzone" />
+		</section>
+
+		<section class="w-full bg-canvas-soft border-t border-b border-hairline py-4xl mt-xl">
+			<div class="w-full max-w-[1400px] mx-auto px-lg flex flex-col md:flex-row gap-2xl">
+				<div class="flex-1">
+					<h2 class="display-lg mb-lg">How to Find Dead Zones</h2>
+					<ol class="flex flex-col gap-md">
+						<li class="flex gap-md">
+							<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold flex-shrink-0">1</div>
+							<div>
+								<h3 class="body-md-strong text-ink mb-1">Activate the grid</h3>
+								<p class="body-sm text-body">The testing area above is divided into a grid of blocks.</p>
+							</div>
+						</li>
+						<li class="flex gap-md">
+							<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold flex-shrink-0">2</div>
+							<div>
+								<h3 class="body-md-strong text-ink mb-1">Swipe everywhere</h3>
+								<p class="body-sm text-body">Drag your finger continuously across the screen, ensuring you pass through every single block.</p>
+							</div>
+						</li>
+						<li class="flex gap-md">
+							<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold flex-shrink-0">3</div>
+							<div>
+								<h3 class="body-md-strong text-ink mb-1">Look for uncolored blocks</h3>
+								<p class="body-sm text-body">Blocks turn green when touched. If a block refuses to turn green despite being swiped, you have found a dead zone.</p>
+							</div>
+						</li>
+					</ol>
+				</div>
+				<div class="flex-1">
+					<h2 class="display-lg mb-lg">What Causes Dead Zones?</h2>
+					<p class="body-md text-body mb-md">Dead zones occur when the digitizer layer of your screen stops sending signals to the device. Common causes include:</p>
+					<ul class="flex flex-col gap-sm body-sm text-body list-disc pl-5">
+						<li><strong>Physical Drops:</strong> Micro-fractures in the digitizer under the glass.</li>
+						<li><strong>Water Damage:</strong> Corrosion or short circuits interrupting the touch matrix.</li>
+						<li><strong>Swollen Battery:</strong> Internal pressure pushing against the back of the display assembly.</li>
+						<li><strong>Software Glitches:</strong> Rarely, unresponsive areas are caused by a software freeze (easily tested by rebooting).</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<section class="w-full max-w-[1400px] px-lg py-4xl">
+			<div class="max-w-[48rem] mx-auto">
+				<h2 class="display-lg text-center mb-2xl">Frequently Asked Questions</h2>
+				<div class="flex flex-col gap-md">
+					<details class="bg-canvas border border-hairline rounded-md p-md group" open>
+						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+							What is a touchscreen dead zone?
+							<span class="transform group-open:rotate-180 transition-transform">▼</span>
+						</summary>
+						<p class="body-sm text-body mt-4">A dead zone is a physical area on your device's screen where the touch digitizer no longer registers input, often caused by hardware damage, drops, or water exposure.</p>
+					</details>
+					<details class="bg-canvas border border-hairline rounded-md p-md group">
+						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+							How do I fix a dead zone on my touchscreen?
+							<span class="transform group-open:rotate-180 transition-transform">▼</span>
+						</summary>
+						<p class="body-sm text-body mt-4">If a dead zone is caused by physical hardware damage to the digitizer, the only permanent fix is replacing the screen assembly. If it is a software glitch, a hard restart or factory reset might resolve the issue.</p>
+					</details>
+				</div>
+			</div>
+		</section>
+
+	</main>
+
+	<Footer />
+
+</Layout>

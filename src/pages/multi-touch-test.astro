@@ -1,0 +1,136 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TouchTester from '../components/TouchTester.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const title = "Multi-Touch Test — Check Screen Multi-Touch Capabilities Online";
+const description = "Test your device's multi-touch screen capabilities. Find out how many simultaneous touch points your phone, tablet, or monitor supports directly in your browser.";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a multi-touch test?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A multi-touch test verifies how many simultaneous points of contact your touchscreen can detect. It helps you check if your screen supports gestures like pinch-to-zoom or multi-finger gaming."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many touches should my screen support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Modern smartphones and tablets typically support up to 10 simultaneous touch points. Older or cheaper devices might only support 2 to 5 touches."
+      }
+    }
+  ]
+};
+---
+
+<Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/multi-touch-test">
+	
+	<script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
+
+	<Header />
+
+	<main class="flex-1 w-full flex flex-col items-center">
+		
+		<section class="w-full max-w-[1400px] flex flex-col items-center text-center px-lg pt-5xl pb-xl relative">
+			<div class="absolute inset-0 pointer-events-none -z-10 bg-gradient-to-b from-[#007cf0]/5 to-transparent"></div>
+			<div class="banner-marketing mb-lg border border-hairline bg-canvas-soft inline-flex items-center">
+				<span class="badge-secondary mr-2 px-2 py-1 text-[10px] uppercase font-mono bg-canvas border border-hairline rounded-full">Pro Tool</span>
+				<span class="body-sm text-body">10+ Point Detection</span>
+			</div>
+			<h1 class="display-xl text-ink mb-md">Multi-Touch Test.</h1>
+			<p class="body-lg text-body max-w-[42rem] mb-xl">
+				Place multiple fingers on the screen to test your device's multi-touch hardware capabilities and limits.
+			</p>
+			
+			<div class="flex items-center gap-md">
+				<a href="#test-area" class="btn-primary">Start Multi-Touch Test</a>
+			</div>
+		</section>
+
+		<!-- Interactive Tester Component initialized to 'multi' mode -->
+		<section id="tester-section" class="w-full max-w-[1400px] px-md md:px-lg py-xl flex justify-center">
+			<TouchTester initialMode="multi" />
+		</section>
+
+		<section class="w-full text-center py-md">
+			<p class="caption text-mute max-w-[28rem] mx-auto">
+				<svg class="w-4 h-4 inline-block mr-1 -mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+				Some browsers or OS gestures (like 3-finger swipe) may intercept touch inputs.
+			</p>
+		</section>
+
+		<section class="w-full bg-canvas-soft border-t border-b border-hairline py-4xl">
+			<div class="w-full max-w-[1400px] mx-auto px-lg flex flex-col md:flex-row gap-2xl">
+				<div class="flex-1">
+					<h2 class="display-lg mb-lg">How to Test Multi-Touch</h2>
+					<ol class="flex flex-col gap-md">
+						<li class="flex gap-md">
+							<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold flex-shrink-0">1</div>
+							<div>
+								<h3 class="body-md-strong text-ink mb-1">Place one finger</h3>
+								<p class="body-sm text-body">Start by placing a single finger in the testing area above.</p>
+							</div>
+						</li>
+						<li class="flex gap-md">
+							<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold flex-shrink-0">2</div>
+							<div>
+								<h3 class="body-md-strong text-ink mb-1">Add more fingers</h3>
+								<p class="body-sm text-body">Simultaneously place additional fingers on the screen. The tool will track and label each point.</p>
+							</div>
+						</li>
+						<li class="flex gap-md">
+							<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold flex-shrink-0">3</div>
+							<div>
+								<h3 class="body-md-strong text-ink mb-1">Observe the maximum</h3>
+								<p class="body-sm text-body">The tester will record the "Maximum observed" touch points detected by your browser at any one time.</p>
+							</div>
+						</li>
+					</ol>
+				</div>
+				<div class="flex-1">
+					<h2 class="display-lg mb-lg">Browser & OS Limitations</h2>
+					<p class="body-md text-body mb-md">Multi-touch detection in the browser is bound by a few hardware and software constraints:</p>
+					<ul class="flex flex-col gap-sm body-sm text-body list-disc pl-5">
+						<li><strong>Hardware limits:</strong> Most modern screens support 10 points. Older screens may only support 2 to 5.</li>
+						<li><strong>OS Gestures:</strong> iOS and Android often intercept 3-finger or 4-finger gestures (like swiping between apps), preventing the browser from seeing them.</li>
+						<li><strong>Browser limits:</strong> Sometimes mobile browsers cap the `navigator.maxTouchPoints` API or drop events to save performance.</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<section class="w-full max-w-[1400px] px-lg py-4xl">
+			<div class="max-w-[48rem] mx-auto">
+				<h2 class="display-lg text-center mb-2xl">Frequently Asked Questions</h2>
+				<div class="flex flex-col gap-md">
+					<details class="bg-canvas border border-hairline rounded-md p-md group" open>
+						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+							What is a multi-touch test?
+							<span class="transform group-open:rotate-180 transition-transform">▼</span>
+						</summary>
+						<p class="body-sm text-body mt-4">A multi-touch test verifies how many simultaneous points of contact your touchscreen can detect. It helps you check if your screen supports gestures like pinch-to-zoom or multi-finger gaming.</p>
+					</details>
+					<details class="bg-canvas border border-hairline rounded-md p-md group">
+						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+							How many touches should my screen support?
+							<span class="transform group-open:rotate-180 transition-transform">▼</span>
+						</summary>
+						<p class="body-sm text-body mt-4">Modern smartphones and tablets typically support up to 10 simultaneous touch points. Older or cheaper devices might only support 2 to 5 touches.</p>
+					</details>
+				</div>
+			</div>
+		</section>
+
+	</main>
+
+	<Footer />
+
+</Layout>

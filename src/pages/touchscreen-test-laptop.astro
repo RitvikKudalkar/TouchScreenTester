@@ -1,0 +1,95 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TouchTester from '../components/TouchTester.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const title = "Laptop Touchscreen Test — Check Windows & 2-in-1 Displays";
+const description = "Test your laptop touchscreen online. Determine if your Windows 2-in-1 or touch laptop display is receiving finger touch inputs accurately.";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I test my laptop touchscreen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open this page in a modern browser like Chrome or Edge. Touch the test area with your finger or stylus to verify that touch events are being registered."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my laptop touchscreen acting like a mouse?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The web browser standardizes input. A finger touch and a mouse click both trigger 'Pointer Events'. Our tester specifically listens for the hardware 'Touch' event type to ensure your digitizer is working."
+      }
+    }
+  ]
+};
+---
+
+<Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/touchscreen-test-laptop">
+	<script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
+	<Header />
+
+	<main class="flex-1 w-full flex flex-col items-center">
+		
+		<section class="w-full max-w-[1400px] flex flex-col items-center text-center px-lg pt-5xl pb-xl relative">
+			<h1 class="display-xl text-ink mb-md">Laptop Touchscreen Test.</h1>
+			<p class="body-lg text-body max-w-[42rem] mb-xl">
+				Verify the touch digitizer on your Windows laptop, Chromebook, or 2-in-1 device.
+			</p>
+			
+			<div class="flex items-center gap-md">
+				<a href="#test-area" class="btn-primary">Start Laptop Touch Test</a>
+			</div>
+		</section>
+
+		<section id="tester-section" class="w-full max-w-[1400px] px-md md:px-lg py-xl flex justify-center">
+			<TouchTester initialMode="basic" />
+		</section>
+
+		<section class="w-full bg-canvas-soft border-t border-b border-hairline py-4xl mt-xl">
+			<div class="w-full max-w-[1400px] mx-auto px-lg flex flex-col md:flex-row gap-2xl">
+				<div class="flex-1">
+					<h2 class="display-lg mb-lg">Touch Input vs Mouse Input</h2>
+					<p class="body-md text-body mb-md">On a laptop, it can be confusing to know whether your browser is actually seeing a "Touch" or just simulating a mouse click. Here is how our tester handles it:</p>
+					<ul class="flex flex-col gap-sm body-sm text-body list-disc pl-5">
+						<li><strong>Native Touch Events:</strong> Our tester directly monitors `touchstart` events. If it registers a touch, it means your laptop's touch digitizer is communicating correctly with the browser.</li>
+						<li><strong>Pointer Fallback:</strong> If you use a mouse or trackpad in the test area above, it will still work as a fallback, but a true touchscreen interaction will provide more accurate multi-touch and coordinate data.</li>
+						<li><strong>Stylus / Pen Input:</strong> Active pens (like the Surface Pen) often fire specific pointer events, which are also captured by our tool.</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<section class="w-full max-w-[1400px] px-lg py-4xl">
+			<div class="max-w-[48rem] mx-auto">
+				<h2 class="display-lg text-center mb-2xl">Frequently Asked Questions</h2>
+				<div class="flex flex-col gap-md">
+					<details class="bg-canvas border border-hairline rounded-md p-md group" open>
+						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+							How do I test my laptop touchscreen?
+							<span class="transform group-open:rotate-180 transition-transform">▼</span>
+						</summary>
+						<p class="body-sm text-body mt-4">Open this page in a modern browser like Chrome or Edge. Touch the test area with your finger or stylus to verify that touch events are being registered.</p>
+					</details>
+					<details class="bg-canvas border border-hairline rounded-md p-md group">
+						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+							Why is my laptop touchscreen acting like a mouse?
+							<span class="transform group-open:rotate-180 transition-transform">▼</span>
+						</summary>
+						<p class="body-sm text-body mt-4">The web browser standardizes input. A finger touch and a mouse click both trigger 'Pointer Events'. Our tester specifically listens for the hardware 'Touch' event type to ensure your digitizer is working.</p>
+					</details>
+				</div>
+			</div>
+		</section>
+
+	</main>
+
+	<Footer />
+
+</Layout>

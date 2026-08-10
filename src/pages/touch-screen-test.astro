@@ -1,0 +1,237 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TouchTester from '../components/TouchTester.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const title = "Touch Screen Test Online — Free Touchscreen Tester";
+const description = "Test your touchscreen online for touch responsiveness, multi-touch support, and dead zones. Free, no download, works directly in your browser.";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I test my touchscreen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Simply use our free online Touch Screen Test tool on this page. Tap the 'Start Touch Test' button and touch different areas of your screen to verify responsiveness, check for dead zones, and see multi-touch capabilities."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I test my touch screen online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can test your touchscreen online without any downloads using this browser-based tester. It uses native browser APIs to detect your screen's touch input instantly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I test for touchscreen dead zones?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Switch to the 'Dead Zone' testing mode in our tool above. It will display a grid on your screen. Drag your finger across the entire screen, ensuring all blocks in the grid turn green, which indicates the touch digitizer is working in that area."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I test my phone touchscreen online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! This touchscreen tester works on any device with a modern web browser, including iPhones, Android phones, tablets, and touchscreen laptops."
+      }
+    }
+  ]
+};
+---
+
+<Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/">
+	
+	<!-- JSON-LD Structured Data -->
+	<script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
+
+	<!-- Header / Nav -->
+	<Header />
+
+	<main class="flex-1 w-full flex flex-col items-center">
+		
+		<!-- Hero Section -->
+		<section class="w-full max-w-[1400px] flex flex-col items-center text-center px-lg pt-5xl pb-xl relative">
+			<div class="absolute inset-0 pointer-events-none -z-10 bg-gradient-to-b from-[#007cf0]/5 to-transparent"></div>
+			<div class="banner-marketing mb-lg border border-hairline bg-canvas-soft inline-flex items-center">
+				<span class="badge-secondary mr-2 px-2 py-1 text-[10px] uppercase font-mono bg-canvas border border-hairline rounded-full">Free</span>
+				<span class="body-sm text-body">No download • Works in your browser</span>
+			</div>
+			<h1 class="display-xl text-ink mb-md">Touch Screen Test.</h1>
+			<p class="body-lg text-body max-w-[42rem] mb-xl">
+				Test your touchscreen online for touch responsiveness, multi-touch support, and dead zones.
+			</p>
+			
+			<div class="flex items-center gap-md">
+				<a href="#test-area" class="btn-primary">Start Touch Test</a>
+			</div>
+		</section>
+
+		<!-- Interactive Tester Component -->
+		<section id="tester-section" class="w-full max-w-[1400px] px-md md:px-lg py-xl flex justify-center">
+			<TouchTester />
+		</section>
+		
+		<!-- Privacy Notice -->
+		<section class="w-full text-center py-md">
+			<p class="caption text-mute max-w-[28rem] mx-auto">
+				<svg class="w-4 h-4 inline-block mr-1 -mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+				Your touch test runs directly in your browser. Touch data is not uploaded to our servers.
+			</p>
+		</section>
+
+		<!-- Device Information -->
+		<section class="w-full max-w-[1400px] px-lg py-4xl flex flex-col items-center">
+			<div class="card-marketing w-full max-w-[42rem]">
+				<h2 class="display-sm mb-md">Device Information</h2>
+				<p class="body-sm text-body mb-lg">Information detected by your browser. This may vary based on OS and browser capabilities.</p>
+				
+				<div class="flex flex-col gap-sm" id="device-info-container">
+					<div class="flex justify-between py-2 border-b border-hairline">
+						<span class="body-sm text-body">Touch Support</span>
+						<span class="body-sm-strong text-ink" id="info-touch-support">Detecting...</span>
+					</div>
+					<div class="flex justify-between py-2 border-b border-hairline">
+						<span class="body-sm text-body">Max Touch Points</span>
+						<span class="body-sm-strong text-ink" id="info-max-touches">Detecting...</span>
+					</div>
+					<div class="flex justify-between py-2 border-b border-hairline">
+						<span class="body-sm text-body">Resolution</span>
+						<span class="body-sm-strong text-ink" id="info-resolution">Detecting...</span>
+					</div>
+					<div class="flex justify-between py-2">
+						<span class="body-sm text-body">Device Pixel Ratio</span>
+						<span class="body-sm-strong text-ink" id="info-dpr">Detecting...</span>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Content: How It Works & What Can This Test Detect? -->
+		<section class="w-full bg-canvas-soft border-t border-b border-hairline py-4xl">
+			<div class="w-full max-w-[1400px] mx-auto px-lg flex flex-col md:flex-row gap-2xl">
+				<div class="flex-1">
+					<h2 class="display-lg mb-lg">How It Works</h2>
+					<ol class="flex flex-col gap-md">
+						<li class="flex gap-md">
+							<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold flex-shrink-0">1</div>
+							<div>
+								<h3 class="body-md-strong text-ink mb-1">Open the test</h3>
+								<p class="body-sm text-body">Select the testing mode that best suits your needs.</p>
+							</div>
+						</li>
+						<li class="flex gap-md">
+							<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold flex-shrink-0">2</div>
+							<div>
+								<h3 class="body-md-strong text-ink mb-1">Touch your screen</h3>
+								<p class="body-sm text-body">Touch different areas of your screen, use multiple fingers, or drag across the test area.</p>
+							</div>
+						</li>
+						<li class="flex gap-md">
+							<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold flex-shrink-0">3</div>
+							<div>
+								<h3 class="body-md-strong text-ink mb-1">Check responsiveness</h3>
+								<p class="body-sm text-body">Verify whether every area of the screen responds correctly to your touch inputs.</p>
+							</div>
+						</li>
+					</ol>
+				</div>
+				<div class="flex-1">
+					<h2 class="display-lg mb-lg">What Can This Test Detect?</h2>
+					<p class="body-md text-body mb-md">This tool helps identify common touchscreen issues through interactive tests:</p>
+					<ul class="flex flex-col gap-sm body-sm text-body list-disc pl-5">
+						<li><strong>Unresponsive touch areas</strong> (Dead Zones)</li>
+						<li>Intermittent touch input drops</li>
+						<li>Multi-touch support limitations</li>
+						<li>Touch tracking issues and jitter</li>
+						<li>Basic touchscreen responsiveness</li>
+					</ul>
+					<div class="mt-md p-md bg-canvas border border-hairline rounded-md">
+						<p class="caption text-mute">Note: This tool checks how your browser receives touch events. It cannot diagnose physical hardware damage with certainty, but can help identify areas where touch input is not detected.</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- FAQ Section -->
+		<section class="w-full max-w-[1400px] px-lg py-4xl">
+			<div class="max-w-[48rem] mx-auto">
+				<h2 class="display-lg text-center mb-2xl">Frequently Asked Questions</h2>
+				
+				<div class="flex flex-col gap-md">
+					<details class="bg-canvas border border-hairline rounded-md p-md group" open>
+						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+							How do I test my touchscreen?
+							<span class="transform group-open:rotate-180 transition-transform">▼</span>
+						</summary>
+						<p class="body-sm text-body mt-4">Simply use our free online Touch Screen Test tool on this page. Tap the "Start Touch Test" button and touch different areas of your screen to verify responsiveness, check for dead zones, and see multi-touch capabilities.</p>
+					</details>
+					
+					<details class="bg-canvas border border-hairline rounded-md p-md group">
+						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+							How can I test my touch screen online?
+							<span class="transform group-open:rotate-180 transition-transform">▼</span>
+						</summary>
+						<p class="body-sm text-body mt-4">You can test your touchscreen online without any downloads using this browser-based tester. It uses native browser APIs to detect your screen's touch input instantly.</p>
+					</details>
+					
+					<details class="bg-canvas border border-hairline rounded-md p-md group">
+						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+							How do I test for touchscreen dead zones?
+							<span class="transform group-open:rotate-180 transition-transform">▼</span>
+						</summary>
+						<p class="body-sm text-body mt-4">Switch to the "Dead Zone" testing mode in our tool above. It will display a grid on your screen. Drag your finger across the entire screen, ensuring all blocks in the grid turn green, which indicates the touch digitizer is working in that area.</p>
+					</details>
+
+					<details class="bg-canvas border border-hairline rounded-md p-md group">
+						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+							Can I test my phone touchscreen online?
+							<span class="transform group-open:rotate-180 transition-transform">▼</span>
+						</summary>
+						<p class="body-sm text-body mt-4">Yes! This touchscreen tester works on any device with a modern web browser, including iPhones, Android phones, tablets, and touchscreen laptops.</p>
+					</details>
+				</div>
+			</div>
+		</section>
+
+	</main>
+
+	<!-- Footer -->
+	<Footer />
+
+	<script>
+		// Device Information Script
+		document.addEventListener('DOMContentLoaded', () => {
+			const touchSupportEl = document.getElementById('info-touch-support');
+			const maxTouchesEl = document.getElementById('info-max-touches');
+			const resolutionEl = document.getElementById('info-resolution');
+			const dprEl = document.getElementById('info-dpr');
+
+			if (touchSupportEl) {
+				const hasTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+				touchSupportEl.textContent = hasTouch ? '✓ Touch input detected' : 'Touch input not detected';
+				if (hasTouch) touchSupportEl.classList.add('text-success');
+			}
+
+			if (maxTouchesEl) {
+				const maxPoints = navigator.maxTouchPoints || 0;
+				maxTouchesEl.textContent = maxPoints > 0 ? maxPoints.toString() : 'Unknown';
+			}
+
+			if (resolutionEl) {
+				resolutionEl.textContent = `${window.screen.width} × ${window.screen.height}`;
+			}
+
+			if (dprEl) {
+				dprEl.textContent = window.devicePixelRatio ? window.devicePixelRatio.toString() : 'Unknown';
+			}
+		});
+	</script>
+</Layout>

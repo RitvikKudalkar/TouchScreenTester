@@ -1,16 +1,12 @@
 ---
+interface Props {
+  initialMode?: 'basic' | 'multi' | 'deadzone' | 'trail' | 'accuracy';
+}
+
+const { initialMode = 'basic' } = Astro.props;
 ---
 
-<div id="tester-container" class="w-full flex flex-col items-center gap-xl relative z-10">
-  
-  <!-- Mode Selector -->
-  <div class="flex flex-wrap items-center justify-center gap-sm px-4">
-    <button data-mode="basic" class="tab-btn btn-secondary-sm active:bg-canvas-soft bg-canvas-soft border-primary border" type="button">Basic Test</button>
-    <button data-mode="multi" class="tab-btn btn-secondary-sm bg-canvas border border-hairline" type="button">Multi-Touch</button>
-    <button data-mode="deadzone" class="tab-btn btn-secondary-sm bg-canvas border border-hairline" type="button">Dead Zone</button>
-    <button data-mode="trail" class="tab-btn btn-secondary-sm bg-canvas border border-hairline" type="button">Touch Trail</button>
-    <button data-mode="accuracy" class="tab-btn btn-secondary-sm bg-canvas border border-hairline" type="button">Accuracy</button>
-  </div>
+<div id="tester-container" class="w-full flex flex-col items-center gap-xl relative z-10" data-initial-mode={initialMode}>
   
   <!-- Test Information Area (Feedback) -->
   <div id="test-info" class="text-center h-16 flex flex-col items-center justify-center" aria-live="polite">
@@ -45,17 +41,3 @@
 </div>
 
 <script src="../scripts/touch-tests.ts"></script>
-
-<style>
-  .tab-btn {
-    padding: 6px 16px;
-    border-radius: var(--radius-pill);
-    font-size: 14px;
-    font-weight: 500;
-    transition: all 0.2s ease;
-  }
-  .tab-btn.active {
-    background-color: var(--color-canvas-soft);
-    border-color: var(--color-primary);
-  }
-</style>

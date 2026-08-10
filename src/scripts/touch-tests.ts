@@ -1,7 +1,8 @@
 // Touch testing logic
 type TestMode = 'basic' | 'multi' | 'deadzone' | 'trail' | 'accuracy';
 
-let currentMode: TestMode = 'basic';
+const testerContainer = document.getElementById('tester-container');
+let currentMode: TestMode = (testerContainer?.getAttribute('data-initial-mode') as TestMode) || 'basic';
 const activeTouches = new Map<number, { x: number; y: number; start: number; element: HTMLDivElement }>();
 let maxTouchesObserved = 0;
 
@@ -10,7 +11,6 @@ const testArea = document.getElementById('test-area')!;
 const touchPointsContainer = document.getElementById('touch-points')!;
 const testStatus = document.getElementById('test-status')!;
 const testDetails = document.getElementById('test-details')!;
-const tabBtns = document.querySelectorAll('.tab-btn');
 const trailCanvas = document.getElementById('trail-canvas') as HTMLCanvasElement;
 const ctx = trailCanvas.getContext('2d');
 const deadzoneGrid = document.getElementById('deadzone-grid')!;
@@ -27,24 +27,6 @@ window.addEventListener('resize', resizeCanvas);
 resizeCanvas();
 
 // --- Mode Switching ---
-tabBtns.forEach(btn => {
-  btn.addEventListener('click', (e) => {
-    const target = e.currentTarget as HTMLButtonElement;
-    const mode = target.getAttribute('data-mode') as TestMode;
-    if (mode === currentMode) return;
-    
-    // UI Update
-    tabBtns.forEach(b => {
-      b.classList.remove('active', 'border-primary', 'bg-canvas-soft');
-      b.classList.add('bg-canvas', 'border-hairline');
-    });
-    target.classList.remove('bg-canvas', 'border-hairline');
-    target.classList.add('active', 'border-primary', 'bg-canvas-soft');
-    
-    setMode(mode);
-  });
-});
-
 function setMode(mode: TestMode) {
   currentMode = mode;
   clearTouches();
@@ -342,3 +324,6 @@ fullscreenBtn.addEventListener('click', () => {
     document.exitFullscreen();
   }
 });
+
+// Initialize the starting mode
+setMode(currentMode);

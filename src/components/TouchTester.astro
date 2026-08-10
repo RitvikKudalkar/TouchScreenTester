@@ -1,0 +1,61 @@
+---
+---
+
+<div id="tester-container" class="w-full flex flex-col items-center gap-xl relative z-10">
+  
+  <!-- Mode Selector -->
+  <div class="flex flex-wrap items-center justify-center gap-sm px-4">
+    <button data-mode="basic" class="tab-btn btn-secondary-sm active:bg-canvas-soft bg-canvas-soft border-primary border" type="button">Basic Test</button>
+    <button data-mode="multi" class="tab-btn btn-secondary-sm bg-canvas border border-hairline" type="button">Multi-Touch</button>
+    <button data-mode="deadzone" class="tab-btn btn-secondary-sm bg-canvas border border-hairline" type="button">Dead Zone</button>
+    <button data-mode="trail" class="tab-btn btn-secondary-sm bg-canvas border border-hairline" type="button">Touch Trail</button>
+    <button data-mode="accuracy" class="tab-btn btn-secondary-sm bg-canvas border border-hairline" type="button">Accuracy</button>
+  </div>
+  
+  <!-- Test Information Area (Feedback) -->
+  <div id="test-info" class="text-center h-16 flex flex-col items-center justify-center" aria-live="polite">
+    <p class="display-sm" id="test-status">Start touching to test</p>
+    <p class="caption text-mute mt-1" id="test-details">Waiting for input...</p>
+  </div>
+
+  <!-- Test Area -->
+  <div id="test-area" class="w-full max-w-[56rem] h-[60vh] md:h-[500px] border border-hairline rounded-lg bg-canvas touch-test-area relative overflow-hidden shadow-sm">
+    
+    <!-- Canvas for trail -->
+    <canvas id="trail-canvas" class="absolute inset-0 w-full h-full pointer-events-none hidden"></canvas>
+
+    <!-- Deadzone Grid -->
+    <div id="deadzone-grid" class="absolute inset-0 w-full h-full hidden grid-cols-4 grid-rows-6 md:grid-cols-6 md:grid-rows-4">
+      <!-- Grid cells will be generated via JS -->
+    </div>
+
+    <!-- Active Touch Points (Visualizer) -->
+    <div id="touch-points" class="absolute inset-0 w-full h-full pointer-events-none"></div>
+    
+    <!-- Accuracy Target -->
+    <div id="accuracy-target" class="absolute w-12 h-12 bg-primary rounded-full hidden pointer-events-none transform -translate-x-1/2 -translate-y-1/2 flex items-center justify-center">
+      <div class="w-2 h-2 bg-on-primary rounded-full"></div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Toggle (Optional mobile helper) -->
+  <button id="fullscreen-btn" class="btn-secondary text-sm px-4 py-2 mt-4 hidden md:flex" type="button">
+    Toggle Fullscreen
+  </button>
+</div>
+
+<script src="../scripts/touch-tests.ts"></script>
+
+<style>
+  .tab-btn {
+    padding: 6px 16px;
+    border-radius: var(--radius-pill);
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+  }
+  .tab-btn.active {
+    background-color: var(--color-canvas-soft);
+    border-color: var(--color-primary);
+  }
+</style>

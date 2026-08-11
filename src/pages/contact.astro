@@ -1,0 +1,46 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const title = "Contact Us — TouchScreenTester.com";
+const description = "Have a question, feedback, or need support? Contact the team at TouchScreenTester.";
+---
+
+<Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/contact">
+	<Header />
+
+	<main class="flex-1 w-full flex flex-col items-center">
+		<section class="w-full max-w-[800px] px-lg py-5xl">
+			<h1 class="display-xl text-ink mb-md">Contact Us</h1>
+			
+			<div class="flex flex-col gap-lg body-md text-body">
+				<p>
+					Have questions about how to use the tool, spotted a bug on a specific device, or just want to send us some feedback? We'd love to hear from you.
+				</p>
+				
+				<div class="bg-canvas-soft border border-hairline rounded-lg p-xl flex flex-col items-center text-center mt-md">
+					<span class="caption-mono text-ink uppercase mb-2">Email Us</span>
+					<a href="mailto:support@touchscreentester.com" class="display-md text-primary hover:underline">
+						support@touchscreentester.com
+					</a>
+					<p class="body-sm text-mute mt-4 max-w-[24rem]">
+						We try to respond to all inquiries within 48 hours. Please include your device model and browser if you are reporting a bug!
+					</p>
+				</div>
+				
+				<div class="mt-xl">
+					<h2 class="display-sm text-ink mb-sm">Before you email...</h2>
+					<p>
+						Please check our comprehensive FAQ section on the <a href="/" class="text-primary hover:underline">Homepage</a>. Many common questions regarding dead zones, multi-touch limits, and device compatibility are answered there.
+					</p>
+					<p class="mt-4">
+						<em>Note: We cannot provide physical hardware repair advice or estimates for broken screens. We only maintain the diagnostic software.</em>
+					</p>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<Footer />
+</Layout>

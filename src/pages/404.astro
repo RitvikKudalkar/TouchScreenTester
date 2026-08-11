@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const title = "404 - Page Not Found";
+const description = "The page you are looking for does not exist.";
+---
+
+<Layout title={title} description={description}>
+	<Header />
+
+	<main class="flex-1 w-full flex flex-col items-center justify-center min-h-[60vh]">
+		<section class="w-full max-w-[800px] px-lg text-center flex flex-col items-center">
+			<div class="mb-lg text-primary">
+				<svg class="w-24 h-24 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+				</svg>
+			</div>
+			
+			<h1 class="display-xl text-ink mb-sm">404</h1>
+			<h2 class="display-sm text-ink mb-md">Page Not Found</h2>
+			
+			<p class="body-md text-body max-w-[28rem] mb-xl mx-auto">
+				Oops! We couldn't find the page you were looking for. It might have been moved or doesn't exist anymore.
+			</p>
+			
+			<div class="flex gap-md justify-center">
+				<a href="/" class="btn-primary">Return Home</a>
+				<a href="/touch-screen-test" class="btn-secondary">Start Touch Test</a>
+			</div>
+		</section>
+	</main>
+
+	<Footer />
+</Layout>

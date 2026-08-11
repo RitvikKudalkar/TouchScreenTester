@@ -1,0 +1,64 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const title = "Privacy Policy — TouchScreenTester.com";
+const description = "Read the TouchScreenTester Privacy Policy. We take a privacy-first approach and never collect your diagnostic touch data.";
+---
+
+<Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/privacy-policy">
+	<Header />
+
+	<main class="flex-1 w-full flex flex-col items-center">
+		<section class="w-full max-w-[800px] px-lg py-5xl">
+			<h1 class="display-xl text-ink mb-md">Privacy Policy</h1>
+			<p class="caption text-mute mb-xl">Last Updated: {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</p>
+			
+			<div class="flex flex-col gap-lg body-md text-body">
+				<p>
+					At TouchScreenTester.com, your privacy is our top priority. This Privacy Policy outlines how we handle data when you visit our website and use our diagnostic tools.
+				</p>
+				
+				<div>
+					<h2 class="display-sm text-ink mb-sm">1. Diagnostic Data</h2>
+					<p>
+						<strong>We do not collect, transmit, or store any of your touch data.</strong> 
+					</p>
+					<p class="mt-4">
+						Our touch testing tool operates entirely client-side. This means that all calculations, touch coordinate mappings, and gesture recognitions are processed locally by the web browser on your personal device (phone, tablet, or computer). No diagnostic data is ever sent to our servers.
+					</p>
+				</div>
+				
+				<div>
+					<h2 class="display-sm text-ink mb-sm">2. Server Logs & Analytics</h2>
+					<p>
+						Like almost all websites, our hosting provider automatically logs standard, non-personally identifiable information when you visit. This may include your IP address, browser type, device type, operating system, and the time of your visit. 
+					</p>
+					<p class="mt-4">
+						We use this standard server data purely for security, maintaining site stability, and understanding general traffic trends.
+					</p>
+				</div>
+				
+				<div>
+					<h2 class="display-sm text-ink mb-sm">3. Cookies</h2>
+					<p>
+						TouchScreenTester itself does not use tracking cookies to monitor your behavior across the internet. If we implement third-party analytics or advertising in the future, we will update this policy and provide standard cookie consent mechanisms as required by law.
+					</p>
+				</div>
+				
+				<div>
+					<h2 class="display-sm text-ink mb-sm">4. Contacting Us</h2>
+					<p>
+						If you choose to contact us via email, we will use your email address only to respond to your specific inquiry. We will not sell your email or add you to any marketing lists without explicit consent.
+					</p>
+					<p class="mt-4">
+						If you have any questions about this policy, please reach out to us at <a href="mailto:support@touchscreentester.com" class="text-primary hover:underline">support@touchscreentester.com</a>.
+					</p>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<Footer />
+</Layout>

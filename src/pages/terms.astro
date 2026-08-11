@@ -1,0 +1,72 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const title = "Terms & Conditions — TouchScreenTester.com";
+const description = "Terms of use and conditions for utilizing the free tools provided by TouchScreenTester.com.";
+---
+
+<Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/terms">
+	<Header />
+
+	<main class="flex-1 w-full flex flex-col items-center">
+		<section class="w-full max-w-[800px] px-lg py-5xl">
+			<h1 class="display-xl text-ink mb-md">Terms & Conditions</h1>
+			<p class="caption text-mute mb-xl">Last Updated: {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</p>
+			
+			<div class="flex flex-col gap-lg body-md text-body">
+				<p>
+					Welcome to TouchScreenTester.com. By accessing and using this website, you agree to comply with and be bound by the following terms and conditions of use.
+				</p>
+				
+				<div>
+					<h2 class="display-sm text-ink mb-sm">1. Acceptance of Terms</h2>
+					<p>
+						By accessing this website, you accept these terms and conditions in full. Do not continue to use TouchScreenTester.com if you do not agree to all of the terms and conditions stated on this page.
+					</p>
+				</div>
+				
+				<div>
+					<h2 class="display-sm text-ink mb-sm">2. Use of the Tool</h2>
+					<p>
+						TouchScreenTester provides a free browser-based utility designed to help users diagnose touch input behavior. You may use this tool for personal, non-commercial purposes. 
+					</p>
+					<ul class="list-disc pl-6 mt-4 flex flex-col gap-2">
+						<li>You must not use this website in any way that causes, or may cause, damage to the website or impairment of the availability or accessibility of the website.</li>
+						<li>You must not attempt to scrape, reverse-engineer, or maliciously interfere with the diagnostic logic.</li>
+					</ul>
+				</div>
+				
+				<div>
+					<h2 class="display-sm text-ink mb-sm">3. Disclaimer of Warranties and Accuracy</h2>
+					<p>
+						The testing tool is provided "as is" and "as available". While we strive to ensure the application accurately detects browser touch events, we cannot guarantee its absolute accuracy or suitability for diagnosing definitive hardware damage.
+					</p>
+					<p class="mt-4">
+						<strong>TouchScreenTester.com makes no warranties, expressed or implied</strong>, regarding the accuracy of the diagnostic results. Any reliance you place on such information is strictly at your own risk. We strongly recommend consulting a certified hardware technician before making decisions regarding device repairs or replacements based on our test results.
+					</p>
+				</div>
+
+				<div>
+					<h2 class="display-sm text-ink mb-sm">4. Limitation of Liability</h2>
+					<p>
+						In no event shall TouchScreenTester.com or its owners be liable for any incidental, direct, indirect, consequential, or punitive damages arising out of your access to, or use of, the website or any errors or omissions in the content thereof.
+					</p>
+				</div>
+				
+				<div>
+					<h2 class="display-sm text-ink mb-sm">5. Modifications</h2>
+					<p>
+						We may revise these terms of use for our website at any time without notice. By using this website, you are agreeing to be bound by the then-current version of these Terms and Conditions.
+					</p>
+					<p class="mt-4">
+						For any questions regarding these terms, please contact us at <a href="mailto:support@touchscreentester.com" class="text-primary hover:underline">support@touchscreentester.com</a>.
+					</p>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<Footer />
+</Layout>

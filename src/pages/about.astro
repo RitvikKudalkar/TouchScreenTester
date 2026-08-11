@@ -1,0 +1,53 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const title = "About Us — TouchScreenTester.com";
+const description = "Learn more about TouchScreenTester, our privacy-first approach, and why we created a free browser-based touch diagnostic tool.";
+---
+
+<Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/about">
+	<Header />
+
+	<main class="flex-1 w-full flex flex-col items-center">
+		<section class="w-full max-w-[800px] px-lg py-5xl">
+			<h1 class="display-xl text-ink mb-md">About Us</h1>
+			
+			<div class="flex flex-col gap-lg body-md text-body">
+				<p>
+					Welcome to <strong>TouchScreenTester.com</strong>. We built this tool with a simple mission: to provide a fast, reliable, and completely free way for anyone to diagnose their touchscreen issues online.
+				</p>
+				
+				<div>
+					<h2 class="display-sm text-ink mb-sm">Why We Built This</h2>
+					<p>
+						When your phone, tablet, or laptop screen starts acting up, figuring out if it's a software glitch or a hardware failure can be frustrating. We noticed that many solutions required downloading sketchy diagnostic apps or memorizing obscure manufacturer dialer codes (like `*#*#2664#*#*`) that only work on specific devices.
+					</p>
+					<p class="mt-4">
+						We realized that modern web browsers possess all the necessary APIs to detect complex touch interactions perfectly. Thus, TouchScreenTester was born—a universal, zero-install solution that works across iOS, Android, ChromeOS, and Windows.
+					</p>
+				</div>
+				
+				<div>
+					<h2 class="display-sm text-ink mb-sm">Privacy by Design</h2>
+					<p>
+						We believe your device data is your own business. TouchScreenTester is engineered to be 100% client-side. This means that all the math, touch tracking, and diagnostic rendering happen directly on your device's processor using your web browser. 
+					</p>
+					<p class="mt-4">
+						<strong>We do not collect, transmit, or store any of your touch data or diagnostic results on our servers.</strong> The test is entirely private.
+					</p>
+				</div>
+				
+				<div>
+					<h2 class="display-sm text-ink mb-sm">Commitment to Free Access</h2>
+					<p>
+						Checking if your digitizer is broken shouldn't cost you money. Our utility will remain completely free to use without paywalls, subscriptions, or account requirements.
+					</p>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<Footer />
+</Layout>

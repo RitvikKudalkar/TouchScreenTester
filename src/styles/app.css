@@ -45,22 +45,25 @@
     --bg-page: var(--color-canvas-soft);
     --text-page: var(--color-ink);
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      /* Auto dark mode polarity flip */
-      --color-primary: #ededed;
-      --color-on-primary: #000000;
-      --color-ink: #ededed;
-      --color-body: #a1a1a1;
-      --color-mute: #888888;
-      --color-hairline: #333333;
-      --color-canvas: #0a0a0a;
-      --color-canvas-soft: #000000;
-      --color-canvas-soft-2: #111111;
-      --bg-page: var(--color-canvas-soft);
-      --text-page: var(--color-ink);
-    }
+  :root[data-theme="dark"] {
+    /* Manual dark mode polarity flip */
+    --color-primary: #ededed;
+    --color-on-primary: #000000;
+    --color-ink: #ededed;
+    --color-body: #a1a1a1;
+    --color-mute: #888888;
+    --color-hairline: #333333;
+    --color-canvas: #0a0a0a;
+    --color-canvas-soft: #000000;
+    --color-canvas-soft-2: #111111;
+    --bg-page: var(--color-canvas-soft);
+    --text-page: var(--color-ink);
   }
+  
+  #logo-light { display: block; }
+  #logo-dark { display: none; }
+  :root[data-theme="dark"] #logo-light { display: none; }
+  :root[data-theme="dark"] #logo-dark { display: block; }
 
   body {
     background-color: var(--bg-page);

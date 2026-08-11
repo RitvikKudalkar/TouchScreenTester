@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import TouchTester from '../components/TouchTester.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import TestModesGrid from '../components/TestModesGrid.astro';
 
 const title = "Phone Touch Screen Test — Check Smartphone Displays";
 const description = "Test your mobile phone's touchscreen online. Check for dead zones, unresponsive areas, and multi-touch capability right from your mobile browser.";
@@ -43,14 +44,29 @@ const faqSchema = {
 				Diagnose touchscreen issues on any smartphone directly through your mobile browser.
 			</p>
 			
-			<div class="flex items-center gap-md">
-				<a href="#test-area" class="btn-primary">Start Phone Test</a>
+			<div class="flex flex-col items-center gap-md w-full mt-4">
+				<button id="start-test-btn" class="btn-primary text-lg px-8 py-4 mb-2">Start Phone Test</button>
+				<TestModesGrid />
 			</div>
 		</section>
 
-		<section id="tester-section" class="w-full max-w-[1400px] px-md md:px-lg py-xl flex justify-center">
+		<section id="tester-section" class="w-full max-w-[1400px] px-md md:px-lg py-xl flex justify-center scroll-mt-20">
 			<TouchTester initialMode="basic" />
 		</section>
+
+		<script>
+			// Smooth scroll to center of test area
+			const startBtn = document.getElementById('start-test-btn');
+			if (startBtn) {
+				startBtn.addEventListener('click', (e) => {
+					e.preventDefault();
+					const testerSection = document.getElementById('tester-section');
+					if (testerSection) {
+						testerSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+					}
+				});
+			}
+		</script>
 
 		<section class="w-full max-w-[1400px] px-lg py-xl flex flex-col items-center">
 			<div class="flex gap-4">

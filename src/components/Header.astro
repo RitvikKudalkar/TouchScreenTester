@@ -1,29 +1,30 @@
 ---
 ---
 
-<header class="w-full flex items-center justify-between px-lg h-16 border-b border-hairline bg-canvas sticky top-0 z-50">
-	<a href="/" class="flex items-center gap-2 font-bold display-sm text-ink tracking-tight">
+<header class="w-full border-b border-hairline bg-canvas sticky top-0 z-50 flex items-center justify-between px-lg h-16 shadow-sm">
+	<a href="/" class="flex items-center gap-2 font-bold display-sm text-ink tracking-tight flex-shrink-0">
 		<img src="/touchscreentester-icon-light.png" alt="TouchScreenTester Logo" class="w-6 h-6" id="logo-light" />
 		<img src="/touchscreentester-icon-dark.png" alt="TouchScreenTester Logo" class="w-6 h-6" id="logo-dark" />
 		TouchScreenTester
 	</a>
+	
+	<!-- Desktop Navigation (Info Pages Only) -->
 	<nav class="hidden md:flex items-center gap-md">
-		<a href="/touch-screen-test" class="body-sm text-body hover:text-ink transition-colors">Basic Test</a>
-		<a href="/multi-touch-test" class="body-sm text-body hover:text-ink transition-colors">Multi-Touch</a>
-		<a href="/touch-screen-dead-zone-test" class="body-sm text-body hover:text-ink transition-colors">Dead Zone</a>
-		<a href="/touch-screen-sensitivity-test" class="body-sm text-body hover:text-ink transition-colors">Sensitivity</a>
-		<a href="/touch-screen-accuracy-test" class="body-sm text-body hover:text-ink transition-colors">Accuracy</a>
-		<a href="/about" class="body-sm text-body hover:text-ink transition-colors">About</a>
+		<a href="/about" class="body-sm text-body hover:text-ink transition-colors">About Us</a>
 		<a href="/contact" class="body-sm text-body hover:text-ink transition-colors">Contact</a>
+		<a href="/privacy-policy" class="body-sm text-body hover:text-ink transition-colors">Privacy Policy</a>
+		<a href="/terms" class="body-sm text-body hover:text-ink transition-colors">Terms</a>
 	</nav>
+
+	<!-- Actions -->
 	<div class="flex items-center gap-sm">
 		<span class="caption-mono text-mute hidden sm:inline-block">CLIENT-SIDE ONLY</span>
 		<button id="theme-toggle" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-canvas-soft-2 transition-all group ml-2" aria-label="Toggle Dark Mode">
-			<!-- Sun Icon (shows in dark mode) -->
+			<!-- Sun Icon -->
 			<svg id="theme-toggle-light-icon" class="w-5 h-5 hidden text-ink transition-transform duration-500 group-hover:rotate-90" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
 				<path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 21v-2.25m-6.364-.386l1.591-1.591M3 12h2.25m.386-6.364l1.591 1.591M12 15.75a3.75 3.75 0 100-7.5 3.75 3.75 0 000 7.5z"></path>
 			</svg>
-			<!-- Moon Icon (shows in light mode) -->
+			<!-- Moon Icon -->
 			<svg id="theme-toggle-dark-icon" class="w-5 h-5 hidden text-ink transition-transform duration-500 group-hover:-rotate-12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
 				<path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"></path>
 			</svg>
@@ -31,25 +32,22 @@
 		
 		<!-- Mobile Menu Toggle Button -->
 		<button id="mobile-menu-btn" class="w-8 h-8 flex items-center justify-center rounded-md hover:bg-canvas-soft-2 transition-colors md:hidden ml-1" aria-label="Toggle Mobile Menu">
-			<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+			<svg class="w-5 h-5 text-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
 				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
 			</svg>
 		</button>
 	</div>
 </header>
 
-<!-- Mobile Menu Overlay -->
-<div id="mobile-menu" class="fixed inset-0 bg-canvas z-40 hidden flex-col pt-20 px-lg h-screen md:hidden overflow-y-auto">
-	<nav class="flex flex-col gap-lg items-center">
-		<a href="/touch-screen-test" class="display-md text-ink hover:text-primary transition-colors mobile-link">Basic Test</a>
-		<a href="/multi-touch-test" class="display-md text-ink hover:text-primary transition-colors mobile-link">Multi-Touch</a>
-		<a href="/touch-screen-dead-zone-test" class="display-md text-ink hover:text-primary transition-colors mobile-link">Dead Zone</a>
-		<a href="/touch-screen-sensitivity-test" class="display-md text-ink hover:text-primary transition-colors mobile-link">Sensitivity</a>
-		<a href="/touch-screen-accuracy-test" class="display-md text-ink hover:text-primary transition-colors mobile-link">Accuracy</a>
-		<a href="/about" class="display-md text-ink hover:text-primary transition-colors mobile-link">About</a>
+<!-- Mobile Menu Overlay (Info Pages) -->
+<div id="mobile-menu" class="fixed inset-0 bg-canvas z-40 hidden flex-col pt-20 px-lg h-screen overflow-y-auto">
+	<nav class="flex flex-col gap-lg items-center mt-xl">
+		<a href="/about" class="display-md text-ink hover:text-primary transition-colors mobile-link">About Us</a>
 		<a href="/contact" class="display-md text-ink hover:text-primary transition-colors mobile-link">Contact</a>
+		<a href="/privacy-policy" class="display-md text-ink hover:text-primary transition-colors mobile-link">Privacy Policy</a>
+		<a href="/terms" class="display-md text-ink hover:text-primary transition-colors mobile-link">Terms of Use</a>
 	</nav>
-	<div class="mt-xl text-center">
+	<div class="mt-2xl text-center px-xl">
 		<button id="close-mobile-menu" class="btn-secondary w-full" type="button">Close Menu</button>
 	</div>
 </div>

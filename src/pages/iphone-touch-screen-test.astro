@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import TouchTester from '../components/TouchTester.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import TestModesGrid from '../components/TestModesGrid.astro';
 
 const title = "iPhone Touch Screen Test — Check iOS Displays";
 const description = "Test your iPhone's touchscreen online. Verify responsiveness, multi-touch, and check for dead zones in Safari.";
@@ -43,14 +44,29 @@ const faqSchema = {
 				Verify your iPhone's touch responsiveness directly in Safari.
 			</p>
 			
-			<div class="flex items-center gap-md">
-				<a href="#test-area" class="btn-primary">Start iPhone Test</a>
+			<div class="flex flex-col items-center gap-md w-full mt-4">
+				<button id="start-test-btn" class="btn-primary text-lg px-8 py-4 mb-2">Start iPhone Test</button>
+				<TestModesGrid />
 			</div>
 		</section>
 
-		<section id="tester-section" class="w-full max-w-[1400px] px-md md:px-lg py-xl flex justify-center">
+		<section id="tester-section" class="w-full max-w-[1400px] px-md md:px-lg py-xl flex justify-center scroll-mt-20">
 			<TouchTester initialMode="basic" />
 		</section>
+
+		<script>
+			// Smooth scroll to center of test area
+			const startBtn = document.getElementById('start-test-btn');
+			if (startBtn) {
+				startBtn.addEventListener('click', (e) => {
+					e.preventDefault();
+					const testerSection = document.getElementById('tester-section');
+					if (testerSection) {
+						testerSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+					}
+				});
+			}
+		</script>
 
 		<section class="w-full bg-canvas-soft border-t border-b border-hairline py-4xl mt-xl">
 			<div class="w-full max-w-[1400px] mx-auto px-lg flex flex-col md:flex-row gap-2xl">

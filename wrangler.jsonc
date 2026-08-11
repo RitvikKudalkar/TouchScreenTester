@@ -1,6 +1,7 @@
 {
   "name": "touch-screen-tester",
   "compatibility_date": "2026-08-11",
+  "workers_dev": false,
   "assets": {
     "directory": "./dist"
   }

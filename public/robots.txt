@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://touchscreentester.com/sitemap-index.xml

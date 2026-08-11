@@ -16,63 +16,31 @@ const faqSchema = {
       "name": "How do I test my touchscreen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Testing your touchscreen is simple with our free online tool. Just open TouchScreenTester.com, start the test, and touch different areas of your screen. You can use multiple fingers for multi-touch and drag across the screen to find any unresponsive areas."
+        "text": "Open TouchScreenTester and start the touchscreen test. Touch different areas of the test area and check whether each touch is detected. You can also use the dedicated dead-zone and multi-touch tests for more specific checks."
       }
     },
     {
       "@type": "Question",
-      "name": "How can I test my touch screen online?",
+      "name": "Is there a touchscreen test online?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "You can test your touchscreen directly in your browser without downloading any apps. Our tool uses standard web APIs to instantly detect and display your screen's touch responsiveness in real-time."
+        "text": "Yes, you can test your screen's touch input directly online without any installations. Our web-based tool utilizes native browser APIs to accurately detect touch events in real-time."
       }
     },
     {
       "@type": "Question",
-      "name": "How do I know if my touchscreen is working?",
+      "name": "Is the touchscreen test free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "By using a touchscreen tester, you can visually confirm if your screen registers touches accurately. If the tool detects your touch in all areas, your digitizer is likely functioning properly."
+        "text": "Yes, the touch screen test is completely free to use. There are no paywalls, hidden fees, or accounts required to check your device's touch responsiveness."
       }
     },
     {
       "@type": "Question",
-      "name": "How do I test a phone touchscreen?",
+      "name": "Can I test my touchscreen in a browser?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "To test a phone touchscreen, simply open this webpage on your smartphone (iPhone or Android), tap 'Start Touch Test', and drag your finger across the display to ensure all areas respond correctly."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I test an iPhone touchscreen?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Open Safari or your preferred browser on your iPhone, navigate to TouchScreenTester.com, and use our interactive touch test. It works perfectly on iOS devices without requiring any App Store downloads."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I test an Android touchscreen?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "You can test an Android touchscreen by using this web-based tester in Chrome or any browser. While some Android devices have diagnostic codes like *#*#2664#*#*, our online tool provides a universal way to test any Android device."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I test for touchscreen dead zones?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Switch to the Dead Zone test mode, which displays a grid on your screen. Drag your finger across every block. If a block doesn't change color, that area of your screen may have a dead zone where touch input isn't detected."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I test multi-touch?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Use our Multi-Touch testing mode and place multiple fingers on the screen simultaneously. The tool will display all detected touch points, allowing you to see how many concurrent touches your device and browser support."
+        "text": "Absolutely. Modern web browsers support advanced touch events, allowing you to accurately test screen responsiveness, multi-touch capabilities, and dead zones directly in your browser."
       }
     },
     {
@@ -80,15 +48,95 @@ const faqSchema = {
       "name": "Can I test my touchscreen without an app?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, our touch screen tester runs entirely in your web browser. There is no need to download or install any native apps to check your screen's touch functionality."
+        "text": "Yes, our tool runs entirely in your web browser. There is no need to download or install any native apps to check your screen's touch functionality."
       }
     },
     {
       "@type": "Question",
-      "name": "Can I test a touchscreen laptop?",
+      "name": "How do I test my phone touchscreen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Absolutely. This tool works on touchscreen laptops and 2-in-1 devices. Just open the page and touch your screen. Note that some laptop browsers handle touch events differently depending on the operating system."
+        "text": "Open this webpage on your smartphone, tap 'Start Touch Test', and drag your finger across the display. Ensure that every area you touch registers accurately on the screen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I test my phone touchscreen online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. TouchScreenTester works directly in a supported mobile browser, allowing you to check touchscreen input without downloading an app."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my phone touchscreen not responding?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Phone touchscreens can stop responding due to physical damage, a failing digitizer, or software glitches. A touch test helps map out exactly which areas are failing to detect input."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I check if my phone screen has dead spots?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use our Dead Zone testing mode. It displays a grid that lets you systematically touch different areas of the screen to identify any spots where touch input is not detected."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I test an iPhone touchscreen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open Safari or your preferred browser on your iPhone, navigate to TouchScreenTester.com, and use our interactive touch test. It works perfectly on iOS devices without needing any App Store downloads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the touchscreen test work on iPhone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, the test is fully compatible with all iPhone models. The Safari browser correctly interprets the touch APIs needed to accurately detect your input."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I test an Android touchscreen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can test an Android touchscreen by using this web-based tester in Chrome or any browser. It provides a universal way to test touch responsiveness on any Android device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the touchscreen test work on Android?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, the test is fully compatible with Android smartphones and tablets, utilizing standard web touch events supported by mobile Chrome and other Android browsers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does *#*#2664#*#* test the touchscreen on Android?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Some Android devices support diagnostic codes like *#*#2664#*#*, but their availability varies widely by manufacturer, Android version, and software. TouchScreenTester provides a reliable, browser-based alternative for checking touch input without relying on manufacturer-specific diagnostic codes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I test for touchscreen dead zones?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Dead Zone Test provides a grid that lets you systematically touch different areas of the screen and identify areas where touch input is not detected."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a touchscreen dead zone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A touchscreen dead zone is a specific area of the screen's digitizer that fails to recognize or respond to touch input, often caused by hardware wear or physical damage."
       }
     },
     {
@@ -96,15 +144,55 @@ const faqSchema = {
       "name": "Why is part of my touchscreen not responding?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Unresponsive areas, often called dead zones, can be caused by physical damage, a faulty digitizer, or sometimes software glitches. Using a touch screen test helps map out exactly which areas are failing to detect input."
+        "text": "Unresponsive areas can be caused by physical damage, a faulty digitizer, or sometimes software glitches. Using a touch screen test helps map out exactly which areas are failing to detect input."
       }
     },
     {
       "@type": "Question",
-      "name": "How do I check touchscreen sensitivity?",
+      "name": "How do I test touch screen responsiveness?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "While this tool primarily tests binary touch detection (whether a touch is registered or not), you can test responsiveness by doing rapid taps and fast swipes to see if the browser keeps up without intermittent drops."
+        "text": "You can test responsiveness by performing rapid taps and fast swipes in the testing area to see if the browser keeps up with your movements without intermittent drops in touch input."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I test multi-touch on my phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Switch to the Multi-Touch testing mode, place multiple fingers on the test area, and observe whether separate touch points are detected simultaneously."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I check if my touchscreen supports multi-touch?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "By using the multi-touch test, you can see exactly how many concurrent touch points your device and browser can detect at the same time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I test touchscreen sensitivity?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "While our test checks touch input responsiveness and detection, it cannot directly measure the physical pressure sensitivity or hardware characteristics of every touchscreen. It confirms whether a touch is successfully registered by the browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I test a touchscreen laptop?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Simply open TouchScreenTester on your laptop's browser and touch the screen. It works on Windows 2-in-1s and ChromeOS devices to verify touch input functionality."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the touchscreen test work on touchscreen laptops?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Modern desktop browsers handle touch events accurately, making this tool a great way to check for dead zones and responsiveness on touchscreen laptops."
       }
     }
   ]
@@ -287,102 +375,205 @@ const webAppSchema = {
 			<div class="max-w-[48rem] mx-auto">
 				<h2 class="display-lg text-center mb-2xl">Frequently Asked Questions</h2>
 				
-				<div class="flex flex-col gap-md">
-					<details class="bg-canvas border border-hairline rounded-md p-md group" open>
-						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
-							How do I test my touchscreen?
-							<span class="transform group-open:rotate-180 transition-transform">▼</span>
-						</summary>
-						<p class="body-sm text-body mt-4">Testing your touchscreen is simple with our free online tool. Just open TouchScreenTester.com, start the test, and touch different areas of your screen. You can use multiple fingers for multi-touch and drag across the screen to find any unresponsive areas.</p>
-					</details>
+				<div class="flex flex-col gap-xl">
 					
-					<details class="bg-canvas border border-hairline rounded-md p-md group">
-						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
-							How can I test my touch screen online?
-							<span class="transform group-open:rotate-180 transition-transform">▼</span>
-						</summary>
-						<p class="body-sm text-body mt-4">You can test your touchscreen directly in your browser without downloading any apps. Our tool uses standard web APIs to instantly detect and display your screen's touch responsiveness in real-time.</p>
-					</details>
+					<div>
+						<h3 class="display-sm text-ink mb-md">General Touchscreen Testing</h3>
+						<div class="flex flex-col gap-sm">
+							<details class="bg-canvas border border-hairline rounded-md p-md group" open>
+								<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+									How do I test my touchscreen?
+									<span class="transform group-open:rotate-180 transition-transform">▼</span>
+								</summary>
+								<p class="body-sm text-body mt-4">Open TouchScreenTester and start the touchscreen test. Touch different areas of the test area and check whether each touch is detected. You can also use the dedicated dead-zone and multi-touch tests for more specific checks.</p>
+							</details>
+							<details class="bg-canvas border border-hairline rounded-md p-md group">
+								<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+									Is there a touchscreen test online?
+									<span class="transform group-open:rotate-180 transition-transform">▼</span>
+								</summary>
+								<p class="body-sm text-body mt-4">Yes, you can test your screen's touch input directly online without any installations. Our web-based tool utilizes native browser APIs to accurately detect touch events in real-time.</p>
+							</details>
+							<details class="bg-canvas border border-hairline rounded-md p-md group">
+								<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+									Is the touchscreen test free?
+									<span class="transform group-open:rotate-180 transition-transform">▼</span>
+								</summary>
+								<p class="body-sm text-body mt-4">Yes, the touch screen test is completely free to use. There are no paywalls, hidden fees, or accounts required to check your device's touch responsiveness.</p>
+							</details>
+							<details class="bg-canvas border border-hairline rounded-md p-md group">
+								<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+									Can I test my touchscreen in a browser?
+									<span class="transform group-open:rotate-180 transition-transform">▼</span>
+								</summary>
+								<p class="body-sm text-body mt-4">Absolutely. Modern web browsers support advanced touch events, allowing you to accurately test screen responsiveness, multi-touch capabilities, and dead zones directly in your browser.</p>
+							</details>
+							<details class="bg-canvas border border-hairline rounded-md p-md group">
+								<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+									Can I test my touchscreen without an app?
+									<span class="transform group-open:rotate-180 transition-transform">▼</span>
+								</summary>
+								<p class="body-sm text-body mt-4">Yes, our tool runs entirely in your web browser. There is no need to download or install any native apps to check your screen's touch functionality.</p>
+							</details>
+						</div>
+					</div>
+
+					<div>
+						<h3 class="display-sm text-ink mb-md">Phone Touchscreen Testing</h3>
+						<div class="flex flex-col gap-sm">
+							<details class="bg-canvas border border-hairline rounded-md p-md group">
+								<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+									How do I test my phone touchscreen?
+									<span class="transform group-open:rotate-180 transition-transform">▼</span>
+								</summary>
+								<p class="body-sm text-body mt-4">Open this webpage on your smartphone, tap 'Start Touch Test', and drag your finger across the display. Ensure that every area you touch registers accurately on the screen.</p>
+							</details>
+							<details class="bg-canvas border border-hairline rounded-md p-md group">
+								<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+									Can I test my phone touchscreen online?
+									<span class="transform group-open:rotate-180 transition-transform">▼</span>
+								</summary>
+								<p class="body-sm text-body mt-4">Yes. TouchScreenTester works directly in a supported mobile browser, allowing you to check touchscreen input without downloading an app.</p>
+							</details>
+							<details class="bg-canvas border border-hairline rounded-md p-md group">
+								<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+									Why is my phone touchscreen not responding?
+									<span class="transform group-open:rotate-180 transition-transform">▼</span>
+								</summary>
+								<p class="body-sm text-body mt-4">Phone touchscreens can stop responding due to physical damage, a failing digitizer, or software glitches. A touch test helps map out exactly which areas are failing to detect input.</p>
+							</details>
+							<details class="bg-canvas border border-hairline rounded-md p-md group">
+								<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+									How can I check if my phone screen has dead spots?
+									<span class="transform group-open:rotate-180 transition-transform">▼</span>
+								</summary>
+								<p class="body-sm text-body mt-4">Use our Dead Zone testing mode. It displays a grid that lets you systematically touch different areas of the screen to identify any spots where touch input is not detected.</p>
+							</details>
+						</div>
+					</div>
+
+					<div>
+						<h3 class="display-sm text-ink mb-md">iPhone & Android</h3>
+						<div class="flex flex-col gap-sm">
+							<details class="bg-canvas border border-hairline rounded-md p-md group">
+								<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+									How do I test an iPhone touchscreen?
+									<span class="transform group-open:rotate-180 transition-transform">▼</span>
+								</summary>
+								<p class="body-sm text-body mt-4">Open Safari or your preferred browser on your iPhone, navigate to TouchScreenTester.com, and use our interactive touch test. It works perfectly on iOS devices without needing any App Store downloads.</p>
+							</details>
+							<details class="bg-canvas border border-hairline rounded-md p-md group">
+								<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+									Does the touchscreen test work on iPhone?
+									<span class="transform group-open:rotate-180 transition-transform">▼</span>
+								</summary>
+								<p class="body-sm text-body mt-4">Yes, the test is fully compatible with all iPhone models. The Safari browser correctly interprets the touch APIs needed to accurately detect your input.</p>
+							</details>
+							<details class="bg-canvas border border-hairline rounded-md p-md group">
+								<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+									How do I test an Android touchscreen?
+									<span class="transform group-open:rotate-180 transition-transform">▼</span>
+								</summary>
+								<p class="body-sm text-body mt-4">You can test an Android touchscreen by using this web-based tester in Chrome or any browser. It provides a universal way to test touch responsiveness on any Android device.</p>
+							</details>
+							<details class="bg-canvas border border-hairline rounded-md p-md group">
+								<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+									Does the touchscreen test work on Android?
+									<span class="transform group-open:rotate-180 transition-transform">▼</span>
+								</summary>
+								<p class="body-sm text-body mt-4">Yes, the test is fully compatible with Android smartphones and tablets, utilizing standard web touch events supported by mobile Chrome and other Android browsers.</p>
+							</details>
+							<details class="bg-canvas border border-hairline rounded-md p-md group">
+								<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+									Does *#*#2664#*#* test the touchscreen on Android?
+									<span class="transform group-open:rotate-180 transition-transform">▼</span>
+								</summary>
+								<p class="body-sm text-body mt-4">Some Android devices support diagnostic codes like *#*#2664#*#*, but their availability varies widely by manufacturer, Android version, and software. TouchScreenTester provides a reliable, browser-based alternative for checking touch input without relying on manufacturer-specific diagnostic codes.</p>
+							</details>
+						</div>
+					</div>
+
+					<div>
+						<h3 class="display-sm text-ink mb-md">Dead Zones & Responsiveness</h3>
+						<div class="flex flex-col gap-sm">
+							<details class="bg-canvas border border-hairline rounded-md p-md group">
+								<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+									How do I test for touchscreen dead zones?
+									<span class="transform group-open:rotate-180 transition-transform">▼</span>
+								</summary>
+								<p class="body-sm text-body mt-4">The Dead Zone Test provides a grid that lets you systematically touch different areas of the screen and identify areas where touch input is not detected.</p>
+							</details>
+							<details class="bg-canvas border border-hairline rounded-md p-md group">
+								<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+									What is a touchscreen dead zone?
+									<span class="transform group-open:rotate-180 transition-transform">▼</span>
+								</summary>
+								<p class="body-sm text-body mt-4">A touchscreen dead zone is a specific area of the screen's digitizer that fails to recognize or respond to touch input, often caused by hardware wear or physical damage.</p>
+							</details>
+							<details class="bg-canvas border border-hairline rounded-md p-md group">
+								<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+									Why is part of my touchscreen not responding?
+									<span class="transform group-open:rotate-180 transition-transform">▼</span>
+								</summary>
+								<p class="body-sm text-body mt-4">Unresponsive areas can be caused by physical damage, a faulty digitizer, or sometimes software glitches. Using a touch screen test helps map out exactly which areas are failing to detect input.</p>
+							</details>
+							<details class="bg-canvas border border-hairline rounded-md p-md group">
+								<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+									How do I test touch screen responsiveness?
+									<span class="transform group-open:rotate-180 transition-transform">▼</span>
+								</summary>
+								<p class="body-sm text-body mt-4">You can test responsiveness by performing rapid taps and fast swipes in the testing area to see if the browser keeps up with your movements without intermittent drops in touch input.</p>
+							</details>
+						</div>
+					</div>
+
+					<div>
+						<h3 class="display-sm text-ink mb-md">Multi-Touch & Sensitivity</h3>
+						<div class="flex flex-col gap-sm">
+							<details class="bg-canvas border border-hairline rounded-md p-md group">
+								<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+									How do I test multi-touch on my phone?
+									<span class="transform group-open:rotate-180 transition-transform">▼</span>
+								</summary>
+								<p class="body-sm text-body mt-4">Switch to the Multi-Touch testing mode, place multiple fingers on the test area, and observe whether separate touch points are detected simultaneously.</p>
+							</details>
+							<details class="bg-canvas border border-hairline rounded-md p-md group">
+								<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+									How can I check if my touchscreen supports multi-touch?
+									<span class="transform group-open:rotate-180 transition-transform">▼</span>
+								</summary>
+								<p class="body-sm text-body mt-4">By using the multi-touch test, you can see exactly how many concurrent touch points your device and browser can detect at the same time.</p>
+							</details>
+							<details class="bg-canvas border border-hairline rounded-md p-md group">
+								<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+									How do I test touchscreen sensitivity?
+									<span class="transform group-open:rotate-180 transition-transform">▼</span>
+								</summary>
+								<p class="body-sm text-body mt-4">While our test checks touch input responsiveness and detection, it cannot directly measure the physical pressure sensitivity or hardware characteristics of every touchscreen. It confirms whether a touch is successfully registered by the browser.</p>
+							</details>
+						</div>
+					</div>
+
+					<div>
+						<h3 class="display-sm text-ink mb-md">Touchscreen Laptops</h3>
+						<div class="flex flex-col gap-sm">
+							<details class="bg-canvas border border-hairline rounded-md p-md group">
+								<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+									How do I test a touchscreen laptop?
+									<span class="transform group-open:rotate-180 transition-transform">▼</span>
+								</summary>
+								<p class="body-sm text-body mt-4">Simply open TouchScreenTester on your laptop's browser and touch the screen. It works on Windows 2-in-1s and ChromeOS devices to verify touch input functionality.</p>
+							</details>
+							<details class="bg-canvas border border-hairline rounded-md p-md group">
+								<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+									Does the touchscreen test work on touchscreen laptops?
+									<span class="transform group-open:rotate-180 transition-transform">▼</span>
+								</summary>
+								<p class="body-sm text-body mt-4">Yes. Modern desktop browsers handle touch events accurately, making this tool a great way to check for dead zones and responsiveness on touchscreen laptops.</p>
+							</details>
+						</div>
+					</div>
 					
-					<details class="bg-canvas border border-hairline rounded-md p-md group">
-						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
-							How do I know if my touchscreen is working?
-							<span class="transform group-open:rotate-180 transition-transform">▼</span>
-						</summary>
-						<p class="body-sm text-body mt-4">By using a touchscreen tester, you can visually confirm if your screen registers touches accurately. If the tool detects your touch in all areas, your digitizer is likely functioning properly.</p>
-					</details>
-
-					<details class="bg-canvas border border-hairline rounded-md p-md group">
-						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
-							How do I test a phone touchscreen?
-							<span class="transform group-open:rotate-180 transition-transform">▼</span>
-						</summary>
-						<p class="body-sm text-body mt-4">To test a phone touchscreen, simply open this webpage on your smartphone (iPhone or Android), tap 'Start Touch Test', and drag your finger across the display to ensure all areas respond correctly.</p>
-					</details>
-
-					<details class="bg-canvas border border-hairline rounded-md p-md group">
-						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
-							How do I test an iPhone touchscreen?
-							<span class="transform group-open:rotate-180 transition-transform">▼</span>
-						</summary>
-						<p class="body-sm text-body mt-4">Open Safari or your preferred browser on your iPhone, navigate to TouchScreenTester.com, and use our interactive touch test. It works perfectly on iOS devices without requiring any App Store downloads.</p>
-					</details>
-
-					<details class="bg-canvas border border-hairline rounded-md p-md group">
-						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
-							How do I test an Android touchscreen?
-							<span class="transform group-open:rotate-180 transition-transform">▼</span>
-						</summary>
-						<p class="body-sm text-body mt-4">You can test an Android touchscreen by using this web-based tester in Chrome or any browser. While some Android devices have diagnostic codes like *#*#2664#*#*, our online tool provides a universal way to test any Android device.</p>
-					</details>
-
-					<details class="bg-canvas border border-hairline rounded-md p-md group">
-						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
-							How do I test for touchscreen dead zones?
-							<span class="transform group-open:rotate-180 transition-transform">▼</span>
-						</summary>
-						<p class="body-sm text-body mt-4">Switch to the Dead Zone test mode, which displays a grid on your screen. Drag your finger across every block. If a block doesn't change color, that area of your screen may have a dead zone where touch input isn't detected.</p>
-					</details>
-
-					<details class="bg-canvas border border-hairline rounded-md p-md group">
-						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
-							How do I test multi-touch?
-							<span class="transform group-open:rotate-180 transition-transform">▼</span>
-						</summary>
-						<p class="body-sm text-body mt-4">Use our Multi-Touch testing mode and place multiple fingers on the screen simultaneously. The tool will display all detected touch points, allowing you to see how many concurrent touches your device and browser support.</p>
-					</details>
-
-					<details class="bg-canvas border border-hairline rounded-md p-md group">
-						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
-							Can I test my touchscreen without an app?
-							<span class="transform group-open:rotate-180 transition-transform">▼</span>
-						</summary>
-						<p class="body-sm text-body mt-4">Yes, our touch screen tester runs entirely in your web browser. There is no need to download or install any native apps to check your screen's touch functionality.</p>
-					</details>
-
-					<details class="bg-canvas border border-hairline rounded-md p-md group">
-						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
-							Can I test a touchscreen laptop?
-							<span class="transform group-open:rotate-180 transition-transform">▼</span>
-						</summary>
-						<p class="body-sm text-body mt-4">Absolutely. This tool works on touchscreen laptops and 2-in-1 devices. Just open the page and touch your screen. Note that some laptop browsers handle touch events differently depending on the operating system.</p>
-					</details>
-
-					<details class="bg-canvas border border-hairline rounded-md p-md group">
-						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
-							Why is part of my touchscreen not responding?
-							<span class="transform group-open:rotate-180 transition-transform">▼</span>
-						</summary>
-						<p class="body-sm text-body mt-4">Unresponsive areas, often called dead zones, can be caused by physical damage, a faulty digitizer, or sometimes software glitches. Using a touch screen test helps map out exactly which areas are failing to detect input.</p>
-					</details>
-
-					<details class="bg-canvas border border-hairline rounded-md p-md group">
-						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
-							How do I check touchscreen sensitivity?
-							<span class="transform group-open:rotate-180 transition-transform">▼</span>
-						</summary>
-						<p class="body-sm text-body mt-4">While this tool primarily tests binary touch detection (whether a touch is registered or not), you can test responsiveness by doing rapid taps and fast swipes to see if the browser keeps up without intermittent drops.</p>
-					</details>
 				</div>
 			</div>
 		</section>

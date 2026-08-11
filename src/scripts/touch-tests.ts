@@ -350,3 +350,139 @@ fullscreenBtn.addEventListener('click', () => {
 
 // Initialize the starting mode
 setMode(currentMode);
+
+// --- Results & Diagnostics ---
+const viewResultsBtn = document.getElementById('view-results-btn');
+const resultsModal = document.getElementById('results-modal');
+const closeResultsBtn = document.getElementById('close-results-btn');
+const downloadReportBtn = document.getElementById('download-report-btn');
+
+function showResults() {
+  if (!resultsModal) return;
+  resultsModal.classList.remove('hidden');
+  resultsModal.classList.add('flex');
+  document.body.style.overflow = 'hidden'; // prevent background scrolling
+  
+  // Device Info
+  const resDeviceInfo = document.getElementById('res-device-info');
+  if (resDeviceInfo) {
+    const hasTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+    const maxPoints = navigator.maxTouchPoints || 0;
+    resDeviceInfo.innerHTML = `
+      <strong>Resolution:</strong> ${window.screen.width}x${window.screen.height} <br/>
+      <strong>Device Pixel Ratio:</strong> ${window.devicePixelRatio || 1} <br/>
+      <strong>Hardware Touch Support:</strong> ${hasTouch ? 'Yes' : 'No'} <br/>
+      <strong>Reported Max Touch Points:</strong> ${maxPoints}
+    `;
+  }
+  
+  // Multi-Touch
+  const resMultiTouch = document.getElementById('res-multi-touch');
+  if (resMultiTouch) {
+    resMultiTouch.textContent = maxTouchesObserved > 0 
+      ? `Maximum simultaneous touches detected during this session: ${maxTouchesObserved}`
+      : 'No multi-touch data collected. Try the Multi-Touch test.';
+  }
+  
+  // Dead Zone
+  const resDeadZone = document.getElementById('res-dead-zone');
+  if (resDeadZone) {
+    if (totalCells > 0) {
+      const percentage = Math.round((testedCells / totalCells) * 100);
+      resDeadZone.innerHTML = `Tested <strong>${testedCells}</strong> out of <strong>${totalCells}</strong> screen sectors. (${percentage}% Coverage)`;
+    } else {
+      resDeadZone.textContent = 'No dead zone test started. Try the Dead Zone test.';
+    }
+  }
+  
+  // Accuracy
+  const resAccuracy = document.getElementById('res-accuracy');
+  if (resAccuracy) {
+    if (accuracyStats.taps > 0) {
+      const acc = Math.round((accuracyStats.hits / accuracyStats.taps) * 100);
+      const avgDist = accuracyStats.hits > 0 ? (accuracyStats.totalDistance / accuracyStats.hits).toFixed(1) : 'N/A';
+      const avgTime = accuracyStats.hits > 0 ? Math.round(accuracyStats.totalTime / accuracyStats.hits) : 'N/A';
+      resAccuracy.innerHTML = `
+        <strong>Taps Registered:</strong> ${accuracyStats.taps} <br/>
+        <strong>Targets Hit:</strong> ${accuracyStats.hits} (${acc}%) <br/>
+        <strong>Average Offset:</strong> ${avgDist}px <br/>
+        <strong>Average Reaction Time:</strong> ${avgTime}ms
+      `;
+    } else {
+      resAccuracy.textContent = 'No accuracy test data collected. Try the Accuracy test.';
+    }
+  }
+}
+
+function hideResults() {
+  if (!resultsModal) return;
+  resultsModal.classList.add('hidden');
+  resultsModal.classList.remove('flex');
+  document.body.style.overflow = '';
+}
+
+function generateReportText(): string {
+  const date = new Date().toLocaleString();
+  const hasTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+  
+  let report = `TOUCH SCREEN DIAGNOSTIC REPORT\n`;
+  report += `Generated: ${date}\n`;
+  report += `=========================================\n\n`;
+  
+  report += `1. DEVICE CAPABILITIES\n`;
+  report += `-----------------------------------------\n`;
+  report += `- Resolution: ${window.screen.width} x ${window.screen.height}\n`;
+  report += `- Device Pixel Ratio: ${window.devicePixelRatio || 1}\n`;
+  report += `- Hardware Touch Support: ${hasTouch ? 'Yes' : 'No'}\n`;
+  report += `- Reported Max Touch Points: ${navigator.maxTouchPoints || 0}\n\n`;
+  
+  report += `2. MULTI-TOUCH TEST\n`;
+  report += `-----------------------------------------\n`;
+  report += `- Max simultaneous touches detected: ${maxTouchesObserved}\n\n`;
+  
+  report += `3. DEAD ZONE TEST\n`;
+  report += `-----------------------------------------\n`;
+  if (totalCells > 0) {
+    const percentage = Math.round((testedCells / totalCells) * 100);
+    report += `- Screen Sectors Tested: ${testedCells} / ${totalCells} (${percentage}%)\n`;
+  } else {
+    report += `- Not tested during this session.\n`;
+  }
+  report += `\n`;
+  
+  report += `4. ACCURACY & RESPONSIVENESS TEST\n`;
+  report += `-----------------------------------------\n`;
+  if (accuracyStats.taps > 0) {
+    const acc = Math.round((accuracyStats.hits / accuracyStats.taps) * 100);
+    const avgDist = accuracyStats.hits > 0 ? (accuracyStats.totalDistance / accuracyStats.hits).toFixed(1) : 'N/A';
+    const avgTime = accuracyStats.hits > 0 ? Math.round(accuracyStats.totalTime / accuracyStats.hits) : 'N/A';
+    report += `- Total Taps: ${accuracyStats.taps}\n`;
+    report += `- Successful Hits: ${accuracyStats.hits} (${acc}%)\n`;
+    report += `- Average Offset Distance: ${avgDist}px\n`;
+    report += `- Average Reaction Time: ${avgTime}ms\n`;
+  } else {
+    report += `- Not tested during this session.\n`;
+  }
+  report += `\n`;
+  
+  report += `=========================================\n`;
+  report += `Report generated by TouchScreenTester.com\n`;
+  return report;
+}
+
+function downloadReport() {
+  const text = generateReportText();
+  const blob = new Blob([text], { type: 'text/plain' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `touch-screen-report-${new Date().getTime()}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+if (viewResultsBtn) viewResultsBtn.addEventListener('click', showResults);
+if (closeResultsBtn) closeResultsBtn.addEventListener('click', hideResults);
+if (downloadReportBtn) downloadReportBtn.addEventListener('click', downloadReport);

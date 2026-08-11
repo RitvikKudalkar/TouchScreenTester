@@ -12,6 +12,7 @@
 		<a href="/multi-touch-test" class="body-sm text-body hover:text-ink transition-colors">Multi-Touch</a>
 		<a href="/touch-screen-dead-zone-test" class="body-sm text-body hover:text-ink transition-colors">Dead Zone</a>
 		<a href="/touch-screen-sensitivity-test" class="body-sm text-body hover:text-ink transition-colors">Sensitivity</a>
+		<a href="/touch-screen-accuracy-test" class="body-sm text-body hover:text-ink transition-colors">Accuracy</a>
 		<a href="/phone-touch-screen-test" class="body-sm text-body hover:text-ink transition-colors">Phone Test</a>
 	</nav>
 	<div class="flex items-center gap-sm">
@@ -22,8 +23,30 @@
 			<!-- Moon Icon (shows in light mode) -->
 			<svg id="theme-toggle-dark-icon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
 		</button>
+		
+		<!-- Mobile Menu Toggle Button -->
+		<button id="mobile-menu-btn" class="w-8 h-8 flex items-center justify-center rounded-md hover:bg-canvas-soft-2 transition-colors md:hidden ml-1" aria-label="Toggle Mobile Menu">
+			<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+			</svg>
+		</button>
 	</div>
 </header>
+
+<!-- Mobile Menu Overlay -->
+<div id="mobile-menu" class="fixed inset-0 bg-canvas z-40 hidden flex-col pt-20 px-lg h-screen md:hidden overflow-y-auto">
+	<nav class="flex flex-col gap-lg items-center">
+		<a href="/touch-screen-test" class="display-md text-ink hover:text-primary transition-colors mobile-link">Basic Test</a>
+		<a href="/multi-touch-test" class="display-md text-ink hover:text-primary transition-colors mobile-link">Multi-Touch</a>
+		<a href="/touch-screen-dead-zone-test" class="display-md text-ink hover:text-primary transition-colors mobile-link">Dead Zone</a>
+		<a href="/touch-screen-sensitivity-test" class="display-md text-ink hover:text-primary transition-colors mobile-link">Sensitivity</a>
+		<a href="/touch-screen-accuracy-test" class="display-md text-ink hover:text-primary transition-colors mobile-link">Accuracy</a>
+		<a href="/phone-touch-screen-test" class="display-md text-ink hover:text-primary transition-colors mobile-link">Phone Test</a>
+	</nav>
+	<div class="mt-xl text-center">
+		<button id="close-mobile-menu" class="btn-secondary w-full" type="button">Close Menu</button>
+	</div>
+</div>
 
 <style>
 	:global([data-theme="dark"]) #theme-toggle-light-icon {
@@ -44,4 +67,32 @@
 			localStorage.setItem('theme', newTheme);
 		});
 	}
+
+	const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+	const closeMobileMenuBtn = document.getElementById('close-mobile-menu');
+	const mobileMenu = document.getElementById('mobile-menu');
+	const mobileLinks = document.querySelectorAll('.mobile-link');
+
+	function openMenu() {
+		if (mobileMenu) {
+			mobileMenu.classList.remove('hidden');
+			mobileMenu.classList.add('flex');
+			document.body.style.overflow = 'hidden';
+		}
+	}
+
+	function closeMenu() {
+		if (mobileMenu) {
+			mobileMenu.classList.add('hidden');
+			mobileMenu.classList.remove('flex');
+			document.body.style.overflow = '';
+		}
+	}
+
+	if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMenu);
+	if (closeMobileMenuBtn) closeMobileMenuBtn.addEventListener('click', closeMenu);
+	
+	mobileLinks.forEach(link => {
+		link.addEventListener('click', closeMenu);
+	});
 </script>

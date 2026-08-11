@@ -53,6 +53,7 @@ function setMode(mode: TestMode) {
   } else if (mode === 'accuracy') {
     testDetails.textContent = 'Tap the targets to test accuracy.';
     accuracyTarget.classList.remove('hidden');
+    resetAccuracyStats();
     spawnAccuracyTarget();
   }
 }
@@ -123,6 +124,17 @@ let accuracyStartTime = 0;
 let targetX = 0;
 let targetY = 0;
 
+let accuracyStats = {
+  taps: 0,
+  hits: 0,
+  totalDistance: 0,
+  totalTime: 0
+};
+
+function resetAccuracyStats() {
+  accuracyStats = { taps: 0, hits: 0, totalDistance: 0, totalTime: 0 };
+}
+
 function spawnAccuracyTarget() {
   const rect = testArea.getBoundingClientRect();
   const padding = 40; // keep away from edges
@@ -136,6 +148,8 @@ function spawnAccuracyTarget() {
 
 function handleAccuracyTap(x: number, y: number) {
   if (currentMode !== 'accuracy') return;
+  
+  accuracyStats.taps++;
   const dx = x - targetX;
   const dy = y - targetY;
   const dist = Math.sqrt(dx * dx + dy * dy);
@@ -143,11 +157,20 @@ function handleAccuracyTap(x: number, y: number) {
   const time = Math.round(performance.now() - accuracyStartTime);
   
   if (dist < 40) {
-    testStatus.textContent = `Hit!`;
-    testDetails.textContent = `Distance: ${Math.round(dist)}px | Time: ${time}ms`;
+    accuracyStats.hits++;
+    accuracyStats.totalDistance += dist;
+    accuracyStats.totalTime += time;
+    
+    const avgDist = (accuracyStats.totalDistance / accuracyStats.hits).toFixed(1);
+    const avgTime = Math.round(accuracyStats.totalTime / accuracyStats.hits);
+    const acc = Math.round((accuracyStats.hits / accuracyStats.taps) * 100);
+    
+    testStatus.textContent = `Hit! (Accuracy: ${acc}%)`;
+    testDetails.textContent = `Last: ${Math.round(dist)}px, ${time}ms | Avg: ${avgDist}px, ${avgTime}ms`;
     spawnAccuracyTarget();
   } else {
-    testStatus.textContent = `Miss!`;
+    const acc = Math.round((accuracyStats.hits / accuracyStats.taps) * 100);
+    testStatus.textContent = `Miss! (Accuracy: ${acc}%)`;
     testDetails.textContent = `Distance: ${Math.round(dist)}px | Try tapping closer to the center.`;
   }
 }

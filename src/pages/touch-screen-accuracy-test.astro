@@ -1,0 +1,111 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TouchTester from '../components/TouchTester.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const title = "Touch Screen Accuracy Test";
+const description = "Test your touch screen accuracy and reaction time by tapping targets as quickly and precisely as possible.";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does the touch screen accuracy test work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The accuracy test spawns targets randomly on your screen. Tap them as quickly as possible. The tool measures how close to the center your taps are (in pixels) and your reaction time (in milliseconds)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What causes poor touch screen accuracy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Poor accuracy can be caused by a thick screen protector, software calibration issues, or a failing touch digitizer layer."
+      }
+    }
+  ]
+};
+---
+
+<Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/touch-screen-accuracy-test">
+	<script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
+	<Header />
+
+	<main class="flex-1 w-full flex flex-col items-center">
+		
+		<section class="w-full max-w-[1400px] flex flex-col items-center text-center px-lg pt-5xl pb-xl relative">
+			<div class="absolute inset-0 pointer-events-none -z-10 bg-gradient-to-b from-[#10b981]/5 to-transparent"></div>
+			<h1 class="display-xl text-ink mb-md">Touch Screen Accuracy Test.</h1>
+			<p class="body-lg text-body max-w-[42rem] mb-xl">
+				Evaluate your screen's accuracy and your reaction time. Tap the targets precisely in the center as they appear.
+			</p>
+			
+			<div class="flex items-center gap-md">
+				<a href="#test-area" class="btn-primary">Start Accuracy Test</a>
+			</div>
+		</section>
+
+		<!-- Interactive Tester Component initialized to 'accuracy' mode -->
+		<section id="tester-section" class="w-full max-w-[1400px] px-md md:px-lg py-xl flex justify-center">
+			<TouchTester initialMode="accuracy" />
+		</section>
+
+		<section class="w-full text-center py-md">
+			<p class="caption text-mute max-w-[28rem] mx-auto">
+				Note: Hit detection checks if your tap falls within 40 pixels of the target center.
+			</p>
+		</section>
+
+		<section class="w-full bg-canvas-soft border-t border-b border-hairline py-4xl mt-xl">
+			<div class="w-full max-w-[1400px] mx-auto px-lg flex flex-col md:flex-row gap-2xl">
+				<div class="flex-1">
+					<h2 class="display-lg mb-lg">What Are We Testing?</h2>
+					<p class="body-md text-body mb-md">This test evaluates how precisely your touch screen registers tap inputs.</p>
+					<ul class="flex flex-col gap-sm body-sm text-body list-disc pl-5">
+						<li><strong>Hit Accuracy:</strong> Shows the percentage of your taps that successfully hit the target area.</li>
+						<li><strong>Average Distance:</strong> Calculates the average pixel distance from the perfect center for your successful hits. Lower is better.</li>
+						<li><strong>Reaction Time:</strong> Measures how quickly you tap the target after it appears (in milliseconds).</li>
+					</ul>
+				</div>
+				<div class="flex-1">
+					<div class="mt-md p-md bg-canvas border border-hairline rounded-md">
+						<h3 class="body-md-strong text-ink mb-2">Improving Accuracy</h3>
+						<p class="body-sm text-body">
+							If you find your touch inputs are consistently offset in a specific direction, you may need to recalibrate your touch screen through your operating system settings. Removing dirt or thick screen protectors can also improve digitizer accuracy.
+						</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="w-full max-w-[1400px] px-lg py-4xl">
+			<div class="max-w-[48rem] mx-auto">
+				<h2 class="display-lg text-center mb-2xl">Frequently Asked Questions</h2>
+				<div class="flex flex-col gap-md">
+					<details class="bg-canvas border border-hairline rounded-md p-md group" open>
+						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+							How does the touch screen accuracy test work?
+							<span class="transform group-open:rotate-180 transition-transform">▼</span>
+						</summary>
+						<p class="body-sm text-body mt-4">The accuracy test spawns targets randomly on your screen. Tap them as quickly as possible. The tool measures how close to the center your taps are (in pixels) and your reaction time (in milliseconds).</p>
+					</details>
+					<details class="bg-canvas border border-hairline rounded-md p-md group">
+						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+							What causes poor touch screen accuracy?
+							<span class="transform group-open:rotate-180 transition-transform">▼</span>
+						</summary>
+						<p class="body-sm text-body mt-4">Poor accuracy can be caused by a thick screen protector, software calibration issues, or a failing touch digitizer layer.</p>
+					</details>
+				</div>
+			</div>
+		</section>
+
+	</main>
+
+	<Footer />
+
+</Layout>

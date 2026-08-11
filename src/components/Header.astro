@@ -12,16 +12,21 @@
 		<a href="/multi-touch-test" class="body-sm text-body hover:text-ink transition-colors">Multi-Touch</a>
 		<a href="/touch-screen-dead-zone-test" class="body-sm text-body hover:text-ink transition-colors">Dead Zone</a>
 		<a href="/touch-screen-sensitivity-test" class="body-sm text-body hover:text-ink transition-colors">Sensitivity</a>
+		<a href="/touch-screen-accuracy-test" class="body-sm text-body hover:text-ink transition-colors">Accuracy</a>
 		<a href="/about" class="body-sm text-body hover:text-ink transition-colors">About</a>
 		<a href="/contact" class="body-sm text-body hover:text-ink transition-colors">Contact</a>
 	</nav>
 	<div class="flex items-center gap-sm">
 		<span class="caption-mono text-mute hidden sm:inline-block">CLIENT-SIDE ONLY</span>
-		<button id="theme-toggle" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-canvas-soft-2 transition-colors ml-2" aria-label="Toggle Dark Mode">
+		<button id="theme-toggle" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-canvas-soft-2 transition-all group ml-2" aria-label="Toggle Dark Mode">
 			<!-- Sun Icon (shows in dark mode) -->
-			<svg id="theme-toggle-light-icon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4.22 3.22a1 1 0 011.415 0l.708.708a1 1 0 01-1.414 1.414l-.708-.708a1 1 0 010-1.414zM17 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zm-3.78 4.78a1 1 0 010 1.414l-.708.708a1 1 0 01-1.414-1.414l.708-.708a1 1 0 011.414 0zM10 16a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm-4.22-3.22a1 1 0 01-1.415 0l-.708-.708a1 1 0 011.414-1.414l.708.708a1 1 0 010 1.414zM4 10a1 1 0 01-1 1H2a1 1 0 110-2h1a1 1 0 011 1zm3.22-4.78a1 1 0 010-1.414l.708-.708a1 1 0 011.414 1.414l-.708.708a1 1 0 01-1.414 0zM10 5a5 5 0 100 10 5 5 0 000-10z"></path></svg>
+			<svg id="theme-toggle-light-icon" class="w-5 h-5 hidden text-ink transition-transform duration-500 group-hover:rotate-90" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+				<path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 21v-2.25m-6.364-.386l1.591-1.591M3 12h2.25m.386-6.364l1.591 1.591M12 15.75a3.75 3.75 0 100-7.5 3.75 3.75 0 000 7.5z"></path>
+			</svg>
 			<!-- Moon Icon (shows in light mode) -->
-			<svg id="theme-toggle-dark-icon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+			<svg id="theme-toggle-dark-icon" class="w-5 h-5 hidden text-ink transition-transform duration-500 group-hover:-rotate-12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+				<path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"></path>
+			</svg>
 		</button>
 		
 		<!-- Mobile Menu Toggle Button -->
@@ -40,6 +45,7 @@
 		<a href="/multi-touch-test" class="display-md text-ink hover:text-primary transition-colors mobile-link">Multi-Touch</a>
 		<a href="/touch-screen-dead-zone-test" class="display-md text-ink hover:text-primary transition-colors mobile-link">Dead Zone</a>
 		<a href="/touch-screen-sensitivity-test" class="display-md text-ink hover:text-primary transition-colors mobile-link">Sensitivity</a>
+		<a href="/touch-screen-accuracy-test" class="display-md text-ink hover:text-primary transition-colors mobile-link">Accuracy</a>
 		<a href="/about" class="display-md text-ink hover:text-primary transition-colors mobile-link">About</a>
 		<a href="/contact" class="display-md text-ink hover:text-primary transition-colors mobile-link">Contact</a>
 	</nav>

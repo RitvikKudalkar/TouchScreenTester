@@ -8,7 +8,13 @@ interface Props {
 }
 
 const { title, description, canonicalUrl } = Astro.props;
-const finalCanonicalUrl = canonicalUrl || "https://touchscreentester.com/";
+
+// Ensure consistent canonical URLs (no trailing slash unless it's root, no query params)
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+const defaultCanonicalUrl = new URL(pathname, Astro.site ?? Astro.url).href;
+const finalCanonicalUrl = canonicalUrl 
+	? new URL(canonicalUrl, Astro.site ?? Astro.url).href 
+	: defaultCanonicalUrl;
 ---
 
 <!doctype html>

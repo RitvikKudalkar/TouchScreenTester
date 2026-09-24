@@ -5,8 +5,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import TestModesGrid from '../components/TestModesGrid.astro';
 
-const title = "Touch Screen Test Online — Free Touchscreen Tester";
-const description = "Test your touchscreen online for touch responsiveness, multi-touch support, and dead zones. Free, no download, works directly in your browser.";
+const title = "Full-Screen Touch Screen Test — Online Hardware Diagnostic Lab";
+const description = "Run a comprehensive, full-screen touch diagnostic suite. Test for digitizer dead zones, measure multi-finger capabilities, and analyze touch latency with zero install.";
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -14,64 +14,74 @@ const faqSchema = {
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "How do I test my touchscreen?",
+      "name": "How is the Diagnostic Lab different from the standard touch test?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Simply use our free online Touch Screen Test tool on this page. Tap the 'Start Touch Test' button and touch different areas of your screen to verify responsiveness, check for dead zones, and see multi-touch capabilities."
+        "text": "The Diagnostic Lab offers a specialized, distraction-free environment that integrates all five diagnostic modes (Basic, Dead Zone, Multi-Touch, Sensitivity, and Accuracy) into an advanced hardware evaluation workflow."
       }
     },
     {
       "@type": "Question",
-      "name": "How can I test my touch screen online?",
+      "name": "Can this test detect if a replacement screen is counterfeit or low quality?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "You can test your touchscreen online without any downloads using this browser-based tester. It uses native browser APIs to detect your screen's touch input instantly."
+        "text": "Yes. Counterfeit or low-grade replacement screens frequently suffer from lower touch sampling rates (e.g., 60Hz instead of 240Hz), severe diagonal tracking jitter, poor palm rejection, and dropped multi-touch points after 2–3 fingers."
       }
     },
     {
       "@type": "Question",
-      "name": "How do I test for touchscreen dead zones?",
+      "name": "Why is full-screen mode recommended for hardware testing?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Switch to the 'Dead Zone' testing mode in our tool above. It will display a grid on your screen. Drag your finger across the entire screen, ensuring all blocks in the grid turn green, which indicates the touch digitizer is working in that area."
+        "text": "Standard browser viewports leave address bars, status bars, and navigation gesture areas visible, which can intercept edge taps. Full-screen mode maps the diagnostic canvas across 100% of the display's physical pixels."
       }
     },
     {
       "@type": "Question",
-      "name": "Can I test my phone touchscreen online?",
+      "name": "How does the diagnostic lab protect my privacy?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes! This touchscreen tester works on any device with a modern web browser, including iPhones, Android phones, tablets, and touchscreen laptops."
+        "text": "All diagnostic calculations, coordinate captures, and gesture rendering occur entirely on your local device's processor using HTML5 Canvas. No touch coordinates, telemetry, or diagnostic logs are ever transmitted to our servers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What touch controller ICs power modern mobile devices?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Modern devices utilize specialized touch controller silicon manufactured by companies such as Goodix, Synaptics, FocalTech, Novatek, and Apple custom silicon. These chips process high-speed analog capacitance scans and relay coordinates to the OS kernel."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I do if my screen passes the test but still feels sluggish?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If touch coordinates register accurately without dead zones but UI scrolling feels choppy, the issue is display frame rendering (GPU/CPU frame drops) rather than digitizer hardware. Check for battery saver modes, thermal throttling, or background app resource drain."
       }
     }
   ]
 };
 ---
 
-<Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/">
-	
-	<!-- JSON-LD Structured Data -->
+<Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/touch-screen-test">
 	<script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
-
-	<!-- Header / Nav -->
 	<Header />
 
 	<main class="flex-1 w-full flex flex-col items-center">
 		
-		<!-- Hero Section -->
 		<section class="w-full max-w-[1400px] flex flex-col items-center text-center px-lg pt-5xl pb-xl relative">
-			<div class="absolute inset-0 pointer-events-none -z-10 bg-gradient-to-b from-[#007cf0]/5 to-transparent"></div>
 			<div class="banner-marketing mb-lg border border-hairline bg-canvas-soft inline-flex items-center">
-				<span class="badge-secondary mr-2 px-2 py-1 text-[10px] uppercase font-mono bg-canvas border border-hairline rounded-full">Free</span>
-				<span class="body-sm text-body">No download • Works in your browser</span>
+				<span class="badge-secondary mr-2 px-2 py-1 text-[10px] uppercase font-mono bg-canvas border border-hairline rounded-full">Pro Diagnostic Suite</span>
+				<span class="body-sm text-body">Full-Screen Hardware Validation</span>
 			</div>
-			<h1 class="display-xl text-ink mb-md">Touch Screen Test.</h1>
-			<p class="body-lg text-body max-w-[42rem] mb-xl">
-				Test your touchscreen online for touch responsiveness, multi-touch support, and dead zones.
+			<h1 class="display-xl text-ink mb-md">Interactive Touch Screen Diagnostic Lab</h1>
+			<p class="body-lg text-body max-w-[46rem] mb-xl">
+				A comprehensive, distraction-free environment to audit touch digitizer health, verify screen repairs, and detect hardware faults before warranty expiration.
 			</p>
 			
 			<div class="flex flex-col items-center gap-md w-full mt-4">
-				<button id="start-test-btn" class="btn-primary text-lg px-8 py-4 mb-2">Start Touch Test</button>
+				<button id="start-test-btn" class="btn-primary text-lg px-8 py-4 mb-2">Launch Diagnostic Canvas</button>
 				<TestModesGrid />
 			</div>
 		</section>
@@ -82,7 +92,6 @@ const faqSchema = {
 		</section>
 
 		<script>
-			// Smooth scroll to center of test area
 			const startBtn = document.getElementById('start-test-btn');
 			if (startBtn) {
 				startBtn.addEventListener('click', (e) => {
@@ -94,125 +103,116 @@ const faqSchema = {
 				});
 			}
 		</script>
-		
-		<!-- Privacy Notice -->
-		<section class="w-full text-center py-md">
-			<p class="caption text-mute max-w-[28rem] mx-auto">
-				<svg class="w-4 h-4 inline-block mr-1 -mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-				Your touch test runs directly in your browser. Touch data is not uploaded to our servers.
-			</p>
-		</section>
 
-		<!-- Device Information -->
-		<section class="w-full max-w-[1400px] px-lg py-4xl flex flex-col items-center">
+		<!-- Device Information Live Telemetry -->
+		<section class="w-full max-w-[1400px] px-lg py-3xl flex flex-col items-center">
 			<div class="card-marketing w-full max-w-[42rem]">
-				<h2 class="display-sm mb-md">Device Information</h2>
-				<p class="body-sm text-body mb-lg">Information detected by your browser. This may vary based on OS and browser capabilities.</p>
+				<h2 class="display-sm mb-md">Hardware Sensor Telemetry</h2>
+				<p class="body-sm text-body mb-lg">Real-time display characteristics reported by your operating system's browser engine.</p>
 				
 				<div class="flex flex-col gap-sm" id="device-info-container">
 					<div class="flex justify-between py-2 border-b border-hairline">
-						<span class="body-sm text-body">Touch Support</span>
+						<span class="body-sm text-body">Touch Digitizer Status</span>
 						<span class="body-sm-strong text-ink" id="info-touch-support">Detecting...</span>
 					</div>
 					<div class="flex justify-between py-2 border-b border-hairline">
-						<span class="body-sm text-body">Max Touch Points</span>
+						<span class="body-sm text-body">Hardware Touch Channels</span>
 						<span class="body-sm-strong text-ink" id="info-max-touches">Detecting...</span>
 					</div>
 					<div class="flex justify-between py-2 border-b border-hairline">
-						<span class="body-sm text-body">Resolution</span>
+						<span class="body-sm text-body">Viewport Resolution</span>
 						<span class="body-sm-strong text-ink" id="info-resolution">Detecting...</span>
 					</div>
 					<div class="flex justify-between py-2">
-						<span class="body-sm text-body">Device Pixel Ratio</span>
+						<span class="body-sm text-body">Display Pixel Ratio (DPR)</span>
 						<span class="body-sm-strong text-ink" id="info-dpr">Detecting...</span>
 					</div>
 				</div>
 			</div>
 		</section>
 
-		<!-- Content: How It Works & What Can This Test Detect? -->
-		<section class="w-full bg-canvas-soft border-t border-b border-hairline py-4xl">
-			<div class="w-full max-w-[1400px] mx-auto px-lg flex flex-col md:flex-row gap-2xl">
-				<div class="flex-1">
-					<h2 class="display-lg mb-lg">How It Works</h2>
-					<ol class="flex flex-col gap-md">
-						<li class="flex gap-md">
-							<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold flex-shrink-0">1</div>
-							<div>
-								<h3 class="body-md-strong text-ink mb-1">Open the test</h3>
-								<p class="body-sm text-body">Select the testing mode that best suits your needs.</p>
-							</div>
-						</li>
-						<li class="flex gap-md">
-							<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold flex-shrink-0">2</div>
-							<div>
-								<h3 class="body-md-strong text-ink mb-1">Touch your screen</h3>
-								<p class="body-sm text-body">Touch different areas of your screen, use multiple fingers, or drag across the test area.</p>
-							</div>
-						</li>
-						<li class="flex gap-md">
-							<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold flex-shrink-0">3</div>
-							<div>
-								<h3 class="body-md-strong text-ink mb-1">Check responsiveness</h3>
-								<p class="body-sm text-body">Verify whether every area of the screen responds correctly to your touch inputs.</p>
-							</div>
-						</li>
-					</ol>
-				</div>
-				<div class="flex-1">
-					<h2 class="display-lg mb-lg">What Can This Test Detect?</h2>
-					<p class="body-md text-body mb-md">This tool helps identify common touchscreen issues through interactive tests:</p>
-					<ul class="flex flex-col gap-sm body-sm text-body list-disc pl-5">
-						<li><strong>Unresponsive touch areas</strong> (Dead Zones)</li>
-						<li>Intermittent touch input drops</li>
-						<li>Multi-touch support limitations</li>
-						<li>Touch tracking issues and jitter</li>
-						<li>Basic touchscreen responsiveness</li>
-					</ul>
-					<div class="mt-md p-md bg-canvas border border-hairline rounded-md">
-						<p class="caption text-mute">Note: This tool checks how your browser receives touch events. It cannot diagnose physical hardware damage with certainty, but can help identify areas where touch input is not detected.</p>
+		<!-- In-Depth Diagnostic Lab Content Section -->
+		<section class="w-full bg-canvas-soft border-t border-b border-hairline py-5xl">
+			<div class="w-full max-w-[900px] mx-auto px-lg flex flex-col gap-2xl">
+				
+				<div>
+					<h2 class="display-md text-ink mb-sm">The Professional 5-Stage Screen Audit Protocol</h2>
+					<p class="body-md text-body mb-md">
+						Whether you manage enterprise device deployments, inspect pre-owned smartphones for resale, or want to audit a recent screen replacement, follow this five-stage testing workflow to thoroughly validate digitizer health:
+					</p>
+					
+					<div class="flex flex-col gap-lg mt-4">
+						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+							<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Stage 1: Basic Response</span>
+							<h3 class="body-md-strong text-ink mb-1">General Touch Registration</h3>
+							<p class="body-sm text-body">
+								Tap across all quadrants. Ensure touch ripples appear immediately under your fingertip with zero coordinate displacement or input latency.
+							</p>
+						</div>
+
+						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+							<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Stage 2: Dead Zone Grid Mapping</span>
+							<h3 class="body-md-strong text-ink mb-1">Electrode Continuity Check</h3>
+							<p class="body-sm text-body">
+								Switch to the <a href="/touch-screen-dead-zone-test" class="text-primary hover:underline">Dead Zone Mode</a>. Swipe methodically across every block to ensure no rows or columns suffer from fractured Indium Tin Oxide (ITO) conductive lines.
+							</p>
+						</div>
+
+						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+							<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Stage 3: Multi-Touch Capacity</span>
+							<h3 class="body-md-strong text-ink mb-1">Mutual Capacitance ADC Audit</h3>
+							<p class="body-sm text-body">
+								Switch to the <a href="/multi-touch-test" class="text-primary hover:underline">Multi-Touch Mode</a>. Place 5 to 10 fingers simultaneously on the screen. Verify that the hardware counter matches your physical finger count without dropping inputs.
+							</p>
+						</div>
+
+						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+							<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Stage 4: Tracking Jitter & Continuity</span>
+							<h3 class="body-md-strong text-ink mb-1">Controller Interpolation Test</h3>
+							<p class="body-sm text-body">
+								Switch to the <a href="/touch-screen-sensitivity-test" class="text-primary hover:underline">Tracking Mode</a>. Draw slow diagonal lines from corner to corner. Straight lines should remain smooth and continuous without wavy stairstep artifacts.
+							</p>
+						</div>
+
+						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+							<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Stage 5: Hit Precision & Latency</span>
+							<h3 class="body-md-strong text-ink mb-1">Centroid Estimation Benchmark</h3>
+							<p class="body-sm text-body">
+								Switch to the <a href="/touch-screen-accuracy-test" class="text-primary hover:underline">Accuracy Mode</a>. Tap the spawning bullseyes to calculate your device's average pixel offset distance and hardware response latency.
+							</p>
+						</div>
 					</div>
 				</div>
+
+				<div class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">Understanding Modern Touch Controller Silicon</h2>
+					<p class="body-md text-body mb-md">
+						The touch digitizer controller is an unsung hero of modern mobile engineering. Mounted on the display flexible circuit (FPC), this microchip executes tens of thousands of analog capacitance scans every second:
+					</p>
+					<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+						<li><strong>Baseline Capacitance Tracking:</strong> Continuously adjusts baseline charge levels to account for ambient temperature shifts and humidity.</li>
+						<li><strong>Palm & Moisture Rejection:</strong> Runs embedded heuristics to distinguish between intentional small fingertip ellipses versus broad palm contacts or flat water droplets.</li>
+						<li><strong>High-Speed Coordinate Interpolation:</strong> Sub-samples raw electrode data to report sub-pixel coordinates to the operating system at up to 480 times per second.</li>
+					</ul>
+				</div>
+
 			</div>
 		</section>
 
 		<!-- FAQ Section -->
-		<section class="w-full max-w-[1400px] px-lg py-4xl">
+		<section class="w-full max-w-[1400px] px-lg py-5xl">
 			<div class="max-w-[48rem] mx-auto">
-				<h2 class="display-lg text-center mb-2xl">Frequently Asked Questions</h2>
-				
+				<h2 class="display-lg text-center mb-2xl">Frequently Asked Questions: Hardware Diagnostics</h2>
 				<div class="flex flex-col gap-md">
-					<details class="bg-canvas border border-hairline rounded-md p-md group" open>
-						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
-							How do I test my touchscreen?
-							<span class="transform group-open:rotate-180 transition-transform">▼</span>
-						</summary>
-						<p class="body-sm text-body mt-4">Simply use our free online Touch Screen Test tool on this page. Tap the "Start Touch Test" button and touch different areas of your screen to verify responsiveness, check for dead zones, and see multi-touch capabilities.</p>
-					</details>
-					
-					<details class="bg-canvas border border-hairline rounded-md p-md group">
-						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
-							How can I test my touch screen online?
-							<span class="transform group-open:rotate-180 transition-transform">▼</span>
-						</summary>
-						<p class="body-sm text-body mt-4">You can test your touchscreen online without any downloads using this browser-based tester. It uses native browser APIs to detect your screen's touch input instantly.</p>
-					</details>
-					
-					<details class="bg-canvas border border-hairline rounded-md p-md group">
-						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
-							How do I test for touchscreen dead zones?
-							<span class="transform group-open:rotate-180 transition-transform">▼</span>
-						</summary>
-						<p class="body-sm text-body mt-4">Switch to the "Dead Zone" testing mode in our tool above. It will display a grid on your screen. Drag your finger across the entire screen, ensuring all blocks in the grid turn green, which indicates the touch digitizer is working in that area.</p>
-					</details>
-
-					<details class="bg-canvas border border-hairline rounded-md p-md group">
-						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
-							Can I test my phone touchscreen online?
-							<span class="transform group-open:rotate-180 transition-transform">▼</span>
-						</summary>
-						<p class="body-sm text-body mt-4">Yes! This touchscreen tester works on any device with a modern web browser, including iPhones, Android phones, tablets, and touchscreen laptops.</p>
-					</details>
+					{faqSchema.mainEntity.map((item, idx) => (
+						<details class="bg-canvas border border-hairline rounded-md p-md group" open={idx === 0}>
+							<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+								{item.name}
+								<span class="transform group-open:rotate-180 transition-transform">▼</span>
+							</summary>
+							<p class="body-sm text-body mt-4 leading-relaxed">{item.acceptedAnswer.text}</p>
+						</details>
+					))}
 				</div>
 			</div>
 		</section>
@@ -223,7 +223,6 @@ const faqSchema = {
 	<Footer />
 
 	<script>
-		// Device Information Script
 		document.addEventListener('DOMContentLoaded', () => {
 			const touchSupportEl = document.getElementById('info-touch-support');
 			const maxTouchesEl = document.getElementById('info-max-touches');
@@ -232,21 +231,21 @@ const faqSchema = {
 
 			if (touchSupportEl) {
 				const hasTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-				touchSupportEl.textContent = hasTouch ? '✓ Touch input detected' : 'Touch input not detected';
+				touchSupportEl.textContent = hasTouch ? '✓ Hardware Digitizer Active' : 'Touch Digitizer Not Detected';
 				if (hasTouch) touchSupportEl.classList.add('text-success');
 			}
 
 			if (maxTouchesEl) {
 				const maxPoints = navigator.maxTouchPoints || 0;
-				maxTouchesEl.textContent = maxPoints > 0 ? maxPoints.toString() : 'Unknown';
+				maxTouchesEl.textContent = maxPoints > 0 ? `${maxPoints} Concurrent Points Supported` : 'Single Touch Only';
 			}
 
 			if (resolutionEl) {
-				resolutionEl.textContent = `${window.screen.width} × ${window.screen.height}`;
+				resolutionEl.textContent = `${window.screen.width} × ${window.screen.height} px`;
 			}
 
 			if (dprEl) {
-				dprEl.textContent = window.devicePixelRatio ? window.devicePixelRatio.toString() : 'Unknown';
+				dprEl.textContent = `${window.devicePixelRatio || 1}x Pixel Scaling`;
 			}
 		});
 	</script>

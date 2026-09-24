@@ -1,0 +1,117 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+const title = "Touchscreen Troubleshooting Guides & Knowledge Base — TouchScreenTester.com";
+const description = "Explore in-depth technical guides on fixing unresponsive touchscreens, diagnosing ghost touch, understanding digitizer vs LCD hardware, and measuring touch latency.";
+
+const guides = [
+  {
+    title: "How to Fix a Touchscreen That Is Not Working (7-Step Diagnostic Guide)",
+    slug: "how-to-fix-touch-screen-not-working",
+    description: "A methodical hardware and software troubleshooting triage to isolate whether your touch issues stem from operating system glitches, charger interference, or a cracked digitizer layer.",
+    readTime: "8 min read",
+    tag: "Troubleshooting",
+    date: "Updated Regularly"
+  },
+  {
+    title: "Ghost Touch: Causes, Diagnostics, and How to Stop Phantom Taps",
+    slug: "ghost-touch-causes-and-fixes",
+    description: "Why does your screen tap and scroll on its own? Explore the physics of electromagnetic interference (EMI), faulty power bricks, Indium Tin Oxide micro-fractures, and static buildup.",
+    readTime: "7 min read",
+    tag: "Hardware Physics",
+    date: "Updated Regularly"
+  },
+  {
+    title: "Touch Screen Digitizer vs Display Panel: What Is the Difference?",
+    slug: "digitizer-vs-display-panel",
+    description: "Understand the multi-layer anatomy of modern smartphone and laptop screens: cover glass, ITO capacitive grid, optically clear adhesive (OCA), AMOLED/IPS matrices, and In-Cell integration.",
+    readTime: "6 min read",
+    tag: "Hardware Architecture",
+    date: "Updated Regularly"
+  },
+  {
+    title: "Touch Sampling Rate vs Display Refresh Rate: Explained Simply",
+    slug: "touchscreen-sampling-rate-vs-refresh-rate",
+    description: "Why do flagship phones boast 240Hz, 360Hz, or 480Hz touch polling when the screen only refreshes at 120Hz? Discover how input lag is calculated and why touch latency matters for gaming.",
+    readTime: "6 min read",
+    tag: "Performance & Gaming",
+    date: "Updated Regularly"
+  },
+  {
+    title: "Touchscreen Dead Zones: Why Specific Areas Stop Working & How to Fix Them",
+    slug: "touch-screen-dead-zones-causes-and-repair",
+    description: "Learn how the capacitive electrode grid is wired, why drops cause localized horizontal or vertical dead bands, and how to verify if digitizer ribbon cables can be reseated or need full replacement.",
+    readTime: "7 min read",
+    tag: "Repair & Diagnostics",
+    date: "Updated Regularly"
+  }
+];
+---
+
+<Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/guides">
+	<Header />
+
+	<main class="flex-1 w-full flex flex-col items-center">
+		<!-- Hero Section -->
+		<section class="w-full max-w-[1200px] px-lg pt-5xl pb-2xl text-center">
+			<div class="banner-marketing mb-lg border border-hairline bg-canvas-soft inline-flex items-center">
+				<span class="badge-secondary mr-2 px-2 py-1 text-[10px] uppercase font-mono bg-canvas border border-hairline rounded-full">Knowledge Hub</span>
+				<span class="body-sm text-body">Display Technology & Troubleshooting</span>
+			</div>
+			<h1 class="display-xl text-ink mb-md">Touchscreen Guides & Hardware Diagnostics</h1>
+			<p class="body-lg text-body max-w-[48rem] mx-auto">
+				Expert technical guides, hardware architecture breakdowns, and actionable troubleshooting steps written by display diagnostic specialists.
+			</p>
+		</section>
+
+		<!-- Guides Grid -->
+		<section class="w-full max-w-[1200px] px-lg pb-5xl">
+			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-xl">
+				{guides.map((guide) => (
+					<article class="bg-canvas border border-hairline rounded-xl p-xl flex flex-col justify-between hover:border-primary/50 transition-all hover:shadow-md group">
+						<div>
+							<div class="flex items-center justify-between mb-sm">
+								<span class="text-[11px] font-mono uppercase px-2 py-0.5 rounded bg-canvas-soft border border-hairline text-ink">
+									{guide.tag}
+								</span>
+								<span class="caption text-mute text-xs">{guide.readTime}</span>
+							</div>
+							<h2 class="display-xs text-ink mb-sm group-hover:text-primary transition-colors leading-snug">
+								<a href={`/guides/${guide.slug}`}>
+									{guide.title}
+								</a>
+							</h2>
+							<p class="body-sm text-body line-clamp-4 leading-relaxed mb-md">
+								{guide.description}
+							</p>
+						</div>
+						<div class="pt-md border-t border-hairline flex items-center justify-between mt-auto">
+							<span class="caption text-mute text-xs">{guide.date}</span>
+							<a href={`/guides/${guide.slug}`} class="body-sm-strong text-primary flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+								Read Guide &rarr;
+							</a>
+						</div>
+					</article>
+				))}
+			</div>
+
+			<!-- Interactive Diagnostic Tools Banner -->
+			<div class="mt-4xl bg-canvas-soft border border-hairline rounded-2xl p-2xl flex flex-col md:flex-row items-center justify-between gap-xl">
+				<div>
+					<h3 class="display-sm text-ink mb-2">Need to test your screen right now?</h3>
+					<p class="body-sm text-body max-w-[36rem]">
+						Launch our free, client-side diagnostic suite to check for dead zones, measure multi-touch limits, or test touch tracking latency directly in your browser.
+					</p>
+				</div>
+				<div class="flex gap-3 flex-wrap">
+					<a href="/touch-screen-dead-zone-test" class="btn-primary whitespace-nowrap">Dead Zone Grid</a>
+					<a href="/multi-touch-test" class="btn-secondary whitespace-nowrap">Multi-Touch Test</a>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<Footer />
+</Layout>

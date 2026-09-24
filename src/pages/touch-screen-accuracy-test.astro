@@ -5,8 +5,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import TestModesGrid from '../components/TestModesGrid.astro';
 
-const title = "Touch Screen Accuracy Test";
-const description = "Test your touch screen accuracy and reaction time by tapping targets as quickly and precisely as possible.";
+const title = "Touch Screen Accuracy Test — Measure Tap Precision & Latency";
+const description = "Test your touchscreen accuracy, tap precision, and reaction time in milliseconds. Benchmark digitizer hit accuracy and parallax error directly in your browser.";
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -14,18 +14,50 @@ const faqSchema = {
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "How does the touch screen accuracy test work?",
+      "name": "How does the Touch Screen Accuracy Test measure precision?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The accuracy test spawns targets randomly on your screen. Tap them as quickly as possible. The tool measures how close to the center your taps are (in pixels) and your reaction time (in milliseconds)."
+        "text": "The test generates target crosshairs randomly across your screen. When you tap a target, the tool calculates the Euclidean distance in pixels between your tap coordinates and the exact geometric center of the target, while recording reaction time in milliseconds."
       }
     },
     {
       "@type": "Question",
-      "name": "What causes poor touch screen accuracy?",
+      "name": "What is touch centroid calculation?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Poor accuracy can be caused by a thick screen protector, software calibration issues, or a failing touch digitizer layer."
+        "text": "Because a human fingertip is a soft pad rather than a needle point, it makes contact over a 5mm to 10mm ellipse. The touch controller IC calculates a weighted average (centroid) of capacitance values across that contact patch to determine the single X/Y pixel coordinate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is parallax error on touchscreens?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Parallax error occurs when thick cover glass or tempered screen protectors create a physical gap between where your eye views an on-screen target and where the digitizer layer beneath detects your finger, resulting in consistent directional tap offset."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I improve my touchscreen tap accuracy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Remove thick or misaligned tempered glass protectors, recalibrate the digitizer using OS calibration tools (like Windows Tablet PC Settings tabcal.exe), and clean oily residues off the glass to sharpen the capacitive contact centroid."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good reaction time on a touchscreen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Average human visual reaction time to a sudden visual stimulus is between 200ms and 280ms. Combined with touch digitizer scanning and display frame rendering (20–40ms), total reaction times between 230ms and 310ms are considered good to excellent."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do taps near the bezel edge feel inaccurate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At the perimeter of the screen, the capacitive electrode grid terminates. Without surrounding electrodes to balance centroid calculations, touch controllers must extrapolate coordinates, which slightly degrades edge accuracy."
       }
     }
   ]
@@ -39,10 +71,13 @@ const faqSchema = {
 	<main class="flex-1 w-full flex flex-col items-center">
 		
 		<section class="w-full max-w-[1400px] flex flex-col items-center text-center px-lg pt-5xl pb-xl relative">
-			<div class="absolute inset-0 pointer-events-none -z-10 bg-gradient-to-b from-[#10b981]/5 to-transparent"></div>
-			<h1 class="display-xl text-ink mb-md">Touch Screen Accuracy Test.</h1>
-			<p class="body-lg text-body max-w-[42rem] mb-xl">
-				Evaluate your screen's accuracy and your reaction time. Tap the targets precisely in the center as they appear.
+			<div class="banner-marketing mb-lg border border-hairline bg-canvas-soft inline-flex items-center">
+				<span class="badge-secondary mr-2 px-2 py-1 text-[10px] uppercase font-mono bg-canvas border border-hairline rounded-full">Precision Benchmark</span>
+				<span class="body-sm text-body">Pixel Distance & Reaction Timing</span>
+			</div>
+			<h1 class="display-xl text-ink mb-md">Touch Screen Accuracy Test</h1>
+			<p class="body-lg text-body max-w-[44rem] mb-xl">
+				Evaluate your screen's tap precision and your reaction time. Tap the crosshair targets precisely in the center as they appear.
 			</p>
 			
 			<div class="flex flex-col items-center gap-md w-full mt-4">
@@ -57,7 +92,6 @@ const faqSchema = {
 		</section>
 
 		<script>
-			// Smooth scroll to center of test area
 			const startBtn = document.getElementById('start-test-btn');
 			if (startBtn) {
 				startBtn.addEventListener('click', (e) => {
@@ -70,52 +104,77 @@ const faqSchema = {
 			}
 		</script>
 
-		<section class="w-full text-center py-md">
-			<p class="caption text-mute max-w-[28rem] mx-auto">
-				Note: Hit detection checks if your tap falls within 40 pixels of the target center.
-			</p>
-		</section>
-
-		<section class="w-full bg-canvas-soft border-t border-b border-hairline py-4xl mt-xl">
-			<div class="w-full max-w-[1400px] mx-auto px-lg flex flex-col md:flex-row gap-2xl">
-				<div class="flex-1">
-					<h2 class="display-lg mb-lg">What Are We Testing?</h2>
-					<p class="body-md text-body mb-md">This test evaluates how precisely your touch screen registers tap inputs.</p>
-					<ul class="flex flex-col gap-sm body-sm text-body list-disc pl-5">
-						<li><strong>Hit Accuracy:</strong> Shows the percentage of your taps that successfully hit the target area.</li>
-						<li><strong>Average Distance:</strong> Calculates the average pixel distance from the perfect center for your successful hits. Lower is better.</li>
-						<li><strong>Reaction Time:</strong> Measures how quickly you tap the target after it appears (in milliseconds).</li>
-					</ul>
+		<!-- In-Depth Accuracy Content Section -->
+		<section class="w-full bg-canvas-soft border-t border-b border-hairline py-5xl">
+			<div class="w-full max-w-[900px] mx-auto px-lg flex flex-col gap-2xl">
+				
+				<div>
+					<h2 class="display-md text-ink mb-sm">The Science of Touchscreen Accuracy & Centroid Estimation</h2>
+					<p class="body-md text-body mb-md">
+						Unlike a computer mouse cursor—which is an exact single-pixel point coordinate—a human finger contact area covers between 40 and 100 square millimeters of glass.
+					</p>
+					<p class="body-md text-body mb-md">
+						To convert this wide contact ellipse into an accurate tap coordinate, your display's touch controller IC runs mathematical <strong>centroid estimation algorithms</strong>. It measures the relative capacitive signal strength across several adjacent sensor nodes and computes the center of mass.
+					</p>
+					<p class="body-md text-body mb-md">
+						If your digitizer has miscalibrated offset tables, hardware drift, or a thick layer of adhesive insulating the sensor, your tap coordinate will consistently land several pixels away from your intended target.
+					</p>
 				</div>
-				<div class="flex-1">
-					<div class="mt-md p-md bg-canvas border border-hairline rounded-md">
-						<h3 class="body-md-strong text-ink mb-2">Improving Accuracy</h3>
-						<p class="body-sm text-body">
-							If you find your touch inputs are consistently offset in a specific direction, you may need to recalibrate your touch screen through your operating system settings. Removing dirt or thick screen protectors can also improve digitizer accuracy.
-						</p>
+
+				<div class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">What Metrics Does This Test Measure?</h2>
+					
+					<div class="grid grid-cols-1 sm:grid-cols-3 gap-md mt-4">
+						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+							<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Metric 1</span>
+							<h3 class="body-md-strong text-ink mb-1">Hit Accuracy Rate (%)</h3>
+							<p class="body-xs text-body">
+								The percentage of taps that successfully land within the 40-pixel target bullseye radius. High-end displays achieve 95%+.
+							</p>
+						</div>
+						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+							<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Metric 2</span>
+							<h3 class="body-md-strong text-ink mb-1">Average Offset (Pixels)</h3>
+							<p class="body-xs text-body">
+								The mean Euclidean distance between your tap and the center. Values below 12px represent excellent hardware accuracy.
+							</p>
+						</div>
+						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+							<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Metric 3</span>
+							<h3 class="body-md-strong text-ink mb-1">Reaction Speed (ms)</h3>
+							<p class="body-xs text-body">
+								Elapsed time from target spawn to tap registration, combining human reflex with hardware touch latency.
+							</p>
+						</div>
 					</div>
 				</div>
+
+				<div class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">Common Causes of Poor Tap Accuracy</h2>
+					<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+						<li><strong>Parallax Refraction:</strong> Thick non-laminated displays (common in budget laptops and older iPads) have a physical air gap between the glass and display pixels, making taps viewed from an angle register offset.</li>
+						<li><strong>Bezel Border Distortion:</strong> Truncated electrode lines at the physical perimeter of the panel reduce centroid calculation fidelity near bezels.</li>
+						<li><strong>Tempered Glass Adhesive Bubbles:</strong> Uneven adhesive thickness alters the local dielectric constant, shifting the detected centroid away from physical touch center.</li>
+					</ul>
+				</div>
+
 			</div>
 		</section>
 
-		<section class="w-full max-w-[1400px] px-lg py-4xl">
+		<!-- FAQ Section -->
+		<section class="w-full max-w-[1400px] px-lg py-5xl">
 			<div class="max-w-[48rem] mx-auto">
-				<h2 class="display-lg text-center mb-2xl">Frequently Asked Questions</h2>
+				<h2 class="display-lg text-center mb-2xl">Frequently Asked Questions: Touch Accuracy</h2>
 				<div class="flex flex-col gap-md">
-					<details class="bg-canvas border border-hairline rounded-md p-md group" open>
-						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
-							How does the touch screen accuracy test work?
-							<span class="transform group-open:rotate-180 transition-transform">▼</span>
-						</summary>
-						<p class="body-sm text-body mt-4">The accuracy test spawns targets randomly on your screen. Tap them as quickly as possible. The tool measures how close to the center your taps are (in pixels) and your reaction time (in milliseconds).</p>
-					</details>
-					<details class="bg-canvas border border-hairline rounded-md p-md group">
-						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
-							What causes poor touch screen accuracy?
-							<span class="transform group-open:rotate-180 transition-transform">▼</span>
-						</summary>
-						<p class="body-sm text-body mt-4">Poor accuracy can be caused by a thick screen protector, software calibration issues, or a failing touch digitizer layer.</p>
-					</details>
+					{faqSchema.mainEntity.map((item, idx) => (
+						<details class="bg-canvas border border-hairline rounded-md p-md group" open={idx === 0}>
+							<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+								{item.name}
+								<span class="transform group-open:rotate-180 transition-transform">▼</span>
+							</summary>
+							<p class="body-sm text-body mt-4 leading-relaxed">{item.acceptedAnswer.text}</p>
+						</details>
+					))}
 				</div>
 			</div>
 		</section>
@@ -123,5 +182,4 @@ const faqSchema = {
 	</main>
 
 	<Footer />
-
 </Layout>

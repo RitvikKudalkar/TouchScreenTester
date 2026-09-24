@@ -3,46 +3,83 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
-const title = "About Us — TouchScreenTester.com";
-const description = "Learn more about TouchScreenTester, our privacy-first approach, and why we created a free browser-based touch diagnostic tool.";
+const title = "About Us & Engineering Standards — TouchScreenTester.com";
+const description = "Learn about TouchScreenTester, our hardware diagnostic methodology, client-side browser testing architecture, and editorial commitment to display health.";
 ---
 
 <Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/about">
 	<Header />
 
 	<main class="flex-1 w-full flex flex-col items-center">
-		<section class="w-full max-w-[800px] px-lg py-5xl">
-			<h1 class="display-xl text-ink mb-md">About Us</h1>
+		<section class="w-full max-w-[850px] px-lg py-5xl">
+			<h1 class="display-xl text-ink mb-md">About TouchScreenTester</h1>
+			<p class="body-lg text-body mb-xl">
+				An independent, privacy-first diagnostic platform dedicated to touchscreen hardware verification, digitizer troubleshooting, and display performance education.
+			</p>
 			
-			<div class="flex flex-col gap-lg body-md text-body">
-				<p>
-					Welcome to <strong>TouchScreenTester.com</strong>. We built this tool with a simple mission: to provide a fast, reliable, and completely free way for anyone to diagnose their touchscreen issues online.
-				</p>
-				
+			<div class="flex flex-col gap-2xl body-md text-body leading-relaxed">
 				<div>
-					<h2 class="display-sm text-ink mb-sm">Why We Built This</h2>
+					<h2 class="display-sm text-ink mb-sm">Our Mission</h2>
 					<p>
-						When your phone, tablet, or laptop screen starts acting up, figuring out if it's a software glitch or a hardware failure can be frustrating. We noticed that many solutions required downloading sketchy diagnostic apps or memorizing obscure manufacturer dialer codes (like `*#*#2664#*#*`) that only work on specific devices.
+						Modern smartphones, tablets, and 2-in-1 laptops represent substantial financial investments. When a display behaves erratically—whether through dropped taps, phantom "ghost touches", or completely unresponsive dead bands—diagnosing the root cause is often frustrating and opaque.
 					</p>
-					<p class="mt-4">
-						We realized that modern web browsers possess all the necessary APIs to detect complex touch interactions perfectly. Thus, TouchScreenTester was born—a universal, zero-install solution that works across iOS, Android, ChromeOS, and Windows.
+					<p class="mt-3">
+						Historically, diagnosing a digitizer required downloading questionable utility apps riddled with intrusive permissions, or memorizing obscure manufacturer-specific dialer codes (like <code>*#0*#</code> on Samsung or <code>*#*#2664#*#*</code> on legacy Android) that are frequently disabled by modern carriers.
+					</p>
+					<p class="mt-3">
+						<strong>TouchScreenTester.com</strong> was created to eliminate this friction. We provide a universal, vendor-neutral hardware testing suite that runs entirely inside any modern web browser—with zero installation, zero account requirements, and zero data collection.
 					</p>
 				</div>
-				
-				<div>
-					<h2 class="display-sm text-ink mb-sm">Privacy by Design</h2>
-					<p>
-						We believe your device data is your own business. TouchScreenTester is engineered to be 100% client-side. This means that all the math, touch tracking, and diagnostic rendering happen directly on your device's processor using your web browser. 
+
+				<div class="bg-canvas-soft border border-hairline rounded-lg p-xl">
+					<h2 class="display-sm text-ink mb-sm">How Browser-Based Touch Testing Works</h2>
+					<p class="body-sm text-body">
+						A common question we receive is: <em>"How can a web browser test physical hardware?"</em>
 					</p>
-					<p class="mt-4">
-						<strong>We do not collect, transmit, or store any of your touch data or diagnostic results on our servers.</strong> The test is entirely private.
+					<p class="body-sm text-body mt-3">
+						Every modern operating system (iOS, Android, Windows, ChromeOS, macOS, and Linux) features a hardware abstraction layer (HAL) that communicates directly with your display's touch controller IC (such as Synaptics, Goodix, or Broadcom). When a finger or stylus alters the electrical capacitance of the digitizer grid, the controller calculates coordinates and passes hardware interrupts to the OS kernel.
 					</p>
+					<p class="body-sm text-body mt-3">
+						Modern rendering engines (WebKit, Blink, and Gecko) expose these low-level interrupts to web applications via standardized W3C specifications:
+					</p>
+					<ul class="list-disc pl-6 mt-3 flex flex-col gap-2 body-sm text-body">
+						<li><strong>W3C Touch Events Level 2:</strong> Provides multi-point tracking (<code>TouchEvent</code>, <code>TouchList</code>, <code>targetTouches</code>) capturing concurrent contacts up to hardware limits.</li>
+						<li><strong>W3C Pointer Events Level 3:</strong> Exposes high-resolution coordinates, sub-pixel precision, contact geometry (width/height contact ellipses), tilt, and pressure dynamics.</li>
+						<li><strong>Hardware Polling Rates:</strong> High-performance requestAnimationFrame dispatch loops evaluate input latency, coordinate jitter, and dropped frames in real-time.</li>
+					</ul>
 				</div>
-				
+
 				<div>
-					<h2 class="display-sm text-ink mb-sm">Commitment to Free Access</h2>
+					<h2 class="display-sm text-ink mb-sm">100% Client-Side Architecture & Privacy</h2>
 					<p>
-						Checking if your digitizer is broken shouldn't cost you money. Our utility will remain completely free to use without paywalls, subscriptions, or account requirements.
+						TouchScreenTester was built with a strict "privacy-by-design" foundation. We believe that your hardware interactions belong solely to you:
+					</p>
+					<ul class="list-disc pl-6 mt-3 flex flex-col gap-2">
+						<li><strong>No Telemetry of Touch Coordinates:</strong> All canvas drawing, grid state updates, and gesture recognition happen in your device's RAM via JavaScript.</li>
+						<li><strong>Zero Backend Storage:</strong> Our web servers only serve static HTML, CSS, and JS bundles over Cloudflare's edge network. We have no database collecting your diagnostic sessions.</li>
+						<li><strong>No Device Fingerprinting:</strong> We do not track unique hardware identifiers, IMEI numbers, or serial numbers.</li>
+					</ul>
+				</div>
+
+				<div>
+					<h2 class="display-sm text-ink mb-sm">Editorial & Diagnostic Standards</h2>
+					<p>
+						In addition to our interactive tools, our team produces in-depth technical guides, hardware teardown explanations, and troubleshooting manuals. Our editorial process adheres to strict standards:
+					</p>
+					<ul class="list-disc pl-6 mt-3 flex flex-col gap-2">
+						<li><strong>Objective Technical Rigor:</strong> We differentiate clearly between what browser software can definitively prove (e.g., dropped event delivery, dead coordinate zones) versus what requires physical disassembly (e.g., micro-cracks in Indium Tin Oxide layers, flex cable tears).</li>
+						<li><strong>Actionable Repair Advice:</strong> We don't push unnecessary screen replacements. Our guides guide users through non-invasive software resets, charger EMI ground-loop tests, and screen protector evaluations before recommending costly technician repairs.</li>
+						<li><strong>Continuous Compatibility Auditing:</strong> We regularly test our diagnostic suites across major hardware iterations—from ProMotion 120Hz iPhones and high-sampling Android flagships to 360-degree Windows 2-in-1 laptops and Chromebook tablets.</li>
+					</ul>
+				</div>
+
+				<div class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">Get in Touch</h2>
+					<p>
+						Whether you're an IT technician verifying a fleet of refurbished enterprise tablets, a mobile gamer testing display response, or an everyday user troubleshooting a dropped phone, we are always eager to hear your feedback.
+					</p>
+					<p class="mt-3">
+						Visit our <a href="/contact" class="text-primary hover:underline font-medium">Contact Page</a> or reach our engineering and editorial desk directly at <a href="mailto:support@touchscreentester.com" class="text-primary hover:underline font-medium">support@touchscreentester.com</a>.
 					</p>
 				</div>
 			</div>

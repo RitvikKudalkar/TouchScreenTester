@@ -8,12 +8,12 @@
 		TouchScreenTester
 	</a>
 	
-	<!-- Desktop Navigation (Info Pages Only) -->
-	<nav class="hidden md:flex items-center gap-md">
+	<!-- Desktop Navigation -->
+	<nav class="hidden md:flex items-center gap-lg">
+		<a href="/touch-screen-test" class="body-sm text-body hover:text-ink transition-colors">Tests</a>
+		<a href="/guides" class="body-sm text-body hover:text-ink transition-colors font-medium">Guides & Fixes</a>
 		<a href="/about" class="body-sm text-body hover:text-ink transition-colors">About Us</a>
 		<a href="/contact" class="body-sm text-body hover:text-ink transition-colors">Contact</a>
-		<a href="/privacy-policy" class="body-sm text-body hover:text-ink transition-colors">Privacy Policy</a>
-		<a href="/terms" class="body-sm text-body hover:text-ink transition-colors">Terms</a>
 	</nav>
 
 	<!-- Actions -->
@@ -39,13 +39,15 @@
 	</div>
 </header>
 
-<!-- Mobile Menu Overlay (Info Pages) -->
+<!-- Mobile Menu Overlay -->
 <div id="mobile-menu" class="fixed inset-0 bg-canvas z-40 hidden flex-col pt-20 px-lg h-screen overflow-y-auto">
 	<nav class="flex flex-col gap-lg items-center mt-xl">
-		<a href="/about" class="display-md text-ink hover:text-primary transition-colors mobile-link">About Us</a>
-		<a href="/contact" class="display-md text-ink hover:text-primary transition-colors mobile-link">Contact</a>
-		<a href="/privacy-policy" class="display-md text-ink hover:text-primary transition-colors mobile-link">Privacy Policy</a>
-		<a href="/terms" class="display-md text-ink hover:text-primary transition-colors mobile-link">Terms of Use</a>
+		<a href="/touch-screen-test" class="display-sm text-ink hover:text-primary transition-colors mobile-link">All Diagnostic Tests</a>
+		<a href="/guides" class="display-sm text-ink hover:text-primary transition-colors mobile-link">Troubleshooting Guides</a>
+		<a href="/about" class="display-sm text-ink hover:text-primary transition-colors mobile-link">About Us</a>
+		<a href="/contact" class="display-sm text-ink hover:text-primary transition-colors mobile-link">Contact & Support</a>
+		<a href="/privacy-policy" class="body-md text-mute hover:text-ink transition-colors mobile-link mt-4">Privacy Policy</a>
+		<a href="/terms" class="body-md text-mute hover:text-ink transition-colors mobile-link">Terms of Use</a>
 	</nav>
 	<div class="mt-2xl text-center px-xl">
 		<button id="close-mobile-menu" class="btn-secondary w-full" type="button">Close Menu</button>

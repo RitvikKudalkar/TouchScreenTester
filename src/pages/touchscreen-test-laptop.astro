@@ -5,8 +5,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import TestModesGrid from '../components/TestModesGrid.astro';
 
-const title = "Laptop Touchscreen Test — Check Windows & 2-in-1 Displays";
-const description = "Test your laptop touchscreen online. Determine if your Windows 2-in-1 or touch laptop display is receiving finger touch inputs accurately.";
+const title = "Laptop Touchscreen Test — Check Windows & 2-in-1 Displays Online";
+const description = "Test your laptop touchscreen online. Diagnose dead zones, stylus compatibility, and driver issues across Windows 11/10 2-in-1s, Surface devices, and Chromebooks.";
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -14,18 +14,50 @@ const faqSchema = {
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "How do I test my laptop touchscreen?",
+      "name": "How do I test my laptop touchscreen online?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Open this page in a modern browser like Chrome or Edge. Touch the test area with your finger or stylus to verify that touch events are being registered."
+        "text": "Open this page in Chrome, Edge, or Firefox on your touchscreen laptop and tap 'Start Laptop Touch Test'. Touch and drag your fingers or active stylus across the screen. Our tester directly intercepts hardware Pointer and Touch events to verify digitizer responsiveness across the entire panel."
       }
     },
     {
       "@type": "Question",
-      "name": "Why is my laptop touchscreen acting like a mouse?",
+      "name": "Why does my laptop touchscreen only work at certain hinge angles?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The web browser standardizes input. A finger touch and a mouse click both trigger 'Pointer Events'. Our tester specifically listens for the hardware 'Touch' event type to ensure your digitizer is working."
+        "text": "On 360-degree convertible laptops (such as Lenovo Yoga or HP Envy x360), the digitizer data cable passes through the physical display hinges. Repeated opening and folding causes metal fatigue in the internal copper ribbon traces. If touch cuts out past a certain screen angle, the hinge flex cable is partially severed and requires hardware replacement."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I recalibrate a touchscreen on Windows 11 or Windows 10?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open the Windows Start Menu, type 'Calibrate the screen for pen or touch input', and press Enter to open Tablet PC Settings. Click 'Calibrate', select 'Touch input', and tap the crosshair targets that appear in each corner of your display to reset coordinate offsets."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I test an active stylus (Surface Pen or USI Pen) with this tool?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Our testing canvas listens for modern W3C Pointer Events. When an active stylus (such as a Microsoft Pen Protocol MPP stylus, Wacom AES pen, or Chromebook USI stylus) contacts the glass, our tool detects pointerType='pen' and tracks sub-pixel coordinate accuracy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I do if my laptop touchscreen stops working completely in Windows?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Right-click the Start Menu and select 'Device Manager'. Expand the 'Human Interface Devices' category, locate 'HID-compliant touch screen', right-click it, and select 'Disable device', wait 5 seconds, then select 'Enable device'. If that fails, right-click and choose 'Uninstall device', then restart your laptop to force Windows to reinstall the driver."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Windows turn off my touchscreen after waking from sleep?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Windows Power Management sometimes cuts power to the USB/I2C touch controller bus during Modern Standby sleep to conserve battery. In Device Manager, right-click your touch controller or USB root hub, go to Properties > Power Management, and uncheck 'Allow the computer to turn off this device to save power'."
       }
     }
   ]
@@ -39,9 +71,13 @@ const faqSchema = {
 	<main class="flex-1 w-full flex flex-col items-center">
 		
 		<section class="w-full max-w-[1400px] flex flex-col items-center text-center px-lg pt-5xl pb-xl relative">
-			<h1 class="display-xl text-ink mb-md">Laptop Touchscreen Test.</h1>
-			<p class="body-lg text-body max-w-[42rem] mb-xl">
-				Verify the touch digitizer on your Windows laptop, Chromebook, or 2-in-1 device.
+			<div class="banner-marketing mb-lg border border-hairline bg-canvas-soft inline-flex items-center">
+				<span class="badge-secondary mr-2 px-2 py-1 text-[10px] uppercase font-mono bg-canvas border border-hairline rounded-full">Laptops & 2-in-1s</span>
+				<span class="body-sm text-body">Supports Windows 11/10, Surface, Chromebooks & Linux</span>
+			</div>
+			<h1 class="display-xl text-ink mb-md">Laptop Touchscreen Test</h1>
+			<p class="body-lg text-body max-w-[44rem] mb-xl">
+				Verify digitizer functionality, test multi-touch support, and identify dead zones on Windows 2-in-1s, Surface tablets, and touchscreen laptops.
 			</p>
 			
 			<div class="flex flex-col items-center gap-md w-full mt-4">
@@ -55,7 +91,6 @@ const faqSchema = {
 		</section>
 
 		<script>
-			// Smooth scroll to center of test area
 			const startBtn = document.getElementById('start-test-btn');
 			if (startBtn) {
 				startBtn.addEventListener('click', (e) => {
@@ -68,38 +103,99 @@ const faqSchema = {
 			}
 		</script>
 
-		<section class="w-full bg-canvas-soft border-t border-b border-hairline py-4xl mt-xl">
-			<div class="w-full max-w-[1400px] mx-auto px-lg flex flex-col md:flex-row gap-2xl">
-				<div class="flex-1">
-					<h2 class="display-lg mb-lg">Touch Input vs Mouse Input</h2>
-					<p class="body-md text-body mb-md">On a laptop, it can be confusing to know whether your browser is actually seeing a "Touch" or just simulating a mouse click. Here is how our tester handles it:</p>
-					<ul class="flex flex-col gap-sm body-sm text-body list-disc pl-5">
-						<li><strong>Native Touch Events:</strong> Our tester directly monitors `touchstart` events. If it registers a touch, it means your laptop's touch digitizer is communicating correctly with the browser.</li>
-						<li><strong>Pointer Fallback:</strong> If you use a mouse or trackpad in the test area above, it will still work as a fallback, but a true touchscreen interaction will provide more accurate multi-touch and coordinate data.</li>
-						<li><strong>Stylus / Pen Input:</strong> Active pens (like the Surface Pen) often fire specific pointer events, which are also captured by our tool.</li>
-					</ul>
+		<!-- In-Depth Laptop Diagnostic Content Section -->
+		<section class="w-full bg-canvas-soft border-t border-b border-hairline py-5xl">
+			<div class="w-full max-w-[900px] mx-auto px-lg flex flex-col gap-2xl">
+				
+				<div>
+					<h2 class="display-md text-ink mb-sm">Testing Touchscreens on Windows & ChromeOS Laptops</h2>
+					<p class="body-md text-body mb-md">
+						Touchscreens on laptops and 2-in-1 convertible devices operate under very different hardware constraints than smartphones. With large 13-inch to 17-inch display surfaces, digitizers must span hundreds of square centimeters while rejecting palm contact from resting hands and keyboard bases.
+					</p>
+					<p class="body-md text-body mb-md">
+						Furthermore, laptop touch panels communicate through specialized hardware buses—most commonly I2C (Inter-Integrated Circuit) or internal USB bridges managed by the Windows Human Interface Device (HID) driver stack. TouchScreenTester provides an immediate, hardware-level diagnostic test in Edge, Chrome, or Firefox without requiring administrative software installations.
+					</p>
 				</div>
+
+				<div class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">Finger Touch vs. Active Stylus Input (MPP, Wacom, USI)</h2>
+					<p class="body-md text-body mb-md">
+						Modern Windows laptops and Chromebooks frequently feature dual-digitizer layers or hybrid controllers that process both passive capacitive touches and active electrostatic pens:
+					</p>
+					
+					<div class="grid grid-cols-1 sm:grid-cols-2 gap-md mt-4">
+						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+							<h3 class="body-sm-strong text-ink mb-1">Capacitive Finger Touch</h3>
+							<p class="body-xs text-body">
+								Operates by detecting the capacitance change caused by human skin. Used for tapping buttons, pinch-to-zoom, and scrolling through web pages. Supports up to 10 simultaneous contact points on certified Windows Precision displays.
+							</p>
+						</div>
+						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+							<h3 class="body-sm-strong text-ink mb-1">Active Stylus (Surface Pen / Wacom AES)</h3>
+							<p class="body-xs text-body">
+								Active pens emit radio frequency signals detected by an embedded sensor board behind the display. They provide 4,096+ pressure levels, tilt recognition, and barrel button clicks, with sub-millimeter pointer accuracy.
+							</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">The #1 Laptop Touch Failure: 360-Degree Hinge Ribbon Fatigue</h2>
+					<p class="body-md text-body mb-md">
+						If your convertible laptop (such as a Lenovo Yoga, HP Spectre/Envy x360, Dell 2-in-1, or ASUS ZenBook Flip) has touch problems, the physical display panel is rarely broken.
+					</p>
+					<p class="body-md text-body mb-md">
+						Instead, the high-density eDP (embedded DisplayPort) and I2C touch ribbon cable that threads through the hollow metal hinge assembly undergoes mechanical twisting every time you rotate the lid between "laptop," "tent," and "tablet" modes. 
+					</p>
+					<p class="body-sm text-body p-md bg-canvas border border-hairline rounded-lg">
+						<strong>How to Test Hinge Cable Fatigue:</strong> Launch our <a href="/touch-screen-dead-zone-test" class="text-primary hover:underline font-medium">Dead Zone Test</a>. While dragging your finger across the test area, slowly tilt the laptop screen forward and backward. If touch input drops or cuts out only at specific tilt angles, your hinge flex cable has fractured copper traces.
+					</p>
+				</div>
+
+				<div class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">Windows Touchscreen Troubleshooting Walkthrough</h2>
+					
+					<div class="flex flex-col gap-lg mt-3">
+						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+							<h3 class="body-md-strong text-ink mb-1">1. Re-enable the HID-Compliant Touch Screen Driver</h3>
+							<p class="body-sm text-body">
+								Press <code>Win + X</code> and select <strong>Device Manager</strong>. Expand <strong>Human Interface Devices</strong>. Right-click <strong>HID-compliant touch screen</strong>. If you see an option for "Enable device", click it. If already enabled, click "Disable device", wait 5 seconds, and click "Enable device" to restart the driver stack.
+							</p>
+						</div>
+
+						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+							<h3 class="body-sm-strong text-ink mb-1">2. Run the Windows Touch Calibration Tool</h3>
+							<p class="body-sm text-body">
+								Press <code>Win + R</code>, type <code>tabcal.exe</code>, and press Enter (or search for "Calibrate the screen for pen or touch input"). Follow the calibration wizard to tap the crosshair targets at the corners of your display. This resets coordinate mapping offsets.
+							</p>
+						</div>
+
+						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+							<h3 class="body-sm-strong text-ink mb-1">3. Prevent Windows USB Power Suspension</h3>
+							<p class="body-sm text-body">
+								In Device Manager, find your touch controller or <strong>USB Input Device</strong> &rarr; right-click <strong>Properties</strong> &rarr; select the <strong>Power Management</strong> tab &rarr; uncheck <em>"Allow the computer to turn off this device to save power"</em>. This prevents touch dropouts when waking from modern sleep.
+							</p>
+						</div>
+					</div>
+				</div>
+
 			</div>
 		</section>
 
-		<section class="w-full max-w-[1400px] px-lg py-4xl">
+		<!-- FAQ Section -->
+		<section class="w-full max-w-[1400px] px-lg py-5xl">
 			<div class="max-w-[48rem] mx-auto">
-				<h2 class="display-lg text-center mb-2xl">Frequently Asked Questions</h2>
+				<h2 class="display-lg text-center mb-2xl">Frequently Asked Questions: Laptop Touchscreens</h2>
 				<div class="flex flex-col gap-md">
-					<details class="bg-canvas border border-hairline rounded-md p-md group" open>
-						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
-							How do I test my laptop touchscreen?
-							<span class="transform group-open:rotate-180 transition-transform">▼</span>
-						</summary>
-						<p class="body-sm text-body mt-4">Open this page in a modern browser like Chrome or Edge. Touch the test area with your finger or stylus to verify that touch events are being registered.</p>
-					</details>
-					<details class="bg-canvas border border-hairline rounded-md p-md group">
-						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
-							Why is my laptop touchscreen acting like a mouse?
-							<span class="transform group-open:rotate-180 transition-transform">▼</span>
-						</summary>
-						<p class="body-sm text-body mt-4">The web browser standardizes input. A finger touch and a mouse click both trigger 'Pointer Events'. Our tester specifically listens for the hardware 'Touch' event type to ensure your digitizer is working.</p>
-					</details>
+					{faqSchema.mainEntity.map((item, idx) => (
+						<details class="bg-canvas border border-hairline rounded-md p-md group" open={idx === 0}>
+							<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+								{item.name}
+								<span class="transform group-open:rotate-180 transition-transform">▼</span>
+							</summary>
+							<p class="body-sm text-body mt-4 leading-relaxed">{item.acceptedAnswer.text}</p>
+						</details>
+					))}
 				</div>
 			</div>
 		</section>
@@ -107,5 +203,4 @@ const faqSchema = {
 	</main>
 
 	<Footer />
-
 </Layout>

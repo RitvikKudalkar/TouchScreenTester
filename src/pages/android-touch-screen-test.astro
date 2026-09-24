@@ -5,8 +5,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import TestModesGrid from '../components/TestModesGrid.astro';
 
-const title = "Android Touch Screen Test — Diagnostic Tool";
-const description = "Test your Android touchscreen online. Check for hardware damage, dead zones, and multi-touch capacity on Samsung, Pixel, and other Android devices.";
+const title = "Android Touch Screen Test — Online Hardware Diagnostics";
+const description = "Test your Android phone or tablet touchscreen online. Check for dead zones, multi-touch capacity, touch sampling latency, and digitizer damage across Samsung, Pixel, and Xiaomi devices.";
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -14,18 +14,50 @@ const faqSchema = {
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "How do I test my Android touchscreen?",
+      "name": "How do I test my Android touchscreen without an app?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Open this web page in Chrome or your preferred Android browser and use the interactive test area to check for dead zones and touch tracking issues."
+        "text": "Open TouchScreenTester in Chrome or any Android browser. Tap 'Start Android Test' to launch the interactive testing canvas. Drag your fingers across the display to verify that touches, coordinate tracks, and multi-finger gestures register without drops or phantom inputs."
       }
     },
     {
       "@type": "Question",
-      "name": "Does this work on all Android devices?",
+      "name": "Does the secret code *#*#2664#*#* still work on Android?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, this browser-based tester works across all manufacturers including Samsung, Google Pixel, OnePlus, Xiaomi, and others."
+        "text": "On older Android devices (Android 9 and earlier), dialer codes like *#*#2664#*#* or Samsung's *#0*# opened manufacturer diagnostic menus. However, on modern devices and carrier-locked phones, these dialer codes are almost universally blocked for security reasons. A browser-based touch test provides a universal, hardware-level alternative that works across all Android versions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I enable touch pointer location in Android Developer Options?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Go to Settings > About Phone, and tap 'Build Number' seven times to unlock Developer Options. Then navigate to Settings > System > Developer Options (or Settings > Developer Options on Samsung), scroll to the 'Input' section, and toggle on 'Pointer Location' and 'Show Taps' to view real-time coordinate data and pressure metrics at the OS level."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my Android screen unresponsive only when charging?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Unresponsive touch or ghost touches while plugged in are caused by electromagnetic interference (EMI) from low-quality, damaged, or ungrounded USB-C chargers. The electrical ripple destabilizes the capacitive digitizer's ground reference. Unplug the charger to confirm; if touch works on battery, replace your power adapter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I increase touch sensitivity for screen protectors on Android?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On Samsung Galaxy devices, go to Settings > Display and toggle on 'Touch sensitivity'. On Google Pixel phones, navigate to Settings > Display and turn on 'Screen protector mode'. This instructs the touch controller IC to lower its capacitive detection threshold."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many multi-touch points does Android support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Virtually all modern Android smartphones from major brands support 10 simultaneous touch points. Budget tablets or entry-level chipsets may only support 2 to 5 concurrent points. You can check your device's exact limit using our Multi-Touch Test mode."
       }
     }
   ]
@@ -39,9 +71,13 @@ const faqSchema = {
 	<main class="flex-1 w-full flex flex-col items-center">
 		
 		<section class="w-full max-w-[1400px] flex flex-col items-center text-center px-lg pt-5xl pb-xl relative">
-			<h1 class="display-xl text-ink mb-md">Android Touch Screen Test.</h1>
-			<p class="body-lg text-body max-w-[42rem] mb-xl">
-				Diagnose screen tracking and multi-touch hardware issues on any Android device.
+			<div class="banner-marketing mb-lg border border-hairline bg-canvas-soft inline-flex items-center">
+				<span class="badge-secondary mr-2 px-2 py-1 text-[10px] uppercase font-mono bg-canvas border border-hairline rounded-full">Android Suite</span>
+				<span class="body-sm text-body">Works on Samsung, Pixel, Motorola, Xiaomi & OnePlus</span>
+			</div>
+			<h1 class="display-xl text-ink mb-md">Android Touch Screen Test</h1>
+			<p class="body-lg text-body max-w-[44rem] mb-xl">
+				Test your Android device for digitizer dead zones, ghost touches, multi-touch limits, and touch sampling latency directly in your browser.
 			</p>
 			
 			<div class="flex flex-col items-center gap-md w-full mt-4">
@@ -55,7 +91,6 @@ const faqSchema = {
 		</section>
 
 		<script>
-			// Smooth scroll to center of test area
 			const startBtn = document.getElementById('start-test-btn');
 			if (startBtn) {
 				startBtn.addEventListener('click', (e) => {
@@ -68,38 +103,146 @@ const faqSchema = {
 			}
 		</script>
 
-		<section class="w-full bg-canvas-soft border-t border-b border-hairline py-4xl mt-xl">
-			<div class="w-full max-w-[1400px] mx-auto px-lg flex flex-col md:flex-row gap-2xl">
-				<div class="flex-1">
-					<h2 class="display-lg mb-lg">Android Specific Touch Issues</h2>
-					<p class="body-md text-body mb-md">Because Android runs on thousands of different hardware configurations, touch behavior can vary wildly:</p>
-					<ul class="flex flex-col gap-sm body-sm text-body list-disc pl-5">
-						<li><strong>Hardware Differences:</strong> A flagship Samsung device may support 10 flawless touch points, while a budget tablet might drop inputs after 2 fingers.</li>
-						<li><strong>Developer Options:</strong> If you need absolute certainty, you can enable "Show Taps" or "Pointer Location" in Android's hidden Developer Options. Our web tool acts as a convenient, instant alternative to this.</li>
-						<li><strong>Screen Protectors:</strong> Android devices often come with pre-installed plastic screen protectors which can wear down and cause localized touch dead zones.</li>
+		<!-- In-Depth Android Diagnostic Content Section -->
+		<section class="w-full bg-canvas-soft border-t border-b border-hairline py-5xl">
+			<div class="w-full max-w-[900px] mx-auto px-lg flex flex-col gap-2xl">
+				
+				<div>
+					<h2 class="display-md text-ink mb-sm">Comprehensive Touch Diagnostics for Android Devices</h2>
+					<p class="body-md text-body mb-md">
+						Android powers billions of devices across thousands of unique hardware configurations—from ultra-flagship Samsung Galaxy models with 240Hz touch sampling to budget MediaTek tablets. Because the Android ecosystem is so diverse, touch digitizer issues can stem from varied causes: firmware bugs, screen protector insulation, physical drops, or ungrounded charging cables.
+					</p>
+					<p class="body-md text-body mb-md">
+						Our browser-based testing utility leverages Android's native Linux kernel input event subsystem via Google Chrome and WebView APIs. This allows you to verify that physical finger contact translates accurately into real-time coordinate data without installing bulky diagnostic APKs.
+					</p>
+				</div>
+
+				<div class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">Android Built-in Diagnostic Tools vs. Online Testing</h2>
+					<p class="body-md text-body mb-md">
+						Depending on your phone's manufacturer and Android version, you may have heard of dialer codes or developer menus. Here is how they compare to our web-based suite:
+					</p>
+					
+					<div class="overflow-x-auto mt-4">
+						<table class="w-full text-left border-collapse border border-hairline text-sm">
+							<thead>
+								<tr class="bg-canvas text-ink border-b border-hairline">
+									<th class="p-3">Method</th>
+									<th class="p-3">Availability</th>
+									<th class="p-3">Key Features</th>
+									<th class="p-3">Limitations</th>
+								</tr>
+							</thead>
+							<tbody class="text-body divide-y divide-hairline">
+								<tr>
+									<td class="p-3 font-medium text-ink">TouchScreenTester (Web)</td>
+									<td class="p-3 text-green-600 font-medium">100% Universal</td>
+									<td class="p-3">Dead zone grid, 10-point counter, tracking jitter analysis.</td>
+									<td class="p-3 text-mute">Requires internet connection once to load.</td>
+								</tr>
+								<tr>
+									<td class="p-3 font-medium text-ink">Samsung Secret Code (*#0*#)</td>
+									<td class="p-3 text-yellow-600">Samsung Only</td>
+									<td class="p-3">Hardware sensor tests, sub-pixel RGB check, touch grid.</td>
+									<td class="p-3 text-mute">Blocked on most US/Verizon/AT&T carrier firmware.</td>
+								</tr>
+								<tr>
+									<td class="p-3 font-medium text-ink">Developer "Pointer Location"</td>
+									<td class="p-3 text-green-600">All Android 8+</td>
+									<td class="p-3">Exact X/Y pixel coords, velocity (dX/dY), and touch size.</td>
+									<td class="p-3 text-mute">Requires unlocking hidden developer settings.</td>
+								</tr>
+								<tr>
+									<td class="p-3 font-medium text-ink">Legacy Code (*#*#2664#*#*)</td>
+									<td class="p-3 text-red-500">Deprecated</td>
+									<td class="p-3">Basic touch response check on Android 4.x - 7.x.</td>
+									<td class="p-3 text-mute">Non-functional on modern Android versions.</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+
+				<div class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">How to Enable Android Developer "Pointer Location" for Deep Diagnostics</h2>
+					<p class="body-md text-body mb-md">
+						If our online test indicates a potential dead zone or jittery touch response, you can verify it directly at the Android OS kernel level using the built-in Developer Options:
+					</p>
+					<ol class="list-decimal pl-6 body-md text-body flex flex-col gap-2 mb-md">
+						<li>Open your phone's <strong>Settings</strong> app and tap <strong>About Phone</strong>.</li>
+						<li>Scroll to <strong>Build Number</strong> and tap it rapidly <strong>7 times</strong> until you see the prompt: <em>"You are now a developer!"</em></li>
+						<li>Return to the main Settings menu and select <strong>System &rarr; Developer Options</strong> (or <strong>Developer Options</strong> directly on Samsung).</li>
+						<li>Scroll down to the <strong>Input</strong> section.</li>
+						<li>Toggle on <strong>Show Taps</strong> (draws a visual circle beneath every active finger).</li>
+						<li>Toggle on <strong>Pointer Location</strong> (displays a coordinate bar at the very top of your screen showing <code>X: Y: dX: dY: Prs: Size:</code>).</li>
+					</ol>
+					<p class="body-sm text-mute">
+						With Pointer Location active, drag your finger across the suspected dead zone. If the coordinate tracker freezes or the top telemetry bar stops updating, you have confirmed that the Android kernel is dropping hardware touch interrupts.
+					</p>
+				</div>
+
+				<div class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">Common Android-Specific Touch Problems & Solutions</h2>
+					
+					<div class="flex flex-col gap-lg mt-3">
+						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+							<h3 class="body-md-strong text-ink mb-1">1. Thick Tempered Glass Insulating the Capacitive Field</h3>
+							<p class="body-sm text-body">
+								Modern Android flagships feature in-display ultrasonic or optical fingerprint scanners and curved glass edges. Thick tempered glass screen protectors can prevent your fingertip from sufficiently perturbing the electrostatic field.
+							</p>
+							<p class="body-sm text-primary font-medium mt-2">
+								Fix: Turn on <em>"Touch sensitivity"</em> on Samsung (Settings &gt; Display) or <em>"Screen protector mode"</em> on Google Pixel.
+							</p>
+						</div>
+
+						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+							<h3 class="body-md-strong text-ink mb-1">2. Charger Ground Loop Noise & Rapid Ghost Taps</h3>
+							<p class="body-sm text-body">
+								Third-party fast chargers operating at 30W to 120W can emit intense electromagnetic interference (EMI) if their switching frequency filtering is substandard. This electrical ripple injects high-frequency noise into the phone's aluminum frame, causing the digitizer to fire hundreds of phantom taps per second.
+							</p>
+							<p class="body-sm text-primary font-medium mt-2">
+								Fix: Unplug the charging cable immediately. If touch instantly returns to normal, discard the noisy charger and use an official USB-PD compliant adapter.
+							</p>
+						</div>
+
+						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+							<h3 class="body-md-strong text-ink mb-1">3. Curved Display Edge Rejection False-Triggers</h3>
+							<p class="body-sm text-body">
+								Smartphones with curved waterfall screens (like older Galaxy Note or Motorola Edge devices) utilize software palm-rejection filters along the borders. If you use a tight case that contacts the edge glass, Android will suppress all touches on that entire side of the panel.
+							</p>
+							<p class="body-sm text-primary font-medium mt-2">
+								Fix: Remove your case and re-test with our <a href="/touch-screen-dead-zone-test" class="text-primary hover:underline">Dead Zone Grid</a>.
+							</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">Step-by-Step Android Diagnostic Checklist</h2>
+					<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+						<li><strong>Reboot into Safe Mode:</strong> Press and hold Power &rarr; long-press "Power Off" &rarr; tap "Safe Mode". If touch issues disappear, a recently installed app or accessibility overlay is causing the problem.</li>
+						<li><strong>Wipe Cache Partition:</strong> Power off your device &rarr; connect to a PC via USB &rarr; hold Power + Volume Up to access Android Recovery &rarr; select "Wipe Cache Partition" (does NOT delete user data).</li>
+						<li><strong>Test Multi-Finger Gaming Support:</strong> Switch to the <a href="/multi-touch-test" class="text-primary hover:underline">Multi-Touch Test</a> to ensure concurrent thumb and index finger triggers don't cancel each other out.</li>
 					</ul>
 				</div>
+
 			</div>
 		</section>
 
-		<section class="w-full max-w-[1400px] px-lg py-4xl">
+		<!-- FAQ Section -->
+		<section class="w-full max-w-[1400px] px-lg py-5xl">
 			<div class="max-w-[48rem] mx-auto">
-				<h2 class="display-lg text-center mb-2xl">Frequently Asked Questions</h2>
+				<h2 class="display-lg text-center mb-2xl">Frequently Asked Questions: Android Touch Screens</h2>
 				<div class="flex flex-col gap-md">
-					<details class="bg-canvas border border-hairline rounded-md p-md group" open>
-						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
-							How do I test my Android touchscreen?
-							<span class="transform group-open:rotate-180 transition-transform">▼</span>
-						</summary>
-						<p class="body-sm text-body mt-4">Open this web page in Chrome or your preferred Android browser and use the interactive test area to check for dead zones and touch tracking issues.</p>
-					</details>
-					<details class="bg-canvas border border-hairline rounded-md p-md group">
-						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
-							Does this work on all Android devices?
-							<span class="transform group-open:rotate-180 transition-transform">▼</span>
-						</summary>
-						<p class="body-sm text-body mt-4">Yes, this browser-based tester works across all manufacturers including Samsung, Google Pixel, OnePlus, Xiaomi, and others.</p>
-					</details>
+					{faqSchema.mainEntity.map((item, idx) => (
+						<details class="bg-canvas border border-hairline rounded-md p-md group" open={idx === 0}>
+							<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+								{item.name}
+								<span class="transform group-open:rotate-180 transition-transform">▼</span>
+							</summary>
+							<p class="body-sm text-body mt-4 leading-relaxed">{item.acceptedAnswer.text}</p>
+						</details>
+					))}
 				</div>
 			</div>
 		</section>
@@ -107,5 +250,4 @@ const faqSchema = {
 	</main>
 
 	<Footer />
-
 </Layout>

@@ -5,8 +5,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import TestModesGrid from '../components/TestModesGrid.astro';
 
-const title = "Phone Touch Screen Test — Check Smartphone Displays";
-const description = "Test your mobile phone's touchscreen online. Check for dead zones, unresponsive areas, and multi-touch capability right from your mobile browser.";
+const title = "Phone Touch Screen Test — Check Any Mobile Display Online";
+const description = "Test your mobile phone's touchscreen online. Check for dead zones, unresponsive areas, ghost touches, and multi-touch capabilities on any iOS or Android smartphone.";
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -14,18 +14,50 @@ const faqSchema = {
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "How can I test my phone touch screen online?",
+      "name": "How do I test my phone touchscreen online?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Simply load this page in your phone's browser and tap the testing area above. You can verify multi-touch limits or switch to dead-zone mode to scan for hardware damage."
+        "text": "Open TouchScreenTester in your mobile browser and tap 'Start Phone Test'. Drag your finger across all edges, corners, and the center of the display. The tool maps your touch coordinates in real time to verify that every quadrant registers inputs smoothly."
       }
     },
     {
       "@type": "Question",
-      "name": "Can a screen protector affect my phone's touch sensitivity?",
+      "name": "Can a cracked phone screen still work for touch?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, extremely thick or poorly applied screen protectors can insulate the screen from your fingers' electrical capacitance, reducing touch sensitivity or causing dropped inputs."
+        "text": "Yes. If only the exterior protective cover glass (Corning Gorilla Glass) is cracked and the underlying Indium Tin Oxide (ITO) digitizer layer is intact, touch will continue functioning normally. However, glass shards can eventually sever the digitizer traces or allow moisture ingress, leading to dead zones."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my phone drop touches when it gets hot during gaming?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When a smartphone processor overheats, the operating system aggressively throttles the CPU clock frequency to protect battery health. This thermal throttling reduces the execution speed of the input dispatcher thread, causing dropped taps, delayed touch response, and stuttery tracking in games."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I tell if my phone screen protector is causing touch issues?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Inexpensive or poorly applied tempered glass protectors create microscopic air gaps that insulate your finger's electrical charge from the digitizer. If touch becomes sluggish or dropped near the edges, remove the protector and re-test with our Dead Zone Grid."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What causes ghost touches on smartphones?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ghost touches are most commonly triggered by ungrounded AC chargers emitting electrical noise (EMI), micro-cracks in conductive sensor traces, moisture trapped under the screen edge, or a swollen lithium-ion battery pressing against the display panel from behind."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is an online phone touch test as accurate as a native app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Modern mobile browsers (Safari on iOS and Chrome on Android) have direct access to native OS touch events via the W3C Touch Events API. Coordinate accuracy, multi-point tracking, and event frequencies are reported identically to native apps without requiring any downloads."
       }
     }
   ]
@@ -39,9 +71,13 @@ const faqSchema = {
 	<main class="flex-1 w-full flex flex-col items-center">
 		
 		<section class="w-full max-w-[1400px] flex flex-col items-center text-center px-lg pt-5xl pb-xl relative">
-			<h1 class="display-xl text-ink mb-md">Phone Touch Screen Test.</h1>
-			<p class="body-lg text-body max-w-[42rem] mb-xl">
-				Diagnose touchscreen issues on any smartphone directly through your mobile browser.
+			<div class="banner-marketing mb-lg border border-hairline bg-canvas-soft inline-flex items-center">
+				<span class="badge-secondary mr-2 px-2 py-1 text-[10px] uppercase font-mono bg-canvas border border-hairline rounded-full">Universal Mobile</span>
+				<span class="body-sm text-body">Instant Browser Test for All Smartphones</span>
+			</div>
+			<h1 class="display-xl text-ink mb-md">Phone Touch Screen Test</h1>
+			<p class="body-lg text-body max-w-[44rem] mb-xl">
+				Diagnose touchscreen responsiveness, detect dead zones, and verify multi-touch limits on any smartphone directly through your mobile browser.
 			</p>
 			
 			<div class="flex flex-col items-center gap-md w-full mt-4">
@@ -55,7 +91,6 @@ const faqSchema = {
 		</section>
 
 		<script>
-			// Smooth scroll to center of test area
 			const startBtn = document.getElementById('start-test-btn');
 			if (startBtn) {
 				startBtn.addEventListener('click', (e) => {
@@ -69,44 +104,98 @@ const faqSchema = {
 		</script>
 
 		<section class="w-full max-w-[1400px] px-lg py-xl flex flex-col items-center">
-			<div class="flex gap-4">
-				<a href="/iphone-touch-screen-test" class="btn-secondary">iPhone Specific Test &rarr;</a>
-				<a href="/android-touch-screen-test" class="btn-secondary">Android Specific Test &rarr;</a>
+			<div class="flex gap-4 flex-wrap justify-center">
+				<a href="/iphone-touch-screen-test" class="btn-secondary">iPhone Specific Diagnostic &rarr;</a>
+				<a href="/android-touch-screen-test" class="btn-secondary">Android Specific Diagnostic &rarr;</a>
 			</div>
 		</section>
 
-		<section class="w-full bg-canvas-soft border-t border-b border-hairline py-4xl mt-xl">
-			<div class="w-full max-w-[1400px] mx-auto px-lg flex flex-col md:flex-row gap-2xl">
-				<div class="flex-1">
-					<h2 class="display-lg mb-lg">Common Phone Touch Issues</h2>
-					<p class="body-md text-body mb-md">Smartphones endure a lot of physical stress. The most common issues you can identify with this tool are:</p>
-					<ul class="flex flex-col gap-sm body-sm text-body list-disc pl-5">
-						<li><strong>Ghost Touching:</strong> Your phone registers taps you aren't making (often caused by moisture or static).</li>
-						<li><strong>Dead Areas:</strong> Strips of the screen that refuse to acknowledge taps.</li>
-						<li><strong>Edge Palm Rejection:</strong> The edges of your phone failing to distinguish between intentional taps and resting your hand.</li>
-					</ul>
+		<!-- In-Depth Phone Diagnostic Content Section -->
+		<section class="w-full bg-canvas-soft border-t border-b border-hairline py-5xl">
+			<div class="w-full max-w-[900px] mx-auto px-lg flex flex-col gap-2xl">
+				
+				<div>
+					<h2 class="display-md text-ink mb-sm">Why Smartphone Touchscreens Require Diagnostic Testing</h2>
+					<p class="body-md text-body mb-md">
+						Smartphones endure more physical abuse than almost any other consumer device. They get dropped onto concrete, crammed into tight pockets, subjected to thermal cycling in cars, and used with wet or greasy fingers. Because the display combines the visual output panel and the primary input interface into a fused component, subtle digitizer failures can cripple your ability to type, answer calls, or unlock your device.
+					</p>
+					<p class="body-md text-body mb-md">
+						TouchScreenTester provides an instant, zero-install testing ground. Whether you are inspecting a refurbished phone you just bought online, verifying a recent screen repair, or testing an older phone after a drop, our diagnostic tools identify issues in seconds.
+					</p>
 				</div>
+
+				<div class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">Common Smartphone Touch Failure Modes</h2>
+					
+					<div class="flex flex-col gap-lg mt-3">
+						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+							<h3 class="body-md-strong text-ink mb-1">1. Corner Drop Shockwaves (Localized Edge Dead Zones)</h3>
+							<p class="body-sm text-body">
+								When a smartphone hits the ground on its metal corner, the impact shockwave propagates through the display glass. Even if the outer glass does not shatter, the microscopic ceramic Indium Tin Oxide (ITO) conductive traces running along the edge can fracture. This results in dead zones where keys like "Q", "P", "1", or the back button stop responding.
+							</p>
+						</div>
+
+						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+							<h3 class="body-md-strong text-ink mb-1">2. Hairline Cracks vs. Deep Digitizer Fractures</h3>
+							<p class="body-sm text-body">
+								Many users continue using phones with visible cracks. If a crack only affects the top 0.5mm cover glass, the underlying capacitive matrix continues to function. However, if the crack penetrates through the optically clear adhesive into the digitizer film, you will experience a complete dead band across the fault line. Use our <a href="/touch-screen-dead-zone-test" class="text-primary hover:underline font-medium">Dead Zone Grid</a> to verify if your crack has severed touch circuits.
+							</p>
+						</div>
+
+						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+							<h3 class="body-md-strong text-ink mb-1">3. Thermal Throttling & Gaming Input Lag</h3>
+							<p class="body-sm text-body">
+								During intense 3D gaming (e.g., PUBG, Genshin Impact, COD Mobile), high device temperatures cause the operating system to throttle CPU cores. When the main thread drops below 30 FPS, touch sampling events get queued, creating noticeable input delay where your on-screen joystick or fire button responds 100ms late.
+							</p>
+						</div>
+
+						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+							<h3 class="body-md-strong text-ink mb-1">4. Worn Oleophobic Coating & Tracking Jitter</h3>
+							<p class="body-sm text-body">
+								All smartphones ship with a fluoropolymer oleophobic coating that repels oils and ensures smooth finger gliding. After 1–2 years of friction, this coating wears off in high-traffic zones (like the keyboard spacebar or virtual joystick area). Accumulated skin oils in these zones alter local surface capacitance, causing the touch cursor to jitter or drop during dragging motions.
+							</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">Smartphone Pre-Repair Diagnostic Checklist</h2>
+					<ol class="list-decimal pl-6 body-md text-body flex flex-col gap-3">
+						<li>
+							<strong>Wipe the Screen Thoroughly:</strong> Clean the display with a microfiber cloth to remove grease films and moisture bridges.
+						</li>
+						<li>
+							<strong>Disconnect the Charger:</strong> Eliminate charger electromagnetic interference (EMI) by testing solely on battery power.
+						</li>
+						<li>
+							<strong>Remove Case & Screen Protector:</strong> Squeezing cases and thick glass protectors can introduce artificial dead zones.
+						</li>
+						<li>
+							<strong>Perform a Cold Reboot:</strong> Restart your phone to clear hung background processes and hung touch daemons.
+						</li>
+						<li>
+							<strong>Run the Full Test Suite:</strong> Use our <a href="/touch-screen-dead-zone-test" class="text-primary hover:underline">Dead Zone Grid</a>, <a href="/multi-touch-test" class="text-primary hover:underline">Multi-Touch Counter</a>, and <a href="/touch-screen-sensitivity-test" class="text-primary hover:underline">Sensitivity Tracker</a> to document exactly which hardware components are failing.
+						</li>
+					</ol>
+				</div>
+
 			</div>
 		</section>
 
-		<section class="w-full max-w-[1400px] px-lg py-4xl">
+		<!-- FAQ Section -->
+		<section class="w-full max-w-[1400px] px-lg py-5xl">
 			<div class="max-w-[48rem] mx-auto">
-				<h2 class="display-lg text-center mb-2xl">Frequently Asked Questions</h2>
+				<h2 class="display-lg text-center mb-2xl">Frequently Asked Questions: Smartphone Touch Screens</h2>
 				<div class="flex flex-col gap-md">
-					<details class="bg-canvas border border-hairline rounded-md p-md group" open>
-						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
-							How can I test my phone touch screen online?
-							<span class="transform group-open:rotate-180 transition-transform">▼</span>
-						</summary>
-						<p class="body-sm text-body mt-4">Simply load this page in your phone's browser and tap the testing area above. You can verify multi-touch limits or switch to dead-zone mode to scan for hardware damage.</p>
-					</details>
-					<details class="bg-canvas border border-hairline rounded-md p-md group">
-						<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
-							Can a screen protector affect my phone's touch sensitivity?
-							<span class="transform group-open:rotate-180 transition-transform">▼</span>
-						</summary>
-						<p class="body-sm text-body mt-4">Yes, extremely thick or poorly applied screen protectors can insulate the screen from your fingers' electrical capacitance, reducing touch sensitivity or causing dropped inputs.</p>
-					</details>
+					{faqSchema.mainEntity.map((item, idx) => (
+						<details class="bg-canvas border border-hairline rounded-md p-md group" open={idx === 0}>
+							<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+								{item.name}
+								<span class="transform group-open:rotate-180 transition-transform">▼</span>
+							</summary>
+							<p class="body-sm text-body mt-4 leading-relaxed">{item.acceptedAnswer.text}</p>
+						</details>
+					))}
 				</div>
 			</div>
 		</section>
@@ -114,5 +203,4 @@ const faqSchema = {
 	</main>
 
 	<Footer />
-
 </Layout>

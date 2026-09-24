@@ -1,0 +1,195 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+const title = "Touch Sampling Rate vs Refresh Rate: What Every User Should Know";
+const description = "Understand the difference between Touch Sampling Rate (Hz) and Display Refresh Rate (Hz). Discover how touch latency impacts mobile gaming and stylus drawing.";
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": title,
+  "description": description,
+  "articleSection": "Display Performance",
+  "author": {
+    "@type": "Organization",
+    "name": "TouchScreenTester Engineering"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TouchScreenTester.com"
+  }
+};
+---
+
+<Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/guides/touchscreen-sampling-rate-vs-refresh-rate">
+	<script type="application/ld+json" set:html={JSON.stringify(articleSchema)}></script>
+	<Header />
+
+	<main class="flex-1 w-full flex flex-col items-center">
+		<article class="w-full max-w-[850px] px-lg py-5xl">
+			
+			<!-- Breadcrumbs -->
+			<nav class="flex items-center gap-2 caption text-mute mb-lg text-xs" aria-label="Breadcrumb">
+				<a href="/" class="hover:text-ink">Home</a>
+				<span>/</span>
+				<a href="/guides" class="hover:text-ink">Guides</a>
+				<span>/</span>
+				<span class="text-ink">Sampling Rate vs Refresh Rate</span>
+			</nav>
+
+			<header class="mb-3xl border-b border-hairline pb-xl">
+				<span class="text-[11px] font-mono uppercase px-2 py-0.5 rounded bg-canvas-soft border border-hairline text-ink mb-3 inline-block">
+					Performance Science
+				</span>
+				<h1 class="display-xl text-ink mb-md leading-tight">
+					Touch Sampling Rate vs. Display Refresh Rate: The Physics of Input Lag
+				</h1>
+				<p class="body-lg text-body mb-lg leading-relaxed">
+					Smartphone marketing is overflowing with Hertz (Hz) ratings: "120Hz Fluid AMOLED," "240Hz Touch Response," "480Hz Instant Sampling." But what do these numbers actually mean in practice, and how do they impact input responsiveness?
+				</p>
+				<div class="flex items-center gap-md caption text-mute text-xs">
+					<span>Published by TouchScreenTester Hardware Lab</span>
+					<span>•</span>
+					<span>6 min read</span>
+				</div>
+			</header>
+
+			<div class="flex flex-col gap-2xl body-md text-body leading-relaxed">
+				
+				<section>
+					<h2 class="display-sm text-ink mb-sm">The Fundamental Distinction: Input vs. Output</h2>
+					<p>
+						While both metrics are measured in Hertz (cycles per second), they describe opposite directions of the user interaction pipeline:
+					</p>
+					
+					<div class="grid grid-cols-1 sm:grid-cols-2 gap-md mt-4">
+						<div class="p-lg bg-canvas-soft border border-hairline rounded-lg">
+							<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Output (What You See)</span>
+							<h3 class="body-md-strong text-ink mb-2">Display Refresh Rate (Hz)</h3>
+							<p class="body-sm text-body">
+								The number of times per second the display panel updates its visual image buffer. Standard screens refresh at 60Hz (once every 16.6ms), while high-refresh screens (Apple ProMotion, Samsung 120Hz) update at 120Hz (once every 8.3ms). Higher refresh rates make animations and scrolling look buttery smooth.
+							</p>
+						</div>
+
+						<div class="p-lg bg-canvas-soft border border-hairline rounded-lg">
+							<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Input (What the Device Feels)</span>
+							<h3 class="body-md-strong text-ink mb-2">Touch Sampling Rate (Hz)</h3>
+							<p class="body-sm text-body">
+								The frequency at which the touch digitizer hardware scans its electrode matrix to detect finger coordinates. A 120Hz sampling rate polls for touches every 8.3ms; a 240Hz rate polls every 4.16ms; a 480Hz gaming rate polls every 2.08ms. Higher sampling rates minimize input lag.
+							</p>
+						</div>
+					</div>
+				</section>
+
+				<section class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-md">The Anatomy of Touch Latency</h2>
+					<p>
+						When you tap your finger on a screen to shoot in a mobile game or draw a line in a sketch app, the signal must navigate an entire multi-stage hardware and software pipeline:
+					</p>
+					
+					<ol class="list-decimal pl-6 mt-3 flex flex-col gap-3">
+						<li>
+							<strong>Physical Actuation:</strong> Your finger physically touches the glass, perturbing the mutual capacitance field.
+						</li>
+						<li>
+							<strong>Digitizer Polling (Sampling Interval):</strong> The touch controller scans the matrix. At 120Hz, this step takes between 0 and 8.3ms. At 360Hz, it takes just 0 to 2.7ms.
+						</li>
+						<li>
+							<strong>Controller Coordinate Calculation:</strong> The touch controller IC filters noise, calculates centroid coordinates, and asserts a hardware interrupt to the CPU. (Approx. 2–4ms).
+						</li>
+						<li>
+							<strong>OS Input Dispatcher:</strong> The operating system kernel reads the interrupt and dispatches a touch event to the active application window. (Approx. 2–5ms).
+						</li>
+						<li>
+							<strong>Application Logic & Game Loop:</strong> The game engine or browser processes the event and submits a render command to the GPU. (Approx. 4–16ms depending on frame rate).
+						</li>
+						<li>
+							<strong>Display Scanout:</strong> The display panel pushes new pixel data to the screen during its next refresh cycle. (Approx. 8.3ms on a 120Hz display; 16.6ms on 60Hz).
+						</li>
+					</ol>
+
+					<p class="mt-4 p-md bg-canvas-soft border border-hairline rounded-lg body-sm text-body">
+						<strong>Total End-to-End Latency:</strong> On a budget 60Hz screen with 60Hz touch sampling, total touch-to-photon latency often exceeds <strong>65–85 milliseconds</strong>. On a flagship device with a 120Hz screen and 360Hz touch sampling, latency drops to <strong>20–30 milliseconds</strong>.
+					</p>
+				</section>
+
+				<section class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-md">Comparison Table: Common Sampling Rates</h2>
+					<div class="overflow-x-auto mt-4">
+						<table class="w-full text-left border-collapse border border-hairline text-sm">
+							<thead>
+								<tr class="bg-canvas-soft text-ink border-b border-hairline">
+									<th class="p-3">Device Category</th>
+									<th class="p-3">Display Refresh</th>
+									<th class="p-3">Touch Sampling</th>
+									<th class="p-3">Polling Interval</th>
+									<th class="p-3">Primary Benefit</th>
+								</tr>
+							</thead>
+							<tbody class="text-body divide-y divide-hairline">
+								<tr>
+									<td class="p-3 font-medium text-ink">Standard Laptops & Budget Phones</td>
+									<td class="p-3">60 Hz</td>
+									<td class="p-3">60 – 120 Hz</td>
+									<td class="p-3">16.6 – 8.3 ms</td>
+									<td class="p-3 text-mute">General browsing, low power draw.</td>
+								</tr>
+								<tr>
+									<td class="p-3 font-medium text-ink">iPhones & Modern Flagships</td>
+									<td class="p-3">60 – 120 Hz</td>
+									<td class="p-3">240 Hz</td>
+									<td class="p-3">4.16 ms</td>
+									<td class="p-3 text-ink">Ultra-responsive typing and smooth UI navigation.</td>
+								</tr>
+								<tr>
+									<td class="p-3 font-medium text-ink">Dedicated Gaming Phones (ROG, RedMagic)</td>
+									<td class="p-3">144 – 165 Hz</td>
+									<td class="p-3">480 – 720 Hz</td>
+									<td class="p-3">2.08 – 1.38 ms</td>
+									<td class="p-3 text-primary font-medium">Competitive esports reaction speed in FPS titles.</td>
+								</tr>
+								<tr>
+									<td class="p-3 font-medium text-ink">Stylus Tablets (iPad Pro, Galaxy Tab S9)</td>
+									<td class="p-3">120 Hz</td>
+									<td class="p-3">240 – 280 Hz (Pen)</td>
+									<td class="p-3">3.5 – 4.1 ms</td>
+									<td class="p-3 text-ink">Zero visible "ink drag" when sketching.</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</section>
+
+				<section class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-md">How to Test Tracking & Sensitivity in the Browser</h2>
+					<p>
+						While a web browser cannot override your operating system's kernel to change hardware polling frequencies, our diagnostic suite utilizes the browser's <code>getCoalescedEvents()</code> API to analyze intermediate touch points reported between animation frames.
+					</p>
+					<p class="mt-3">
+						Launch our <a href="/touch-screen-sensitivity-test" class="text-primary hover:underline font-medium">Sensitivity & Tracking Test</a> to draw fast spirals and diagonal zig-zags. If the rendered trail shows straight, even line segments without jitter, your touch digitizer's interpolation filter is operating in prime health.
+					</p>
+				</section>
+
+				<!-- Related Guides & Tools -->
+				<section class="border-t border-hairline pt-xl">
+					<h3 class="display-xs text-ink mb-md">Related Diagnostic Tools & Guides</h3>
+					<div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+						<a href="/touch-screen-sensitivity-test" class="p-md rounded-lg bg-canvas-soft border border-hairline hover:border-primary/50 transition-all block">
+							<span class="body-sm-strong text-ink block mb-1">Tool: Touch Sensitivity Test</span>
+							<span class="body-xs text-mute">Evaluate touch tracking jitter and latency.</span>
+						</a>
+						<a href="/touch-screen-accuracy-test" class="p-md rounded-lg bg-canvas-soft border border-hairline hover:border-primary/50 transition-all block">
+							<span class="body-sm-strong text-ink block mb-1">Tool: Touch Accuracy Test</span>
+							<span class="body-xs text-mute">Test tap precision in pixels and millisecond reaction time.</span>
+						</a>
+					</div>
+				</section>
+
+			</div>
+		</article>
+	</main>
+
+	<Footer />
+</Layout>

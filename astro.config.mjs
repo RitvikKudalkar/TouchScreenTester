@@ -7,6 +7,9 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://touchscreentester.com/',
   trailingSlash: 'never',
+  build: {
+    format: 'file'
+  },
   integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()]

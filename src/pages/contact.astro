@@ -1,118 +1,306 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
 
 const title = "Contact Us & Diagnostic Support — TouchScreenTester.com";
-const description = "Have a question, feedback, or need support? Contact the TouchScreenTester engineering and editorial team. Report bugs or request hardware compatibility tests.";
+const description =
+  "Have a question, feedback, or need support? Contact TouchScreenTester. Report bugs or request hardware compatibility tests.";
+
+// Web3Forms public access key (safe to expose; it only lets the form deliver to the inbox it was created for).
+// Get one free at https://web3forms.com by entering ritx8877@gmail.com.
+const WEB3FORMS_ACCESS_KEY = "aaa77c75-7a9d-4690-9af1-063741576c9a";
 ---
 
-<Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/contact">
-	<Header />
+<Layout
+  title={title}
+  description={description}
+  canonicalUrl="https://touchscreentester.com/contact"
+>
+  <Header />
 
-	<main class="flex-1 w-full flex flex-col items-center">
-		<section class="w-full max-w-[850px] px-lg py-5xl">
-			<h1 class="display-xl text-ink mb-md">Contact & Technical Support</h1>
-			<p class="body-lg text-body mb-xl">
-				Have questions about our testing methodology, spotted a digitizer bug on a specific device, or want to suggest a new diagnostic tool? We'd love to hear from you.
-			</p>
-			
-			<div class="grid grid-cols-1 md:grid-cols-2 gap-xl mb-3xl">
-				<div class="bg-canvas-soft border border-hairline rounded-lg p-xl flex flex-col justify-between">
-					<div>
-						<span class="caption-mono text-ink uppercase mb-2 block">Direct Email Support</span>
-						<a href="mailto:support@touchscreentester.com" class="display-sm text-primary hover:underline block break-all">
-							support@touchscreentester.com
-						</a>
-						<p class="body-sm text-mute mt-3">
-							We review technical inquiries and hardware bug reports Monday through Friday. Typical response time is within 24–48 hours.
-						</p>
-					</div>
-					<div class="mt-6 pt-4 border-t border-hairline">
-						<span class="caption-mono text-mute uppercase text-[11px] block">Operating Organization</span>
-						<p class="body-sm text-ink font-medium mt-1">TouchScreenTester Engineering Group</p>
-					</div>
-				</div>
+  <main class="flex-1 w-full flex flex-col items-center">
+    <section class="w-full max-w-[850px] px-lg py-5xl">
+      <h1 class="display-xl text-ink mb-md">Contact & Technical Support</h1>
+      <p class="body-lg text-body mb-xl">
+        Have questions about our testing methodology, spotted a digitizer bug on
+        a specific device, or want to suggest a new diagnostic tool? We'd love
+        to hear from you.
+      </p>
 
-				<div class="bg-canvas-soft border border-hairline rounded-lg p-xl">
-					<span class="caption-mono text-ink uppercase mb-2 block">Bug Reporting Checklist</span>
-					<p class="body-sm text-body mb-3">To help us reproduce and fix display compatibility issues faster, please include:</p>
-					<ul class="body-xs text-mute flex flex-col gap-2 list-disc pl-4">
-						<li><strong>Device Model:</strong> (e.g., iPhone 15 Pro, Samsung Galaxy S24, Surface Pro 9)</li>
-						<li><strong>Operating System:</strong> (e.g., iOS 17.5, Android 14, Windows 11 23H2)</li>
-						<li><strong>Browser & Version:</strong> (e.g., Mobile Safari 17.4, Chrome 124)</li>
-						<li><strong>Specific Test Mode:</strong> (Basic, Dead Zone Grid, Multi-Touch, Accuracy)</li>
-						<li><strong>Observed Behavior:</strong> (e.g., "Screen drops touch after 3 fingers")</li>
-					</ul>
-				</div>
-			</div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-xl mb-3xl">
+        <div
+          class="bg-canvas-soft border border-hairline rounded-lg p-xl flex flex-col justify-between"
+        >
+          <div>
+            <span class="caption-mono text-ink uppercase mb-2 block"
+              >Direct Email Support</span
+            >
+            <a
+              href="mailto:ritx8877@gmail.com"
+              class="display-sm text-primary hover:underline block break-all"
+            >
+              ritx8877@gmail.com
+            </a>
+            <p class="body-sm text-mute mt-3">
+              I read every message personally and usually reply within a few
+              days.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-hairline">
+            <span class="caption-mono text-mute uppercase text-[11px] block"
+              >Built & Maintained By</span
+            >
+            <p class="body-sm text-ink font-medium mt-1">Ritvik Kudalkar</p>
+          </div>
+        </div>
 
-			<!-- Interactive Feedback Form -->
-			<div class="bg-canvas border border-hairline rounded-xl p-xl shadow-sm">
-				<h2 class="display-sm text-ink mb-sm">Send a Direct Message</h2>
-				<p class="body-sm text-body mb-lg">
-					Fill out the form below. If you are reporting a hardware bug, your browser details will be pre-filled automatically to speed up diagnosis.
-				</p>
+        <div class="bg-canvas-soft border border-hairline rounded-lg p-xl">
+          <span class="caption-mono text-ink uppercase mb-2 block"
+            >Bug Reporting Checklist</span
+          >
+          <p class="body-sm text-body mb-3">
+            To help us reproduce and fix display compatibility issues faster,
+            please include:
+          </p>
+          <ul class="body-xs text-mute flex flex-col gap-2 list-disc pl-4">
+            <li>
+              <strong>Device Model:</strong> (e.g., iPhone 15 Pro, Samsung Galaxy
+              S24, Surface Pro 9)
+            </li>
+            <li>
+              <strong>Operating System:</strong> (e.g., iOS 17.5, Android 14, Windows
+              11 23H2)
+            </li>
+            <li>
+              <strong>Browser & Version:</strong> (e.g., Mobile Safari 17.4, Chrome
+              124)
+            </li>
+            <li>
+              <strong>Specific Test Mode:</strong> (Basic, Dead Zone Grid, Multi-Touch,
+              Accuracy)
+            </li>
+            <li>
+              <strong>Observed Behavior:</strong> (e.g., "Screen drops touch after
+              3 fingers")
+            </li>
+          </ul>
+        </div>
+      </div>
 
-				<form id="contact-form" class="flex flex-col gap-lg" onsubmit="event.preventDefault(); alert('Thank you for reaching out! Your message has been prepared. For direct communication, you can also email support@touchscreentester.com');">
-					<div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
-						<div class="flex flex-col gap-1">
-							<label for="contact-name" class="body-xs-strong text-ink">Your Name</label>
-							<input type="text" id="contact-name" name="name" required placeholder="Jane Doe" class="px-md py-sm rounded-md bg-canvas-soft border border-hairline text-ink text-sm focus:outline-none focus:border-primary" />
-						</div>
-						<div class="flex flex-col gap-1">
-							<label for="contact-email" class="body-xs-strong text-ink">Your Email</label>
-							<input type="email" id="contact-email" name="email" required placeholder="jane@example.com" class="px-md py-sm rounded-md bg-canvas-soft border border-hairline text-ink text-sm focus:outline-none focus:border-primary" />
-						</div>
-					</div>
+      <!-- Interactive Feedback Form -->
+      <div class="bg-canvas border border-hairline rounded-xl p-xl shadow-sm">
+        <h2 class="display-sm text-ink mb-sm">Send a Direct Message</h2>
+        <p class="body-sm text-body mb-lg">
+          Fill out the form below and I'll get your message by email. If you are
+          reporting a hardware bug, your browser details are included
+          automatically to speed up diagnosis.
+        </p>
 
-					<div class="flex flex-col gap-1">
-						<label for="contact-subject" class="body-xs-strong text-ink">Inquiry Type</label>
-						<select id="contact-subject" name="subject" class="px-md py-sm rounded-md bg-canvas-soft border border-hairline text-ink text-sm focus:outline-none focus:border-primary">
-							<option value="bug">Bug Report / Hardware Incompatibility</option>
-							<option value="feedback">Tool Suggestion / Feedback</option>
-							<option value="editorial">Editorial / Guide Correction</option>
-							<option value="partnership">Media / Partnership Inquiry</option>
-							<option value="other">General Question</option>
-						</select>
-					</div>
+        <form
+          id="contact-form"
+          action="https://api.web3forms.com/submit"
+          method="post"
+          class="flex flex-col gap-lg"
+        >
+          <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
+          <input
+            type="hidden"
+            name="from_name"
+            value="TouchScreenTester Contact Form"
+          />
+          <!-- Honeypot field for spam bots; Web3Forms rejects submissions where it is checked. -->
+          <input
+            type="checkbox"
+            name="botcheck"
+            class="hidden"
+            style="display: none;"
+            tabindex="-1"
+            autocomplete="off"
+          />
 
-					<div class="flex flex-col gap-1">
-						<label for="contact-message" class="body-xs-strong text-ink">Message</label>
-						<textarea id="contact-message" name="message" rows="5" required placeholder="Describe your question or issue in detail..." class="px-md py-sm rounded-md bg-canvas-soft border border-hairline text-ink text-sm focus:outline-none focus:border-primary"></textarea>
-					</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <div class="flex flex-col gap-1">
+              <label for="contact-name" class="body-xs-strong text-ink"
+                >Your Name</label
+              >
+              <input
+                type="text"
+                id="contact-name"
+                name="name"
+                required
+                placeholder="Jane Doe"
+                class="px-md py-sm rounded-md bg-canvas-soft border border-hairline text-ink text-sm focus:outline-none focus:border-primary"
+              />
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="contact-email" class="body-xs-strong text-ink"
+                >Your Email</label
+              >
+              <input
+                type="email"
+                id="contact-email"
+                name="email"
+                required
+                placeholder="jane@example.com"
+                class="px-md py-sm rounded-md bg-canvas-soft border border-hairline text-ink text-sm focus:outline-none focus:border-primary"
+              />
+            </div>
+          </div>
 
-					<div class="bg-canvas-soft border border-hairline rounded-md p-md">
-						<span class="caption-mono text-mute uppercase text-[10px] block mb-1">Detected Client Environment (Included with Bug Reports)</span>
-						<p class="body-xs font-mono text-body" id="client-env-summary">Detecting browser environment...</p>
-					</div>
+          <div class="flex flex-col gap-1">
+            <label for="contact-subject" class="body-xs-strong text-ink"
+              >Inquiry Type</label
+            >
+            <select
+              id="contact-subject"
+              name="subject"
+              class="px-md py-sm rounded-md bg-canvas-soft border border-hairline text-ink text-sm focus:outline-none focus:border-primary"
+            >
+              <option value="bug">Bug Report / Hardware Incompatibility</option>
+              <option value="feedback">Tool Suggestion / Feedback</option>
+              <option value="editorial">Editorial / Guide Correction</option>
+              <option value="partnership">Media / Partnership Inquiry</option>
+              <option value="other">General Question</option>
+            </select>
+          </div>
 
-					<button type="submit" class="btn-primary py-3 self-start px-8 text-sm">
-						Submit Message
-					</button>
-				</form>
-			</div>
+          <div class="flex flex-col gap-1">
+            <label for="contact-message" class="body-xs-strong text-ink"
+              >Message</label
+            >
+            <textarea
+              id="contact-message"
+              name="message"
+              rows="5"
+              required
+              placeholder="Describe your question or issue in detail..."
+              class="px-md py-sm rounded-md bg-canvas-soft border border-hairline text-ink text-sm focus:outline-none focus:border-primary"
+            ></textarea>
+          </div>
 
-			<div class="mt-3xl border-t border-hairline pt-xl">
-				<h3 class="display-xs text-ink mb-sm">Hardware Repair Disclaimer</h3>
-				<p class="body-sm text-mute leading-relaxed">
-					Please note that TouchScreenTester.com is an independent diagnostic software suite. We do not manufacture consumer electronics, nor do we sell replacement glass, digitizers, or LCD assemblies. For physical screen repair quotes or warranty repairs, please consult an authorized service provider for your specific device manufacturer (such as Apple Support, Samsung Service, or Microsoft Store).
-				</p>
-			</div>
-		</section>
-	</main>
+          <div class="bg-canvas-soft border border-hairline rounded-md p-md">
+            <span
+              class="caption-mono text-mute uppercase text-[10px] block mb-1"
+              >Detected Client Environment (Included with Bug Reports)</span
+            >
+            <p class="body-xs font-mono text-body" id="client-env-summary">
+              Detecting browser environment...
+            </p>
+          </div>
 
-	<script>
-		document.addEventListener('DOMContentLoaded', () => {
-			const envSummary = document.getElementById('client-env-summary');
-			if (envSummary) {
-				const ua = navigator.userAgent;
-				const touchPoints = navigator.maxTouchPoints || 0;
-				const screenRes = `${window.screen.width}x${window.screen.height} (DPR: ${window.devicePixelRatio || 1})`;
-				envSummary.textContent = `${ua} | TouchPoints: ${touchPoints} | Screen: ${screenRes}`;
-			}
-		});
-	</script>
+          <button
+            type="submit"
+            id="contact-submit"
+            class="btn-primary py-3 self-start px-8 text-sm disabled:opacity-60 disabled:cursor-not-allowed"
+          >
+            Send Message
+          </button>
+          <p
+            id="contact-status"
+            class="body-sm hidden"
+            role="status"
+            aria-live="polite"
+          >
+          </p>
+        </form>
+      </div>
 
-	<Footer />
+      <div class="mt-3xl border-t border-hairline pt-xl">
+        <h3 class="display-xs text-ink mb-sm">Hardware Repair Disclaimer</h3>
+        <p class="body-sm text-mute leading-relaxed">
+          Please note that TouchScreenTester.com is an independent diagnostic
+          software suite. We do not manufacture consumer electronics, nor do we
+          sell replacement glass, digitizers, or LCD assemblies. For physical
+          screen repair quotes or warranty repairs, please consult an authorized
+          service provider for your specific device manufacturer (such as Apple
+          Support, Samsung Service, or Microsoft Store).
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const envSummary = document.getElementById("client-env-summary");
+      if (envSummary) {
+        const ua = navigator.userAgent;
+        const touchPoints = navigator.maxTouchPoints || 0;
+        const screenRes = `${window.screen.width}x${window.screen.height} (DPR: ${window.devicePixelRatio || 1})`;
+        envSummary.textContent = `${ua} | TouchPoints: ${touchPoints} | Screen: ${screenRes}`;
+      }
+
+      const form = document.getElementById(
+        "contact-form",
+      ) as HTMLFormElement | null;
+      if (form) {
+        const submitBtn = document.getElementById(
+          "contact-submit",
+        ) as HTMLButtonElement | null;
+        const status = document.getElementById("contact-status");
+
+        const showStatus = (message: string, ok: boolean) => {
+          if (!status) return;
+          status.textContent = message;
+          status.classList.remove("hidden", "text-primary", "text-error");
+          status.classList.add(ok ? "text-primary" : "text-error");
+        };
+
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const data = new FormData(form);
+          const subjectSelect = document.getElementById(
+            "contact-subject",
+          ) as HTMLSelectElement | null;
+          const inquiryType =
+            subjectSelect?.selectedOptions[0]?.text ?? "General Question";
+          data.set(
+            "subject",
+            `[TouchScreenTester] ${inquiryType} from ${data.get("name")}`,
+          );
+          data.set("inquiry_type", inquiryType);
+          data.set("environment", envSummary?.textContent ?? "");
+
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Sending...";
+          }
+
+          try {
+            const res = await fetch(form.action, {
+              method: "POST",
+              headers: { Accept: "application/json" },
+              body: data,
+            });
+            const result = await res.json().catch(() => ({ success: false }));
+            if (res.ok && result.success) {
+              form.reset();
+              showStatus(
+                "Thanks! Your message has been sent. I'll reply to the email you provided.",
+                true,
+              );
+            } else {
+              console.error("Contact form error", result);
+              showStatus(
+                "Sorry, your message could not be sent. Please email ritx8877@gmail.com directly.",
+                false,
+              );
+            }
+          } catch {
+            showStatus(
+              "Network error. Please check your connection and try again, or email ritx8877@gmail.com directly.",
+              false,
+            );
+          } finally {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = "Send Message";
+            }
+          }
+        });
+      }
+    });
+  </script>
+
+  <Footer />
 </Layout>

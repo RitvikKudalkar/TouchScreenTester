@@ -137,7 +137,7 @@ const guide = getGuide('touchscreen-sampling-rate-vs-refresh-rate');
 				<section class="border-t border-hairline pt-xl">
 					<h2 class="display-sm text-ink mb-md">How to Test Tracking & Sensitivity in the Browser</h2>
 					<p>
-						While a web browser cannot override your operating system's kernel to change hardware polling frequencies, our <a href="/touch-screen-test?mode=sampling" class="text-primary hover:underline font-medium">Sampling Rate Test</a> uses the browser's <code>getCoalescedEvents()</code> API to count the intermediate touch points reported between animation frames. Move one finger in fast circles and it reports the live, peak, and average rate in Hz. Browsers without that API (including some versions of Safari) only deliver one event per frame, so the reading there tops out at the display refresh rate.
+						While a web browser cannot override your operating system's kernel to change hardware polling frequencies, our <a href="/touch-sampling-rate-test" class="text-primary hover:underline font-medium">Sampling Rate Test</a> uses the browser's <code>getCoalescedEvents()</code> API to count the intermediate touch points reported between animation frames. Move one finger in fast circles and it reports the live, peak, and average rate in Hz. Browsers without that API (including some versions of Safari) only deliver one event per frame, so the reading there tops out at the display refresh rate.
 					</p>
 					<p class="mt-3">
 						Launch our <a href="/touch-screen-sensitivity-test" class="text-primary hover:underline font-medium">Sensitivity & Tracking Test</a> to draw fast spirals and diagonal zig-zags. If the rendered trail shows straight, even line segments without jitter, your touch digitizer's interpolation filter is operating in prime health.
@@ -148,7 +148,7 @@ const guide = getGuide('touchscreen-sampling-rate-vs-refresh-rate');
 				<section class="border-t border-hairline pt-xl">
 					<h3 class="display-xs text-ink mb-md">Related Diagnostic Tools & Guides</h3>
 					<div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
-						<a href="/touch-screen-test?mode=sampling" class="p-md rounded-lg bg-canvas-soft border border-hairline hover:border-primary/50 transition-all block sm:col-span-2">
+						<a href="/touch-sampling-rate-test" class="p-md rounded-lg bg-canvas-soft border border-hairline hover:border-primary/50 transition-all block sm:col-span-2">
 							<span class="body-sm-strong text-ink block mb-1">Tool: Touch Sampling Rate Test</span>
 							<span class="body-xs text-mute">Measure how many touch samples per second your screen reports.</span>
 						</a>

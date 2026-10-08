@@ -1,43 +1,50 @@
-# Astro Starter Kit: Minimal
+# TouchScreenTester
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Source for [touchscreentester.com](https://touchscreentester.com), a free browser-based touch screen test. All tests run client-side, so no touch data leaves the visitor's device.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Built with [Astro](https://astro.build) and Tailwind CSS v4, and deployed as a static site behind a Cloudflare Worker.
 
-## 🚀 Project Structure
+## Commands
 
-Inside of your Astro project, you'll see the following folders and files:
+| Command           | Action                                              |
+| :---------------- | :-------------------------------------------------- |
+| `npm install`     | Install dependencies                                |
+| `npm run dev`     | Start the dev server at `localhost:4321`            |
+| `npm run build`   | Build the site to `./dist/`                         |
+| `npm run preview` | Preview the production build locally                |
+| `npm run deploy`  | Build and deploy with Wrangler                      |
+
+Pushes to `main` deploy automatically through `.github/workflows/deploy.yml`.
+
+## Project structure
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+src/
+├── components/
+│   ├── TouchTester.astro      # Test canvas, mode switcher and results dialog
+│   ├── ConsentBanner.astro    # Analytics consent for EEA/UK/CH visitors
+│   └── guides/                # Breadcrumb, byline and FAQ blocks for guides
+├── data/guides.ts             # Guide metadata: titles, dates, hub cards
+├── layouts/
+│   ├── Layout.astro           # <head>, SEO tags, theme, fonts, analytics
+│   └── GuideLayout.astro      # Guide pages: Article/Breadcrumb/FAQ schema
+├── pages/                     # One file per route; guides live in pages/guides/
+├── scripts/touch-tests.ts     # All test logic (runs in the browser)
+└── styles/app.css             # Design tokens and component classes
+worker/index.js                # Canonical-host and legacy-URL 301 redirects
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Test modes
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+`TouchTester` takes an `initialMode` (`basic`, `multi`, `deadzone`, `trail`, `accuracy`, `sampling`, `ghost`). With `showModeSwitcher` it shows a mode bar and accepts `?mode=<mode>` in the URL. The `/touch-screen-test` lab page uses this, so guides can link straight to a mode.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Adding a guide
 
-## 🧞 Commands
+1. Add an entry to `src/data/guides.ts`. Its position in the list is its position on the `/guides` hub.
+2. Create `src/pages/guides/<slug>.astro` that wraps its content in `<GuideLayout guide={getGuide('<slug>')}>`, then add `<GuideBreadcrumb>` and `<GuideByline>` to the page header.
+3. For FAQs, define a `faqs` array and pass it to both `<GuideLayout faqs={faqs}>` (structured data) and `<GuideFaq>` (visible list).
+4. Set `modified` in the guide's data entry whenever its content changes. That date drives the byline and `dateModified`.
 
-All commands are run from the root of the project, from a terminal:
+## Social preview image
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+`public/og-image.png` (1200×630) is the default Open Graph and Twitter image for every page. Pass `ogImage` to `Layout` to override it per page.

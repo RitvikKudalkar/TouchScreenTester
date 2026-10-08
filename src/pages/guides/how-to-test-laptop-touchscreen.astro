@@ -1,101 +1,46 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import Header from '../../components/Header.astro';
-import Footer from '../../components/Footer.astro';
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideBreadcrumb from '../../components/guides/GuideBreadcrumb.astro';
+import GuideByline from '../../components/guides/GuideByline.astro';
+import GuideFaq from '../../components/guides/GuideFaq.astro';
+import { getGuide, type Faq } from '../../data/guides';
 
-const title = "How to Test a Laptop Touchscreen: Windows, Surface & Chromebook Guide";
-const description = "How to test a touchscreen on Windows 2-in-1 laptops, Surface devices, and Chromebooks. Covers finger vs stylus input, hinge ribbon cable failures, and a Windows touchscreen troubleshooting walkthrough.";
+const guide = getGuide('how-to-test-laptop-touchscreen');
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "How do I test my laptop touchscreen online?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Open this page in Chrome, Edge, or Firefox on your touchscreen laptop and tap 'Start Laptop Touch Test'. Touch and drag your fingers or active stylus across the screen. Our tester directly intercepts hardware Pointer and Touch events to verify digitizer responsiveness across the entire panel."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Why does my laptop touchscreen only work at certain hinge angles?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "On 360-degree convertible laptops (such as Lenovo Yoga or HP Envy x360), the digitizer data cable passes through the physical display hinges. Repeated opening and folding causes metal fatigue in the internal copper ribbon traces. If touch cuts out past a certain screen angle, the hinge flex cable is partially severed and requires hardware replacement."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I recalibrate a touchscreen on Windows 11 or Windows 10?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Open the Windows Start Menu, type 'Calibrate the screen for pen or touch input', and press Enter to open Tablet PC Settings. Click 'Calibrate', select 'Touch input', and tap the crosshair targets that appear in each corner of your display to reset coordinate offsets."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I test an active stylus (Surface Pen or USI Pen) with TouchScreenTester?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Our testing canvas listens for modern W3C Pointer Events. When an active stylus (such as a Microsoft Pen Protocol MPP stylus, Wacom AES pen, or Chromebook USI stylus) contacts the glass, our tool detects pointerType='pen' and tracks sub-pixel coordinate accuracy."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What should I do if my laptop touchscreen stops working completely in Windows?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Right-click the Start Menu and select 'Device Manager'. Expand the 'Human Interface Devices' category, locate 'HID-compliant touch screen', right-click it, and select 'Disable device', wait 5 seconds, then select 'Enable device'. If that fails, right-click and choose 'Uninstall device', then restart your laptop to force Windows to reinstall the driver."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Why does Windows turn off my touchscreen after waking from sleep?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Windows Power Management sometimes cuts power to the USB/I2C touch controller bus during Modern Standby sleep to conserve battery. In Device Manager, right-click your touch controller or USB root hub, go to Properties > Power Management, and uncheck 'Allow the computer to turn off this device to save power'."
-      }
-    }
-  ]
-};
-
-const articleSchema = {
-  "@context": "https://schema.org",
-  "@type": "TechArticle",
-  "headline": title,
-  "description": description,
-  "articleSection": "Device Diagnostics",
-  "author": {
-    "@type": "Person",
-    "name": "Ritvik Kudalkar",
-    "url": "https://touchscreentester.com/about"
+const faqs: Faq[] = [
+  {
+    question: "How do I test my laptop touchscreen online?",
+    answer: "Open touchscreentester.com/touch-screen-test in Chrome, Edge, or Firefox on your touchscreen laptop and tap 'Launch Diagnostic Canvas'. Touch and drag your fingers or active stylus across the screen. Our tester directly intercepts hardware Pointer and Touch events to verify digitizer responsiveness across the entire panel.",
   },
-  "datePublished": "2026-09-24",
-  "dateModified": "2026-10-05",
-  "publisher": {
-    "@type": "Organization",
-    "name": "TouchScreenTester.com"
-  }
-};
+  {
+    question: "Why does my laptop touchscreen only work at certain hinge angles?",
+    answer: "On 360-degree convertible laptops (such as Lenovo Yoga or HP Envy x360), the digitizer data cable passes through the physical display hinges. Repeated opening and folding causes metal fatigue in the internal copper ribbon traces. If touch cuts out past a certain screen angle, the hinge flex cable is partially severed and requires hardware replacement.",
+  },
+  {
+    question: "How do I recalibrate a touchscreen on Windows 11 or Windows 10?",
+    answer: "Open the Windows Start Menu, type 'Calibrate the screen for pen or touch input', and press Enter to open Tablet PC Settings. Click 'Calibrate', select 'Touch input', and tap the crosshair targets that appear in each corner of your display to reset coordinate offsets.",
+  },
+  {
+    question: "Can I test an active stylus (Surface Pen or USI Pen) with TouchScreenTester?",
+    answer: "Yes. Our testing canvas listens for modern W3C Pointer Events. When an active stylus (such as a Microsoft Pen Protocol MPP stylus, Wacom AES pen, or Chromebook USI stylus) contacts the glass, our tool detects pointerType='pen' and tracks sub-pixel coordinate accuracy.",
+  },
+  {
+    question: "What should I do if my laptop touchscreen stops working completely in Windows?",
+    answer: "Right-click the Start Menu and select 'Device Manager'. Expand the 'Human Interface Devices' category, locate 'HID-compliant touch screen', right-click it, and select 'Disable device', wait 5 seconds, then select 'Enable device'. If that fails, right-click and choose 'Uninstall device', then restart your laptop to force Windows to reinstall the driver.",
+  },
+  {
+    question: "Why does Windows turn off my touchscreen after waking from sleep?",
+    answer: "Windows Power Management sometimes cuts power to the USB/I2C touch controller bus during Modern Standby sleep to conserve battery. In Device Manager, right-click your touch controller or USB root hub, go to Properties > Power Management, and uncheck 'Allow the computer to turn off this device to save power'.",
+  },
+];
 ---
 
-<Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/guides/how-to-test-laptop-touchscreen">
-	<script type="application/ld+json" set:html={JSON.stringify(articleSchema)}></script>
-	<script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
-	<Header />
+<GuideLayout guide={guide} faqs={faqs}>
 
 	<main class="flex-1 w-full flex flex-col items-center">
 		
 		<section class="w-full max-w-[900px] flex flex-col items-start px-lg pt-5xl pb-2xl">
-			<nav class="flex items-center gap-2 caption text-mute mb-lg text-xs" aria-label="Breadcrumb">
-				<a href="/" class="hover:text-ink">Home</a>
-				<span>/</span>
-				<a href="/guides" class="hover:text-ink">Guides</a>
-				<span>/</span>
-				<span class="text-ink">Laptop Touchscreen Testing</span>
-			</nav>
+			<GuideBreadcrumb guide={guide} />
 			<div class="banner-marketing mb-lg border border-hairline bg-canvas-soft inline-flex items-center">
 				<span class="badge-secondary mr-2 px-2 py-1 text-[10px] uppercase font-mono bg-canvas border border-hairline rounded-full">Laptops & 2-in-1s</span>
 				<span class="body-sm text-body">Supports Windows 11/10, Surface, Chromebooks & Linux</span>
@@ -104,13 +49,7 @@ const articleSchema = {
 			<p class="body-lg text-body mb-lg leading-relaxed">
 				How to diagnose touchscreens on Windows 2-in-1s, Surface tablets, and Chromebooks: finger versus stylus input, the hinge cable failure that causes most laptop touch problems, and a Windows troubleshooting walkthrough.
 			</p>
-			<div class="flex items-center gap-md caption text-mute text-xs mb-xl">
-				<span>By <a href="/about" class="text-ink hover:underline">Ritvik Kudalkar</a></span>
-				<span>•</span>
-				<time datetime="2026-10-05">Updated Oct 5, 2026</time>
-				<span>•</span>
-				<span>6 min read</span>
-			</div>
+			<GuideByline guide={guide} class="mb-xl" />
 
 			<div class="w-full bg-canvas-soft border border-hairline rounded-xl p-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-md">
 				<div>
@@ -205,24 +144,8 @@ const articleSchema = {
 		</section>
 
 		<!-- FAQ Section -->
-		<section class="w-full max-w-[1400px] px-lg py-5xl">
-			<div class="max-w-[48rem] mx-auto">
-				<h2 class="display-lg text-center mb-2xl">Frequently Asked Questions: Laptop Touchscreens</h2>
-				<div class="flex flex-col gap-md">
-					{faqSchema.mainEntity.map((item, idx) => (
-						<details class="bg-canvas border border-hairline rounded-md p-md group" open={idx === 0}>
-							<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
-								{item.name}
-								<span class="transform group-open:rotate-180 transition-transform">▼</span>
-							</summary>
-							<p class="body-sm text-body mt-4 leading-relaxed">{item.acceptedAnswer.text}</p>
-						</details>
-					))}
-				</div>
-			</div>
-		</section>
+		<GuideFaq heading="Frequently Asked Questions: Laptop Touchscreens" faqs={faqs} />
 
 	</main>
 
-	<Footer />
-</Layout>
+</GuideLayout>

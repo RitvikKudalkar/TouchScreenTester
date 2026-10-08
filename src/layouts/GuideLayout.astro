@@ -1,0 +1,74 @@
+---
+import Layout from './Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { AUTHOR, type Faq, type Guide } from '../data/guides';
+
+interface Props {
+	guide: Guide;
+	/** Rendered as FAQPage structured data. Pass the same list to <GuideFaq> to show it. */
+	faqs?: Faq[];
+}
+
+const { guide, faqs = [] } = Astro.props;
+
+const site = Astro.site ?? Astro.url;
+const url = new URL(`/guides/${guide.slug}`, site).href;
+
+const articleSchema = {
+	"@context": "https://schema.org",
+	"@type": "TechArticle",
+	"headline": guide.title,
+	"description": guide.description,
+	"articleSection": guide.section,
+	"image": new URL('/og-image.png', site).href,
+	"mainEntityOfPage": url,
+	"author": {
+		"@type": "Person",
+		"name": AUTHOR.name,
+		"url": AUTHOR.url
+	},
+	"datePublished": guide.published,
+	"dateModified": guide.modified ?? guide.published,
+	"publisher": {
+		"@type": "Organization",
+		"name": "TouchScreenTester.com",
+		"logo": {
+			"@type": "ImageObject",
+			"url": new URL('/touchscreentester-icon-dark.png', site).href
+		}
+	}
+};
+
+const breadcrumbSchema = {
+	"@context": "https://schema.org",
+	"@type": "BreadcrumbList",
+	"itemListElement": [
+		{ "@type": "ListItem", "position": 1, "name": "Home", "item": new URL('/', site).href },
+		{ "@type": "ListItem", "position": 2, "name": "Guides", "item": new URL('/guides', site).href },
+		{ "@type": "ListItem", "position": 3, "name": guide.breadcrumb, "item": url }
+	]
+};
+
+const faqSchema = faqs.length > 0 && {
+	"@context": "https://schema.org",
+	"@type": "FAQPage",
+	"mainEntity": faqs.map(faq => ({
+		"@type": "Question",
+		"name": faq.question,
+		"acceptedAnswer": {
+			"@type": "Answer",
+			"text": faq.answer
+		}
+	}))
+};
+---
+
+<Layout title={guide.title} description={guide.description} canonicalUrl={url} ogType="article">
+	<script type="application/ld+json" set:html={JSON.stringify(articleSchema)}></script>
+	<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)}></script>
+	{faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>}
+	<Header />
+	<slot />
+	<Footer />
+</Layout>

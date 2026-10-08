@@ -36,7 +36,7 @@
   --spacing-5xl: 96px;
   --spacing-section: 192px;
 
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -100,6 +100,12 @@
     line-height: 28px;
     letter-spacing: -0.6px;
   }
+  .display-xs {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 26px;
+    letter-spacing: -0.36px;
+  }
   .body-lg {
     font-size: 18px;
     font-weight: 400;
@@ -126,6 +132,11 @@
     font-weight: 500;
     line-height: 20px;
     letter-spacing: -0.28px;
+  }
+  .body-xs {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 18px;
   }
   .caption {
     font-size: 12px;

@@ -1,88 +1,120 @@
 ---
+import '@fontsource-variable/inter';
+import '@fontsource/jetbrains-mono/400.css';
+import interLatinWoff2 from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import '../styles/app.css';
+import ConsentBanner from '../components/ConsentBanner.astro';
 
 interface Props {
 	title: string;
 	description: string;
 	canonicalUrl?: string;
+	ogType?: 'website' | 'article';
+	ogImage?: string;
 }
 
-const { title, description, canonicalUrl } = Astro.props;
+const { title, description, canonicalUrl, ogType = 'website', ogImage = '/og-image.png' } = Astro.props;
 
 // Ensure consistent canonical URLs (no trailing slash unless it's root, no query params)
 const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
 const defaultCanonicalUrl = new URL(pathname, Astro.site ?? Astro.url).href;
-const finalCanonicalUrl = canonicalUrl 
-	? new URL(canonicalUrl, Astro.site ?? Astro.url).href 
+const finalCanonicalUrl = canonicalUrl
+	? new URL(canonicalUrl, Astro.site ?? Astro.url).href
 	: defaultCanonicalUrl;
+const ogImageUrl = new URL(ogImage, Astro.site ?? Astro.url).href;
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
 		<meta name="description" content={description} />
-		
+
 		<!-- Open Graph / Facebook -->
-		<meta property="og:type" content="website" />
+		<meta property="og:type" content={ogType} />
 		<meta property="og:url" content={finalCanonicalUrl} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:site_name" content="Touch Screen Tester" />
-		<meta property="og:image" content="https://touchscreentester.com/touchscreentester-icon-dark.png" />
+		<meta property="og:image" content={ogImageUrl} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="TouchScreenTester: free online touch screen test" />
 
 		<!-- Twitter -->
-		<meta property="twitter:card" content="summary_large_image" />
-		<meta property="twitter:url" content={finalCanonicalUrl} />
-		<meta property="twitter:title" content={title} />
-		<meta property="twitter:description" content={description} />
-		<meta property="twitter:image" content="https://touchscreentester.com/touchscreentester-icon-dark.png" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:url" content={finalCanonicalUrl} />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImageUrl} />
 
 		<link rel="canonical" href={finalCanonicalUrl} />
 		<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
 		<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
-		
+
 		<script is:inline>
-			// Dark mode initialization to prevent FOUC
-			const theme = (() => {
-				if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
-					return localStorage.getItem('theme');
-				}
-				if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-					return 'dark';
-				}
-				return 'light';
+			// Dark mode initialization to prevent FOUC. Only an explicit toggle is stored;
+			// otherwise the page follows the OS setting, including later changes.
+			(() => {
+				const readStored = () => {
+					try {
+						const value = localStorage.getItem('theme');
+						return value === 'dark' || value === 'light' ? value : null;
+					} catch {
+						return null;
+					}
+				};
+				const media = window.matchMedia('(prefers-color-scheme: dark)');
+				const apply = (theme) => document.documentElement.setAttribute('data-theme', theme);
+				apply(readStored() ?? (media.matches ? 'dark' : 'light'));
+				media.addEventListener('change', (e) => {
+					if (!readStored()) apply(e.matches ? 'dark' : 'light');
+				});
 			})();
-			
-			if (theme === 'dark') {
-				document.documentElement.setAttribute('data-theme', 'dark');
-			} else {
-				document.documentElement.setAttribute('data-theme', 'light');
-			}
-			window.localStorage.setItem('theme', theme);
 		</script>
-		
-		<link rel="preconnect" href="https://fonts.googleapis.com">
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-		
-		<!-- Google tag (gtag.js) -->
-		<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-0WD3L9L5JK"></script>
+
+		<link rel="preload" href={interLatinWoff2} as="font" type="font/woff2" crossorigin />
+
+		<!-- Google tag (gtag.js) with Consent Mode v2 -->
 		<script is:inline>
 		  window.dataLayer = window.dataLayer || [];
 		  function gtag(){dataLayer.push(arguments);}
-		  gtag('js', new Date());
 
+		  // No analytics or ad cookies in the EEA, UK and Switzerland until the visitor opts in
+		  // through the consent banner. The more specific region default wins over the global one.
+		  gtag('consent', 'default', {
+		    ad_storage: 'denied',
+		    ad_user_data: 'denied',
+		    ad_personalization: 'denied',
+		    analytics_storage: 'denied',
+		    region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']
+		  });
+		  gtag('consent', 'default', {
+		    ad_storage: 'granted',
+		    ad_user_data: 'granted',
+		    ad_personalization: 'granted',
+		    analytics_storage: 'granted'
+		  });
+		  try {
+		    const choice = localStorage.getItem('analytics-consent');
+		    if (choice === 'granted' || choice === 'denied') {
+		      gtag('consent', 'update', { analytics_storage: choice });
+		    }
+		  } catch {}
+
+		  gtag('js', new Date());
 		  gtag('config', 'G-0WD3L9L5JK');
 		</script>
+		<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-0WD3L9L5JK"></script>
 	</head>
 	<body>
 		<div class="min-h-screen flex flex-col">
 			<slot />
 		</div>
+		<ConsentBanner />
 	</body>
 </html>

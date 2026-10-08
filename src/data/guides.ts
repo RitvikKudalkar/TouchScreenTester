@@ -1,0 +1,157 @@
+// Single source of truth for guide metadata: page <title>/meta, schema.org data,
+// bylines, and the cards on the /guides hub (listed in hub order).
+
+export interface Guide {
+  slug: string;
+  /** Page <title> and article headline. */
+  title: string;
+  /** Meta description. */
+  description: string;
+  /** Card text on the /guides hub. */
+  summary: string;
+  /** Card tag on the /guides hub. */
+  tag: string;
+  /** schema.org articleSection. */
+  section: string;
+  /** Last breadcrumb label. */
+  breadcrumb: string;
+  readMinutes: number;
+  /** YYYY-MM-DD */
+  published: string;
+  /** YYYY-MM-DD; set whenever the guide's content changes. */
+  modified?: string;
+}
+
+export interface Faq {
+  question: string;
+  answer: string;
+}
+
+export const AUTHOR = {
+  name: 'Ritvik Kudalkar',
+  url: 'https://touchscreentester.com/about',
+};
+
+export const guides: Guide[] = [
+  {
+    slug: 'how-to-fix-touch-screen-not-working',
+    title: 'How to Fix a Touchscreen That Is Not Working (7-Step Diagnostic Guide)',
+    description: 'Step-by-step diagnostic workflow to fix an unresponsive touchscreen on iPhone, Android, or Windows laptops. Isolate software bugs, charger EMI noise, and digitizer hardware failures.',
+    summary: 'A methodical hardware and software troubleshooting triage to isolate whether your touch issues stem from operating system glitches, charger interference, or a cracked digitizer layer.',
+    tag: 'Troubleshooting',
+    section: 'Hardware Troubleshooting',
+    breadcrumb: 'Fix Unresponsive Touchscreen',
+    readMinutes: 8,
+    published: '2026-09-24',
+  },
+  {
+    slug: 'ghost-touch-causes-and-fixes',
+    title: 'Ghost Touch on Phone or Laptop: Causes, Diagnostics & Fixes',
+    description: 'Why does your screen tap, type, and scroll by itself? Comprehensive guide to diagnosing ghost touch, charger electromagnetic interference (EMI), ITO fractures, and static electricity.',
+    summary: 'Why does your screen tap and scroll on its own? Explore the physics of electromagnetic interference (EMI), faulty power bricks, Indium Tin Oxide micro-fractures, and static buildup.',
+    tag: 'Hardware Physics',
+    section: 'Hardware Troubleshooting',
+    breadcrumb: 'Ghost Touch Diagnostics',
+    readMinutes: 7,
+    published: '2026-09-24',
+    modified: '2026-10-08',
+  },
+  {
+    slug: 'digitizer-vs-display-panel',
+    title: 'Touch Screen Digitizer vs Display Panel: What Is the Difference?',
+    description: 'Understand the layers of modern screens: cover glass, ITO capacitive digitizers, OCA adhesive, and OLED/LCD panels. Know whether you need glass replacement or a full screen assembly.',
+    summary: 'Understand the multi-layer anatomy of modern smartphone and laptop screens: cover glass, ITO capacitive grid, optically clear adhesive (OCA), AMOLED/IPS matrices, and In-Cell integration.',
+    tag: 'Hardware Architecture',
+    section: 'Hardware Architecture',
+    breadcrumb: 'Digitizer vs Display Panel',
+    readMinutes: 6,
+    published: '2026-09-24',
+  },
+  {
+    slug: 'touchscreen-sampling-rate-vs-refresh-rate',
+    title: 'Touch Sampling Rate vs Refresh Rate: What Every User Should Know',
+    description: 'Understand the difference between Touch Sampling Rate (Hz) and Display Refresh Rate (Hz). Discover how touch latency impacts mobile gaming and stylus drawing.',
+    summary: 'Why do flagship phones boast 240Hz, 360Hz, or 480Hz touch polling when the screen only refreshes at 120Hz? Discover how input lag is calculated and why touch latency matters for gaming.',
+    tag: 'Performance & Gaming',
+    section: 'Display Performance',
+    breadcrumb: 'Sampling Rate vs Refresh Rate',
+    readMinutes: 6,
+    published: '2026-09-24',
+    modified: '2026-10-08',
+  },
+  {
+    slug: 'touch-screen-dead-zones-causes-and-repair',
+    title: 'Touchscreen Dead Zones: Why Specific Areas Stop Responding & Fixes',
+    description: 'Learn how projected capacitive electrode grids function, why drops cause localized horizontal or vertical dead zones, and how to verify if digitizers can be repaired.',
+    summary: 'Learn how the capacitive electrode grid is wired, why drops cause localized horizontal or vertical dead bands, and how to verify if digitizer ribbon cables can be reseated or need full replacement.',
+    tag: 'Repair & Diagnostics',
+    section: 'Hardware Repair & Diagnostics',
+    breadcrumb: 'Dead Zones Causes & Repair',
+    readMinutes: 7,
+    published: '2026-09-24',
+  },
+  {
+    slug: 'how-to-test-phone-touch-screen',
+    title: 'How to Test a Phone Touch Screen: Complete Smartphone Diagnostic Guide',
+    description: 'Step-by-step guide to testing any smartphone touchscreen. Learn how to find dead zones, ghost touches, and multi-touch faults, and what each result means before you pay for a repair.',
+    summary: 'Which tests to run on any smartphone, what healthy and faulty results look like, and what to try before paying for a screen repair.',
+    tag: 'Device Guide',
+    section: 'Device Diagnostics',
+    breadcrumb: 'Phone Touch Screen Testing',
+    readMinutes: 6,
+    published: '2026-09-24',
+    modified: '2026-10-08',
+  },
+  {
+    slug: 'how-to-test-iphone-touch-screen',
+    title: 'How to Test an iPhone Touch Screen: iOS & Safari Diagnostic Guide',
+    description: 'How to test an iPhone or iPad touchscreen in Safari. Covers iOS gesture reserve zones, ProMotion 240Hz touch sampling, Touch Disease, third-party screens, and a pre-Apple Support checklist.',
+    summary: 'How iOS gesture zones affect browser tests, what ProMotion 240Hz touch sampling changes, common iPhone touch failures, and a checklist before visiting Apple Support.',
+    tag: 'Device Guide',
+    section: 'Device Diagnostics',
+    breadcrumb: 'iPhone Touch Screen Testing',
+    readMinutes: 6,
+    published: '2026-09-24',
+    modified: '2026-10-08',
+  },
+  {
+    slug: 'how-to-test-android-touch-screen',
+    title: 'How to Test an Android Touch Screen: Built-in Tools & Browser Diagnostics',
+    description: 'How to test an Android touchscreen on Samsung, Pixel, Motorola, Xiaomi and OnePlus. Compare built-in diagnostic codes with browser tests, enable Pointer Location, and fix common Android touch faults.',
+    summary: "Compare Android's built-in diagnostic codes and Pointer Location with browser tests, and fix touch problems common on Samsung, Pixel, Xiaomi and OnePlus devices.",
+    tag: 'Device Guide',
+    section: 'Device Diagnostics',
+    breadcrumb: 'Android Touch Screen Testing',
+    readMinutes: 7,
+    published: '2026-09-24',
+    modified: '2026-10-08',
+  },
+  {
+    slug: 'how-to-test-laptop-touchscreen',
+    title: 'How to Test a Laptop Touchscreen: Windows, Surface & Chromebook Guide',
+    description: 'How to test a touchscreen on Windows 2-in-1 laptops, Surface devices, and Chromebooks. Covers finger vs stylus input, hinge ribbon cable failures, and a Windows touchscreen troubleshooting walkthrough.',
+    summary: 'Finger versus stylus input, the hinge ribbon cable failure behind most laptop touch problems, and a Windows touchscreen troubleshooting walkthrough.',
+    tag: 'Device Guide',
+    section: 'Device Diagnostics',
+    breadcrumb: 'Laptop Touchscreen Testing',
+    readMinutes: 6,
+    published: '2026-09-24',
+    modified: '2026-10-08',
+  },
+];
+
+export function getGuide(slug: string): Guide {
+  const guide = guides.find(g => g.slug === slug);
+  if (!guide) throw new Error(`Unknown guide: ${slug}`);
+  return guide;
+}
+
+/** Formats a YYYY-MM-DD date as "Oct 8, 2026", independent of the build machine's timezone. */
+export function formatGuideDate(isoDate: string): string {
+  return new Date(`${isoDate}T00:00:00Z`).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}

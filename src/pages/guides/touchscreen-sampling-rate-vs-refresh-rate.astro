@@ -1,45 +1,19 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import Header from '../../components/Header.astro';
-import Footer from '../../components/Footer.astro';
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideBreadcrumb from '../../components/guides/GuideBreadcrumb.astro';
+import GuideByline from '../../components/guides/GuideByline.astro';
+import { getGuide } from '../../data/guides';
 
-const title = "Touch Sampling Rate vs Refresh Rate: What Every User Should Know";
-const description = "Understand the difference between Touch Sampling Rate (Hz) and Display Refresh Rate (Hz). Discover how touch latency impacts mobile gaming and stylus drawing.";
-
-const articleSchema = {
-  "@context": "https://schema.org",
-  "@type": "TechArticle",
-  "headline": title,
-  "description": description,
-  "articleSection": "Display Performance",
-  "author": {
-    "@type": "Person",
-    "name": "Ritvik Kudalkar",
-    "url": "https://touchscreentester.com/about"
-  },
-  "datePublished": "2026-09-24",
-  "publisher": {
-    "@type": "Organization",
-    "name": "TouchScreenTester.com"
-  }
-};
+const guide = getGuide('touchscreen-sampling-rate-vs-refresh-rate');
 ---
 
-<Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/guides/touchscreen-sampling-rate-vs-refresh-rate">
-	<script type="application/ld+json" set:html={JSON.stringify(articleSchema)}></script>
-	<Header />
+<GuideLayout guide={guide}>
 
 	<main class="flex-1 w-full flex flex-col items-center">
 		<article class="w-full max-w-[850px] px-lg py-5xl">
 			
 			<!-- Breadcrumbs -->
-			<nav class="flex items-center gap-2 caption text-mute mb-lg text-xs" aria-label="Breadcrumb">
-				<a href="/" class="hover:text-ink">Home</a>
-				<span>/</span>
-				<a href="/guides" class="hover:text-ink">Guides</a>
-				<span>/</span>
-				<span class="text-ink">Sampling Rate vs Refresh Rate</span>
-			</nav>
+			<GuideBreadcrumb guide={guide} />
 
 			<header class="mb-3xl border-b border-hairline pb-xl">
 				<span class="text-[11px] font-mono uppercase px-2 py-0.5 rounded bg-canvas-soft border border-hairline text-ink mb-3 inline-block">
@@ -51,13 +25,7 @@ const articleSchema = {
 				<p class="body-lg text-body mb-lg leading-relaxed">
 					Smartphone marketing is overflowing with Hertz (Hz) ratings: "120Hz Fluid AMOLED," "240Hz Touch Response," "480Hz Instant Sampling." But what do these numbers actually mean in practice, and how do they impact input responsiveness?
 				</p>
-				<div class="flex items-center gap-md caption text-mute text-xs">
-					<span>By <a href="/about" class="text-ink hover:underline">Ritvik Kudalkar</a></span>
-					<span>•</span>
-					<time datetime="2026-09-24">Published Sep 24, 2026</time>
-					<span>•</span>
-					<span>6 min read</span>
-				</div>
+				<GuideByline guide={guide} />
 			</header>
 
 			<div class="flex flex-col gap-2xl body-md text-body leading-relaxed">
@@ -169,7 +137,7 @@ const articleSchema = {
 				<section class="border-t border-hairline pt-xl">
 					<h2 class="display-sm text-ink mb-md">How to Test Tracking & Sensitivity in the Browser</h2>
 					<p>
-						While a web browser cannot override your operating system's kernel to change hardware polling frequencies, our diagnostic suite utilizes the browser's <code>getCoalescedEvents()</code> API to analyze intermediate touch points reported between animation frames.
+						While a web browser cannot override your operating system's kernel to change hardware polling frequencies, our <a href="/touch-screen-test?mode=sampling" class="text-primary hover:underline font-medium">Sampling Rate Test</a> uses the browser's <code>getCoalescedEvents()</code> API to count the intermediate touch points reported between animation frames. Move one finger in fast circles and it reports the live, peak, and average rate in Hz. Browsers without that API (including some versions of Safari) only deliver one event per frame, so the reading there tops out at the display refresh rate.
 					</p>
 					<p class="mt-3">
 						Launch our <a href="/touch-screen-sensitivity-test" class="text-primary hover:underline font-medium">Sensitivity & Tracking Test</a> to draw fast spirals and diagonal zig-zags. If the rendered trail shows straight, even line segments without jitter, your touch digitizer's interpolation filter is operating in prime health.
@@ -180,6 +148,10 @@ const articleSchema = {
 				<section class="border-t border-hairline pt-xl">
 					<h3 class="display-xs text-ink mb-md">Related Diagnostic Tools & Guides</h3>
 					<div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+						<a href="/touch-screen-test?mode=sampling" class="p-md rounded-lg bg-canvas-soft border border-hairline hover:border-primary/50 transition-all block sm:col-span-2">
+							<span class="body-sm-strong text-ink block mb-1">Tool: Touch Sampling Rate Test</span>
+							<span class="body-xs text-mute">Measure how many touch samples per second your screen reports.</span>
+						</a>
 						<a href="/touch-screen-sensitivity-test" class="p-md rounded-lg bg-canvas-soft border border-hairline hover:border-primary/50 transition-all block">
 							<span class="body-sm-strong text-ink block mb-1">Tool: Touch Sensitivity Test</span>
 							<span class="body-xs text-mute">Evaluate touch tracking jitter and latency.</span>
@@ -195,5 +167,4 @@ const articleSchema = {
 		</article>
 	</main>
 
-	<Footer />
-</Layout>
+</GuideLayout>

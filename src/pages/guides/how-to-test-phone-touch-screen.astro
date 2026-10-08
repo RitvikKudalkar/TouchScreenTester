@@ -1,101 +1,46 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import Header from '../../components/Header.astro';
-import Footer from '../../components/Footer.astro';
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideBreadcrumb from '../../components/guides/GuideBreadcrumb.astro';
+import GuideByline from '../../components/guides/GuideByline.astro';
+import GuideFaq from '../../components/guides/GuideFaq.astro';
+import { getGuide, type Faq } from '../../data/guides';
 
-const title = "How to Test a Phone Touch Screen: Complete Smartphone Diagnostic Guide";
-const description = "Step-by-step guide to testing any smartphone touchscreen. Learn how to find dead zones, ghost touches, and multi-touch faults, and what each result means before you pay for a repair.";
+const guide = getGuide('how-to-test-phone-touch-screen');
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "How do I test my phone touchscreen online?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Open TouchScreenTester in your mobile browser and tap 'Start Phone Test'. Drag your finger across all edges, corners, and the center of the display. The tool maps your touch coordinates in real time to verify that every quadrant registers inputs smoothly."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can a cracked phone screen still work for touch?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. If only the exterior protective cover glass (Corning Gorilla Glass) is cracked and the underlying Indium Tin Oxide (ITO) digitizer layer is intact, touch will continue functioning normally. However, glass shards can eventually sever the digitizer traces or allow moisture ingress, leading to dead zones."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Why does my phone drop touches when it gets hot during gaming?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "When a smartphone processor overheats, the operating system aggressively throttles the CPU clock frequency to protect battery health. This thermal throttling reduces the execution speed of the input dispatcher thread, causing dropped taps, delayed touch response, and stuttery tracking in games."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How can I tell if my phone screen protector is causing touch issues?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Inexpensive or poorly applied tempered glass protectors create microscopic air gaps that insulate your finger's electrical charge from the digitizer. If touch becomes sluggish or dropped near the edges, remove the protector and re-test with our Dead Zone Grid."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What causes ghost touches on smartphones?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Ghost touches are most commonly triggered by ungrounded AC chargers emitting electrical noise (EMI), micro-cracks in conductive sensor traces, moisture trapped under the screen edge, or a swollen lithium-ion battery pressing against the display panel from behind."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is an online phone touch test as accurate as a native app?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Modern mobile browsers (Safari on iOS and Chrome on Android) have direct access to native OS touch events via the W3C Touch Events API. Coordinate accuracy, multi-point tracking, and event frequencies are reported identically to native apps without requiring any downloads."
-      }
-    }
-  ]
-};
-
-const articleSchema = {
-  "@context": "https://schema.org",
-  "@type": "TechArticle",
-  "headline": title,
-  "description": description,
-  "articleSection": "Device Diagnostics",
-  "author": {
-    "@type": "Person",
-    "name": "Ritvik Kudalkar",
-    "url": "https://touchscreentester.com/about"
+const faqs: Faq[] = [
+  {
+    question: "How do I test my phone touchscreen online?",
+    answer: "Open touchscreentester.com/touch-screen-test in your mobile browser and tap 'Launch Diagnostic Canvas'. Drag your finger across all edges, corners, and the center of the display. The tool maps your touch coordinates in real time to verify that every quadrant registers inputs smoothly.",
   },
-  "datePublished": "2026-09-24",
-  "dateModified": "2026-10-05",
-  "publisher": {
-    "@type": "Organization",
-    "name": "TouchScreenTester.com"
-  }
-};
+  {
+    question: "Can a cracked phone screen still work for touch?",
+    answer: "Yes. If only the exterior protective cover glass (Corning Gorilla Glass) is cracked and the underlying Indium Tin Oxide (ITO) digitizer layer is intact, touch will continue functioning normally. However, glass shards can eventually sever the digitizer traces or allow moisture ingress, leading to dead zones.",
+  },
+  {
+    question: "Why does my phone drop touches when it gets hot during gaming?",
+    answer: "When a smartphone processor overheats, the operating system aggressively throttles the CPU clock frequency to protect battery health. This thermal throttling reduces the execution speed of the input dispatcher thread, causing dropped taps, delayed touch response, and stuttery tracking in games.",
+  },
+  {
+    question: "How can I tell if my phone screen protector is causing touch issues?",
+    answer: "Inexpensive or poorly applied tempered glass protectors create microscopic air gaps that insulate your finger's electrical charge from the digitizer. If touch becomes sluggish or dropped near the edges, remove the protector and re-test with our Dead Zone Grid.",
+  },
+  {
+    question: "What causes ghost touches on smartphones?",
+    answer: "Ghost touches are most commonly triggered by ungrounded AC chargers emitting electrical noise (EMI), micro-cracks in conductive sensor traces, moisture trapped under the screen edge, or a swollen lithium-ion battery pressing against the display panel from behind.",
+  },
+  {
+    question: "Is an online phone touch test as accurate as a native app?",
+    answer: "Yes. Modern mobile browsers (Safari on iOS and Chrome on Android) have direct access to native OS touch events via the W3C Touch Events API. Coordinate accuracy, multi-point tracking, and event frequencies are reported identically to native apps without requiring any downloads.",
+  },
+];
 ---
 
-<Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/guides/how-to-test-phone-touch-screen">
-	<script type="application/ld+json" set:html={JSON.stringify(articleSchema)}></script>
-	<script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
-	<Header />
+<GuideLayout guide={guide} faqs={faqs}>
 
 	<main class="flex-1 w-full flex flex-col items-center">
 		
 		<section class="w-full max-w-[900px] flex flex-col items-start px-lg pt-5xl pb-2xl">
-			<nav class="flex items-center gap-2 caption text-mute mb-lg text-xs" aria-label="Breadcrumb">
-				<a href="/" class="hover:text-ink">Home</a>
-				<span>/</span>
-				<a href="/guides" class="hover:text-ink">Guides</a>
-				<span>/</span>
-				<span class="text-ink">Phone Touch Screen Testing</span>
-			</nav>
+			<GuideBreadcrumb guide={guide} />
 			<div class="banner-marketing mb-lg border border-hairline bg-canvas-soft inline-flex items-center">
 				<span class="badge-secondary mr-2 px-2 py-1 text-[10px] uppercase font-mono bg-canvas border border-hairline rounded-full">Universal Mobile</span>
 				<span class="body-sm text-body">Instant Browser Test for All Smartphones</span>
@@ -104,13 +49,7 @@ const articleSchema = {
 			<p class="body-lg text-body mb-lg leading-relaxed">
 				A practical walkthrough for diagnosing touchscreen problems on any smartphone: which tests to run, what healthy and faulty results look like, and what to try before paying for a repair.
 			</p>
-			<div class="flex items-center gap-md caption text-mute text-xs mb-xl">
-				<span>By <a href="/about" class="text-ink hover:underline">Ritvik Kudalkar</a></span>
-				<span>•</span>
-				<time datetime="2026-10-05">Updated Oct 5, 2026</time>
-				<span>•</span>
-				<span>6 min read</span>
-			</div>
+			<GuideByline guide={guide} class="mb-xl" />
 
 			<div class="w-full bg-canvas-soft border border-hairline rounded-xl p-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-md">
 				<div>
@@ -205,24 +144,8 @@ const articleSchema = {
 		</section>
 
 		<!-- FAQ Section -->
-		<section class="w-full max-w-[1400px] px-lg py-5xl">
-			<div class="max-w-[48rem] mx-auto">
-				<h2 class="display-lg text-center mb-2xl">Frequently Asked Questions: Smartphone Touch Screens</h2>
-				<div class="flex flex-col gap-md">
-					{faqSchema.mainEntity.map((item, idx) => (
-						<details class="bg-canvas border border-hairline rounded-md p-md group" open={idx === 0}>
-							<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
-								{item.name}
-								<span class="transform group-open:rotate-180 transition-transform">▼</span>
-							</summary>
-							<p class="body-sm text-body mt-4 leading-relaxed">{item.acceptedAnswer.text}</p>
-						</details>
-					))}
-				</div>
-			</div>
-		</section>
+		<GuideFaq heading="Frequently Asked Questions: Smartphone Touch Screens" faqs={faqs} />
 
 	</main>
 
-	<Footer />
-</Layout>
+</GuideLayout>

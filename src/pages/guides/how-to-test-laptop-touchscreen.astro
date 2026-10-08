@@ -1,12 +1,10 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import TouchTester from '../components/TouchTester.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import TestModesGrid from '../components/TestModesGrid.astro';
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
 
-const title = "Laptop Touchscreen Test — Check Windows & 2-in-1 Displays Online";
-const description = "Test your laptop touchscreen online. Diagnose dead zones, stylus compatibility, and driver issues across Windows 11/10 2-in-1s, Surface devices, and Chromebooks.";
+const title = "How to Test a Laptop Touchscreen: Windows, Surface & Chromebook Guide";
+const description = "How to test a touchscreen on Windows 2-in-1 laptops, Surface devices, and Chromebooks. Covers finger vs stylus input, hinge ribbon cable failures, and a Windows touchscreen troubleshooting walkthrough.";
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -38,7 +36,7 @@ const faqSchema = {
     },
     {
       "@type": "Question",
-      "name": "Can I test an active stylus (Surface Pen or USI Pen) with this tool?",
+      "name": "Can I test an active stylus (Surface Pen or USI Pen) with TouchScreenTester?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes. Our testing canvas listens for modern W3C Pointer Events. When an active stylus (such as a Microsoft Pen Protocol MPP stylus, Wacom AES pen, or Chromebook USI stylus) contacts the glass, our tool detects pointerType='pen' and tracks sub-pixel coordinate accuracy."
@@ -62,46 +60,70 @@ const faqSchema = {
     }
   ]
 };
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": title,
+  "description": description,
+  "articleSection": "Device Diagnostics",
+  "author": {
+    "@type": "Person",
+    "name": "Ritvik Kudalkar",
+    "url": "https://touchscreentester.com/about"
+  },
+  "datePublished": "2026-09-24",
+  "dateModified": "2026-10-05",
+  "publisher": {
+    "@type": "Organization",
+    "name": "TouchScreenTester.com"
+  }
+};
 ---
 
-<Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/touchscreen-test-laptop">
+<Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/guides/how-to-test-laptop-touchscreen">
+	<script type="application/ld+json" set:html={JSON.stringify(articleSchema)}></script>
 	<script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
 	<Header />
 
 	<main class="flex-1 w-full flex flex-col items-center">
 		
-		<section class="w-full max-w-[1400px] flex flex-col items-center text-center px-lg pt-5xl pb-xl relative">
+		<section class="w-full max-w-[900px] flex flex-col items-start px-lg pt-5xl pb-2xl">
+			<nav class="flex items-center gap-2 caption text-mute mb-lg text-xs" aria-label="Breadcrumb">
+				<a href="/" class="hover:text-ink">Home</a>
+				<span>/</span>
+				<a href="/guides" class="hover:text-ink">Guides</a>
+				<span>/</span>
+				<span class="text-ink">Laptop Touchscreen Testing</span>
+			</nav>
 			<div class="banner-marketing mb-lg border border-hairline bg-canvas-soft inline-flex items-center">
 				<span class="badge-secondary mr-2 px-2 py-1 text-[10px] uppercase font-mono bg-canvas border border-hairline rounded-full">Laptops & 2-in-1s</span>
 				<span class="body-sm text-body">Supports Windows 11/10, Surface, Chromebooks & Linux</span>
 			</div>
-			<h1 class="display-xl text-ink mb-md">Laptop Touchscreen Test</h1>
-			<p class="body-lg text-body max-w-[44rem] mb-xl">
-				Verify digitizer functionality, test multi-touch support, and identify dead zones on Windows 2-in-1s, Surface tablets, and touchscreen laptops.
+			<h1 class="display-xl text-ink mb-md leading-tight">How to Test a Laptop Touchscreen</h1>
+			<p class="body-lg text-body mb-lg leading-relaxed">
+				How to diagnose touchscreens on Windows 2-in-1s, Surface tablets, and Chromebooks: finger versus stylus input, the hinge cable failure that causes most laptop touch problems, and a Windows troubleshooting walkthrough.
 			</p>
-			
-			<div class="flex flex-col items-center gap-md w-full mt-4">
-				<button id="start-test-btn" class="btn-primary text-lg px-8 py-4 mb-2">Start Laptop Touch Test</button>
-				<TestModesGrid />
+			<div class="flex items-center gap-md caption text-mute text-xs mb-xl">
+				<span>By <a href="/about" class="text-ink hover:underline">Ritvik Kudalkar</a></span>
+				<span>•</span>
+				<time datetime="2026-10-05">Updated Oct 5, 2026</time>
+				<span>•</span>
+				<span>6 min read</span>
+			</div>
+
+			<div class="w-full bg-canvas-soft border border-hairline rounded-xl p-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-md">
+				<div>
+					<p class="body-sm-strong text-ink">Run the tests while you read</p>
+					<p class="body-xs text-body">Open a test in a new tab, then follow the steps in this guide.</p>
+				</div>
+				<div class="flex flex-wrap gap-2">
+					<a href="/touch-screen-test" target="_blank" class="btn-primary text-xs py-2 px-4 whitespace-nowrap">Basic Touch Test &rarr;</a>
+					<a href="/touch-screen-dead-zone-test" target="_blank" class="btn-secondary text-xs py-2 px-4 whitespace-nowrap">Dead Zone Grid</a>
+					<a href="/multi-touch-test" target="_blank" class="btn-secondary text-xs py-2 px-4 whitespace-nowrap">Multi-Touch</a>
+				</div>
 			</div>
 		</section>
-
-		<section id="tester-section" class="w-full max-w-[1400px] px-md md:px-lg py-xl flex justify-center scroll-mt-20">
-			<TouchTester initialMode="basic" />
-		</section>
-
-		<script>
-			const startBtn = document.getElementById('start-test-btn');
-			if (startBtn) {
-				startBtn.addEventListener('click', (e) => {
-					e.preventDefault();
-					const testerSection = document.getElementById('tester-section');
-					if (testerSection) {
-						testerSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
-					}
-				});
-			}
-		</script>
 
 		<!-- In-Depth Laptop Diagnostic Content Section -->
 		<section class="w-full bg-canvas-soft border-t border-b border-hairline py-5xl">

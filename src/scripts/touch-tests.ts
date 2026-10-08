@@ -351,9 +351,13 @@ for (const type of ['pointerup', 'pointercancel'] as const) {
 
 // --- Ghost Touch Monitor ---
 type GhostState = 'idle' | 'countdown' | 'monitoring' | 'done';
+// Ghost touches come from the touch sensor, so mouse clicks are never counted as phantoms.
+const hasTouchscreen = navigator.maxTouchPoints > 0;
+const NO_TOUCHSCREEN_NOTE = "No touchscreen detected. Ghost touches only come from a touchscreen, so mouse clicks aren't counted.";
 const ghost = {
   state: 'idle' as GhostState,
   touches: 0,
+  ignoredClicks: 0,
   monitorStart: 0,
   monitorEnd: 0,
   timer: 0,
@@ -362,13 +366,14 @@ const ghost = {
 
 function renderGhostIdle() {
   if (ghostStartBtn) ghostStartBtn.textContent = `Start ${GHOST_DURATION_MS / 1000}s Monitor`;
-  if (ghost.lastResult === null) setStatus('Ready', MODE_DETAILS.ghost);
+  if (ghost.lastResult === null) setStatus('Ready', hasTouchscreen ? MODE_DETAILS.ghost : NO_TOUCHSCREEN_NOTE);
 }
 
 function startGhostMonitor() {
   stopGhostMonitor();
   ghostMarkers.replaceChildren();
   ghost.touches = 0;
+  ghost.ignoredClicks = 0;
   ghost.state = 'countdown';
   ghost.monitorStart = performance.now() + GHOST_COUNTDOWN_MS;
   ghost.monitorEnd = ghost.monitorStart + GHOST_DURATION_MS;
@@ -392,7 +397,11 @@ function tickGhost() {
     return;
   }
   const label = ghost.touches === 1 ? 'phantom touch' : 'phantom touches';
-  setStatus(`${ghost.touches} ${label}`, `Monitoring… ${Math.ceil((ghost.monitorEnd - now) / 1000)}s left. Don't touch the screen.`);
+  const timeLeft = `Monitoring… ${Math.ceil((ghost.monitorEnd - now) / 1000)}s left.`;
+  const note = ghost.ignoredClicks > 0
+    ? ` Mouse clicks aren't counted (${ghost.ignoredClicks} ignored).`
+    : " Don't touch the screen.";
+  setStatus(`${ghost.touches} ${label}`, timeLeft + note);
 }
 
 function finishGhostMonitor() {
@@ -400,7 +409,9 @@ function finishGhostMonitor() {
   ghost.state = 'done';
   ghost.lastResult = ghost.touches;
   if (ghostStartBtn) ghostStartBtn.textContent = 'Run Again';
-  if (ghost.touches === 0) {
+  if (ghost.touches === 0 && !hasTouchscreen) {
+    setStatus('No touchscreen to monitor', NO_TOUCHSCREEN_NOTE);
+  } else if (ghost.touches === 0) {
     setStatus('No phantom touches detected ✓', `The screen stayed quiet for ${GHOST_DURATION_MS / 1000} seconds.`, true);
   } else {
     const label = ghost.touches === 1 ? 'phantom touch' : 'phantom touches';
@@ -427,9 +438,14 @@ ghostStartBtn?.addEventListener('click', () => {
 
 // Phantom touches can land anywhere on the page, so listen on the whole document.
 document.addEventListener('pointerdown', (e) => {
-  if (ghost.state !== 'monitoring' || e.pointerType === 'mouse') return;
+  if (ghost.state !== 'monitoring') return;
   // Pressing the Stop button is deliberate, not a phantom touch.
   if (ghostControls?.contains(e.target as Node)) return;
+  if (e.pointerType === 'mouse') {
+    ghost.ignoredClicks++;
+    tickGhost();
+    return;
+  }
   ghost.touches++;
 
   const rect = testArea.getBoundingClientRect();
@@ -675,7 +691,7 @@ function collectResults(): ResultSection[] {
     title: 'Ghost Touch Monitor',
     empty: 'Not run this session.',
     rows: ghost.lastResult !== null ? [
-      ['Phantom touches', `${ghost.lastResult} in ${GHOST_DURATION_MS / 1000}s`],
+      ['Phantom touches', hasTouchscreen ? `${ghost.lastResult} in ${GHOST_DURATION_MS / 1000}s` : 'No touchscreen detected'],
     ] : [],
   });
 

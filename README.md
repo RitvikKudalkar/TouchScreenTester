@@ -38,6 +38,8 @@ worker/index.js                # Canonical-host and legacy-URL 301 redirects
 
 `TouchTester` takes an `initialMode` (`basic`, `multi`, `deadzone`, `trail`, `accuracy`, `sampling`, `ghost`). With `showModeSwitcher` it shows a mode bar and accepts `?mode=<mode>` in the URL. The `/touch-screen-test` lab page uses this, so guides can link straight to a mode.
 
+Each mode except `basic` also has its own page. For example, `/touch-sampling-rate-test` and `/ghost-touch-test` pass `initialMode` with no mode switcher. When you add a page for a mode, list it in `TestModesGrid.astro` and the footer.
+
 ## Adding a guide
 
 1. Add an entry to `src/data/guides.ts`. Its position in the list is its position on the `/guides` hub.

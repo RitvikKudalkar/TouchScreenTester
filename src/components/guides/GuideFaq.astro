@@ -1,0 +1,27 @@
+---
+import type { Faq } from '../../data/guides';
+
+interface Props {
+	heading: string;
+	faqs: Faq[];
+}
+
+const { heading, faqs } = Astro.props;
+---
+
+<section class="w-full max-w-[1400px] px-lg py-5xl">
+	<div class="max-w-[48rem] mx-auto">
+		<h2 class="display-lg text-center mb-2xl">{heading}</h2>
+		<div class="flex flex-col gap-md">
+			{faqs.map((faq, idx) => (
+				<details class="bg-canvas border border-hairline rounded-md p-md group" open={idx === 0}>
+					<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+						{faq.question}
+						<span class="transform group-open:rotate-180 transition-transform" aria-hidden="true">▼</span>
+					</summary>
+					<p class="body-sm text-body mt-4 leading-relaxed">{faq.answer}</p>
+				</details>
+			))}
+		</div>
+	</div>
+</section>

@@ -1,0 +1,20 @@
+---
+import { AUTHOR, formatGuideDate, type Guide } from '../../data/guides';
+
+interface Props {
+	guide: Guide;
+	class?: string;
+}
+
+const { guide, class: className } = Astro.props;
+const date = guide.modified ?? guide.published;
+const label = guide.modified ? 'Updated' : 'Published';
+---
+
+<div class:list={['flex items-center gap-md caption text-mute text-xs', className]}>
+	<span>By <a href="/about" class="text-ink hover:underline">{AUTHOR.name}</a></span>
+	<span aria-hidden="true">•</span>
+	<time datetime={date}>{label} {formatGuideDate(date)}</time>
+	<span aria-hidden="true">•</span>
+	<span>{guide.readMinutes} min read</span>
+</div>

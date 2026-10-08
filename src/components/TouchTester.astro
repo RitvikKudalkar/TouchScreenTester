@@ -1,35 +1,77 @@
 ---
+type TestMode = 'basic' | 'multi' | 'deadzone' | 'trail' | 'accuracy' | 'sampling' | 'ghost';
+
 interface Props {
-  initialMode?: 'basic' | 'multi' | 'deadzone' | 'trail' | 'accuracy';
+  initialMode?: TestMode;
+  showModeSwitcher?: boolean;
 }
 
-const { initialMode = 'basic' } = Astro.props;
+const { initialMode = 'basic', showModeSwitcher = false } = Astro.props;
+
+const modes: { id: TestMode; label: string }[] = [
+  { id: 'basic', label: 'Basic' },
+  { id: 'multi', label: 'Multi-Touch' },
+  { id: 'deadzone', label: 'Dead Zone' },
+  { id: 'trail', label: 'Sensitivity' },
+  { id: 'accuracy', label: 'Accuracy' },
+  { id: 'sampling', label: 'Sampling Rate' },
+  { id: 'ghost', label: 'Ghost Touch' },
+];
 ---
 
 <div id="tester-container" class="w-full flex flex-col items-center gap-xl relative z-10" data-initial-mode={initialMode}>
-  
+
+  {showModeSwitcher && (
+    <div class="flex flex-wrap justify-center gap-2" role="group" aria-label="Test mode">
+      {modes.map(mode => (
+        <button
+          type="button"
+          data-mode={mode.id}
+          aria-pressed={mode.id === initialMode ? 'true' : 'false'}
+          class="body-sm-strong px-4 py-2 rounded-pill border border-hairline bg-canvas text-ink hover:bg-canvas-soft transition-colors aria-pressed:bg-primary aria-pressed:text-on-primary aria-pressed:border-primary"
+        >
+          {mode.label}
+        </button>
+      ))}
+    </div>
+  )}
+
   <!-- Test Information Area (Feedback) -->
-  <div id="test-info" class="text-center h-16 flex flex-col items-center justify-center" aria-live="polite">
+  <div id="test-info" class="text-center min-h-16 flex flex-col items-center justify-center" aria-live="polite">
     <p class="display-sm" id="test-status">Start touching to test</p>
     <p class="caption text-mute mt-1" id="test-details">Waiting for input...</p>
   </div>
 
+  <!-- Mode-specific controls -->
+  <div id="deadzone-controls" class="flex items-center gap-sm" hidden={initialMode !== 'deadzone'}>
+    <label for="deadzone-density" class="body-sm text-body">Grid size</label>
+    <select id="deadzone-density" class="body-sm bg-canvas text-ink border border-hairline rounded-md px-2 py-1">
+      <option value="coarse">Coarse · 24 cells</option>
+      <option value="fine">Fine · 96 cells</option>
+      <option value="max">Very fine · 216 cells</option>
+    </select>
+  </div>
+  <div id="ghost-controls" hidden={initialMode !== 'ghost'}>
+    <button id="ghost-start-btn" class="btn-primary text-sm px-4 py-2" type="button">Start 30s Monitor</button>
+  </div>
+
   <!-- Test Area -->
   <div id="test-area" class="w-full max-w-[56rem] h-[60vh] md:h-[500px] border border-hairline rounded-lg bg-canvas touch-test-area relative overflow-hidden shadow-sm">
-    
-    <!-- Canvas for trail -->
-    <canvas id="trail-canvas" class="absolute inset-0 w-full h-full pointer-events-none hidden"></canvas>
 
-    <!-- Deadzone Grid -->
-    <div id="deadzone-grid" class="absolute inset-0 w-full h-full hidden grid grid-cols-4 grid-rows-6 md:grid-cols-6 md:grid-rows-4">
-      <!-- Grid cells will be generated via JS -->
-    </div>
+    <!-- Canvas for trail -->
+    <canvas id="trail-canvas" class="absolute inset-0 w-full h-full pointer-events-none" hidden></canvas>
+
+    <!-- Deadzone Grid (columns and rows are set by the script) -->
+    <div id="deadzone-grid" class="absolute inset-0 w-full h-full grid" hidden></div>
+
+    <!-- Ghost touch markers -->
+    <div id="ghost-markers" class="absolute inset-0 w-full h-full pointer-events-none" hidden></div>
 
     <!-- Active Touch Points (Visualizer) -->
     <div id="touch-points" class="absolute inset-0 w-full h-full pointer-events-none"></div>
-    
+
     <!-- Accuracy Target -->
-    <div id="accuracy-target" class="absolute w-12 h-12 bg-primary rounded-full hidden pointer-events-none transform -translate-x-1/2 -translate-y-1/2 flex items-center justify-center">
+    <div id="accuracy-target" class="absolute w-12 h-12 bg-primary rounded-full pointer-events-none -translate-x-1/2 -translate-y-1/2 flex items-center justify-center" hidden>
       <div class="w-2 h-2 bg-on-primary rounded-full"></div>
     </div>
   </div>
@@ -45,47 +87,32 @@ const { initialMode = 'basic' } = Astro.props;
   </div>
 </div>
 
-<!-- Results Modal (Hidden by default) -->
-<div id="results-modal" class="fixed inset-0 bg-ink/80 z-50 hidden flex-col items-center justify-center p-4">
-  <div class="bg-canvas rounded-lg shadow-lg w-full max-w-[42rem] max-h-[90vh] overflow-y-auto border border-hairline flex flex-col">
+<!-- Results Dialog -->
+<dialog
+  id="results-modal"
+  aria-labelledby="results-title"
+  class="m-auto w-[calc(100%-2rem)] max-w-[42rem] max-h-[90vh] overflow-y-auto p-0 bg-canvas text-ink rounded-lg shadow-lg border border-hairline backdrop:bg-black/70"
+>
+  <div class="flex flex-col">
     <div class="p-lg border-b border-hairline flex items-center justify-between">
-      <h2 class="display-md text-ink">Diagnostic Session Results</h2>
-      <button id="close-results-btn" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-canvas-soft transition-colors" aria-label="Close Modal">
-        <svg class="w-5 h-5 text-mute" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+      <h2 id="results-title" class="display-md text-ink">Diagnostic Session Results</h2>
+      <button id="close-results-btn" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-canvas-soft transition-colors" aria-label="Close results" type="button">
+        <svg class="w-5 h-5 text-mute" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
       </button>
     </div>
-    
-    <div class="p-lg flex flex-col gap-xl">
-      <!-- Device Info injected via JS -->
-      <div>
-        <h3 class="body-md-strong text-ink mb-2">Device & Screen Info</h3>
-        <p class="body-sm text-body" id="res-device-info">Loading...</p>
-      </div>
 
-      <!-- Test Stats -->
-      <div>
-        <h3 class="body-md-strong text-ink mb-2">Multi-Touch Capability</h3>
-        <p class="body-sm text-body" id="res-multi-touch">No multi-touch data collected yet.</p>
-      </div>
-      
-      <div>
-        <h3 class="body-md-strong text-ink mb-2">Dead Zone Analysis</h3>
-        <p class="body-sm text-body" id="res-dead-zone">No dead zone test started.</p>
-      </div>
+    <!-- Result sections are rendered by the script -->
+    <div id="results-body" class="p-lg flex flex-col gap-xl"></div>
 
-      <div>
-        <h3 class="body-md-strong text-ink mb-2">Accuracy & Latency Metrics</h3>
-        <p class="body-sm text-body" id="res-accuracy">No accuracy test data collected yet.</p>
-      </div>
-    </div>
-
-    <div class="p-lg border-t border-hairline bg-canvas-soft flex items-center justify-end gap-md">
+    <div class="p-lg border-t border-hairline bg-canvas-soft flex flex-wrap items-center justify-end gap-md">
+      <button id="share-results-btn" class="btn-secondary" type="button" hidden>Share</button>
+      <button id="download-image-btn" class="btn-secondary" type="button">Download Image (.png)</button>
       <button id="download-report-btn" class="btn-primary" type="button">
-        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
         Download Report (.txt)
       </button>
     </div>
   </div>
-</div>
+</dialog>
 
 <script src="../scripts/touch-tests.ts"></script>

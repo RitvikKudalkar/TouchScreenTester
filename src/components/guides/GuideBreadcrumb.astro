@@ -1,0 +1,17 @@
+---
+import type { Guide } from '../../data/guides';
+
+interface Props {
+	guide: Guide;
+}
+
+const { guide } = Astro.props;
+---
+
+<nav class="flex items-center gap-2 caption text-mute mb-lg text-xs" aria-label="Breadcrumb">
+	<a href="/" class="hover:text-ink">Home</a>
+	<span aria-hidden="true">/</span>
+	<a href="/guides" class="hover:text-ink">Guides</a>
+	<span aria-hidden="true">/</span>
+	<span class="text-ink" aria-current="page">{guide.breadcrumb}</span>
+</nav>

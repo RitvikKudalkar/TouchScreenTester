@@ -1,101 +1,46 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import Header from '../../components/Header.astro';
-import Footer from '../../components/Footer.astro';
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideBreadcrumb from '../../components/guides/GuideBreadcrumb.astro';
+import GuideByline from '../../components/guides/GuideByline.astro';
+import GuideFaq from '../../components/guides/GuideFaq.astro';
+import { getGuide, type Faq } from '../../data/guides';
 
-const title = "How to Test an Android Touch Screen: Built-in Tools & Browser Diagnostics";
-const description = "How to test an Android touchscreen on Samsung, Pixel, Motorola, Xiaomi and OnePlus. Compare built-in diagnostic codes with browser tests, enable Pointer Location, and fix common Android touch faults.";
+const guide = getGuide('how-to-test-android-touch-screen');
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "How do I test my Android touchscreen without an app?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Open TouchScreenTester in Chrome or any Android browser. Tap 'Start Android Test' to launch the interactive testing canvas. Drag your fingers across the display to verify that touches, coordinate tracks, and multi-finger gestures register without drops or phantom inputs."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does the secret code *#*#2664#*#* still work on Android?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "On older Android devices (Android 9 and earlier), dialer codes like *#*#2664#*#* or Samsung's *#0*# opened manufacturer diagnostic menus. However, on modern devices and carrier-locked phones, these dialer codes are almost universally blocked for security reasons. A browser-based touch test provides a universal, hardware-level alternative that works across all Android versions."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How can I enable touch pointer location in Android Developer Options?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Go to Settings > About Phone, and tap 'Build Number' seven times to unlock Developer Options. Then navigate to Settings > System > Developer Options (or Settings > Developer Options on Samsung), scroll to the 'Input' section, and toggle on 'Pointer Location' and 'Show Taps' to view real-time coordinate data and pressure metrics at the OS level."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Why is my Android screen unresponsive only when charging?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Unresponsive touch or ghost touches while plugged in are caused by electromagnetic interference (EMI) from low-quality, damaged, or ungrounded USB-C chargers. The electrical ripple destabilizes the capacitive digitizer's ground reference. Unplug the charger to confirm; if touch works on battery, replace your power adapter."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I increase touch sensitivity for screen protectors on Android?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "On Samsung Galaxy devices, go to Settings > Display and toggle on 'Touch sensitivity'. On Google Pixel phones, navigate to Settings > Display and turn on 'Screen protector mode'. This instructs the touch controller IC to lower its capacitive detection threshold."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How many multi-touch points does Android support?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Virtually all modern Android smartphones from major brands support 10 simultaneous touch points. Budget tablets or entry-level chipsets may only support 2 to 5 concurrent points. You can check your device's exact limit using our Multi-Touch Test mode."
-      }
-    }
-  ]
-};
-
-const articleSchema = {
-  "@context": "https://schema.org",
-  "@type": "TechArticle",
-  "headline": title,
-  "description": description,
-  "articleSection": "Device Diagnostics",
-  "author": {
-    "@type": "Person",
-    "name": "Ritvik Kudalkar",
-    "url": "https://touchscreentester.com/about"
+const faqs: Faq[] = [
+  {
+    question: "How do I test my Android touchscreen without an app?",
+    answer: "Open touchscreentester.com/touch-screen-test in Chrome or any Android browser and tap 'Launch Diagnostic Canvas'. Drag your fingers across the display to verify that touches, coordinate tracks, and multi-finger gestures register without drops or phantom inputs.",
   },
-  "datePublished": "2026-09-24",
-  "dateModified": "2026-10-05",
-  "publisher": {
-    "@type": "Organization",
-    "name": "TouchScreenTester.com"
-  }
-};
+  {
+    question: "Does the secret code *#*#2664#*#* still work on Android?",
+    answer: "On older Android devices (Android 9 and earlier), dialer codes like *#*#2664#*#* or Samsung's *#0*# opened manufacturer diagnostic menus. However, on modern devices and carrier-locked phones, these dialer codes are almost universally blocked for security reasons. A browser-based touch test provides a universal, hardware-level alternative that works across all Android versions.",
+  },
+  {
+    question: "How can I enable touch pointer location in Android Developer Options?",
+    answer: "Go to Settings > About Phone, and tap 'Build Number' seven times to unlock Developer Options. Then navigate to Settings > System > Developer Options (or Settings > Developer Options on Samsung), scroll to the 'Input' section, and toggle on 'Pointer Location' and 'Show Taps' to view real-time coordinate data and pressure metrics at the OS level.",
+  },
+  {
+    question: "Why is my Android screen unresponsive only when charging?",
+    answer: "Unresponsive touch or ghost touches while plugged in are caused by electromagnetic interference (EMI) from low-quality, damaged, or ungrounded USB-C chargers. The electrical ripple destabilizes the capacitive digitizer's ground reference. Unplug the charger to confirm; if touch works on battery, replace your power adapter.",
+  },
+  {
+    question: "How do I increase touch sensitivity for screen protectors on Android?",
+    answer: "On Samsung Galaxy devices, go to Settings > Display and toggle on 'Touch sensitivity'. On Google Pixel phones, navigate to Settings > Display and turn on 'Screen protector mode'. This instructs the touch controller IC to lower its capacitive detection threshold.",
+  },
+  {
+    question: "How many multi-touch points does Android support?",
+    answer: "Virtually all modern Android smartphones from major brands support 10 simultaneous touch points. Budget tablets or entry-level chipsets may only support 2 to 5 concurrent points. You can check your device's exact limit using our Multi-Touch Test mode.",
+  },
+];
 ---
 
-<Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/guides/how-to-test-android-touch-screen">
-	<script type="application/ld+json" set:html={JSON.stringify(articleSchema)}></script>
-	<script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
-	<Header />
+<GuideLayout guide={guide} faqs={faqs}>
 
 	<main class="flex-1 w-full flex flex-col items-center">
 		
 		<section class="w-full max-w-[900px] flex flex-col items-start px-lg pt-5xl pb-2xl">
-			<nav class="flex items-center gap-2 caption text-mute mb-lg text-xs" aria-label="Breadcrumb">
-				<a href="/" class="hover:text-ink">Home</a>
-				<span>/</span>
-				<a href="/guides" class="hover:text-ink">Guides</a>
-				<span>/</span>
-				<span class="text-ink">Android Touch Screen Testing</span>
-			</nav>
+			<GuideBreadcrumb guide={guide} />
 			<div class="banner-marketing mb-lg border border-hairline bg-canvas-soft inline-flex items-center">
 				<span class="badge-secondary mr-2 px-2 py-1 text-[10px] uppercase font-mono bg-canvas border border-hairline rounded-full">Android Suite</span>
 				<span class="body-sm text-body">Works on Samsung, Pixel, Motorola, Xiaomi & OnePlus</span>
@@ -104,13 +49,7 @@ const articleSchema = {
 			<p class="body-lg text-body mb-lg leading-relaxed">
 				A guide to Android touchscreen diagnostics: how built-in tools like Pointer Location compare with browser tests, the touch problems specific to Android devices, and a step-by-step checklist.
 			</p>
-			<div class="flex items-center gap-md caption text-mute text-xs mb-xl">
-				<span>By <a href="/about" class="text-ink hover:underline">Ritvik Kudalkar</a></span>
-				<span>•</span>
-				<time datetime="2026-10-05">Updated Oct 5, 2026</time>
-				<span>•</span>
-				<span>7 min read</span>
-			</div>
+			<GuideByline guide={guide} class="mb-xl" />
 
 			<div class="w-full bg-canvas-soft border border-hairline rounded-xl p-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-md">
 				<div>
@@ -252,24 +191,8 @@ const articleSchema = {
 		</section>
 
 		<!-- FAQ Section -->
-		<section class="w-full max-w-[1400px] px-lg py-5xl">
-			<div class="max-w-[48rem] mx-auto">
-				<h2 class="display-lg text-center mb-2xl">Frequently Asked Questions: Android Touch Screens</h2>
-				<div class="flex flex-col gap-md">
-					{faqSchema.mainEntity.map((item, idx) => (
-						<details class="bg-canvas border border-hairline rounded-md p-md group" open={idx === 0}>
-							<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
-								{item.name}
-								<span class="transform group-open:rotate-180 transition-transform">▼</span>
-							</summary>
-							<p class="body-sm text-body mt-4 leading-relaxed">{item.acceptedAnswer.text}</p>
-						</details>
-					))}
-				</div>
-			</div>
-		</section>
+		<GuideFaq heading="Frequently Asked Questions: Android Touch Screens" faqs={faqs} />
 
 	</main>
 
-	<Footer />
-</Layout>
+</GuideLayout>

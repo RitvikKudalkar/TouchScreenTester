@@ -17,7 +17,7 @@ const faqSchema = {
       "name": "How is the Diagnostic Lab different from the standard touch test?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The Diagnostic Lab offers a specialized, distraction-free environment that integrates all five diagnostic modes (Basic, Dead Zone, Multi-Touch, Sensitivity, and Accuracy) into an advanced hardware evaluation workflow."
+        "text": "The Diagnostic Lab offers a specialized, distraction-free environment that puts every diagnostic mode (Basic, Multi-Touch, Dead Zone, Sensitivity, Accuracy, Sampling Rate, and Ghost Touch) on one canvas, so you can switch between them without leaving the page and export a single combined report."
       }
     },
     {
@@ -88,7 +88,7 @@ const faqSchema = {
 
 		<!-- Interactive Tester Component -->
 		<section id="tester-section" class="w-full max-w-[1400px] px-md md:px-lg py-xl flex justify-center scroll-mt-20">
-			<TouchTester />
+			<TouchTester showModeSwitcher />
 		</section>
 
 		<script>

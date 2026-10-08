@@ -2,84 +2,10 @@
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import { guides, formatGuideDate } from '../../data/guides';
 
 const title = "Touchscreen Troubleshooting Guides & Knowledge Base — TouchScreenTester.com";
 const description = "Explore in-depth technical guides on fixing unresponsive touchscreens, diagnosing ghost touch, understanding digitizer vs LCD hardware, and measuring touch latency.";
-
-const guides = [
-  {
-    title: "How to Fix a Touchscreen That Is Not Working (7-Step Diagnostic Guide)",
-    slug: "how-to-fix-touch-screen-not-working",
-    description: "A methodical hardware and software troubleshooting triage to isolate whether your touch issues stem from operating system glitches, charger interference, or a cracked digitizer layer.",
-    readTime: "8 min read",
-    tag: "Troubleshooting",
-    date: "Sep 24, 2026"
-  },
-  {
-    title: "Ghost Touch: Causes, Diagnostics, and How to Stop Phantom Taps",
-    slug: "ghost-touch-causes-and-fixes",
-    description: "Why does your screen tap and scroll on its own? Explore the physics of electromagnetic interference (EMI), faulty power bricks, Indium Tin Oxide micro-fractures, and static buildup.",
-    readTime: "7 min read",
-    tag: "Hardware Physics",
-    date: "Sep 24, 2026"
-  },
-  {
-    title: "Touch Screen Digitizer vs Display Panel: What Is the Difference?",
-    slug: "digitizer-vs-display-panel",
-    description: "Understand the multi-layer anatomy of modern smartphone and laptop screens: cover glass, ITO capacitive grid, optically clear adhesive (OCA), AMOLED/IPS matrices, and In-Cell integration.",
-    readTime: "6 min read",
-    tag: "Hardware Architecture",
-    date: "Sep 24, 2026"
-  },
-  {
-    title: "Touch Sampling Rate vs Display Refresh Rate: Explained Simply",
-    slug: "touchscreen-sampling-rate-vs-refresh-rate",
-    description: "Why do flagship phones boast 240Hz, 360Hz, or 480Hz touch polling when the screen only refreshes at 120Hz? Discover how input lag is calculated and why touch latency matters for gaming.",
-    readTime: "6 min read",
-    tag: "Performance & Gaming",
-    date: "Sep 24, 2026"
-  },
-  {
-    title: "Touchscreen Dead Zones: Why Specific Areas Stop Working & How to Fix Them",
-    slug: "touch-screen-dead-zones-causes-and-repair",
-    description: "Learn how the capacitive electrode grid is wired, why drops cause localized horizontal or vertical dead bands, and how to verify if digitizer ribbon cables can be reseated or need full replacement.",
-    readTime: "7 min read",
-    tag: "Repair & Diagnostics",
-    date: "Sep 24, 2026"
-  },
-  {
-    title: "How to Test a Phone Touch Screen: Complete Smartphone Diagnostic Guide",
-    slug: "how-to-test-phone-touch-screen",
-    description: "Which tests to run on any smartphone, what healthy and faulty results look like, and what to try before paying for a screen repair.",
-    readTime: "6 min read",
-    tag: "Device Guide",
-    date: "Oct 5, 2026"
-  },
-  {
-    title: "How to Test an iPhone Touch Screen: iOS & Safari Diagnostic Guide",
-    slug: "how-to-test-iphone-touch-screen",
-    description: "How iOS gesture zones affect browser tests, what ProMotion 240Hz touch sampling changes, common iPhone touch failures, and a checklist before visiting Apple Support.",
-    readTime: "6 min read",
-    tag: "Device Guide",
-    date: "Oct 5, 2026"
-  },
-  {
-    title: "How to Test an Android Touch Screen: Built-in Tools & Browser Diagnostics",
-    slug: "how-to-test-android-touch-screen",
-    description: "Compare Android's built-in diagnostic codes and Pointer Location with browser tests, and fix touch problems common on Samsung, Pixel, Xiaomi and OnePlus devices.",
-    readTime: "7 min read",
-    tag: "Device Guide",
-    date: "Oct 5, 2026"
-  },
-  {
-    title: "How to Test a Laptop Touchscreen: Windows, Surface & Chromebook Guide",
-    slug: "how-to-test-laptop-touchscreen",
-    description: "Finger versus stylus input, the hinge ribbon cable failure behind most laptop touch problems, and a Windows touchscreen troubleshooting walkthrough.",
-    readTime: "6 min read",
-    tag: "Device Guide",
-    date: "Oct 5, 2026"
-  }
-];
 ---
 
 <Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/guides">
@@ -108,7 +34,7 @@ const guides = [
 								<span class="text-[11px] font-mono uppercase px-2 py-0.5 rounded bg-canvas-soft border border-hairline text-ink">
 									{guide.tag}
 								</span>
-								<span class="caption text-mute text-xs">{guide.readTime}</span>
+								<span class="caption text-mute text-xs">{guide.readMinutes} min read</span>
 							</div>
 							<h2 class="display-xs text-ink mb-sm group-hover:text-primary transition-colors leading-snug">
 								<a href={`/guides/${guide.slug}`}>
@@ -116,11 +42,11 @@ const guides = [
 								</a>
 							</h2>
 							<p class="body-sm text-body line-clamp-4 leading-relaxed mb-md">
-								{guide.description}
+								{guide.summary}
 							</p>
 						</div>
 						<div class="pt-md border-t border-hairline flex items-center justify-between mt-auto">
-							<span class="caption text-mute text-xs">{guide.date}</span>
+							<span class="caption text-mute text-xs">{formatGuideDate(guide.modified ?? guide.published)}</span>
 							<a href={`/guides/${guide.slug}`} class="body-sm-strong text-primary flex items-center gap-1 group-hover:translate-x-1 transition-transform">
 								Read Guide &rarr;
 							</a>

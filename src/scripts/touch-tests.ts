@@ -1,10 +1,33 @@
 // Touch testing logic
-type TestMode = 'basic' | 'multi' | 'deadzone' | 'trail' | 'accuracy';
+type TestMode = 'basic' | 'multi' | 'deadzone' | 'trail' | 'accuracy' | 'sampling' | 'ghost';
+type DeadzoneDensity = 'coarse' | 'fine' | 'max';
+interface Contact { width: number; height: number; pressure: number }
+interface ResultSection { title: string; rows: [string, string][]; empty: string }
 
-const testerContainer = document.getElementById('tester-container');
-let currentMode: TestMode = (testerContainer?.getAttribute('data-initial-mode') as TestMode) || 'basic';
-const activeTouches = new Map<number, { x: number; y: number; start: number; element: HTMLDivElement }>();
-let maxTouchesObserved = 0;
+const MODE_DETAILS: Record<TestMode, string> = {
+  basic: 'Touch anywhere to test responsiveness.',
+  multi: 'Use multiple fingers to test multi-touch.',
+  deadzone: 'Swipe across the screen to find dead zones.',
+  trail: 'Draw to test touch tracking.',
+  accuracy: 'Tap the targets to test accuracy.',
+  sampling: 'Move one finger in fast circles to measure the touch sampling rate.',
+  ghost: 'Press Start, then keep your hands off the screen until the timer ends.',
+};
+
+// [cells along the long side, cells along the short side]
+const DEADZONE_DENSITIES: Record<DeadzoneDensity, [number, number]> = {
+  coarse: [6, 4],
+  fine: [12, 8],
+  max: [18, 12],
+};
+const TRAIL_COLOR = '#0070f3';
+const ACCURACY_HIT_RADIUS = 40;
+const SAMPLING_WINDOW_MS = 500;
+const GHOST_COUNTDOWN_MS = 3000;
+const GHOST_DURATION_MS = 30000;
+
+const testerContainer = document.getElementById('tester-container')!;
+let currentMode = (testerContainer.dataset.initialMode as TestMode) || 'basic';
 
 // DOM Elements
 const testArea = document.getElementById('test-area')!;
@@ -15,109 +38,191 @@ const trailCanvas = document.getElementById('trail-canvas') as HTMLCanvasElement
 const ctx = trailCanvas.getContext('2d');
 const deadzoneGrid = document.getElementById('deadzone-grid')!;
 const accuracyTarget = document.getElementById('accuracy-target')!;
+const ghostMarkers = document.getElementById('ghost-markers')!;
+const deadzoneControls = document.getElementById('deadzone-controls');
+const deadzoneDensitySelect = document.getElementById('deadzone-density') as HTMLSelectElement | null;
+const ghostControls = document.getElementById('ghost-controls');
+const ghostStartBtn = document.getElementById('ghost-start-btn');
+const modeButtons = document.querySelectorAll<HTMLButtonElement>('[data-mode]');
 
-// Resize Canvas
-function resizeCanvas() {
-  if (trailCanvas) {
-    trailCanvas.width = testArea.clientWidth;
-    trailCanvas.height = testArea.clientHeight;
-  }
+// Pages with a mode switcher accept ?mode=sampling etc., so guides can link straight to a mode.
+const requestedMode = new URLSearchParams(location.search).get('mode');
+if (modeButtons.length && requestedMode && requestedMode in MODE_DETAILS) {
+  currentMode = requestedMode as TestMode;
 }
-window.addEventListener('resize', resizeCanvas);
+
+function setStatus(status: string, details?: string, success = false) {
+  testStatus.textContent = status;
+  testStatus.classList.toggle('text-success', success);
+  if (details !== undefined) testDetails.textContent = details;
+}
+
+// --- Trail canvas ---
+// Sized in device pixels so lines stay sharp on high-DPI screens.
+let canvasCssWidth = 0;
+let canvasCssHeight = 0;
+
+function applyTrailStyle() {
+  if (!ctx) return;
+  ctx.strokeStyle = TRAIL_COLOR;
+  ctx.fillStyle = TRAIL_COLOR;
+  ctx.lineWidth = 4;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+}
+
+function resizeCanvas() {
+  const width = testArea.clientWidth;
+  const height = testArea.clientHeight;
+  if (!width || !height || (width === canvasCssWidth && height === canvasCssHeight)) return;
+
+  // Resizing a canvas clears it, so keep a copy of the current drawing.
+  let snapshot: HTMLCanvasElement | null = null;
+  if (canvasCssWidth && canvasCssHeight) {
+    snapshot = document.createElement('canvas');
+    snapshot.width = trailCanvas.width;
+    snapshot.height = trailCanvas.height;
+    snapshot.getContext('2d')?.drawImage(trailCanvas, 0, 0);
+  }
+
+  const dpr = window.devicePixelRatio || 1;
+  trailCanvas.width = Math.round(width * dpr);
+  trailCanvas.height = Math.round(height * dpr);
+  if (ctx) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    applyTrailStyle();
+    if (snapshot) ctx.drawImage(snapshot, 0, 0, canvasCssWidth, canvasCssHeight);
+  }
+  canvasCssWidth = width;
+  canvasCssHeight = height;
+}
+new ResizeObserver(resizeCanvas).observe(testArea);
 resizeCanvas();
+
+function clearTrail() {
+  if (ctx) ctx.clearRect(0, 0, canvasCssWidth, canvasCssHeight);
+}
+
+// --- Session state ---
+const activeTouches = new Map<number, HTMLDivElement>();
+const trailPoints = new Map<number, { x: number; y: number }>();
+let sessionMaxTouches = 0; // Real touch input only, across every mode this session.
+let runMaxTouches = 0; // Resets each time the multi-touch mode is entered.
+let lastContact: Contact | null = null;
+const contactStats = { samples: 0, maxWidth: 0, maxHeight: 0, maxPressure: 0 };
+
+function recordContact(contact: Contact) {
+  if (contact.width <= 1 && contact.height <= 1 && contact.pressure <= 0) return;
+  lastContact = contact;
+  contactStats.samples++;
+  contactStats.maxWidth = Math.max(contactStats.maxWidth, contact.width);
+  contactStats.maxHeight = Math.max(contactStats.maxHeight, contact.height);
+  contactStats.maxPressure = Math.max(contactStats.maxPressure, contact.pressure);
+}
+
+function describeContact(contact: Contact | null): string {
+  if (!contact) return 'Contact size and pressure not reported.';
+  const size = contact.width > 1 ? `Contact ${Math.round(contact.width)}×${Math.round(contact.height)}px` : 'Contact size n/a';
+  const pressure = contact.pressure > 0 ? `Pressure ${contact.pressure.toFixed(2)}` : 'Pressure n/a';
+  return `${size} · ${pressure}`;
+}
 
 // --- Mode Switching ---
 function setMode(mode: TestMode) {
+  if (currentMode === 'ghost' && mode !== 'ghost') stopGhostMonitor();
   currentMode = mode;
   clearTouches();
-  
-  // Hide all mode-specific overlays
-  trailCanvas.classList.add('hidden');
-  deadzoneGrid.classList.add('hidden');
-  accuracyTarget.classList.add('hidden');
-  
-  testStatus.textContent = 'Ready';
-  
-  if (mode === 'basic') {
-    testDetails.textContent = 'Touch anywhere to test responsiveness.';
-  } else if (mode === 'multi') {
-    testDetails.textContent = 'Use multiple fingers to test multi-touch.';
+
+  trailCanvas.hidden = mode !== 'trail';
+  deadzoneGrid.hidden = mode !== 'deadzone';
+  accuracyTarget.hidden = mode !== 'accuracy';
+  ghostMarkers.hidden = mode !== 'ghost';
+  if (deadzoneControls) deadzoneControls.hidden = mode !== 'deadzone';
+  if (ghostControls) ghostControls.hidden = mode !== 'ghost';
+  modeButtons.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.mode === mode)));
+
+  setStatus('Ready', MODE_DETAILS[mode]);
+
+  if (mode === 'multi') {
+    runMaxTouches = 0;
   } else if (mode === 'deadzone') {
-    testDetails.textContent = 'Swipe across the screen to find dead zones.';
     setupDeadZone();
-    deadzoneGrid.classList.remove('hidden');
   } else if (mode === 'trail') {
-    testDetails.textContent = 'Draw to test touch tracking.';
-    trailCanvas.classList.remove('hidden');
-    if (ctx) ctx.clearRect(0, 0, trailCanvas.width, trailCanvas.height);
+    clearTrail();
   } else if (mode === 'accuracy') {
-    testDetails.textContent = 'Tap the targets to test accuracy.';
-    accuracyTarget.classList.remove('hidden');
     resetAccuracyStats();
     spawnAccuracyTarget();
+  } else if (mode === 'sampling') {
+    endSamplingStroke();
+  } else if (mode === 'ghost') {
+    renderGhostIdle();
   }
 }
 
 function clearTouches() {
-  activeTouches.forEach(touch => touch.element.remove());
+  activeTouches.forEach(el => el.remove());
   activeTouches.clear();
+  trailPoints.clear();
 }
 
+modeButtons.forEach(btn => {
+  btn.addEventListener('click', () => setMode(btn.dataset.mode as TestMode));
+});
+
 // --- Dead Zone ---
-let totalCells = 0;
+let deadzoneDensity: DeadzoneDensity = (deadzoneDensitySelect?.value as DeadzoneDensity) || 'coarse';
+let deadzoneCols = 0;
+let deadzoneRows = 0;
+let deadzoneAspect = 1;
+let deadzoneTested: boolean[] = [];
 let testedCells = 0;
+
 function setupDeadZone() {
-  deadzoneGrid.innerHTML = '';
+  const [long, short] = DEADZONE_DENSITIES[deadzoneDensity];
+  // The layout is fixed here, so rotating the device mid-test can't desync touches from cells.
+  const portrait = testArea.clientHeight > testArea.clientWidth;
+  deadzoneCols = portrait ? short : long;
+  deadzoneRows = portrait ? long : short;
+  deadzoneAspect = testArea.clientWidth / Math.max(testArea.clientHeight, 1);
+  deadzoneTested = new Array(deadzoneCols * deadzoneRows).fill(false);
   testedCells = 0;
-  // 6 cols, 4 rows on desktop. 4 cols, 6 rows on mobile.
-  const isMobile = window.innerWidth < 768;
-  const cols = isMobile ? 4 : 6;
-  const rows = isMobile ? 6 : 4;
-  totalCells = cols * rows;
-  
-  for (let i = 0; i < totalCells; i++) {
+
+  deadzoneGrid.style.gridTemplateColumns = `repeat(${deadzoneCols}, minmax(0, 1fr))`;
+  deadzoneGrid.style.gridTemplateRows = `repeat(${deadzoneRows}, minmax(0, 1fr))`;
+  deadzoneGrid.replaceChildren(...deadzoneTested.map(() => {
     const cell = document.createElement('div');
-    cell.className = 'border border-hairline transition-colors duration-200 cell-untested';
-    cell.dataset.index = i.toString();
-    deadzoneGrid.appendChild(cell);
-  }
+    cell.className = 'border border-hairline transition-colors duration-200';
+    return cell;
+  }));
   updateDeadzoneStatus();
 }
 
 function updateDeadzoneStatus() {
-  testStatus.textContent = `${testedCells} / ${totalCells} areas tested`;
-  if (testedCells === totalCells) {
-    testStatus.textContent = 'Screen test complete! ✓';
-    testStatus.classList.add('text-success');
+  const total = deadzoneTested.length;
+  if (testedCells === total) {
+    setStatus('Screen test complete! ✓', undefined, true);
   } else {
-    testStatus.classList.remove('text-success');
+    setStatus(`${testedCells} / ${total} areas tested`);
   }
 }
 
 function markDeadzone(x: number, y: number) {
-  if (currentMode !== 'deadzone') return;
-  const rect = deadzoneGrid.getBoundingClientRect();
-  const isMobile = window.innerWidth < 768;
-  const cols = isMobile ? 4 : 6;
-  const rows = isMobile ? 6 : 4;
-  
-  const cellW = rect.width / cols;
-  const cellH = rect.height / rows;
-  
-  const col = Math.floor(x / cellW);
-  const row = Math.floor(y / cellH);
-  
-  if (col >= 0 && col < cols && row >= 0 && row < rows) {
-    const index = row * cols + col;
-    const cell = deadzoneGrid.children[index] as HTMLDivElement;
-    if (cell && cell.classList.contains('cell-untested')) {
-      cell.classList.remove('cell-untested');
-      cell.classList.add('bg-success', 'bg-opacity-20');
-      testedCells++;
-      updateDeadzoneStatus();
-    }
-  }
+  const col = Math.floor(x / (deadzoneGrid.clientWidth / deadzoneCols));
+  const row = Math.floor(y / (deadzoneGrid.clientHeight / deadzoneRows));
+  if (col < 0 || col >= deadzoneCols || row < 0 || row >= deadzoneRows) return;
+
+  const index = row * deadzoneCols + col;
+  if (deadzoneTested[index]) return;
+  deadzoneTested[index] = true;
+  deadzoneGrid.children[index]?.classList.add('bg-success/20');
+  testedCells++;
+  updateDeadzoneStatus();
 }
+
+deadzoneDensitySelect?.addEventListener('change', () => {
+  deadzoneDensity = deadzoneDensitySelect.value as DeadzoneDensity;
+  if (currentMode === 'deadzone') setupDeadZone();
+});
 
 // --- Accuracy Test ---
 let accuracyStartTime = 0;
@@ -136,209 +241,359 @@ function resetAccuracyStats() {
 }
 
 function spawnAccuracyTarget() {
-  const rect = testArea.getBoundingClientRect();
   const padding = 40; // keep away from edges
-  targetX = padding + Math.random() * (rect.width - padding * 2);
-  targetY = padding + Math.random() * (rect.height - padding * 2);
-  
+  targetX = padding + Math.random() * (testArea.clientWidth - padding * 2);
+  targetY = padding + Math.random() * (testArea.clientHeight - padding * 2);
+
   accuracyTarget.style.left = `${targetX}px`;
   accuracyTarget.style.top = `${targetY}px`;
   accuracyStartTime = performance.now();
 }
 
 function handleAccuracyTap(x: number, y: number) {
-  if (currentMode !== 'accuracy') return;
-  
   accuracyStats.taps++;
-  const dx = x - targetX;
-  const dy = y - targetY;
-  const dist = Math.sqrt(dx * dx + dy * dy);
-  
+  const dist = Math.hypot(x - targetX, y - targetY);
   const time = Math.round(performance.now() - accuracyStartTime);
-  
-  if (dist < 40) {
+
+  if (dist < ACCURACY_HIT_RADIUS) {
     accuracyStats.hits++;
     accuracyStats.totalDistance += dist;
     accuracyStats.totalTime += time;
-    
+
     const avgDist = (accuracyStats.totalDistance / accuracyStats.hits).toFixed(1);
     const avgTime = Math.round(accuracyStats.totalTime / accuracyStats.hits);
     const acc = Math.round((accuracyStats.hits / accuracyStats.taps) * 100);
-    
-    testStatus.textContent = `Hit! (Accuracy: ${acc}%)`;
-    testDetails.textContent = `Last: ${Math.round(dist)}px, ${time}ms | Avg: ${avgDist}px, ${avgTime}ms`;
+
+    setStatus(`Hit! (Accuracy: ${acc}%)`, `Last: ${Math.round(dist)}px, ${time}ms | Avg: ${avgDist}px, ${avgTime}ms`);
     spawnAccuracyTarget();
   } else {
     const acc = Math.round((accuracyStats.hits / accuracyStats.taps) * 100);
-    testStatus.textContent = `Miss! (Accuracy: ${acc}%)`;
-    testDetails.textContent = `Distance: ${Math.round(dist)}px | Try tapping closer to the center.`;
+    setStatus(`Miss! (Accuracy: ${acc}%)`, `Distance: ${Math.round(dist)}px | Try tapping closer to the center.`);
   }
 }
 
-// --- Event Handling ---
-function handleStart(id: number, x: number, y: number) {
-  if (currentMode === 'accuracy') {
-    handleAccuracyTap(x, y);
+// --- Sampling Rate ---
+// Uses coalesced pointer events where available: they carry every sample the hardware
+// reported, not just the ones the browser dispatched once per frame.
+const sampling = {
+  windowTimes: [] as number[],
+  strokeStart: 0,
+  strokeLast: 0,
+  strokeCount: 0,
+  totalIntervals: 0,
+  totalSpan: 0,
+  current: 0,
+  peak: 0,
+  coalesced: false,
+  lastRender: 0,
+};
+
+function recordSample(time: number) {
+  // Coalesced lists can repeat the dispatched event's timestamp.
+  if (sampling.strokeCount > 0 && time <= sampling.strokeLast) return;
+  if (sampling.strokeCount === 0) sampling.strokeStart = time;
+  sampling.strokeLast = time;
+  sampling.strokeCount++;
+
+  const recent = sampling.windowTimes;
+  recent.push(time);
+  while (time - recent[0] > SAMPLING_WINDOW_MS) recent.shift();
+  if (recent.length > 1 && time - recent[0] >= 100) {
+    sampling.current = ((recent.length - 1) / (time - recent[0])) * 1000;
+    sampling.peak = Math.max(sampling.peak, sampling.current);
+  }
+}
+
+function samplingAverage(): number {
+  const intervals = sampling.totalIntervals + Math.max(sampling.strokeCount - 1, 0);
+  const span = sampling.totalSpan + (sampling.strokeCount > 1 ? sampling.strokeLast - sampling.strokeStart : 0);
+  return span > 0 ? (intervals / span) * 1000 : 0;
+}
+
+function endSamplingStroke() {
+  if (sampling.strokeCount > 1) {
+    sampling.totalIntervals += sampling.strokeCount - 1;
+    sampling.totalSpan += sampling.strokeLast - sampling.strokeStart;
+  }
+  sampling.strokeCount = 0;
+  sampling.windowTimes = [];
+  sampling.current = 0;
+}
+
+function renderSampling() {
+  const note = sampling.coalesced ? '' : ' · Your browser may cap this at the display refresh rate';
+  setStatus(
+    sampling.current > 0 ? `${Math.round(sampling.current)} Hz` : 'Keep moving…',
+    `Peak ${Math.round(sampling.peak)} Hz · Average ${Math.round(samplingAverage())} Hz${note}`
+  );
+}
+
+testArea.addEventListener('pointermove', (e) => {
+  if (currentMode !== 'sampling' || !e.isPrimary || e.buttons === 0) return;
+  const coalesced = e.getCoalescedEvents?.() ?? [];
+  if (coalesced.length) sampling.coalesced = true;
+  for (const ev of coalesced.length ? coalesced : [e]) recordSample(ev.timeStamp);
+
+  const now = performance.now();
+  if (now - sampling.lastRender > 100) {
+    sampling.lastRender = now;
+    renderSampling();
+  }
+});
+
+for (const type of ['pointerup', 'pointercancel'] as const) {
+  testArea.addEventListener(type, (e) => {
+    if (currentMode !== 'sampling' || !e.isPrimary) return;
+    endSamplingStroke();
+    if (sampling.totalSpan > 0) renderSampling();
+  });
+}
+
+// --- Ghost Touch Monitor ---
+type GhostState = 'idle' | 'countdown' | 'monitoring' | 'done';
+const ghost = {
+  state: 'idle' as GhostState,
+  touches: 0,
+  monitorStart: 0,
+  monitorEnd: 0,
+  timer: 0,
+  lastResult: null as number | null,
+};
+
+function renderGhostIdle() {
+  if (ghostStartBtn) ghostStartBtn.textContent = `Start ${GHOST_DURATION_MS / 1000}s Monitor`;
+  if (ghost.lastResult === null) setStatus('Ready', MODE_DETAILS.ghost);
+}
+
+function startGhostMonitor() {
+  stopGhostMonitor();
+  ghostMarkers.replaceChildren();
+  ghost.touches = 0;
+  ghost.state = 'countdown';
+  ghost.monitorStart = performance.now() + GHOST_COUNTDOWN_MS;
+  ghost.monitorEnd = ghost.monitorStart + GHOST_DURATION_MS;
+  ghost.timer = window.setInterval(tickGhost, 200);
+  if (ghostStartBtn) ghostStartBtn.textContent = 'Stop Monitor';
+  tickGhost();
+}
+
+function tickGhost() {
+  const now = performance.now();
+  if (ghost.state === 'countdown') {
+    if (now < ghost.monitorStart) {
+      setStatus(`Hands off the screen… ${Math.ceil((ghost.monitorStart - now) / 1000)}`, 'Monitoring starts when the countdown ends.');
+      return;
+    }
+    ghost.state = 'monitoring';
+  }
+  if (ghost.state !== 'monitoring') return;
+  if (now >= ghost.monitorEnd) {
+    finishGhostMonitor();
     return;
   }
-  
-  const rect = testArea.getBoundingClientRect();
-  
-  if (currentMode === 'trail' && ctx) {
-    ctx.beginPath();
-    ctx.moveTo(x, y);
-  }
-  
-  if (currentMode === 'deadzone') {
-    markDeadzone(x, y);
-  }
+  const label = ghost.touches === 1 ? 'phantom touch' : 'phantom touches';
+  setStatus(`${ghost.touches} ${label}`, `Monitoring… ${Math.ceil((ghost.monitorEnd - now) / 1000)}s left. Don't touch the screen.`);
+}
 
-  // Create visualizer point
-  if (currentMode === 'basic' || currentMode === 'multi') {
+function finishGhostMonitor() {
+  window.clearInterval(ghost.timer);
+  ghost.state = 'done';
+  ghost.lastResult = ghost.touches;
+  if (ghostStartBtn) ghostStartBtn.textContent = 'Run Again';
+  if (ghost.touches === 0) {
+    setStatus('No phantom touches detected ✓', `The screen stayed quiet for ${GHOST_DURATION_MS / 1000} seconds.`, true);
+  } else {
+    const label = ghost.touches === 1 ? 'phantom touch' : 'phantom touches';
+    setStatus(`${ghost.touches} ${label} detected`, 'Red dots mark where they landed inside the test area. Unplug the charger and test again.');
+  }
+}
+
+function stopGhostMonitor() {
+  window.clearInterval(ghost.timer);
+  if (ghost.state === 'countdown' || ghost.state === 'monitoring') {
+    ghost.state = 'idle';
+    renderGhostIdle();
+    setStatus('Monitor stopped', MODE_DETAILS.ghost);
+  }
+}
+
+ghostStartBtn?.addEventListener('click', () => {
+  if (ghost.state === 'countdown' || ghost.state === 'monitoring') {
+    stopGhostMonitor();
+  } else {
+    startGhostMonitor();
+  }
+});
+
+// Phantom touches can land anywhere on the page, so listen on the whole document.
+document.addEventListener('pointerdown', (e) => {
+  if (ghost.state !== 'monitoring' || e.pointerType === 'mouse') return;
+  // Pressing the Stop button is deliberate, not a phantom touch.
+  if (ghostControls?.contains(e.target as Node)) return;
+  ghost.touches++;
+
+  const rect = testArea.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+  if (x >= 0 && y >= 0 && x <= rect.width && y <= rect.height) {
+    const marker = document.createElement('div');
+    marker.className = 'absolute w-3 h-3 rounded-full bg-error -translate-x-1/2 -translate-y-1/2';
+    marker.style.left = `${x}px`;
+    marker.style.top = `${y}px`;
+    ghostMarkers.appendChild(marker);
+  }
+  tickGhost();
+}, { capture: true });
+
+// --- Event Handling ---
+function handleStart(id: number, x: number, y: number, contact?: Contact) {
+  if (contact) recordContact(contact);
+
+  if (currentMode === 'accuracy') {
+    handleAccuracyTap(x, y);
+  } else if (currentMode === 'deadzone') {
+    markDeadzone(x, y);
+  } else if (currentMode === 'trail') {
+    trailPoints.set(id, { x, y });
+    if (ctx) {
+      ctx.beginPath();
+      ctx.arc(x, y, 2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  } else if (currentMode === 'basic' || currentMode === 'multi') {
     const el = document.createElement('div');
-    el.className = 'absolute w-16 h-16 rounded-full border-2 border-primary bg-primary bg-opacity-20 pointer-events-none transform -translate-x-1/2 -translate-y-1/2 flex flex-col items-center justify-center';
-    
+    el.className = 'absolute w-16 h-16 rounded-full border-2 border-primary bg-primary/10 pointer-events-none -translate-x-1/2 -translate-y-1/2 flex flex-col items-center justify-center';
+
     const text = document.createElement('span');
-    text.className = 'text-xs font-mono text-primary font-bold shadow-sm';
+    text.className = 'text-xs font-mono text-primary font-bold';
     text.textContent = currentMode === 'multi' ? `P${id}` : `${Math.round(x)},${Math.round(y)}`;
     el.appendChild(text);
-    
+
     el.style.left = `${x}px`;
     el.style.top = `${y}px`;
     touchPointsContainer.appendChild(el);
-    
-    activeTouches.set(id, { x, y, start: performance.now(), element: el });
+    activeTouches.set(id, el);
   }
 }
 
-function handleMove(id: number, x: number, y: number) {
-  if (currentMode === 'trail' && ctx) {
-    ctx.lineTo(x, y);
-    ctx.strokeStyle = '#0070f3';
-    ctx.lineWidth = 4;
-    ctx.lineCap = 'round';
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(x, y);
-  }
-  
-  if (currentMode === 'deadzone') {
+function handleMove(id: number, x: number, y: number, contact?: Contact) {
+  if (contact) recordContact(contact);
+
+  if (currentMode === 'trail') {
+    const last = trailPoints.get(id);
+    if (ctx && last) {
+      // Each finger keeps its own path, so multi-finger drawing doesn't join strokes.
+      ctx.beginPath();
+      ctx.moveTo(last.x, last.y);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+    }
+    trailPoints.set(id, { x, y });
+  } else if (currentMode === 'deadzone') {
     markDeadzone(x, y);
   }
 
-  if (activeTouches.has(id)) {
-    const touch = activeTouches.get(id)!;
-    touch.x = x;
-    touch.y = y;
-    touch.element.style.left = `${x}px`;
-    touch.element.style.top = `${y}px`;
+  const el = activeTouches.get(id);
+  if (el) {
+    el.style.left = `${x}px`;
+    el.style.top = `${y}px`;
     if (currentMode === 'basic') {
-      const text = touch.element.querySelector('span');
+      const text = el.querySelector('span');
       if (text) text.textContent = `${Math.round(x)},${Math.round(y)}`;
+      testDetails.textContent = describeContact(lastContact);
     }
   }
 }
 
 function handleEnd(id: number) {
-  if (activeTouches.has(id)) {
-    const touch = activeTouches.get(id)!;
-    touch.element.remove();
-    activeTouches.delete(id);
+  activeTouches.get(id)?.remove();
+  activeTouches.delete(id);
+  trailPoints.delete(id);
+}
+
+function updateStatusText(activeCount: number, isTouch: boolean) {
+  if (isTouch) {
+    sessionMaxTouches = Math.max(sessionMaxTouches, activeCount);
+    if (currentMode === 'multi') runMaxTouches = Math.max(runMaxTouches, activeCount);
+  }
+
+  if (currentMode === 'multi') {
+    setStatus(
+      activeCount > 0 ? `${activeCount} touch point(s) detected` : 'Waiting for input...',
+      `Maximum observed: ${runMaxTouches}`
+    );
+  } else if (currentMode === 'basic') {
+    if (activeCount > 0) {
+      setStatus('Touch detected', lastContact ? describeContact(lastContact) : 'Tracking active input...');
+    } else {
+      setStatus('Waiting for input...');
+    }
   }
 }
 
-function updateStatusText(activeCount: number) {
-  if (activeCount > maxTouchesObserved) {
-    maxTouchesObserved = activeCount;
-  }
-  
-  if (currentMode === 'basic' || currentMode === 'multi') {
-    if (activeCount > 0) {
-      testStatus.textContent = currentMode === 'multi' ? `${activeCount} touch point(s) detected` : 'Touch detected';
-      testDetails.textContent = currentMode === 'multi' ? `Maximum observed: ${maxTouchesObserved}` : 'Tracking active input...';
-    } else {
-      testStatus.textContent = 'Waiting for input...';
-      if (currentMode === 'multi') {
-        testDetails.textContent = `Maximum observed: ${maxTouchesObserved}`;
-      }
-    }
-  }
+function touchContact(t: Touch): Contact {
+  return { width: (t.radiusX || 0) * 2, height: (t.radiusY || 0) * 2, pressure: t.force || 0 };
 }
 
 // Bind Touch Events (Primary)
 testArea.addEventListener('touchstart', (e) => {
   e.preventDefault(); // Prevent scrolling
   const rect = testArea.getBoundingClientRect();
-  for (let i = 0; i < e.changedTouches.length; i++) {
-    const t = e.changedTouches[i];
-    handleStart(t.identifier, t.clientX - rect.left, t.clientY - rect.top);
+  for (const t of Array.from(e.changedTouches)) {
+    handleStart(t.identifier, t.clientX - rect.left, t.clientY - rect.top, touchContact(t));
   }
-  updateStatusText(e.touches.length);
+  updateStatusText(e.touches.length, true);
 }, { passive: false });
 
 testArea.addEventListener('touchmove', (e) => {
   e.preventDefault();
   const rect = testArea.getBoundingClientRect();
-  for (let i = 0; i < e.changedTouches.length; i++) {
-    const t = e.changedTouches[i];
-    handleMove(t.identifier, t.clientX - rect.left, t.clientY - rect.top);
+  for (const t of Array.from(e.changedTouches)) {
+    handleMove(t.identifier, t.clientX - rect.left, t.clientY - rect.top, touchContact(t));
   }
 }, { passive: false });
 
-testArea.addEventListener('touchend', (e) => {
-  e.preventDefault();
-  for (let i = 0; i < e.changedTouches.length; i++) {
-    handleEnd(e.changedTouches[i].identifier);
-  }
-  updateStatusText(e.touches.length);
-}, { passive: false });
+for (const type of ['touchend', 'touchcancel'] as const) {
+  testArea.addEventListener(type, (e) => {
+    e.preventDefault();
+    for (const t of Array.from(e.changedTouches)) handleEnd(t.identifier);
+    updateStatusText(e.touches.length, true);
+  }, { passive: false });
+}
 
-testArea.addEventListener('touchcancel', (e) => {
-  e.preventDefault();
-  for (let i = 0; i < e.changedTouches.length; i++) {
-    handleEnd(e.changedTouches[i].identifier);
-  }
-  updateStatusText(e.touches.length);
-}, { passive: false });
+// Fallback to Pointer Events for mouse and stylus input. Touch pointers are already
+// handled by the touch events above.
+function pointerContact(e: PointerEvent): Contact | undefined {
+  return e.pointerType === 'pen' ? { width: e.width, height: e.height, pressure: e.pressure } : undefined;
+}
 
-// Fallback to Pointer Events for Desktop testing
 let isPointerDown = false;
 testArea.addEventListener('pointerdown', (e) => {
-  // If it's a touch event, it's already handled by touchstart, but PointerEvents often fire anyway.
-  // We'll process it if touch events didn't claim it (e.g., mouse).
-  if (e.pointerType !== 'touch') {
-    isPointerDown = true;
-    const rect = testArea.getBoundingClientRect();
-    handleStart(e.pointerId, e.clientX - rect.left, e.clientY - rect.top);
-    updateStatusText(1);
-  }
+  if (e.pointerType === 'touch') return;
+  isPointerDown = true;
+  const rect = testArea.getBoundingClientRect();
+  handleStart(e.pointerId, e.clientX - rect.left, e.clientY - rect.top, pointerContact(e));
+  updateStatusText(1, false);
 });
 
 testArea.addEventListener('pointermove', (e) => {
-  if (isPointerDown && e.pointerType !== 'touch') {
-    const rect = testArea.getBoundingClientRect();
-    handleMove(e.pointerId, e.clientX - rect.left, e.clientY - rect.top);
-  }
+  if (!isPointerDown || e.pointerType === 'touch') return;
+  const rect = testArea.getBoundingClientRect();
+  handleMove(e.pointerId, e.clientX - rect.left, e.clientY - rect.top, pointerContact(e));
 });
 
-testArea.addEventListener('pointerup', (e) => {
-  if (e.pointerType !== 'touch') {
+for (const type of ['pointerup', 'pointerleave'] as const) {
+  testArea.addEventListener(type, (e) => {
+    if (e.pointerType === 'touch') return;
     isPointerDown = false;
     handleEnd(e.pointerId);
-    updateStatusText(0);
-  }
-});
-testArea.addEventListener('pointerleave', (e) => {
-  if (e.pointerType !== 'touch') {
-    isPointerDown = false;
-    handleEnd(e.pointerId);
-    updateStatusText(0);
-  }
-});
+    updateStatusText(0, false);
+  });
+}
 
 // Fullscreen helper
-const fullscreenBtn = document.getElementById('fullscreen-btn')!;
-fullscreenBtn.addEventListener('click', () => {
+const fullscreenBtn = document.getElementById('fullscreen-btn');
+fullscreenBtn?.addEventListener('click', () => {
   if (!document.fullscreenElement) {
     testArea.requestFullscreen().catch(err => {
       console.log(`Error attempting to enable fullscreen: ${err.message}`);
@@ -352,137 +607,292 @@ fullscreenBtn.addEventListener('click', () => {
 setMode(currentMode);
 
 // --- Results & Diagnostics ---
+const resultsDialog = document.getElementById('results-modal') as HTMLDialogElement | null;
+const resultsBody = document.getElementById('results-body');
 const viewResultsBtn = document.getElementById('view-results-btn');
-const resultsModal = document.getElementById('results-modal');
 const closeResultsBtn = document.getElementById('close-results-btn');
 const downloadReportBtn = document.getElementById('download-report-btn');
+const downloadImageBtn = document.getElementById('download-image-btn');
+const shareResultsBtn = document.getElementById('share-results-btn');
 
-function showResults() {
-  if (!resultsModal) return;
-  resultsModal.classList.remove('hidden');
-  resultsModal.classList.add('flex');
-  document.body.style.overflow = 'hidden'; // prevent background scrolling
-  
-  // Device Info
-  const resDeviceInfo = document.getElementById('res-device-info');
-  if (resDeviceInfo) {
-    const hasTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-    const maxPoints = navigator.maxTouchPoints || 0;
-    resDeviceInfo.innerHTML = `
-      <strong>Resolution:</strong> ${window.screen.width}x${window.screen.height} <br/>
-      <strong>Device Pixel Ratio:</strong> ${window.devicePixelRatio || 1} <br/>
-      <strong>Hardware Touch Support:</strong> ${hasTouch ? 'Yes' : 'No'} <br/>
-      <strong>Reported Max Touch Points:</strong> ${maxPoints}
-    `;
+function collectResults(): ResultSection[] {
+  const hasTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+  const sections: ResultSection[] = [];
+
+  sections.push({
+    title: 'Device & Screen',
+    empty: '',
+    rows: [
+      ['Resolution', `${window.screen.width} × ${window.screen.height}`],
+      ['Device pixel ratio', `${window.devicePixelRatio || 1}`],
+      ['Hardware touch support', hasTouch ? 'Yes' : 'No'],
+      ['Reported max touch points', `${navigator.maxTouchPoints || 0}`],
+    ],
+  });
+
+  sections.push({
+    title: 'Multi-Touch',
+    empty: 'Not tested this session.',
+    rows: sessionMaxTouches > 0 ? [['Max simultaneous touches', `${sessionMaxTouches}`]] : [],
+  });
+
+  const deadzoneResults: [string, string][] = [];
+  if (deadzoneTested.length) {
+    const total = deadzoneTested.length;
+    deadzoneResults.push(
+      ['Grid', `${deadzoneCols} × ${deadzoneRows}`],
+      ['Sectors tested', `${testedCells} / ${total} (${Math.round((testedCells / total) * 100)}%)`],
+      ['Untested sectors', `${total - testedCells}`],
+    );
   }
-  
-  // Multi-Touch
-  const resMultiTouch = document.getElementById('res-multi-touch');
-  if (resMultiTouch) {
-    resMultiTouch.textContent = maxTouchesObserved > 0 
-      ? `Maximum simultaneous touches detected during this session: ${maxTouchesObserved}`
-      : 'No multi-touch data collected. Try the Multi-Touch test.';
+  sections.push({ title: 'Dead Zone', empty: 'Not tested this session.', rows: deadzoneResults });
+
+  const accuracyRows: [string, string][] = [];
+  if (accuracyStats.taps > 0) {
+    const acc = Math.round((accuracyStats.hits / accuracyStats.taps) * 100);
+    const hits = accuracyStats.hits;
+    accuracyRows.push(
+      ['Taps registered', `${accuracyStats.taps}`],
+      ['Targets hit', `${hits} (${acc}%)`],
+      ['Average offset', hits > 0 ? `${(accuracyStats.totalDistance / hits).toFixed(1)}px` : 'N/A'],
+      ['Average reaction time', hits > 0 ? `${Math.round(accuracyStats.totalTime / hits)}ms` : 'N/A'],
+    );
   }
-  
-  // Dead Zone
-  const resDeadZone = document.getElementById('res-dead-zone');
-  if (resDeadZone) {
-    if (totalCells > 0) {
-      const percentage = Math.round((testedCells / totalCells) * 100);
-      resDeadZone.innerHTML = `Tested <strong>${testedCells}</strong> out of <strong>${totalCells}</strong> screen sectors. (${percentage}% Coverage)`;
-    } else {
-      resDeadZone.textContent = 'No dead zone test started. Try the Dead Zone test.';
-    }
-  }
-  
-  // Accuracy
-  const resAccuracy = document.getElementById('res-accuracy');
-  if (resAccuracy) {
-    if (accuracyStats.taps > 0) {
-      const acc = Math.round((accuracyStats.hits / accuracyStats.taps) * 100);
-      const avgDist = accuracyStats.hits > 0 ? (accuracyStats.totalDistance / accuracyStats.hits).toFixed(1) : 'N/A';
-      const avgTime = accuracyStats.hits > 0 ? Math.round(accuracyStats.totalTime / accuracyStats.hits) : 'N/A';
-      resAccuracy.innerHTML = `
-        <strong>Taps Registered:</strong> ${accuracyStats.taps} <br/>
-        <strong>Targets Hit:</strong> ${accuracyStats.hits} (${acc}%) <br/>
-        <strong>Average Offset:</strong> ${avgDist}px <br/>
-        <strong>Average Reaction Time:</strong> ${avgTime}ms
-      `;
-    } else {
-      resAccuracy.textContent = 'No accuracy test data collected. Try the Accuracy test.';
-    }
-  }
+  sections.push({ title: 'Accuracy & Latency', empty: 'Not tested this session.', rows: accuracyRows });
+
+  const average = samplingAverage();
+  sections.push({
+    title: 'Touch Sampling Rate',
+    empty: 'Not tested this session.',
+    rows: average > 0 ? [
+      ['Average', `${Math.round(average)} Hz`],
+      ['Peak', `${Math.round(sampling.peak)} Hz`],
+      ['Method', sampling.coalesced ? 'Coalesced pointer events' : 'Dispatched events (may be capped at refresh rate)'],
+    ] : [],
+  });
+
+  sections.push({
+    title: 'Ghost Touch Monitor',
+    empty: 'Not run this session.',
+    rows: ghost.lastResult !== null ? [
+      ['Phantom touches', `${ghost.lastResult} in ${GHOST_DURATION_MS / 1000}s`],
+    ] : [],
+  });
+
+  sections.push({
+    title: 'Touch Contact',
+    empty: 'Contact size and pressure were not reported.',
+    rows: contactStats.samples > 0 ? [
+      ['Largest contact', contactStats.maxWidth > 1 ? `${Math.round(contactStats.maxWidth)} × ${Math.round(contactStats.maxHeight)}px` : 'Not reported'],
+      ['Pressure', contactStats.maxPressure > 0 ? `Reported (max ${contactStats.maxPressure.toFixed(2)})` : 'Not reported'],
+    ] : [],
+  });
+
+  return sections;
 }
 
-function hideResults() {
-  if (!resultsModal) return;
-  resultsModal.classList.add('hidden');
-  resultsModal.classList.remove('flex');
-  document.body.style.overflow = '';
+function renderResults() {
+  if (!resultsBody) return;
+  resultsBody.replaceChildren(...collectResults().map(section => {
+    const wrapper = document.createElement('div');
+    const heading = document.createElement('h3');
+    heading.className = 'body-md-strong text-ink mb-2';
+    heading.textContent = section.title;
+    wrapper.appendChild(heading);
+
+    if (!section.rows.length) {
+      const empty = document.createElement('p');
+      empty.className = 'body-sm text-mute';
+      empty.textContent = section.empty;
+      wrapper.appendChild(empty);
+      return wrapper;
+    }
+
+    const list = document.createElement('dl');
+    list.className = 'body-sm text-body grid grid-cols-[auto_1fr] gap-x-md gap-y-1';
+    for (const [label, value] of section.rows) {
+      const dt = document.createElement('dt');
+      dt.textContent = label;
+      const dd = document.createElement('dd');
+      dd.className = 'text-ink font-medium text-right';
+      dd.textContent = value;
+      list.append(dt, dd);
+    }
+    wrapper.appendChild(list);
+    return wrapper;
+  }));
+}
+
+function showResults() {
+  if (!resultsDialog) return;
+  renderResults();
+  resultsDialog.showModal();
+  document.body.style.overflow = 'hidden'; // prevent background scrolling
 }
 
 function generateReportText(): string {
-  const date = new Date().toLocaleString();
-  const hasTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-  
+  const divider = '-----------------------------------------';
   let report = `TOUCH SCREEN DIAGNOSTIC REPORT\n`;
-  report += `Generated: ${date}\n`;
+  report += `Generated: ${new Date().toLocaleString()}\n`;
   report += `=========================================\n\n`;
-  
-  report += `1. DEVICE CAPABILITIES\n`;
-  report += `-----------------------------------------\n`;
-  report += `- Resolution: ${window.screen.width} x ${window.screen.height}\n`;
-  report += `- Device Pixel Ratio: ${window.devicePixelRatio || 1}\n`;
-  report += `- Hardware Touch Support: ${hasTouch ? 'Yes' : 'No'}\n`;
-  report += `- Reported Max Touch Points: ${navigator.maxTouchPoints || 0}\n\n`;
-  
-  report += `2. MULTI-TOUCH TEST\n`;
-  report += `-----------------------------------------\n`;
-  report += `- Max simultaneous touches detected: ${maxTouchesObserved}\n\n`;
-  
-  report += `3. DEAD ZONE TEST\n`;
-  report += `-----------------------------------------\n`;
-  if (totalCells > 0) {
-    const percentage = Math.round((testedCells / totalCells) * 100);
-    report += `- Screen Sectors Tested: ${testedCells} / ${totalCells} (${percentage}%)\n`;
-  } else {
-    report += `- Not tested during this session.\n`;
-  }
-  report += `\n`;
-  
-  report += `4. ACCURACY & RESPONSIVENESS TEST\n`;
-  report += `-----------------------------------------\n`;
-  if (accuracyStats.taps > 0) {
-    const acc = Math.round((accuracyStats.hits / accuracyStats.taps) * 100);
-    const avgDist = accuracyStats.hits > 0 ? (accuracyStats.totalDistance / accuracyStats.hits).toFixed(1) : 'N/A';
-    const avgTime = accuracyStats.hits > 0 ? Math.round(accuracyStats.totalTime / accuracyStats.hits) : 'N/A';
-    report += `- Total Taps: ${accuracyStats.taps}\n`;
-    report += `- Successful Hits: ${accuracyStats.hits} (${acc}%)\n`;
-    report += `- Average Offset Distance: ${avgDist}px\n`;
-    report += `- Average Reaction Time: ${avgTime}ms\n`;
-  } else {
-    report += `- Not tested during this session.\n`;
-  }
-  report += `\n`;
-  
+
+  collectResults().forEach((section, i) => {
+    report += `${i + 1}. ${section.title.toUpperCase()}\n${divider}\n`;
+    if (!section.rows.length) report += `- ${section.empty}\n`;
+    for (const [label, value] of section.rows) report += `- ${label}: ${value}\n`;
+
+    if (section.title === 'Dead Zone' && deadzoneTested.length) {
+      report += `\n  Map (# = tested, . = untested):\n`;
+      for (let row = 0; row < deadzoneRows; row++) {
+        const cells = deadzoneTested.slice(row * deadzoneCols, (row + 1) * deadzoneCols);
+        report += `  ${cells.map(tested => (tested ? '#' : '.')).join(' ')}\n`;
+      }
+    }
+    report += `\n`;
+  });
+
   report += `=========================================\n`;
   report += `Report generated by TouchScreenTester.com\n`;
   return report;
 }
 
-function downloadReport() {
-  const text = generateReportText();
-  const blob = new Blob([text], { type: 'text/plain' });
+async function renderReportImage(): Promise<Blob | null> {
+  await document.fonts?.ready;
+  const sections = collectResults();
+  const font = '"Inter Variable", Inter, system-ui, sans-serif';
+  const width = 1080;
+  const pad = 64;
+  const rowHeight = 40;
+  const mapMaxHeight = 420;
+
+  const showMap = deadzoneTested.length > 0;
+  let mapWidth = width - pad * 2;
+  let mapHeight = mapWidth / deadzoneAspect;
+  if (mapHeight > mapMaxHeight) {
+    mapHeight = mapMaxHeight;
+    mapWidth = mapHeight * deadzoneAspect;
+  }
+
+  let height = pad + 120;
+  for (const section of sections) height += 56 + Math.max(section.rows.length, 1) * rowHeight + 24;
+  if (showMap) height += mapHeight + 32;
+  height += 64;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = Math.ceil(height);
+  const c = canvas.getContext('2d');
+  if (!c) return null;
+
+  c.fillStyle = '#ffffff';
+  c.fillRect(0, 0, width, height);
+  c.textBaseline = 'top';
+
+  c.fillStyle = '#171717';
+  c.font = `600 44px ${font}`;
+  c.fillText('Touch Screen Diagnostic Report', pad, pad);
+  c.fillStyle = '#666666';
+  c.font = `400 24px ${font}`;
+  c.fillText(new Date().toLocaleString(), pad, pad + 64);
+
+  let y = pad + 120;
+  for (const section of sections) {
+    c.fillStyle = '#ebebeb';
+    c.fillRect(pad, y, width - pad * 2, 2);
+    c.fillStyle = '#171717';
+    c.font = `600 28px ${font}`;
+    c.fillText(section.title, pad, y + 16);
+    y += 56;
+
+    c.font = `400 24px ${font}`;
+    if (!section.rows.length) {
+      c.fillStyle = '#888888';
+      c.fillText(section.empty, pad, y);
+      y += rowHeight;
+    }
+    for (const [label, value] of section.rows) {
+      c.textAlign = 'left';
+      c.fillStyle = '#4d4d4d';
+      c.fillText(label, pad, y);
+      c.textAlign = 'right';
+      c.fillStyle = '#171717';
+      c.fillText(value, width - pad, y);
+      c.textAlign = 'left';
+      y += rowHeight;
+    }
+
+    if (section.title === 'Dead Zone' && showMap) {
+      y += 8;
+      const cellW = mapWidth / deadzoneCols;
+      const cellH = mapHeight / deadzoneRows;
+      deadzoneTested.forEach((tested, i) => {
+        const x = pad + (i % deadzoneCols) * cellW;
+        const cy = y + Math.floor(i / deadzoneCols) * cellH;
+        c.fillStyle = tested ? 'rgba(0, 112, 243, 0.25)' : 'rgba(238, 0, 0, 0.18)';
+        c.fillRect(x, cy, cellW, cellH);
+        c.strokeStyle = '#ffffff';
+        c.lineWidth = 2;
+        c.strokeRect(x, cy, cellW, cellH);
+      });
+      y += mapHeight + 24;
+    }
+    y += 24;
+  }
+
+  c.fillStyle = '#888888';
+  c.font = `400 22px ${font}`;
+  c.fillText('Blue = tested · Red = untested · touchscreentester.com', pad, height - pad);
+
+  return new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+}
+
+function downloadBlob(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `touch-screen-report-${new Date().getTime()}.txt`;
+  a.download = filename;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
 }
 
-if (viewResultsBtn) viewResultsBtn.addEventListener('click', showResults);
-if (closeResultsBtn) closeResultsBtn.addEventListener('click', hideResults);
-if (downloadReportBtn) downloadReportBtn.addEventListener('click', downloadReport);
+function reportFilename(ext: string) {
+  return `touch-screen-report-${Date.now()}.${ext}`;
+}
+
+async function downloadImage() {
+  const blob = await renderReportImage();
+  if (blob) downloadBlob(blob, reportFilename('png'));
+}
+
+async function shareResults() {
+  const blob = await renderReportImage();
+  if (!blob) return;
+  const file = new File([blob], reportFilename('png'), { type: 'image/png' });
+  try {
+    await navigator.share({ files: [file], title: 'Touch screen test results' });
+  } catch (err) {
+    // Fall back to a download unless the user just closed the share sheet.
+    if ((err as DOMException).name !== 'AbortError') downloadBlob(blob, file.name);
+  }
+}
+
+const canShareFiles = typeof navigator.canShare === 'function'
+  && navigator.canShare({ files: [new File([''], 'report.png', { type: 'image/png' })] });
+if (shareResultsBtn && canShareFiles) shareResultsBtn.hidden = false;
+
+viewResultsBtn?.addEventListener('click', showResults);
+closeResultsBtn?.addEventListener('click', () => resultsDialog?.close());
+resultsDialog?.addEventListener('close', () => {
+  document.body.style.overflow = '';
+});
+// Clicks on the backdrop target the dialog itself; clicks on its content hit the inner wrapper.
+resultsDialog?.addEventListener('click', (e) => {
+  if (e.target === resultsDialog) resultsDialog.close();
+});
+downloadReportBtn?.addEventListener('click', () => {
+  downloadBlob(new Blob([generateReportText()], { type: 'text/plain' }), reportFilename('txt'));
+});
+downloadImageBtn?.addEventListener('click', downloadImage);
+shareResultsBtn?.addEventListener('click', shareResults);

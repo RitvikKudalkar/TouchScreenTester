@@ -1,45 +1,19 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import Header from '../../components/Header.astro';
-import Footer from '../../components/Footer.astro';
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideBreadcrumb from '../../components/guides/GuideBreadcrumb.astro';
+import GuideByline from '../../components/guides/GuideByline.astro';
+import { getGuide } from '../../data/guides';
 
-const title = "Ghost Touch on Phone or Laptop: Causes, Diagnostics & Fixes";
-const description = "Why does your screen tap, type, and scroll by itself? Comprehensive guide to diagnosing ghost touch, charger electromagnetic interference (EMI), ITO fractures, and static electricity.";
-
-const articleSchema = {
-  "@context": "https://schema.org",
-  "@type": "TechArticle",
-  "headline": title,
-  "description": description,
-  "articleSection": "Hardware Troubleshooting",
-  "author": {
-    "@type": "Person",
-    "name": "Ritvik Kudalkar",
-    "url": "https://touchscreentester.com/about"
-  },
-  "datePublished": "2026-09-24",
-  "publisher": {
-    "@type": "Organization",
-    "name": "TouchScreenTester.com"
-  }
-};
+const guide = getGuide('ghost-touch-causes-and-fixes');
 ---
 
-<Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/guides/ghost-touch-causes-and-fixes">
-	<script type="application/ld+json" set:html={JSON.stringify(articleSchema)}></script>
-	<Header />
+<GuideLayout guide={guide}>
 
 	<main class="flex-1 w-full flex flex-col items-center">
 		<article class="w-full max-w-[850px] px-lg py-5xl">
 			
 			<!-- Breadcrumbs -->
-			<nav class="flex items-center gap-2 caption text-mute mb-lg text-xs" aria-label="Breadcrumb">
-				<a href="/" class="hover:text-ink">Home</a>
-				<span>/</span>
-				<a href="/guides" class="hover:text-ink">Guides</a>
-				<span>/</span>
-				<span class="text-ink">Ghost Touch Diagnostics</span>
-			</nav>
+			<GuideBreadcrumb guide={guide} />
 
 			<header class="mb-3xl border-b border-hairline pb-xl">
 				<span class="text-[11px] font-mono uppercase px-2 py-0.5 rounded bg-canvas-soft border border-hairline text-ink mb-3 inline-block">
@@ -51,22 +25,16 @@ const articleSchema = {
 				<p class="body-lg text-body mb-lg leading-relaxed">
 					Few smartphone glitches are as unsettling as "ghost touch"—when your phone or laptop begins opening apps, frantically typing gibberish, or zooming into web pages without your finger ever making contact. Here is the technical science behind phantom inputs and how to isolate the exact cause.
 				</p>
-				<div class="flex items-center gap-md caption text-mute text-xs">
-					<span>By <a href="/about" class="text-ink hover:underline">Ritvik Kudalkar</a></span>
-					<span>•</span>
-					<time datetime="2026-09-24">Published Sep 24, 2026</time>
-					<span>•</span>
-					<span>7 min read</span>
-				</div>
+				<GuideByline guide={guide} />
 			</header>
 
 			<!-- Quick Tool Recommendation -->
 			<div class="bg-canvas-soft border border-hairline rounded-xl p-lg mb-2xl flex flex-col sm:flex-row items-center justify-between gap-md">
 				<div>
 					<p class="body-sm-strong text-ink">See ghost touches visually as they occur</p>
-					<p class="body-xs text-body">Open our Basic Touch Test without touching the glass to spot phantom coordinates.</p>
+					<p class="body-xs text-body">Run our 30-second hands-off monitor. It counts phantom taps and marks where they land.</p>
 				</div>
-				<a href="/touch-screen-test" class="btn-primary text-xs py-2 px-4 whitespace-nowrap">Launch Touch Monitor &rarr;</a>
+				<a href="/touch-screen-test?mode=ghost" class="btn-primary text-xs py-2 px-4 whitespace-nowrap">Launch Ghost Touch Monitor &rarr;</a>
 			</div>
 
 			<div class="flex flex-col gap-2xl body-md text-body leading-relaxed">
@@ -147,7 +115,7 @@ const articleSchema = {
 							<strong>The Unplug Test:</strong> Disconnect your charging cable immediately. If ghost touches vanish instantly, your display is completely healthy. Replace your wall charger and cable with OEM certified hardware.
 						</li>
 						<li>
-							<strong>The Hands-Off Visual Test:</strong> Open our <a href="/touch-screen-test" class="text-primary hover:underline font-medium">Basic Touch Test</a>, lay your phone flat on a dry wooden or glass table, and step back without touching it. Observe the screen. If coordinate markers or touch points appear spontaneously, note their exact position.
+							<strong>The Hands-Off Visual Test:</strong> Open our <a href="/touch-screen-test?mode=ghost" class="text-primary hover:underline font-medium">Ghost Touch Monitor</a>, press Start, lay your phone flat on a dry wooden or glass table, and step back without touching it. The monitor counts every touch the screen reports for 30 seconds and marks where each one landed.
 						</li>
 						<li>
 							<strong>The Moisture / Static Wipe:</strong> Turn off the display, wipe it thoroughly with 70% isopropyl alcohol and a microfiber cloth to eliminate static charges and grease films, then re-test.
@@ -214,5 +182,4 @@ const articleSchema = {
 		</article>
 	</main>
 
-	<Footer />
-</Layout>
+</GuideLayout>

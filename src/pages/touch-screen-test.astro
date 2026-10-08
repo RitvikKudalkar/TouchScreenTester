@@ -71,8 +71,8 @@ const faqSchema = {
 	<main class="flex-1 w-full flex flex-col items-center">
 		
 		<section class="w-full max-w-[1400px] flex flex-col items-center text-center px-lg pt-5xl pb-xl relative">
-			<div class="banner-marketing mb-lg border border-hairline bg-canvas-soft inline-flex items-center">
-				<span class="badge-secondary mr-2 px-2 py-1 text-[10px] uppercase font-mono bg-canvas border border-hairline rounded-full">Pro Diagnostic Suite</span>
+			<div class="hero-banner mb-lg">
+				<span class="hero-badge mr-2">Pro Diagnostic Suite</span>
 				<span class="body-sm text-body">Full-Screen Hardware Validation</span>
 			</div>
 			<h1 class="display-xl text-ink mb-md">Interactive Touch Screen Diagnostic Lab</h1>
@@ -142,7 +142,7 @@ const faqSchema = {
 					</p>
 					
 					<div class="flex flex-col gap-lg mt-4">
-						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+						<div class="card-surface p-lg">
 							<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Stage 1: Basic Response</span>
 							<h3 class="body-md-strong text-ink mb-1">General Touch Registration</h3>
 							<p class="body-sm text-body">
@@ -150,7 +150,7 @@ const faqSchema = {
 							</p>
 						</div>
 
-						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+						<div class="card-surface p-lg">
 							<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Stage 2: Dead Zone Grid Mapping</span>
 							<h3 class="body-md-strong text-ink mb-1">Electrode Continuity Check</h3>
 							<p class="body-sm text-body">
@@ -158,7 +158,7 @@ const faqSchema = {
 							</p>
 						</div>
 
-						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+						<div class="card-surface p-lg">
 							<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Stage 3: Multi-Touch Capacity</span>
 							<h3 class="body-md-strong text-ink mb-1">Mutual Capacitance ADC Audit</h3>
 							<p class="body-sm text-body">
@@ -166,7 +166,7 @@ const faqSchema = {
 							</p>
 						</div>
 
-						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+						<div class="card-surface p-lg">
 							<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Stage 4: Tracking Jitter & Continuity</span>
 							<h3 class="body-md-strong text-ink mb-1">Controller Interpolation Test</h3>
 							<p class="body-sm text-body">
@@ -174,7 +174,7 @@ const faqSchema = {
 							</p>
 						</div>
 
-						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+						<div class="card-surface p-lg">
 							<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Stage 5: Hit Precision & Latency</span>
 							<h3 class="body-md-strong text-ink mb-1">Centroid Estimation Benchmark</h3>
 							<p class="body-sm text-body">
@@ -182,7 +182,7 @@ const faqSchema = {
 							</p>
 						</div>
 
-						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+						<div class="card-surface p-lg">
 							<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Stage 6: Touch Sampling Rate</span>
 							<h3 class="body-md-strong text-ink mb-1">Report Rate Measurement</h3>
 							<p class="body-sm text-body">
@@ -190,7 +190,7 @@ const faqSchema = {
 							</p>
 						</div>
 
-						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+						<div class="card-surface p-lg">
 							<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Stage 7: Ghost Touch Monitor</span>
 							<h3 class="body-md-strong text-ink mb-1">Phantom Input Check</h3>
 							<p class="body-sm text-body">
@@ -221,10 +221,10 @@ const faqSchema = {
 				<h2 class="display-lg text-center mb-2xl">Frequently Asked Questions: Hardware Diagnostics</h2>
 				<div class="flex flex-col gap-md">
 					{faqSchema.mainEntity.map((item, idx) => (
-						<details class="bg-canvas border border-hairline rounded-md p-md group" open={idx === 0}>
-							<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+						<details class="faq-item group" open={idx === 0}>
+							<summary class="faq-summary">
 								{item.name}
-								<span class="transform group-open:rotate-180 transition-transform">▼</span>
+								<span class="faq-chevron" aria-hidden="true"></span>
 							</summary>
 							<p class="body-sm text-body mt-4 leading-relaxed">{item.acceptedAnswer.text}</p>
 						</details>

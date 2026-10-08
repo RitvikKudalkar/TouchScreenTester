@@ -1,7 +1,8 @@
 ---
 ---
 
-<footer class="w-full bg-canvas pt-4xl pb-xl px-lg border-t border-hairline mt-auto">
+<footer class="relative w-full bg-canvas pt-4xl pb-xl px-lg border-t border-hairline mt-auto">
+	<div class="absolute inset-x-0 -top-px h-px bg-linear-to-r from-transparent via-[#007cf0]/60 to-transparent" aria-hidden="true"></div>
 	<div class="max-w-[1400px] mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-xl mb-xl">
 		
 		<div class="flex flex-col gap-sm">
@@ -44,6 +45,11 @@
 
 		<div class="flex flex-col gap-sm">
 			<span class="caption-mono text-ink uppercase mb-2">About Us</span>
+			<a href="/" class="flex items-center gap-2 body-md-strong text-ink">
+				<img src="/touchscreentester-icon-light.png" alt="" class="w-6 h-6 logo-light" />
+				<img src="/touchscreentester-icon-dark.png" alt="" class="w-6 h-6 logo-dark" />
+				TouchScreenTester
+			</a>
 			<p class="body-sm text-body">
 				TouchScreenTester is a free, privacy-first diagnostic platform for display hardware. All calculations execute locally in your browser.
 			</p>

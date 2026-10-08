@@ -1,24 +1,39 @@
 ---
+const path = Astro.url.pathname.replace(/\/$/, '');
+const navLinks = [
+	{ href: '/touch-screen-test', label: 'Tests', active: path.endsWith('-test') },
+	{ href: '/guides', label: 'Guides & Fixes', active: path.startsWith('/guides') },
+	{ href: '/about', label: 'About Us', active: path === '/about' },
+	{ href: '/contact', label: 'Contact', active: path === '/contact' },
+];
 ---
 
-<header class="w-full border-b border-hairline bg-canvas sticky top-0 z-50 flex items-center justify-between px-lg h-16 shadow-sm">
+<header class="w-full border-b border-hairline bg-canvas/70 backdrop-blur-xl backdrop-saturate-150 sticky top-0 z-50 flex items-center justify-between px-lg h-16">
 	<a href="/" class="flex items-center gap-2 font-bold display-sm text-ink tracking-tight flex-shrink-0">
-		<img src="/touchscreentester-icon-light.png" alt="TouchScreenTester Logo" class="w-6 h-6" id="logo-light" />
-		<img src="/touchscreentester-icon-dark.png" alt="TouchScreenTester Logo" class="w-6 h-6" id="logo-dark" />
+		<img src="/touchscreentester-icon-light.png" alt="TouchScreenTester Logo" class="w-7 h-7" id="logo-light" />
+		<img src="/touchscreentester-icon-dark.png" alt="TouchScreenTester Logo" class="w-7 h-7" id="logo-dark" />
 		TouchScreenTester
 	</a>
-	
+
 	<!-- Desktop Navigation -->
-	<nav class="hidden md:flex items-center gap-lg">
-		<a href="/touch-screen-test" class="body-sm text-body hover:text-ink transition-colors">Tests</a>
-		<a href="/guides" class="body-sm text-body hover:text-ink transition-colors font-medium">Guides & Fixes</a>
-		<a href="/about" class="body-sm text-body hover:text-ink transition-colors">About Us</a>
-		<a href="/contact" class="body-sm text-body hover:text-ink transition-colors">Contact</a>
+	<nav class="hidden md:flex items-center gap-1">
+		{navLinks.map(link => (
+			<a
+				href={link.href}
+				aria-current={link.active ? 'page' : undefined}
+				class="body-sm px-3 py-1.5 rounded-full text-body hover:text-ink hover:bg-canvas-soft-2 transition-colors aria-[current=page]:text-ink aria-[current=page]:bg-canvas-soft-2 aria-[current=page]:font-medium"
+			>
+				{link.label}
+			</a>
+		))}
 	</nav>
 
 	<!-- Actions -->
 	<div class="flex items-center gap-sm">
-		<span class="caption-mono text-mute hidden sm:inline-block">CLIENT-SIDE ONLY</span>
+		<span class="caption-mono text-mute hidden sm:inline-flex items-center gap-2 px-2.5 py-1 rounded-full border border-hairline bg-canvas/60">
+			<span class="live-dot" aria-hidden="true"></span>
+			CLIENT-SIDE ONLY
+		</span>
 		<button id="theme-toggle" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-canvas-soft-2 transition-all group ml-2" aria-label="Toggle Dark Mode">
 			<!-- Sun Icon -->
 			<svg id="theme-toggle-light-icon" class="w-5 h-5 hidden text-ink transition-transform duration-500 group-hover:rotate-90" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">

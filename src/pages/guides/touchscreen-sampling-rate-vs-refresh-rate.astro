@@ -16,7 +16,7 @@ const guide = getGuide('touchscreen-sampling-rate-vs-refresh-rate');
 			<GuideBreadcrumb guide={guide} />
 
 			<header class="mb-3xl border-b border-hairline pb-xl">
-				<span class="text-[11px] font-mono uppercase px-2 py-0.5 rounded bg-canvas-soft border border-hairline text-ink mb-3 inline-block">
+				<span class="tag-chip mb-3 inline-block">
 					Performance Science
 				</span>
 				<h1 class="display-xl text-ink mb-md leading-tight">
@@ -37,7 +37,7 @@ const guide = getGuide('touchscreen-sampling-rate-vs-refresh-rate');
 					</p>
 					
 					<div class="grid grid-cols-1 sm:grid-cols-2 gap-md mt-4">
-						<div class="p-lg bg-canvas-soft border border-hairline rounded-lg">
+						<div class="card-surface-soft p-lg">
 							<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Output (What You See)</span>
 							<h3 class="body-md-strong text-ink mb-2">Display Refresh Rate (Hz)</h3>
 							<p class="body-sm text-body">
@@ -45,7 +45,7 @@ const guide = getGuide('touchscreen-sampling-rate-vs-refresh-rate');
 							</p>
 						</div>
 
-						<div class="p-lg bg-canvas-soft border border-hairline rounded-lg">
+						<div class="card-surface-soft p-lg">
 							<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Input (What the Device Feels)</span>
 							<h3 class="body-md-strong text-ink mb-2">Touch Sampling Rate (Hz)</h3>
 							<p class="body-sm text-body">
@@ -148,15 +148,15 @@ const guide = getGuide('touchscreen-sampling-rate-vs-refresh-rate');
 				<section class="border-t border-hairline pt-xl">
 					<h3 class="display-xs text-ink mb-md">Related Diagnostic Tools & Guides</h3>
 					<div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
-						<a href="/touch-sampling-rate-test" class="p-md rounded-lg bg-canvas-soft border border-hairline hover:border-primary/50 transition-all block sm:col-span-2">
+						<a href="/touch-sampling-rate-test" class="card-link p-md block sm:col-span-2">
 							<span class="body-sm-strong text-ink block mb-1">Tool: Touch Sampling Rate Test</span>
 							<span class="body-xs text-mute">Measure how many touch samples per second your screen reports.</span>
 						</a>
-						<a href="/touch-screen-sensitivity-test" class="p-md rounded-lg bg-canvas-soft border border-hairline hover:border-primary/50 transition-all block">
+						<a href="/touch-screen-sensitivity-test" class="card-link p-md block">
 							<span class="body-sm-strong text-ink block mb-1">Tool: Touch Sensitivity Test</span>
 							<span class="body-xs text-mute">Evaluate touch tracking jitter and latency.</span>
 						</a>
-						<a href="/touch-screen-accuracy-test" class="p-md rounded-lg bg-canvas-soft border border-hairline hover:border-primary/50 transition-all block">
+						<a href="/touch-screen-accuracy-test" class="card-link p-md block">
 							<span class="body-sm-strong text-ink block mb-1">Tool: Touch Accuracy Test</span>
 							<span class="body-xs text-mute">Test tap precision in pixels and millisecond reaction time.</span>
 						</a>

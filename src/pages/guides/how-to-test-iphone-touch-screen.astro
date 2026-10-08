@@ -41,8 +41,8 @@ const faqs: Faq[] = [
 		
 		<section class="w-full max-w-[900px] flex flex-col items-start px-lg pt-5xl pb-2xl">
 			<GuideBreadcrumb guide={guide} />
-			<div class="banner-marketing mb-lg border border-hairline bg-canvas-soft inline-flex items-center">
-				<span class="badge-secondary mr-2 px-2 py-1 text-[10px] uppercase font-mono bg-canvas border border-hairline rounded-full">iOS & iPadOS</span>
+			<div class="hero-banner mb-lg">
+				<span class="hero-badge mr-2">iOS & iPadOS</span>
 				<span class="body-sm text-body">Optimized for WebKit & ProMotion Displays</span>
 			</div>
 			<h1 class="display-xl text-ink mb-md leading-tight">How to Test an iPhone Touch Screen</h1>
@@ -85,25 +85,25 @@ const faqs: Faq[] = [
 					</p>
 					
 					<div class="grid grid-cols-1 sm:grid-cols-2 gap-md mt-4">
-						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+						<div class="card-surface p-lg">
 							<h3 class="body-sm-strong text-ink mb-1">Bottom Edge (Home Indicator Bar)</h3>
 							<p class="body-xs text-body">
 								Swiping up from the bottom 15–20 pixels triggers the Home gesture or app switcher. The browser temporarily suspends touch event reporting while deciding if the gesture belongs to the OS.
 							</p>
 						</div>
-						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+						<div class="card-surface p-lg">
 							<h3 class="body-sm-strong text-ink mb-1">Top-Right Corner (Control Center)</h3>
 							<p class="body-xs text-body">
 								On notched and Dynamic Island iPhones, dragging downward from the battery icon pulls down Control Center, intercepting touch coordinates before they reach WebKit.
 							</p>
 						</div>
-						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+						<div class="card-surface p-lg">
 							<h3 class="body-sm-strong text-ink mb-1">Top-Left / Center (Notification Center)</h3>
 							<p class="body-xs text-body">
 								Swiping down from the clock pulls down Cover Sheet / Notifications. To test this area, swipe horizontally rather than vertically from the bezel.
 							</p>
 						</div>
-						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+						<div class="card-surface p-lg">
 							<h3 class="body-sm-strong text-ink mb-1">Three-Finger Gestures (Text HUD)</h3>
 							<p class="body-xs text-body">
 								Placing three fingers on iOS simultaneously triggers the text editing HUD (Undo/Cut/Copy/Paste). This is why 3-finger testing in Safari may briefly pause coordinate updates.
@@ -126,21 +126,21 @@ const faqs: Faq[] = [
 					<h2 class="display-sm text-ink mb-sm">Common iPhone Touch Failures & Repair Considerations</h2>
 					
 					<div class="flex flex-col gap-lg mt-3">
-						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+						<div class="card-surface p-lg">
 							<h3 class="body-md-strong text-ink mb-1">1. Third-Party Screen Replacements & "Non-Genuine Display" Alerts</h3>
 							<p class="body-sm text-body">
 								If your iPhone screen was replaced at an unauthorized third-party shop, you may notice degraded touch sensitivity, sluggish scrolling, or missing True Tone. Low-end replica screens use cheaper digitizer controllers that struggle with rapid typing. Use our <a href="/touch-screen-accuracy-test" class="text-primary hover:underline">Touch Accuracy Test</a> to benchmark your tap precision.
 							</p>
 						</div>
 
-						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+						<div class="card-surface p-lg">
 							<h3 class="body-md-strong text-ink mb-1">2. Touch Disease & Logic Board Separation</h3>
 							<p class="body-sm text-body">
 								In older models (like iPhone 6 Plus), "Touch Disease" was caused by flexing chassis that fractured the solder balls connecting the Meson touch IC to the logic board. On newer sandwich logic board designs (iPhone X through iPhone 15), severe drops can crack the interposer solder joints connecting the top and bottom board layers, causing total touch failure even when the exterior glass is completely unbroken.
 							</p>
 						</div>
 
-						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+						<div class="card-surface p-lg">
 							<h3 class="body-md-strong text-ink mb-1">3. Lightning & MagSafe Charger Noise (Phantom Taps)</h3>
 							<p class="body-sm text-body">
 								Using uncertified knock-off Lightning or USB-C cables and power bricks can induce AC ripple into the iPhone chassis ground. This causes ghost taps while the phone is plugged in. Always verify by unplugging the cable before assuming hardware failure.

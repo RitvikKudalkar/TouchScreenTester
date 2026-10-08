@@ -129,9 +129,8 @@ const featuredGuides = [
 		
 		<!-- Hero Section -->
 		<section class="w-full max-w-[1400px] flex flex-col items-center text-center px-lg pt-5xl pb-xl relative">
-			<div class="absolute inset-0 pointer-events-none -z-10 bg-gradient-to-b from-[#007cf0]/5 to-transparent"></div>
-			<div class="banner-marketing mb-lg border border-hairline bg-canvas-soft inline-flex items-center">
-				<span class="badge-secondary mr-2 px-2 py-1 text-[10px] uppercase font-mono bg-canvas border border-hairline rounded-full">Free Tool</span>
+			<div class="hero-banner mb-lg">
+				<span class="hero-badge mr-2">Free Tool</span>
 				<span class="body-sm text-body">100% Client-Side • No App Required</span>
 			</div>
 			<h1 class="display-xl text-ink mb-md">Touch Screen Test Online</h1>
@@ -213,9 +212,9 @@ const featuredGuides = [
 
 				<div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
 					{featuredGuides.map((guide) => (
-						<article class="p-xl rounded-xl bg-canvas border border-hairline hover:border-primary/50 transition-all flex flex-col justify-between group">
+						<article class="card-link card-link-lg p-xl flex flex-col justify-between group">
 							<div>
-								<span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-canvas-soft border border-hairline text-ink mb-2 inline-block">
+								<span class="tag-chip mb-2 inline-block">
 									{guide.tag}
 								</span>
 								<h3 class="body-md-strong text-ink mb-2 group-hover:text-primary transition-colors">
@@ -260,25 +259,25 @@ const featuredGuides = [
 						Our diagnostic suite is engineered to identify the most common physical and electronic touch failures encountered in modern consumer hardware:
 					</p>
 					<div class="grid grid-cols-1 sm:grid-cols-2 gap-md mt-4">
-						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+						<div class="card-surface p-lg">
 							<h3 class="body-sm-strong text-ink mb-1">Digitizer Dead Zones</h3>
 							<p class="body-xs text-body">
 								Specific bands or corners of the screen where touch is completely ignored, caused by severed Indium Tin Oxide (ITO) sensor traces or a loose ribbon cable.
 							</p>
 						</div>
-						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+						<div class="card-surface p-lg">
 							<h3 class="body-sm-strong text-ink mb-1">Ghost Touching (Phantom Taps)</h3>
 							<p class="body-xs text-body">
 								The screen taps and navigates by itself, commonly triggered by electromagnetic interference (EMI) from noisy chargers or moisture trapped under the glass.
 							</p>
 						</div>
-						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+						<div class="card-surface p-lg">
 							<h3 class="body-sm-strong text-ink mb-1">Coordinate Tracking Jitter</h3>
 							<p class="body-xs text-body">
 								Wavy, jagged lines during straight diagonal swipes, signaling poor digitizer interpolation filters or low-quality aftermarket replacement panels.
 							</p>
 						</div>
-						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+						<div class="card-surface p-lg">
 							<h3 class="body-sm-strong text-ink mb-1">Multi-Touch Point Cancellation</h3>
 							<p class="body-xs text-body">
 								Touches dropping out when placing 3 or more fingers on the screen, common on budget hardware or devices with conflicting OS system gesture binds.
@@ -308,10 +307,10 @@ const featuredGuides = [
 				
 				<div class="flex flex-col gap-md">
 					{faqSchema.mainEntity.map((item, idx) => (
-						<details class="bg-canvas border border-hairline rounded-md p-md group" open={idx === 0}>
-							<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+						<details class="faq-item group" open={idx === 0}>
+							<summary class="faq-summary">
 								{item.name}
-								<span class="transform group-open:rotate-180 transition-transform">▼</span>
+								<span class="faq-chevron" aria-hidden="true"></span>
 							</summary>
 							<p class="body-sm text-body mt-4 leading-relaxed">{item.acceptedAnswer.text}</p>
 						</details>

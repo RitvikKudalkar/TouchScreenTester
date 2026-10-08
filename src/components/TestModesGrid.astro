@@ -1,31 +1,69 @@
 ---
+const current = Astro.url.pathname.replace(/\/$/, '');
+
+const modes = [
+	{
+		href: '/multi-touch-test',
+		label: 'Multi-Touch',
+		desc: 'Count simultaneous fingers',
+		color: 'var(--color-violet)',
+		icon: 'M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122',
+	},
+	{
+		href: '/touch-screen-dead-zone-test',
+		label: 'Dead Zone',
+		desc: 'Map unresponsive areas',
+		color: 'var(--color-cyan)',
+		icon: 'M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z',
+	},
+	{
+		href: '/touch-screen-sensitivity-test',
+		label: 'Sensitivity',
+		desc: 'Draw to check tracking',
+		color: 'var(--color-amber)',
+		icon: 'M13 10V3L4 14h7v7l9-11h-7z',
+	},
+	{
+		href: '/touch-screen-accuracy-test',
+		label: 'Accuracy',
+		desc: 'Tap targets, measure offset',
+		color: 'var(--color-pink)',
+		icon: 'M12 21a9 9 0 100-18 9 9 0 000 18zm0-4a5 5 0 100-10 5 5 0 000 10zm0-4a1 1 0 100-2 1 1 0 000 2z',
+	},
+	{
+		href: '/touch-sampling-rate-test',
+		label: 'Sampling Rate',
+		desc: 'Measure touch Hz',
+		color: 'var(--color-accent)',
+		icon: 'M3 12h3l3-8 4 16 3-8h5',
+	},
+	{
+		href: '/ghost-touch-test',
+		label: 'Ghost Touch',
+		desc: 'Catch phantom taps',
+		color: 'var(--color-error)',
+		icon: 'M5 21V10a7 7 0 0114 0v11l-2.33-2-2.34 2L12 19l-2.33 2-2.34-2L5 21zM9.5 10h.01M14.5 10h.01',
+	},
+];
 ---
 <div class="flex flex-col items-center w-full mt-6">
 	<p class="caption-mono text-mute uppercase tracking-widest mb-3">Other Diagnostic Modes</p>
-	<div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 w-full max-w-[800px]">
-		<a href="/multi-touch-test" class="btn-secondary flex flex-col items-center justify-center gap-1 text-sm h-auto py-4">
-			<svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"></path></svg>
-			Multi-Touch
-		</a>
-		<a href="/touch-screen-dead-zone-test" class="btn-secondary flex flex-col items-center justify-center gap-1 text-sm h-auto py-4">
-			<svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
-			Dead Zone
-		</a>
-		<a href="/touch-screen-sensitivity-test" class="btn-secondary flex flex-col items-center justify-center gap-1 text-sm h-auto py-4">
-			<svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-			Sensitivity
-		</a>
-		<a href="/touch-screen-accuracy-test" class="btn-secondary flex flex-col items-center justify-center gap-1 text-sm h-auto py-4">
-			<svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-			Accuracy
-		</a>
-		<a href="/touch-sampling-rate-test" class="btn-secondary flex flex-col items-center justify-center gap-1 text-sm h-auto py-4">
-			<svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12h3l3-8 4 16 3-8h5"></path></svg>
-			Sampling Rate
-		</a>
-		<a href="/ghost-touch-test" class="btn-secondary flex flex-col items-center justify-center gap-1 text-sm h-auto py-4">
-			<svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 21V10a7 7 0 0114 0v11l-2.33-2-2.34 2L12 19l-2.33 2-2.34-2L5 21zM9.5 10h.01M14.5 10h.01"></path></svg>
-			Ghost Touch
-		</a>
+	<div class="grid grid-cols-2 md:grid-cols-3 gap-2 sm:gap-3 w-full max-w-[52rem]">
+		{modes.map(mode => (
+			<a
+				href={mode.href}
+				class="mode-card"
+				style={`--mode: ${mode.color}`}
+				aria-current={mode.href === current ? 'page' : undefined}
+			>
+				<span class="mode-icon" aria-hidden="true">
+					<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d={mode.icon}></path></svg>
+				</span>
+				<span class="flex flex-col min-w-0">
+					<span class="body-sm-strong text-ink">{mode.label}</span>
+					<span class="caption text-mute truncate hidden min-[420px]:block">{mode.desc}</span>
+				</span>
+			</a>
+		))}
 	</div>
 </div>

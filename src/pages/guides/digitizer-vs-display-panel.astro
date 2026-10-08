@@ -16,7 +16,7 @@ const guide = getGuide('digitizer-vs-display-panel');
 			<GuideBreadcrumb guide={guide} />
 
 			<header class="mb-3xl border-b border-hairline pb-xl">
-				<span class="text-[11px] font-mono uppercase px-2 py-0.5 rounded bg-canvas-soft border border-hairline text-ink mb-3 inline-block">
+				<span class="tag-chip mb-3 inline-block">
 					Display Engineering
 				</span>
 				<h1 class="display-xl text-ink mb-md leading-tight">
@@ -37,7 +37,7 @@ const guide = getGuide('digitizer-vs-display-panel');
 					</p>
 					
 					<div class="flex flex-col gap-md mt-4">
-						<div class="p-lg bg-canvas-soft border border-hairline rounded-lg">
+						<div class="card-surface-soft p-lg">
 							<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Layer 1: Top Surface</span>
 							<h3 class="body-md-strong text-ink mb-2">Cover Glass (Lens)</h3>
 							<p class="body-sm text-body">
@@ -45,7 +45,7 @@ const guide = getGuide('digitizer-vs-display-panel');
 							</p>
 						</div>
 
-						<div class="p-lg bg-canvas-soft border border-hairline rounded-lg">
+						<div class="card-surface-soft p-lg">
 							<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Layer 2: Input Sensor</span>
 							<h3 class="body-md-strong text-ink mb-2">The Digitizer (Touch Sensor)</h3>
 							<p class="body-sm text-body">
@@ -53,7 +53,7 @@ const guide = getGuide('digitizer-vs-display-panel');
 							</p>
 						</div>
 
-						<div class="p-lg bg-canvas-soft border border-hairline rounded-lg">
+						<div class="card-surface-soft p-lg">
 							<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Layer 3: Bonding Film</span>
 							<h3 class="body-md-strong text-ink mb-2">Optically Clear Adhesive (OCA)</h3>
 							<p class="body-sm text-body">
@@ -61,7 +61,7 @@ const guide = getGuide('digitizer-vs-display-panel');
 							</p>
 						</div>
 
-						<div class="p-lg bg-canvas-soft border border-hairline rounded-lg">
+						<div class="card-surface-soft p-lg">
 							<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Layer 4: Visual Engine</span>
 							<h3 class="body-md-strong text-ink mb-2">Display Panel (OLED or LCD)</h3>
 							<p class="body-sm text-body">
@@ -147,11 +147,11 @@ const guide = getGuide('digitizer-vs-display-panel');
 				<section class="border-t border-hairline pt-xl">
 					<h3 class="display-xs text-ink mb-md">Test Your Digitizer Right Now</h3>
 					<div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
-						<a href="/touch-screen-dead-zone-test" class="p-md rounded-lg bg-canvas-soft border border-hairline hover:border-primary/50 transition-all block">
+						<a href="/touch-screen-dead-zone-test" class="card-link p-md block">
 							<span class="body-sm-strong text-ink block mb-1">Tool: Dead Zone Grid Test</span>
 							<span class="body-xs text-mute">Check if broken glass has severed any underlying digitizer lines.</span>
 						</a>
-						<a href="/multi-touch-test" class="p-md rounded-lg bg-canvas-soft border border-hairline hover:border-primary/50 transition-all block">
+						<a href="/multi-touch-test" class="card-link p-md block">
 							<span class="body-sm-strong text-ink block mb-1">Tool: Multi-Touch Capacity Test</span>
 							<span class="body-xs text-mute">Verify if your touch controller still detects 5–10 concurrent fingers.</span>
 						</a>

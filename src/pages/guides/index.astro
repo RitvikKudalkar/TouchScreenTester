@@ -14,8 +14,8 @@ const description = "Explore in-depth technical guides on fixing unresponsive to
 	<main class="flex-1 w-full flex flex-col items-center">
 		<!-- Hero Section -->
 		<section class="w-full max-w-[1200px] px-lg pt-5xl pb-2xl text-center">
-			<div class="banner-marketing mb-lg border border-hairline bg-canvas-soft inline-flex items-center">
-				<span class="badge-secondary mr-2 px-2 py-1 text-[10px] uppercase font-mono bg-canvas border border-hairline rounded-full">Knowledge Hub</span>
+			<div class="hero-banner mb-lg">
+				<span class="hero-badge mr-2">Knowledge Hub</span>
 				<span class="body-sm text-body">Display Technology & Troubleshooting</span>
 			</div>
 			<h1 class="display-xl text-ink mb-md">Touchscreen Guides & Hardware Diagnostics</h1>
@@ -28,10 +28,10 @@ const description = "Explore in-depth technical guides on fixing unresponsive to
 		<section class="w-full max-w-[1200px] px-lg pb-5xl">
 			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-xl">
 				{guides.map((guide) => (
-					<article class="bg-canvas border border-hairline rounded-xl p-xl flex flex-col justify-between hover:border-primary/50 transition-all hover:shadow-md group">
+					<article class="card-link card-link-lg p-xl flex flex-col justify-between group">
 						<div>
 							<div class="flex items-center justify-between mb-sm">
-								<span class="text-[11px] font-mono uppercase px-2 py-0.5 rounded bg-canvas-soft border border-hairline text-ink">
+								<span class="tag-chip">
 									{guide.tag}
 								</span>
 								<span class="caption text-mute text-xs">{guide.readMinutes} min read</span>

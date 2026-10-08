@@ -71,8 +71,8 @@ const faqSchema = {
 	<main class="flex-1 w-full flex flex-col items-center">
 		
 		<section class="w-full max-w-[1400px] flex flex-col items-center text-center px-lg pt-5xl pb-xl relative">
-			<div class="banner-marketing mb-lg border border-hairline bg-canvas-soft inline-flex items-center">
-				<span class="badge-secondary mr-2 px-2 py-1 text-[10px] uppercase font-mono bg-canvas border border-hairline rounded-full">Tracking Stability</span>
+			<div class="hero-banner mb-lg">
+				<span class="hero-badge mr-2">Tracking Stability</span>
 				<span class="body-sm text-body">Jitter Analysis & Latency Verification</span>
 			</div>
 			<h1 class="display-xl text-ink mb-md">Touch Sensitivity & Tracking Test</h1>
@@ -122,21 +122,21 @@ const faqSchema = {
 					<h2 class="display-sm text-ink mb-sm">The 3 Critical Tracking Tests to Perform</h2>
 					
 					<div class="grid grid-cols-1 sm:grid-cols-3 gap-md mt-4">
-						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+						<div class="card-surface p-lg">
 							<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Test 1</span>
 							<h3 class="body-md-strong text-ink mb-1">Slow Diagonal Line Test</h3>
 							<p class="body-xs text-body">
 								Draw a slow, straight diagonal line from corner to corner. If the rendered line looks like a jagged staircase or wave, your digitizer has poor coordinate smoothing filters.
 							</p>
 						</div>
-						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+						<div class="card-surface p-lg">
 							<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Test 2</span>
 							<h3 class="body-md-strong text-ink mb-1">Fast Spiral Loop Test</h3>
 							<p class="body-xs text-body">
 								Draw rapid circular spirals across the canvas. If the trail snaps into straight chords or drops gaps, the touch controller cannot keep pace with high-speed finger movements.
 							</p>
 						</div>
-						<div class="p-lg bg-canvas border border-hairline rounded-lg">
+						<div class="card-surface p-lg">
 							<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Test 3</span>
 							<h3 class="body-md-strong text-ink mb-1">Bezel Edge Glide Test</h3>
 							<p class="body-xs text-body">
@@ -165,10 +165,10 @@ const faqSchema = {
 				<h2 class="display-lg text-center mb-2xl">Frequently Asked Questions: Sensitivity & Tracking</h2>
 				<div class="flex flex-col gap-md">
 					{faqSchema.mainEntity.map((item, idx) => (
-						<details class="bg-canvas border border-hairline rounded-md p-md group" open={idx === 0}>
-							<summary class="body-md-strong text-ink cursor-pointer list-none flex justify-between items-center">
+						<details class="faq-item group" open={idx === 0}>
+							<summary class="faq-summary">
 								{item.name}
-								<span class="transform group-open:rotate-180 transition-transform">▼</span>
+								<span class="faq-chevron" aria-hidden="true"></span>
 							</summary>
 							<p class="body-sm text-body mt-4 leading-relaxed">{item.acceptedAnswer.text}</p>
 						</details>

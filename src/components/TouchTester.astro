@@ -22,13 +22,12 @@ const modes: { id: TestMode; label: string }[] = [
 <div id="tester-container" class="w-full flex flex-col items-center gap-xl relative z-10" data-initial-mode={initialMode}>
 
   {showModeSwitcher && (
-    <div class="flex flex-wrap justify-center gap-2" role="group" aria-label="Test mode">
+    <div class="segmented" role="group" aria-label="Test mode">
       {modes.map(mode => (
         <button
           type="button"
           data-mode={mode.id}
           aria-pressed={mode.id === initialMode ? 'true' : 'false'}
-          class="body-sm-strong px-4 py-2 rounded-pill border border-hairline bg-canvas text-ink hover:bg-canvas-soft transition-colors aria-pressed:bg-primary aria-pressed:text-on-primary aria-pressed:border-primary"
         >
           {mode.label}
         </button>
@@ -37,9 +36,13 @@ const modes: { id: TestMode; label: string }[] = [
   )}
 
   <!-- Test Information Area (Feedback) -->
-  <div id="test-info" class="text-center min-h-16 flex flex-col items-center justify-center" aria-live="polite">
-    <p class="display-sm" id="test-status">Start touching to test</p>
-    <p class="caption text-mute mt-1" id="test-details">Waiting for input...</p>
+  <div id="test-info" class="text-center min-h-16 flex flex-col items-center justify-center gap-1" aria-live="polite">
+    <span class="caption-mono uppercase tracking-wider text-mute inline-flex items-center gap-2 px-2.5 py-1 mb-1 rounded-full border border-hairline bg-canvas/70 backdrop-blur">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span id="test-mode-name">{modes.find(mode => mode.id === initialMode)?.label}</span>
+    </span>
+    <p class="display-md text-ink" id="test-status">Start touching to test</p>
+    <p class="body-sm text-mute" id="test-details">Waiting for input...</p>
   </div>
 
   <!-- Mode-specific controls -->
@@ -56,7 +59,7 @@ const modes: { id: TestMode; label: string }[] = [
   </div>
 
   <!-- Test Area -->
-  <div id="test-area" class="w-full max-w-[56rem] h-[60vh] md:h-[500px] border border-hairline rounded-lg bg-canvas touch-test-area relative overflow-hidden shadow-sm">
+  <div id="test-area" class="w-full max-w-[56rem] h-[60vh] md:h-[520px] touch-surface touch-test-area relative overflow-hidden">
 
     <!-- Canvas for trail -->
     <canvas id="trail-canvas" class="absolute inset-0 w-full h-full pointer-events-none" hidden></canvas>
@@ -70,10 +73,17 @@ const modes: { id: TestMode; label: string }[] = [
     <!-- Active Touch Points (Visualizer) -->
     <div id="touch-points" class="absolute inset-0 w-full h-full pointer-events-none"></div>
 
-    <!-- Accuracy Target -->
-    <div id="accuracy-target" class="absolute w-12 h-12 bg-primary rounded-full pointer-events-none -translate-x-1/2 -translate-y-1/2 flex items-center justify-center" hidden>
-      <div class="w-2 h-2 bg-on-primary rounded-full"></div>
+    <!-- Idle hint / ghost countdown (text set by the script) -->
+    <div id="test-hint" class="test-hint">
+      <span id="test-hint-icon" class="test-hint-icon" aria-hidden="true">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M10.05 4.575a1.575 1.575 0 10-3.15 0v3m3.15-3v-1.5a1.575 1.575 0 013.15 0v1.5m-3.15 0l.075 5.925m3.075.75V4.575m0 0a1.575 1.575 0 013.15 0V15M6.9 7.575a1.575 1.575 0 10-3.15 0v8.175a6.75 6.75 0 006.75 6.75h2.018a5.25 5.25 0 003.712-1.538l1.732-1.732a5.25 5.25 0 001.538-3.712l.003-2.024a.668.668 0 01.198-.471 1.575 1.575 0 10-2.228-2.228 3.818 3.818 0 00-1.12 2.687M6.9 7.575V12m6.27 4.318A4.49 4.49 0 0116.35 15"></path></svg>
+      </span>
+      <span id="test-hint-count" class="test-hint-count" hidden></span>
+      <p id="test-hint-text" class="body-sm text-body max-w-[22rem]"></p>
     </div>
+
+    <!-- Accuracy Target -->
+    <div id="accuracy-target" class="accuracy-target absolute pointer-events-none -translate-x-1/2 -translate-y-1/2" hidden></div>
   </div>
 
   <!-- Action Buttons -->
@@ -91,9 +101,10 @@ const modes: { id: TestMode; label: string }[] = [
 <dialog
   id="results-modal"
   aria-labelledby="results-title"
-  class="m-auto w-[calc(100%-2rem)] max-w-[42rem] max-h-[90vh] overflow-y-auto p-0 bg-canvas text-ink rounded-lg shadow-lg border border-hairline backdrop:bg-black/70"
+  class="m-auto w-[calc(100%-2rem)] max-w-[42rem] max-h-[90vh] overflow-y-auto p-0 bg-canvas text-ink rounded-2xl shadow-2xl border border-hairline backdrop:bg-black/60 backdrop:backdrop-blur-sm"
 >
   <div class="flex flex-col">
+    <div class="h-1 bg-linear-to-r from-[#007cf0] via-[#00dfd8] to-[#7928ca]" aria-hidden="true"></div>
     <div class="p-lg border-b border-hairline flex items-center justify-between">
       <h2 id="results-title" class="display-md text-ink">Diagnostic Session Results</h2>
       <button id="close-results-btn" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-canvas-soft transition-colors" aria-label="Close results" type="button">

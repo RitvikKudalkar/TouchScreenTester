@@ -20,7 +20,27 @@ const DEADZONE_DENSITIES: Record<DeadzoneDensity, [number, number]> = {
   fine: [12, 8],
   max: [18, 12],
 };
-const TRAIL_COLOR = '#0070f3';
+const MODE_LABELS: Record<TestMode, string> = {
+  basic: 'Basic',
+  multi: 'Multi-Touch',
+  deadzone: 'Dead Zone',
+  trail: 'Sensitivity',
+  accuracy: 'Accuracy',
+  sampling: 'Sampling Rate',
+  ghost: 'Ghost Touch',
+};
+
+// Shown in the middle of the test area until the first touch.
+const MODE_HINTS: Partial<Record<TestMode, string>> = {
+  basic: 'Touch anywhere on the surface',
+  multi: 'Place several fingers on the surface at once',
+  deadzone: 'Swipe across every cell until the whole grid lights up',
+  trail: 'Draw lines, circles and spirals',
+  sampling: 'Draw fast circles with one finger',
+};
+
+// One color per finger, so multi-touch points and trails are easy to tell apart.
+const FINGER_COLORS = ['#0070f3', '#7928ca', '#ff0080', '#00b8a9', '#f5a623', '#eb367f', '#3291ff', '#ff4d4d', '#8a63d2', '#29bc9b'];
 const ACCURACY_HIT_RADIUS = 40;
 const SAMPLING_WINDOW_MS = 500;
 const GHOST_COUNTDOWN_MS = 3000;
@@ -44,6 +64,27 @@ const deadzoneDensitySelect = document.getElementById('deadzone-density') as HTM
 const ghostControls = document.getElementById('ghost-controls');
 const ghostStartBtn = document.getElementById('ghost-start-btn');
 const modeButtons = document.querySelectorAll<HTMLButtonElement>('[data-mode]');
+const modeName = document.getElementById('test-mode-name');
+const testHint = document.getElementById('test-hint');
+const testHintText = document.getElementById('test-hint-text');
+const testHintCount = document.getElementById('test-hint-count');
+const testHintIcon = document.getElementById('test-hint-icon');
+
+/** Shows the centered hint; with `count`, a large number replaces the tap icon. */
+function showHint(text: string, count?: string) {
+  if (!testHint) return;
+  testHint.hidden = false;
+  if (testHintText) testHintText.textContent = text;
+  if (testHintCount) {
+    testHintCount.hidden = count === undefined;
+    testHintCount.textContent = count ?? '';
+  }
+  if (testHintIcon) testHintIcon.hidden = count !== undefined;
+}
+
+function hideHint() {
+  if (testHint) testHint.hidden = true;
+}
 
 // Pages with a mode switcher accept ?mode=sampling etc., so guides can link straight to a mode.
 const requestedMode = new URLSearchParams(location.search).get('mode');
@@ -64,8 +105,7 @@ let canvasCssHeight = 0;
 
 function applyTrailStyle() {
   if (!ctx) return;
-  ctx.strokeStyle = TRAIL_COLOR;
-  ctx.fillStyle = TRAIL_COLOR;
+  ctx.shadowBlur = 8;
   ctx.lineWidth = 4;
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
@@ -105,7 +145,11 @@ function clearTrail() {
 
 // --- Session state ---
 const activeTouches = new Map<number, HTMLDivElement>();
-const trailPoints = new Map<number, { x: number; y: number }>();
+const trailPoints = new Map<number, { x: number; y: number; color: string }>();
+
+function nextFingerColor(): string {
+  return FINGER_COLORS[Math.max(activeTouches.size, trailPoints.size) % FINGER_COLORS.length];
+}
 let sessionMaxTouches = 0; // Real touch input only, across every mode this session.
 let runMaxTouches = 0; // Resets each time the multi-touch mode is entered.
 let lastContact: Contact | null = null;
@@ -142,6 +186,10 @@ function setMode(mode: TestMode) {
   modeButtons.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.mode === mode)));
 
   setStatus('Ready', MODE_DETAILS[mode]);
+  if (modeName) modeName.textContent = MODE_LABELS[mode];
+  const hint = MODE_HINTS[mode];
+  if (hint) showHint(hint);
+  else hideHint();
 
   if (mode === 'multi') {
     runMaxTouches = 0;
@@ -214,7 +262,7 @@ function markDeadzone(x: number, y: number) {
   const index = row * deadzoneCols + col;
   if (deadzoneTested[index]) return;
   deadzoneTested[index] = true;
-  deadzoneGrid.children[index]?.classList.add('bg-success/20');
+  deadzoneGrid.children[index]?.classList.add('cell-hit');
   testedCells++;
   updateDeadzoneStatus();
 }
@@ -366,6 +414,7 @@ const ghost = {
 
 function renderGhostIdle() {
   if (ghostStartBtn) ghostStartBtn.textContent = `Start ${GHOST_DURATION_MS / 1000}s Monitor`;
+  showHint(hasTouchscreen ? 'Press Start, then keep your hands off the screen' : 'No touchscreen detected on this device');
   if (ghost.lastResult === null) setStatus('Ready', hasTouchscreen ? MODE_DETAILS.ghost : NO_TOUCHSCREEN_NOTE);
 }
 
@@ -386,6 +435,7 @@ function tickGhost() {
   const now = performance.now();
   if (ghost.state === 'countdown') {
     if (now < ghost.monitorStart) {
+      showHint('Hands off the screen', String(Math.ceil((ghost.monitorStart - now) / 1000)));
       setStatus(`Hands off the screen… ${Math.ceil((ghost.monitorStart - now) / 1000)}`, 'Monitoring starts when the countdown ends.');
       return;
     }
@@ -397,6 +447,7 @@ function tickGhost() {
     return;
   }
   const label = ghost.touches === 1 ? 'phantom touch' : 'phantom touches';
+  showHint('seconds left · keep your hands off', String(Math.ceil((ghost.monitorEnd - now) / 1000)));
   const timeLeft = `Monitoring… ${Math.ceil((ghost.monitorEnd - now) / 1000)}s left.`;
   const note = ghost.ignoredClicks > 0
     ? ` Mouse clicks aren't counted (${ghost.ignoredClicks} ignored).`
@@ -408,6 +459,7 @@ function finishGhostMonitor() {
   window.clearInterval(ghost.timer);
   ghost.state = 'done';
   ghost.lastResult = ghost.touches;
+  hideHint();
   if (ghostStartBtn) ghostStartBtn.textContent = 'Run Again';
   if (ghost.touches === 0 && !hasTouchscreen) {
     setStatus('No touchscreen to monitor', NO_TOUCHSCREEN_NOTE);
@@ -453,7 +505,7 @@ document.addEventListener('pointerdown', (e) => {
   const y = e.clientY - rect.top;
   if (x >= 0 && y >= 0 && x <= rect.width && y <= rect.height) {
     const marker = document.createElement('div');
-    marker.className = 'absolute w-3 h-3 rounded-full bg-error -translate-x-1/2 -translate-y-1/2';
+    marker.className = 'ghost-marker';
     marker.style.left = `${x}px`;
     marker.style.top = `${y}px`;
     ghostMarkers.appendChild(marker);
@@ -464,25 +516,29 @@ document.addEventListener('pointerdown', (e) => {
 // --- Event Handling ---
 function handleStart(id: number, x: number, y: number, contact?: Contact) {
   if (contact) recordContact(contact);
+  if (currentMode !== 'ghost') hideHint();
 
   if (currentMode === 'accuracy') {
     handleAccuracyTap(x, y);
   } else if (currentMode === 'deadzone') {
     markDeadzone(x, y);
   } else if (currentMode === 'trail') {
-    trailPoints.set(id, { x, y });
+    const color = nextFingerColor();
+    trailPoints.set(id, { x, y, color });
     if (ctx) {
+      ctx.fillStyle = color;
+      ctx.shadowColor = color;
       ctx.beginPath();
       ctx.arc(x, y, 2, 0, Math.PI * 2);
       ctx.fill();
     }
   } else if (currentMode === 'basic' || currentMode === 'multi') {
     const el = document.createElement('div');
-    el.className = 'absolute w-16 h-16 rounded-full border-2 border-primary bg-primary/10 pointer-events-none -translate-x-1/2 -translate-y-1/2 flex flex-col items-center justify-center';
+    el.className = 'touch-dot';
+    el.style.setProperty('--dot', nextFingerColor());
 
     const text = document.createElement('span');
-    text.className = 'text-xs font-mono text-primary font-bold';
-    text.textContent = currentMode === 'multi' ? `P${id}` : `${Math.round(x)},${Math.round(y)}`;
+    text.textContent = currentMode === 'multi' ? `P${activeTouches.size + 1}` : `${Math.round(x)},${Math.round(y)}`;
     el.appendChild(text);
 
     el.style.left = `${x}px`;
@@ -498,13 +554,15 @@ function handleMove(id: number, x: number, y: number, contact?: Contact) {
   if (currentMode === 'trail') {
     const last = trailPoints.get(id);
     if (ctx && last) {
-      // Each finger keeps its own path, so multi-finger drawing doesn't join strokes.
+      // Each finger keeps its own path and color, so multi-finger drawing doesn't join strokes.
+      ctx.strokeStyle = last.color;
+      ctx.shadowColor = last.color;
       ctx.beginPath();
       ctx.moveTo(last.x, last.y);
       ctx.lineTo(x, y);
       ctx.stroke();
     }
-    trailPoints.set(id, { x, y });
+    if (last) trailPoints.set(id, { ...last, x, y });
   } else if (currentMode === 'deadzone') {
     markDeadzone(x, y);
   }

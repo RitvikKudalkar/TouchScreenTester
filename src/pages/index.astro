@@ -4,6 +4,7 @@ import TouchTester from '../components/TouchTester.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import TestModesGrid from '../components/TestModesGrid.astro';
+import { tests } from '../data/tests';
 
 const title = "Touch Screen Test Online — Free Touchscreen & Digitizer Tester";
 const description = "Test your touchscreen online for touch responsiveness, multi-touch limits, and dead zones. Free, privacy-first diagnostic tool that works directly in any browser.";
@@ -93,6 +94,9 @@ const webAppSchema = {
   },
   "description": "Comprehensive client-side diagnostic suite to test touchscreen responsiveness, dead zones, multi-touch limits, and input latency on any device."
 };
+
+// Non-touch tests for the "More device tests" section.
+const deviceTests = tests.filter(t => t.category !== 'touch');
 
 const featuredGuides = [
   {
@@ -194,6 +198,38 @@ const featuredGuides = [
 						<span class="body-sm-strong text-ink" id="info-dpr">Detecting...</span>
 					</div>
 				</div>
+			</div>
+		</section>
+
+		<!-- More Device Tests -->
+		<section class="w-full max-w-[1400px] px-lg py-3xl">
+			<div class="max-w-[1100px] mx-auto">
+				<div class="flex flex-col sm:flex-row sm:items-end justify-between mb-lg gap-sm">
+					<div>
+						<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Beyond Touch</span>
+						<h2 class="display-lg text-ink">More Device Tests</h2>
+					</div>
+					<a href="/tests" class="body-sm-strong text-primary hover:underline">
+						View All Tests &rarr;
+					</a>
+				</div>
+				{deviceTests.length > 0 ? (
+					<div class="grid grid-cols-1 min-[420px]:grid-cols-2 md:grid-cols-3 gap-2 sm:gap-3">
+						{deviceTests.map(test => (
+							<a href={test.href} class="mode-card" style={`--mode: ${test.color}`}>
+								<span class="mode-icon" aria-hidden="true">
+									<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d={test.icon}></path></svg>
+								</span>
+								<span class="flex flex-col min-w-0">
+									<span class="body-sm-strong text-ink">{test.label}</span>
+									<span class="caption text-mute">{test.desc}</span>
+								</span>
+							</a>
+						))}
+					</div>
+				) : (
+					<p class="body-md text-body">Browse every touchscreen diagnostic in one place on the <a href="/tests" class="text-primary hover:underline">tests hub</a>.</p>
+				)}
 			</div>
 		</section>
 

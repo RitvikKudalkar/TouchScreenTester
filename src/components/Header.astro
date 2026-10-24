@@ -1,7 +1,7 @@
 ---
 const path = Astro.url.pathname.replace(/\/$/, '');
 const navLinks = [
-	{ href: '/touch-screen-test', label: 'Tests', active: path.endsWith('-test') },
+	{ href: '/tests', label: 'Tests', active: path === '/tests' || path.endsWith('-test') },
 	{ href: '/guides', label: 'Guides & Fixes', active: path.startsWith('/guides') },
 	{ href: '/about', label: 'About Us', active: path === '/about' },
 	{ href: '/contact', label: 'Contact', active: path === '/contact' },
@@ -57,7 +57,7 @@ const navLinks = [
 <!-- Mobile Menu Overlay -->
 <div id="mobile-menu" class="fixed inset-0 bg-canvas z-40 hidden flex-col pt-20 px-lg h-screen overflow-y-auto">
 	<nav class="flex flex-col gap-lg items-center mt-xl">
-		<a href="/touch-screen-test" class="display-sm text-ink hover:text-primary transition-colors mobile-link">All Diagnostic Tests</a>
+		<a href="/tests" class="display-sm text-ink hover:text-primary transition-colors mobile-link">All Diagnostic Tests</a>
 		<a href="/guides" class="display-sm text-ink hover:text-primary transition-colors mobile-link">Troubleshooting Guides</a>
 		<a href="/about" class="display-sm text-ink hover:text-primary transition-colors mobile-link">About Us</a>
 		<a href="/contact" class="display-sm text-ink hover:text-primary transition-colors mobile-link">Contact & Support</a>

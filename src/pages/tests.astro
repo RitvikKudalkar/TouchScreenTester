@@ -1,0 +1,67 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { CATEGORIES, testsInCategory } from '../data/tests';
+
+const title = "All Device Tests: Free Online Hardware Testers";
+const description = "Every free online device test on TouchScreenTester in one place. All tests run in your browser, with nothing to install and nothing uploaded.";
+
+// Categories with no live pages yet stay hidden.
+const groups = CATEGORIES
+	.map(category => ({ ...category, tests: testsInCategory(category.id) }))
+	.filter(group => group.tests.length > 0);
+---
+
+<Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/tests">
+	<Header />
+
+	<main class="flex-1 w-full flex flex-col items-center">
+		<section class="w-full max-w-[1200px] px-lg pt-5xl pb-2xl text-center">
+			<div class="hero-banner mb-lg">
+				<span class="hero-badge mr-2">Test Hub</span>
+				<span class="body-sm text-body">Free, In-Browser Diagnostics</span>
+			</div>
+			<h1 class="display-xl text-ink mb-md">All Device Tests</h1>
+			<p class="body-lg text-body max-w-[44rem] mx-auto">
+				Pick a test for the hardware you want to check. Every tool runs entirely in your browser. Nothing is uploaded.
+			</p>
+		</section>
+
+		<section class="w-full max-w-[1100px] px-lg pb-5xl flex flex-col gap-3xl">
+			{groups.map(group => (
+				<div>
+					<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-1 mb-md border-b border-hairline pb-sm">
+						<h2 class="display-md text-ink">{group.label}</h2>
+						<p class="body-sm text-mute">{group.desc}</p>
+					</div>
+					<div class="grid grid-cols-1 min-[420px]:grid-cols-2 md:grid-cols-3 gap-2 sm:gap-3">
+						{group.tests.map(test => (
+							<a href={test.href} class="mode-card" style={`--mode: ${test.color}`}>
+								<span class="mode-icon" aria-hidden="true">
+									<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d={test.icon}></path></svg>
+								</span>
+								<span class="flex flex-col min-w-0">
+									<span class="body-sm-strong text-ink">{test.label}</span>
+									<span class="caption text-mute">{test.desc}</span>
+								</span>
+							</a>
+						))}
+					</div>
+				</div>
+			))}
+
+			<div class="bg-canvas-soft border border-hairline rounded-2xl p-2xl flex flex-col md:flex-row items-center justify-between gap-xl">
+				<div>
+					<h2 class="display-sm text-ink mb-2">Not sure what's wrong?</h2>
+					<p class="body-sm text-body max-w-[36rem]">
+						Our guides walk through common hardware faults step by step and tell you which test to run.
+					</p>
+				</div>
+				<a href="/guides" class="btn-primary whitespace-nowrap">Browse Guides</a>
+			</div>
+		</section>
+	</main>
+
+	<Footer />
+</Layout>

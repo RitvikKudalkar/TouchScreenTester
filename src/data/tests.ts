@@ -1,0 +1,88 @@
+// Single source of truth for test pages: the /tests hub, MoreTestsGrid and the
+// homepage "More device tests" section all read from this list (in display order).
+// The footer and TestModesGrid stay hand-written.
+
+export type TestCategory = 'touch' | 'display' | 'audio' | 'input' | 'controller';
+
+export interface TestPage {
+  href: string;
+  label: string;
+  /** One-line card text. */
+  desc: string;
+  category: TestCategory;
+  /** CSS color for the card accent. */
+  color: string;
+  /** SVG path (24×24 viewBox, stroked). */
+  icon: string;
+}
+
+export const CATEGORIES: { id: TestCategory; label: string; desc: string }[] = [
+  { id: 'touch', label: 'Touch', desc: 'Touchscreens on phones, tablets and laptops.' },
+  { id: 'display', label: 'Display', desc: 'Screen panels and pixels.' },
+  { id: 'audio', label: 'Audio', desc: 'Microphones, speakers and headphones.' },
+  { id: 'input', label: 'Mouse & Keyboard', desc: 'Mice, keyboards and click speed.' },
+  { id: 'controller', label: 'Controller', desc: 'Gamepads and game controllers.' },
+];
+
+export const tests: TestPage[] = [
+  {
+    href: '/touch-screen-test',
+    label: 'Touch Screen Test',
+    desc: 'All touch modes in one lab',
+    category: 'touch',
+    color: 'var(--color-accent)',
+    icon: 'M12 15a3 3 0 100-6 3 3 0 000 6zM12 3v2m0 14v2M3 12h2m14 0h2',
+  },
+  {
+    href: '/multi-touch-test',
+    label: 'Multi-Touch',
+    desc: 'Count simultaneous fingers',
+    category: 'touch',
+    color: 'var(--color-violet)',
+    icon: 'M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122',
+  },
+  {
+    href: '/touch-screen-dead-zone-test',
+    label: 'Dead Zone',
+    desc: 'Map unresponsive areas',
+    category: 'touch',
+    color: 'var(--color-cyan)',
+    icon: 'M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z',
+  },
+  {
+    href: '/touch-screen-sensitivity-test',
+    label: 'Sensitivity',
+    desc: 'Draw to check tracking',
+    category: 'touch',
+    color: 'var(--color-amber)',
+    icon: 'M13 10V3L4 14h7v7l9-11h-7z',
+  },
+  {
+    href: '/touch-screen-accuracy-test',
+    label: 'Accuracy',
+    desc: 'Tap targets, measure offset',
+    category: 'touch',
+    color: 'var(--color-pink)',
+    icon: 'M12 21a9 9 0 100-18 9 9 0 000 18zm0-4a5 5 0 100-10 5 5 0 000 10zm0-4a1 1 0 100-2 1 1 0 000 2z',
+  },
+  {
+    href: '/touch-sampling-rate-test',
+    label: 'Sampling Rate',
+    desc: 'Measure touch Hz',
+    category: 'touch',
+    color: 'var(--color-accent)',
+    icon: 'M3 12h3l3-8 4 16 3-8h5',
+  },
+  {
+    href: '/ghost-touch-test',
+    label: 'Ghost Touch',
+    desc: 'Catch phantom taps',
+    category: 'touch',
+    color: 'var(--color-error)',
+    icon: 'M5 21V10a7 7 0 0114 0v11l-2.33-2-2.34 2L12 19l-2.33 2-2.34-2L5 21zM9.5 10h.01M14.5 10h.01',
+  },
+];
+
+export function testsInCategory(category: TestCategory): TestPage[] {
+  return tests.filter(t => t.category === category);
+}

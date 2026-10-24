@@ -3,6 +3,7 @@ import Layout from './Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { AUTHOR, type Faq, type Guide } from '../data/guides';
+import { faqSchema as buildFaqSchema } from '../data/schema';
 
 interface Props {
 	guide: Guide;
@@ -50,18 +51,7 @@ const breadcrumbSchema = {
 	]
 };
 
-const faqSchema = faqs.length > 0 && {
-	"@context": "https://schema.org",
-	"@type": "FAQPage",
-	"mainEntity": faqs.map(faq => ({
-		"@type": "Question",
-		"name": faq.question,
-		"acceptedAnswer": {
-			"@type": "Answer",
-			"text": faq.answer
-		}
-	}))
-};
+const faqSchema = faqs.length > 0 && buildFaqSchema(faqs);
 ---
 
 <Layout title={guide.title} description={guide.description} canonicalUrl={url} ogType="article">

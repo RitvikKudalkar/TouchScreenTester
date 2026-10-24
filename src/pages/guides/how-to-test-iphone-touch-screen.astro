@@ -37,36 +37,32 @@ const faqs: Faq[] = [
 
 <GuideLayout guide={guide} faqs={faqs}>
 
-	<main class="flex-1 w-full flex flex-col items-center">
+	<main id="main" tabindex="-1" class="flex-1 w-full outline-none">
 		
-		<section class="w-full max-w-[900px] flex flex-col items-start px-lg pt-5xl pb-2xl">
+		<section class="guide wrap pt-xl pb-4xl">
 			<GuideBreadcrumb guide={guide} />
-			<div class="hero-banner mb-lg">
-				<span class="hero-badge mr-2">iOS & iPadOS</span>
-				<span class="body-sm text-body">Optimized for WebKit & ProMotion Displays</span>
-			</div>
-			<h1 class="display-xl text-ink mb-md leading-tight">How to Test an iPhone Touch Screen</h1>
-			<p class="body-lg text-body mb-lg leading-relaxed">
+			<h1 class="display-xl display-fit text-ink mb-lg" style="--chars: 19">How to Test an iPhone Touch Screen</h1>
+			<p class="body-lg text-body mb-lg">
 				Everything specific to testing iPhone and iPad touchscreens: how iOS system gestures affect browser tests, what ProMotion changes, the most common iPhone touch failures, and what to check before booking a repair.
 			</p>
 			<GuideByline guide={guide} class="mb-xl" />
 
-			<div class="w-full bg-canvas-soft border border-hairline rounded-xl p-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-md">
+			<div class="field-pass p-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-md">
 				<div>
 					<p class="body-sm-strong text-ink">Run the tests while you read</p>
 					<p class="body-xs text-body">Open a test in a new tab, then follow the steps in this guide.</p>
 				</div>
 				<div class="flex flex-wrap gap-2">
-					<a href="/touch-screen-test" target="_blank" class="btn-primary text-xs py-2 px-4 whitespace-nowrap">Basic Touch Test &rarr;</a>
-					<a href="/touch-screen-dead-zone-test" target="_blank" class="btn-secondary text-xs py-2 px-4 whitespace-nowrap">Dead Zone Grid</a>
-					<a href="/multi-touch-test" target="_blank" class="btn-secondary text-xs py-2 px-4 whitespace-nowrap">Multi-Touch</a>
+					<a href="/touch-screen-test" target="_blank" class="btn-primary py-2 px-4 whitespace-nowrap">Basic Touch Test</a>
+					<a href="/touch-screen-dead-zone-test" target="_blank" class="btn-secondary py-2 px-4 whitespace-nowrap">Dead Zone Grid</a>
+					<a href="/multi-touch-test" target="_blank" class="btn-secondary py-2 px-4 whitespace-nowrap">Multi-Touch</a>
 				</div>
 			</div>
 		</section>
 
 		<!-- In-Depth iPhone Content Section -->
-		<section class="w-full bg-canvas-soft border-t border-b border-hairline py-5xl">
-			<div class="w-full max-w-[900px] mx-auto px-lg flex flex-col gap-2xl">
+		<section class="field-surface section-gap">
+			<div class="guide-body article">
 				
 				<div>
 					<h2 class="display-md text-ink mb-sm">Testing iPhone & iPad Displays in Mobile Safari</h2>
@@ -78,7 +74,7 @@ const faqs: Faq[] = [
 					</p>
 				</div>
 
-				<div class="border-t border-hairline pt-xl">
+				<div>
 					<h2 class="display-sm text-ink mb-sm">Understanding iOS System Gesture Reserve Zones</h2>
 					<p class="body-md text-body mb-md">
 						When testing an iPhone or iPad in Safari, keep in mind that iOS reserves specific zones along the screen edges for system-level navigation gestures:
@@ -112,7 +108,7 @@ const faqs: Faq[] = [
 					</div>
 				</div>
 
-				<div class="border-t border-hairline pt-xl">
+				<div>
 					<h2 class="display-sm text-ink mb-sm">ProMotion 120Hz Displays & 240Hz Touch Sampling</h2>
 					<p class="body-md text-body mb-md">
 						Beginning with the iPhone 13 Pro series, Apple introduced ProMotion displays featuring dynamic refresh rates ranging from 10Hz to 120Hz. Crucially, the touch digitizer operates at a decoupled <strong>240Hz touch sampling rate</strong>.
@@ -122,7 +118,7 @@ const faqs: Faq[] = [
 					</p>
 				</div>
 
-				<div class="border-t border-hairline pt-xl">
+				<div>
 					<h2 class="display-sm text-ink mb-sm">Common iPhone Touch Failures & Repair Considerations</h2>
 					
 					<div class="flex flex-col gap-lg mt-3">
@@ -149,11 +145,11 @@ const faqs: Faq[] = [
 					</div>
 				</div>
 
-				<div class="border-t border-hairline pt-xl">
+				<div>
 					<h2 class="display-sm text-ink mb-sm">iPhone Diagnostic Checklist Before Visiting Apple Support</h2>
 					<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
-						<li><strong>Force Restart:</strong> Quickly press Volume Up &rarr; quickly press Volume Down &rarr; press and hold the Side Button until the Apple logo appears.</li>
-						<li><strong>Verify Accessibility Settings:</strong> Go to <em>Settings &rarr; Accessibility &rarr; Touch &rarr; Touch Accommodations</em> and ensure it is turned <strong>Off</strong>.</li>
+						<li><strong>Force Restart:</strong> Quickly press Volume Up quickly press Volume Down press and hold the Side Button until the Apple logo appears.</li>
+						<li><strong>Verify Accessibility Settings:</strong> Go to <em>Settings Accessibility Touch Touch Accommodations</em> and ensure it is turned <strong>Off</strong>.</li>
 						<li><strong>Remove Thick Tempered Glass:</strong> Peel off cracked or lifting screen protectors to ensure pure capacitive contact with the glass.</li>
 						<li><strong>Map Dead Zones:</strong> Use our <a href="/touch-screen-dead-zone-test" class="text-primary hover:underline font-medium">Dead Zone Grid Test</a> to capture visual evidence of unresponsive blocks before booking a Genius Bar appointment.</li>
 					</ul>

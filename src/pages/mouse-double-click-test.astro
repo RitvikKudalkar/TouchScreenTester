@@ -35,11 +35,8 @@ const faqs: Faq[] = [
 	title="Mouse Double Click Test — Check for Unwanted Double Clicks"
 	description="Free online mouse double click test. Click each button to catch unwanted double clicks from worn switches, with timings for all five mouse buttons."
 	path="/mouse-double-click-test"
-	badge="Mouse & Keyboard"
-	tagline="Switch Chatter Detector"
 	heading="Mouse Double Click Test"
 	intro="Click each mouse button slowly inside the box. The test times every press and flags any that come too soon after the last one, which means your mouse is double clicking on its own."
-	startLabel="Start Double Click Test"
 	faqs={faqs}
 	faqHeading="Frequently Asked Questions: Mouse Double Click Test"
 >
@@ -55,7 +52,7 @@ const faqs: Faq[] = [
 		</p>
 	</div>
 
-	<div class="border-t border-hairline pt-xl">
+	<div>
 		<h2 class="display-sm text-ink mb-sm">How to Test Your Mouse for Double Clicking</h2>
 		<ol class="list-decimal pl-6 body-md text-body flex flex-col gap-3">
 			<li><strong>Single click slowly.</strong> Click the button you suspect about once a second, at least 30 times. Don't double click on purpose.</li>
@@ -69,18 +66,18 @@ const faqs: Faq[] = [
 		</p>
 	</div>
 
-	<div class="border-t border-hairline pt-xl">
+	<div>
 		<h2 class="display-sm text-ink mb-sm">What Your Result Means</h2>
 		<div class="overflow-x-auto mt-4">
-			<table class="w-full text-left border-collapse border border-hairline text-sm">
+			<table class="data">
 				<thead>
-					<tr class="bg-canvas text-ink border-b border-hairline">
+					<tr>
 						<th class="p-3">Result</th>
 						<th class="p-3">Meaning</th>
 						<th class="p-3">Next Step</th>
 					</tr>
 				</thead>
-				<tbody class="text-body divide-y divide-hairline">
+				<tbody>
 					<tr><td class="p-3 font-medium text-ink">No flags after 30+ clicks</td><td class="p-3">Switch is healthy right now</td><td class="p-3">Retest if the problem returns</td></tr>
 					<tr><td class="p-3 font-medium text-ink">Occasional flag, under 10 ms</td><td class="p-3">Early switch wear</td><td class="p-3">Raise debounce time, plan a fix</td></tr>
 					<tr><td class="p-3 font-medium text-ink">Frequent flags</td><td class="p-3">Worn or oxidised switch</td><td class="p-3">Warranty claim, clean or replace the switch</td></tr>
@@ -91,7 +88,7 @@ const faqs: Faq[] = [
 		</div>
 	</div>
 
-	<div class="border-t border-hairline pt-xl">
+	<div>
 		<h2 class="display-sm text-ink mb-sm">What Causes a Mouse to Double Click</h2>
 		<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
 			<li><strong>Worn switch contacts:</strong> most mice use small mechanical switches with a springy metal leaf. After millions of clicks, the spring weakens and the contact bounces more.</li>
@@ -102,7 +99,7 @@ const faqs: Faq[] = [
 		</ul>
 	</div>
 
-	<div class="border-t border-hairline pt-xl">
+	<div>
 		<h2 class="display-sm text-ink mb-sm">How to Fix a Mouse That Double Clicks</h2>
 		<ol class="list-decimal pl-6 body-md text-body flex flex-col gap-2">
 			<li><strong>Raise the debounce time</strong> in your mouse software, if it has that setting.</li>
@@ -116,7 +113,7 @@ const faqs: Faq[] = [
 		</p>
 	</div>
 
-	<div class="border-t border-hairline pt-xl">
+	<div>
 		<h2 class="display-sm text-ink mb-sm">Choosing the Right Threshold</h2>
 		<p class="body-md text-body mb-md">
 			The threshold is the shortest gap between two presses that the test still accepts as deliberate. 80 ms works for most people: it is far shorter than an intentional double click, but long enough to catch every bounce a worn switch produces.
@@ -131,12 +128,12 @@ const faqs: Faq[] = [
 		</p>
 	</div>
 
-	<div class="border-t border-hairline pt-xl">
+	<div>
 		<h2 class="display-sm text-ink mb-sm">Mechanical vs Optical Mouse Switches</h2>
 		<div class="overflow-x-auto mt-4 mb-md">
-			<table class="w-full text-left border-collapse border border-hairline text-sm">
-				<thead><tr class="bg-canvas text-ink border-b border-hairline"><th class="p-3">Switch Type</th><th class="p-3">How It Works</th><th class="p-3">Double Click Risk</th></tr></thead>
-				<tbody class="text-body divide-y divide-hairline">
+			<table class="data">
+				<thead><tr><th class="p-3">Switch Type</th><th class="p-3">How It Works</th><th class="p-3">Double Click Risk</th></tr></thead>
+				<tbody>
 					<tr><td class="p-3 font-medium text-ink">Mechanical</td><td class="p-3">A metal leaf snaps onto a contact</td><td class="p-3">Rises with wear and oxidation</td></tr>
 					<tr><td class="p-3 font-medium text-ink">Optical</td><td class="p-3">A light beam is broken by the press</td><td class="p-3">Very low, no contacts to bounce</td></tr>
 					<tr><td class="p-3 font-medium text-ink">Hot-swappable mechanical</td><td class="p-3">Mechanical switch in a socket</td><td class="p-3">Same risk, but easy to replace</td></tr>
@@ -148,28 +145,28 @@ const faqs: Faq[] = [
 		</p>
 	</div>
 
-	<div class="border-t border-hairline pt-xl">
+	<div>
 		<h2 class="display-sm text-ink mb-sm">Testing Side Buttons and the Wheel Click</h2>
 		<p class="body-md text-body">
 			Side buttons and the scroll wheel click use the same kind of switch and can chatter too. A back button that skips two pages, or a middle click that opens two tabs, is the same fault. While the pointer is inside the test box, Back and Forward don't navigate the page, so you can press them freely. Some mice only send side button presses when their software is running, so open it if those tiles never change.
 		</p>
 	</div>
 
-	<div class="border-t border-hairline pt-xl">
+	<div>
 		<h2 class="display-sm text-ink mb-sm">When to Retest</h2>
 		<p class="body-md text-body">
 			Switch chatter usually starts rarely and becomes more frequent over weeks or months. Retest whenever you notice symptoms in everyday use, such as a folder opening on a single click, text selection that jumps, or a drag that drops early. Also retest after any fix, such as raising the debounce time or cleaning the switch, so you know whether it worked. Testing the same number of clicks each time, say 50 per button, makes results easy to compare.
 		</p>
 	</div>
 
-	<div class="border-t border-hairline pt-xl">
+	<div>
 		<h2 class="display-sm text-ink mb-sm">Limitations</h2>
 		<p class="body-md text-body">
 			The test only sees clicks after your mouse's own debounce filter and your operating system have processed them. It can't detect bounce the mouse already filtered, and it can't tell a very fast deliberate click from chatter at the threshold, so adjust the threshold if you click quickly. Software that remaps buttons or adds macros can also produce extra clicks.
 		</p>
 	</div>
 
-	<div class="border-t border-hairline pt-xl">
+	<div>
 		<h2 class="display-sm text-ink mb-sm">Related Tests</h2>
 		<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
 			<li><a href="/cps-test" class="text-primary hover:underline font-medium">CPS Test</a>: count clicks per second, where a chattering switch inflates your score.</li>

@@ -1,0 +1,119 @@
+---
+// The homepage's one orchestrated moment: until the visitor touches the canvas, two ghost
+// fingertips trace a figure of eight on it, leaving fading contact discs. The first real
+// pointerdown stops it for good. It never runs under reduced motion.
+---
+
+<style is:global>
+	.attract-layer {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		overflow: hidden;
+	}
+	.attract-finger,
+	.attract-trace {
+		position: absolute;
+		left: 0;
+		top: 0;
+		border-radius: 9999px;
+		will-change: transform;
+	}
+	.attract-finger {
+		width: 56px;
+		height: 56px;
+		margin: -28px 0 0 -28px;
+		background: var(--color-pass);
+		opacity: 0.9;
+	}
+	.attract-trace {
+		width: 18px;
+		height: 18px;
+		margin: -9px 0 0 -9px;
+		background: var(--color-pass-strong);
+		animation: attract-fade 1.6s ease-out forwards;
+	}
+	.attract-layer.is-leaving { opacity: 0; transition: opacity 0.3s ease; }
+	@keyframes attract-fade {
+		from { opacity: 0.55; }
+		to { opacity: 0; scale: 0.3; }
+	}
+</style>
+
+<script>
+	const area = document.getElementById('test-area');
+	const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	if (area && !reduced) {
+		const layer = document.createElement('div');
+		layer.className = 'attract-layer';
+		layer.setAttribute('aria-hidden', 'true');
+		const fingers = [0, 1].map(() => {
+			const el = document.createElement('span');
+			el.className = 'attract-finger';
+			layer.append(el);
+			return el;
+		});
+		area.append(layer);
+
+		let raf = 0;
+		let visible = true;
+		let stopped = false;
+		let lastTrace = 0;
+		const t0 = performance.now();
+
+		const position = (t: number, phase: number) => {
+			const w = area.clientWidth;
+			const h = area.clientHeight;
+			return {
+				x: w * (0.5 + 0.3 * Math.sin(t * 0.7 + phase)),
+				y: h * (0.5 + 0.2 * Math.sin(t * 1.4 + phase * 2)),
+			};
+		};
+
+		const step = (now: number) => {
+			const t = (now - t0) / 1000;
+			const points = [position(t, 0), position(t, Math.PI)];
+			points.forEach((p, i) => {
+				fingers[i].style.transform = `translate(${p.x}px, ${p.y}px)`;
+			});
+			if (now - lastTrace > 110) {
+				lastTrace = now;
+				points.forEach(p => {
+					const dot = document.createElement('span');
+					dot.className = 'attract-trace';
+					dot.style.transform = `translate(${p.x}px, ${p.y}px)`;
+					dot.addEventListener('animationend', () => dot.remove());
+					layer.append(dot);
+				});
+			}
+			raf = requestAnimationFrame(step);
+		};
+
+		const run = () => {
+			if (!stopped && visible && !document.hidden && !raf) raf = requestAnimationFrame(step);
+		};
+		const pause = () => {
+			cancelAnimationFrame(raf);
+			raf = 0;
+		};
+		const stop = () => {
+			if (stopped) return;
+			stopped = true;
+			pause();
+			layer.classList.add('is-leaving');
+			setTimeout(() => layer.remove(), 320);
+		};
+
+		area.addEventListener('pointerdown', stop, { once: true });
+		area.addEventListener('touchstart', stop, { once: true, passive: true });
+		document.querySelectorAll('#tester-container button').forEach(b => b.addEventListener('click', stop, { once: true }));
+		document.addEventListener('visibilitychange', () => (document.hidden ? pause() : run()));
+		new IntersectionObserver(([entry]) => {
+			visible = entry.isIntersecting;
+			if (visible) run();
+			else pause();
+		}).observe(area);
+		run();
+	}
+</script>

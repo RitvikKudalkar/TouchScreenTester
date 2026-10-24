@@ -5,6 +5,8 @@
 // across several keys, hints at the polling interval. Everything here is labelled as an
 // estimate on the page.
 
+import { savePage, level } from './check-sheet';
+
 const WINDOW_MS = 1000;
 // Gaps longer than this are pauses between bursts, not useful for the estimate.
 const MAX_GAP_MS = 50;
@@ -70,6 +72,8 @@ function render() {
   const { value, note } = estimate();
   estimateEl.textContent = value;
   estimateNote.textContent = note;
+  level(state.peakRate / 1000);
+  if (/Hz/.test(value)) savePage('info', value);
 
   const counts = new Array(BUCKETS).fill(0);
   for (const g of state.gaps) counts[Math.min(BUCKETS - 1, Math.floor(g))]++;

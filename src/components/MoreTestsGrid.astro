@@ -1,29 +1,22 @@
 ---
-// Cross-category test grid for non-touch tool pages. Touch pages keep TestModesGrid.
-import { tests, type TestPage } from '../data/tests';
+// Related tests under a tool: same category first, then the rest, as a check-sheet list.
+import { tests } from '../data/tests';
+import CheckSheetList from './CheckSheetList.astro';
 
 // build.format 'file' renders pages as /page.html, so drop the extension too.
 const current = Astro.url.pathname.replace(/(\.html)?\/?$/, '');
-
-// Every non-touch test plus the main touch test, minus the page we're on.
-const items: TestPage[] = tests.filter(t =>
-	t.href !== current && (t.category !== 'touch' || t.href === '/touch-screen-test')
-);
+const self = tests.find(t => t.href === current);
+const others = tests.filter(t => t.href !== current);
+const items = [
+	...others.filter(t => t.category === self?.category),
+	...others.filter(t => t.category !== self?.category),
+].slice(0, 6);
 ---
-<div class="flex flex-col items-center w-full mt-6">
-	<p class="caption-mono text-mute uppercase tracking-widest mb-3">More Device Tests</p>
-	<div class="grid grid-cols-2 md:grid-cols-3 gap-2 sm:gap-3 w-full max-w-[52rem]">
-		{items.map(test => (
-			<a href={test.href} class="mode-card" style={`--mode: ${test.color}`}>
-				<span class="mode-icon" aria-hidden="true">
-					<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d={test.icon}></path></svg>
-				</span>
-				<span class="flex flex-col min-w-0">
-					<span class="body-sm-strong text-ink">{test.label}</span>
-					<span class="caption text-mute truncate hidden min-[420px]:block">{test.desc}</span>
-				</span>
-			</a>
-		))}
+
+<section class="wrap section-gap">
+	<h2 class="display-md text-ink mb-xl" data-reveal>Run the next test</h2>
+	<div data-reveal style="--i: 1">
+		<CheckSheetList tests={items} flat />
 	</div>
-	<a href="/tests" class="body-sm-strong text-primary hover:underline mt-md">All tests &rarr;</a>
-</div>
+	<p class="mt-xl" data-reveal><a href="/tests" class="btn-secondary">See all {tests.length} tests</a></p>
+</section>

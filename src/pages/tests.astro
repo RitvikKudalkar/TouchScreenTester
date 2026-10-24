@@ -2,66 +2,138 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { CATEGORIES, testsInCategory } from '../data/tests';
+import CheckSheetList from '../components/CheckSheetList.astro';
+import { CATEGORIES, tests, testsInCategory } from '../data/tests';
+import { fitStyle } from '../utils/fit';
 
 const title = "All Device Tests: Free Online Hardware Testers";
 const description = "Free online device tests in one place: touchscreen, mic, speaker and mouse polling rate testers. Everything runs in your browser and nothing is uploaded.";
+const heading = "All Device Tests";
 
-// Categories with no live pages yet stay hidden.
-const groups = CATEGORIES
-	.map(category => ({ ...category, tests: testsInCategory(category.id) }))
-	.filter(group => group.tests.length > 0);
+// Category order for each kind of device. Every test stays on the page; only the order changes.
+const devices = [
+	{ id: 'phone', label: 'Phone or tablet', order: ['touch', 'audio', 'input', 'controller'] },
+	{ id: 'laptop', label: 'Touch laptop', order: ['touch', 'input', 'audio', 'controller'] },
+	{ id: 'desktop', label: 'Desktop', order: ['input', 'audio', 'controller', 'touch'] },
+	{ id: 'console', label: 'Gaming setup', order: ['controller', 'input', 'audio', 'touch'] },
+];
+const live = CATEGORIES.filter(c => testsInCategory(c.id).length > 0);
 ---
 
 <Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/tests">
 	<Header />
 
-	<main class="flex-1 w-full flex flex-col items-center">
-		<section class="w-full max-w-[1200px] px-lg pt-5xl pb-2xl text-center">
-			<div class="hero-banner mb-lg">
-				<span class="hero-badge mr-2">Test Hub</span>
-				<span class="body-sm text-body">Free, In-Browser Diagnostics</span>
+	<main id="main" tabindex="-1" class="flex-1 w-full outline-none">
+		<section class="wrap pt-md pb-4xl">
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-sm">
+				<div class="lg:col-span-7 bg-paper p-lg sm:p-xl flex flex-col">
+					<h1 class="display-xl display-fit text-ink" style={fitStyle(heading, 'min(760px, 100vw - 80px)')}>{heading}</h1>
+					<p class="body-lg text-ink mt-lg max-w-[40ch]">
+						Pick a test for the hardware you want to check. Every tool runs entirely in your browser. Nothing is uploaded.
+					</p>
+					<div class="mt-auto pt-2xl">
+						<p class="body-md-strong text-ink mb-sm" id="device-label">Show tests for</p>
+						<div class="segmented -ml-4" role="group" aria-labelledby="device-label">
+							{devices.map(d => (
+								<button type="button" data-device={d.id} data-order={d.order.join(' ')} aria-pressed="false">{d.label}</button>
+							))}
+						</div>
+					</div>
+				</div>
+				<div class="lg:col-span-5 field-pass p-lg sm:p-xl flex flex-col gap-lg">
+					<h2 class="display-md">Your check sheet</h2>
+					<p class="stat-value"><span data-sheet-count>0/{tests.length}</span> <span class="body-lg font-normal">tests run</span></p>
+					<p class="body-lg max-w-[34ch]" data-next>Start with the test at the top of the list. Each result is saved in this browser only.</p>
+					<div class="flex flex-wrap gap-sm mt-auto">
+						<a href={tests[0].href} class="btn-primary" data-next-link>Start the {tests[0].label.toLowerCase()}</a>
+						<button type="button" class="btn-secondary !bg-paper" data-open-sheet>Open check sheet</button>
+					</div>
+				</div>
 			</div>
-			<h1 class="display-xl text-ink mb-md">All Device Tests</h1>
-			<p class="body-lg text-body max-w-[44rem] mx-auto">
-				Pick a test for the hardware you want to check. Every tool runs entirely in your browser. Nothing is uploaded.
-			</p>
 		</section>
 
-		<section class="w-full max-w-[1100px] px-lg pb-5xl flex flex-col gap-3xl">
-			{groups.map(group => (
-				<div>
-					<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-1 mb-md border-b border-hairline pb-sm">
-						<h2 class="display-md text-ink">{group.label}</h2>
-						<p class="body-sm text-mute">{group.desc}</p>
-					</div>
-					<div class="grid grid-cols-1 min-[420px]:grid-cols-2 md:grid-cols-3 gap-2 sm:gap-3">
-						{group.tests.map(test => (
-							<a href={test.href} class="mode-card" style={`--mode: ${test.color}`}>
-								<span class="mode-icon" aria-hidden="true">
-									<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d={test.icon}></path></svg>
-								</span>
-								<span class="flex flex-col min-w-0">
-									<span class="body-sm-strong text-ink">{test.label}</span>
-									<span class="caption text-mute">{test.desc}</span>
-								</span>
-							</a>
-						))}
-					</div>
-				</div>
-			))}
-
-			<div class="bg-canvas-soft border border-hairline rounded-2xl p-2xl flex flex-col md:flex-row items-center justify-between gap-xl">
-				<div>
-					<h2 class="display-sm text-ink mb-2">Not sure what's wrong?</h2>
-					<p class="body-sm text-body max-w-[36rem]">
-						Our guides walk through common hardware faults step by step and tell you which test to run.
-					</p>
-				</div>
-				<a href="/guides" class="btn-primary whitespace-nowrap">Browse Guides</a>
+		<section class="wrap pb-section">
+			<nav class="flex flex-wrap gap-x-lg gap-y-2 mb-3xl" aria-label="Categories">
+				{live.map(c => <a href={`#group-${c.id}`} class="link-strong body-lg">{c.label}</a>)}
+			</nav>
+			<div class="groups" data-groups>
+				<CheckSheetList tests={tests} photos />
 			</div>
+		</section>
+
+		<section class="wrap pb-section">
+			<a href="/guides" class="field-fail p-xl md:p-3xl flex flex-col md:flex-row md:items-center justify-between gap-lg group">
+				<span>
+					<span class="display-md block group-hover:underline">Not sure what's wrong?</span>
+					<span class="body-lg block mt-sm max-w-[44ch]">Our guides walk through common hardware faults step by step and tell you which test to run.</span>
+				</span>
+				<span class="btn-primary self-start md:self-center">Browse Guides</span>
+			</a>
 		</section>
 	</main>
 
 	<Footer />
 </Layout>
+
+<style>
+	.pb-section { padding-bottom: clamp(72px, 9vw, 160px); }
+	.groups {
+		display: flex;
+		flex-direction: column;
+		gap: clamp(80px, 8vw, 112px);
+	}
+	.groups :global(.sheet-group + .sheet-group) { margin-top: 0; }
+	.groups :global(.sheet-group) { scroll-margin-top: 96px; }
+</style>
+
+<script>
+	import { load, SHEET_EVENT } from '../scripts/check-sheet';
+
+	const container = document.querySelector<HTMLElement>('[data-groups]');
+	const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-device]')];
+	const nextText = document.querySelector<HTMLElement>('[data-next]');
+	const nextLink = document.querySelector<HTMLAnchorElement>('[data-next-link]');
+
+	function guessDevice() {
+		const coarse = matchMedia('(pointer: coarse)').matches;
+		if (coarse) return 'phone';
+		if (navigator.maxTouchPoints > 0) return 'laptop';
+		return 'desktop';
+	}
+
+	function suggestNext() {
+		const sheet = load();
+		const rows = [...(container?.querySelectorAll<HTMLAnchorElement>('[data-sheet-row]') ?? [])]
+			.sort((a, b) => Number(getComputedStyle(a.closest('[data-group]')!).order) - Number(getComputedStyle(b.closest('[data-group]')!).order));
+		const next = rows.find(row => !sheet[row.dataset.sheetRow!]);
+		if (!nextText || !nextLink) return;
+		if (!next) {
+			nextText.textContent = 'Every test has a result. Open the check sheet to copy or print it.';
+			nextLink.hidden = true;
+			return;
+		}
+		const name = next.querySelector('.sheet-name')?.textContent?.trim() ?? 'next test';
+		const done = Object.keys(sheet).length;
+		nextText.textContent = done
+			? `Next on the sheet: ${name}. Results are saved in this browser only.`
+			: 'Start with the test at the top of the list. Each result is saved in this browser only.';
+		nextLink.hidden = false;
+		nextLink.href = next.getAttribute('href')!;
+		nextLink.textContent = `Start the ${name.toLowerCase()}${/test$/i.test(name) ? '' : ' test'}`;
+	}
+
+	function apply(id: string) {
+		const btn = buttons.find(b => b.dataset.device === id) ?? buttons[0];
+		const order = btn.dataset.order!.split(' ');
+		buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+		container?.querySelectorAll<HTMLElement>('[data-group]').forEach(group => {
+			const i = order.indexOf(group.dataset.group!);
+			group.style.order = String(i < 0 ? 99 : i);
+		});
+		suggestNext();
+	}
+
+	buttons.forEach(b => b.addEventListener('click', () => apply(b.dataset.device!)));
+	window.addEventListener(SHEET_EVENT, suggestNext);
+	apply(guessDevice());
+</script>

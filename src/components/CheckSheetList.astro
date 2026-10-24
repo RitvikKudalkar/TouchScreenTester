@@ -1,0 +1,88 @@
+---
+// A list of tests in which each bullet is a disc showing that test's last result on this device
+// (filled in by the check-sheet script in Header.astro). Grouped by category unless `flat` is set.
+// With `photos`, each group opens with its device's archival photo and a credit line follows the list.
+import { CATEGORIES, type TestCategory, type TestPage } from '../data/tests';
+import type { ArchiveKey } from '../data/archive';
+import ArchivePhoto from './ArchivePhoto.astro';
+import ArchiveCredits from './ArchiveCredits.astro';
+
+interface Props {
+	tests: TestPage[];
+	flat?: boolean;
+	/** Heading level for group names. */
+	as?: 'h2' | 'h3';
+	photos?: boolean;
+}
+
+const CATEGORY_PHOTOS: Record<TestCategory, ArchiveKey> = {
+	touch: 'palm',
+	display: 'newton',
+	audio: 'shure',
+	input: 'modelM',
+	controller: 'atari',
+};
+
+const { tests, flat = false, as: Heading = 'h2', photos = false } = Astro.props;
+const groups = flat
+	? [{ id: 'all' as const, label: '', desc: '', tests }]
+	: CATEGORIES
+		.map(category => ({ id: category.id, label: category.label, desc: category.desc, tests: tests.filter(t => t.category === category.id) }))
+		.filter(group => group.tests.length > 0);
+const used = photos && !flat ? groups.map(g => CATEGORY_PHOTOS[g.id as TestCategory]) : [];
+---
+
+{groups.map(group => (
+	<div class:list={['sheet-group', photos && !flat && 'with-photo']} id={flat ? undefined : `group-${group.id}`} data-group={group.id}>
+		{!flat && (
+			<div class="sheet-group-head">
+				<div class="sheet-group-title">
+					{photos && <ArchivePhoto photo={CATEGORY_PHOTOS[group.id as TestCategory]} size={200} credit={false} class="sheet-photo" />}
+					<div>
+						<Heading class="display-md text-ink">{group.label}</Heading>
+						<p class="body-md text-muted mt-1">{group.desc}</p>
+					</div>
+				</div>
+				<p class="body-md text-muted tabular">{group.tests.length} {group.tests.length === 1 ? 'test' : 'tests'}</p>
+			</div>
+		)}
+		<ul class="sheet-list">
+			{group.tests.map(test => (
+				<li>
+					<a href={test.href} class="sheet-item" data-sheet-row={test.href}>
+						<span class="disc disc-empty" data-role="disc" aria-hidden="true"></span>
+						<span class="min-w-0">
+							<span class="sheet-name block text-ink">{test.label}</span>
+							<span class="sheet-desc block">{test.desc}</span>
+						</span>
+						<span class="sheet-result" data-role="result">Not run</span>
+					</a>
+				</li>
+			))}
+		</ul>
+	</div>
+))}
+{used.length > 0 && <ArchiveCredits photos={used} class="mt-3xl max-w-[90ch] order-last" />}
+
+<style>
+	.sheet-group-title { display: flex; align-items: center; gap: 16px; min-width: 0; }
+	.sheet-group-head > p { white-space: nowrap; }
+	@media (max-width: 1099px) { .with-photo .sheet-group-head { align-items: center; } }
+	.with-photo :global(.sheet-photo) { width: 88px; flex-shrink: 0; }
+	@media (min-width: 1100px) {
+		.with-photo {
+			display: grid;
+			grid-template-columns: 200px minmax(0, 1fr);
+			column-gap: 56px;
+			align-items: start;
+		}
+		.with-photo .sheet-group-head {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 8px;
+			margin-bottom: 0;
+		}
+		.with-photo .sheet-group-title { flex-direction: column; align-items: flex-start; gap: 20px; }
+		.with-photo :global(.sheet-photo) { width: 200px; }
+	}
+</style>

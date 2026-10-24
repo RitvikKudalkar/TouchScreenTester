@@ -1,10 +1,6 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import ToolLayout from '../layouts/ToolLayout.astro';
 import TouchTester from '../components/TouchTester.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import TestModesGrid from '../components/TestModesGrid.astro';
-import GuideFaq from '../components/guides/GuideFaq.astro';
 import type { Faq } from '../data/guides';
 
 const title = "Touch Sampling Rate Test — Measure Your Screen's Touch Hz Online";
@@ -48,130 +44,93 @@ const faqSchema = {
 };
 ---
 
-<Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/touch-sampling-rate-test">
-	<script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
-	<Header />
+<ToolLayout
+	title={title}
+	description={description}
+	path="/touch-sampling-rate-test"
+	heading="Touch Sampling Rate Test"
+	intro="Move one finger in fast circles on the canvas to measure how many touch samples per second your screen reports. You get a live reading plus the peak and average for the session."
+	faqs={faqs}
+	faqHeading="Frequently Asked Questions: Touch Sampling Rate"
+	schema={[faqSchema]}
+	touch
+	focusId="test-area"
+>
+	<TouchTester slot="tool" initialMode="sampling" />
 
-	<main class="flex-1 w-full flex flex-col items-center">
 
-		<section class="w-full max-w-[1400px] flex flex-col items-center text-center px-lg pt-5xl pb-xl relative">
-			<div class="hero-banner mb-lg">
-				<span class="hero-badge mr-2">Input Performance</span>
-				<span class="body-sm text-body">Live Touch Report Rate in Hz</span>
-			</div>
-			<h1 class="display-xl text-ink mb-md">Touch Sampling Rate Test</h1>
-			<p class="body-lg text-body max-w-[44rem] mb-xl">
-				Move one finger in fast circles on the canvas to measure how many touch samples per second your screen reports. You get a live reading plus the peak and average for the session.
+		<div>
+			<h2 class="display-md text-ink mb-sm">What This Test Measures</h2>
+			<p class="body-md text-body mb-md">
+				Your screen's touch controller scans the capacitive sensor grid many times per second and reports each finger position to the operating system. That report rate is the touch sampling rate. The higher it is, the less time passes between moving your finger and the system knowing where it went, which is why phone makers advertise 240Hz, 360Hz, or higher for gaming.
 			</p>
+			<p class="body-md text-body mb-md">
+				Browsers normally hand a web page only one movement event per animation frame, even when the hardware reported several. This test reads the browser's coalesced pointer events, which carry every sample the hardware reported between frames, and divides the number of samples by the time they span.
+			</p>
+		</div>
 
-			<div class="flex flex-col items-center gap-md w-full mt-4">
-				<button id="start-test-btn" class="btn-primary text-lg px-8 py-4 mb-2">Start Sampling Rate Test</button>
-				<TestModesGrid />
+		<div>
+			<h2 class="display-sm text-ink mb-sm">How to Get an Accurate Reading</h2>
+			<ol class="list-decimal pl-6 body-md text-body flex flex-col gap-3">
+				<li>
+					<strong>Use one finger:</strong> Only your first finger is counted, so extra fingers won't add samples.
+				</li>
+				<li>
+					<strong>Keep moving:</strong> Draw continuous, fast circles. A stationary finger produces no movement samples, so pauses lower the live reading.
+				</li>
+				<li>
+					<strong>Turn off battery saver:</strong> Power saving modes commonly lower both the display refresh rate and the touch scan rate.
+				</li>
+				<li>
+					<strong>Run it a few times:</strong> Lift your finger between runs. The average covers every stroke in the session, and the peak shows the best half-second window.
+				</li>
+				<li>
+					<strong>Check the Method line:</strong> Open View Results. "Coalesced pointer events" means you're seeing the hardware rate. "Dispatched events" means your browser is capping the reading at the display refresh rate.
+				</li>
+			</ol>
+		</div>
+
+		<div>
+			<h2 class="display-sm text-ink mb-sm">Reading Your Result</h2>
+			<div class="overflow-x-auto mt-4">
+				<table class="data">
+					<thead>
+						<tr>
+							<th class="p-3">Average Reading</th>
+							<th class="p-3">What It Usually Means</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td class="p-3 font-medium text-ink">Exactly 60Hz or 120Hz</td>
+							<td class="p-3">Often a browser cap. Check whether the Method line says "Dispatched events" before blaming the hardware.</td>
+						</tr>
+						<tr>
+							<td class="p-3 font-medium text-ink">Around 120Hz</td>
+							<td class="p-3">Typical of mid-range phones, tablets, and most touchscreen laptops.</td>
+						</tr>
+						<tr>
+							<td class="p-3 font-medium text-ink">180–240Hz</td>
+							<td class="p-3">Typical of current flagship phones in normal use.</td>
+						</tr>
+						<tr>
+							<td class="p-3 font-medium text-ink">Above 240Hz</td>
+							<td class="p-3">Gaming-class touch layer, or a phone that keeps its high-rate mode on outside games.</td>
+						</tr>
+						<tr>
+							<td class="p-3 font-medium text-ink">Big swings between runs</td>
+							<td class="p-3">Usually thermal throttling or an adaptive power mode. Let the device cool down and test again.</td>
+						</tr>
+					</tbody>
+				</table>
 			</div>
-		</section>
+		</div>
 
-		<!-- Interactive Tester Component initialized to 'sampling' mode -->
-		<section id="tester-section" class="w-full max-w-[1400px] px-md md:px-lg py-xl flex justify-center scroll-mt-20">
-			<TouchTester initialMode="sampling" />
-		</section>
+		<div>
+			<h2 class="display-sm text-ink mb-sm">Further reading</h2>
+			<p class="body-md text-body mb-md">
+				For how sampling rate and refresh rate combine into the input lag you feel, read our <a href="/guides/touchscreen-sampling-rate-vs-refresh-rate" class="text-primary hover:underline font-medium">Touch Sampling Rate vs Refresh Rate guide</a>. To check how smoothly the touch path is tracked, try the <a href="/touch-screen-sensitivity-test" class="text-primary hover:underline font-medium">Sensitivity Test</a>.
+			</p>
+		</div>
 
-		<script>
-			const startBtn = document.getElementById('start-test-btn');
-			if (startBtn) {
-				startBtn.addEventListener('click', (e) => {
-					e.preventDefault();
-					const testerSection = document.getElementById('tester-section');
-					if (testerSection) {
-						testerSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
-					}
-				});
-			}
-		</script>
-
-		<!-- In-Depth Sampling Rate Content Section -->
-		<section class="w-full bg-canvas-soft border-t border-b border-hairline py-5xl">
-			<div class="w-full max-w-[900px] mx-auto px-lg flex flex-col gap-2xl">
-
-				<div>
-					<h2 class="display-md text-ink mb-sm">What This Test Measures</h2>
-					<p class="body-md text-body mb-md">
-						Your screen's touch controller scans the capacitive sensor grid many times per second and reports each finger position to the operating system. That report rate is the touch sampling rate. The higher it is, the less time passes between moving your finger and the system knowing where it went, which is why phone makers advertise 240Hz, 360Hz, or higher for gaming.
-					</p>
-					<p class="body-md text-body mb-md">
-						Browsers normally hand a web page only one movement event per animation frame, even when the hardware reported several. This test reads the browser's coalesced pointer events, which carry every sample the hardware reported between frames, and divides the number of samples by the time they span.
-					</p>
-				</div>
-
-				<div class="border-t border-hairline pt-xl">
-					<h2 class="display-sm text-ink mb-sm">How to Get an Accurate Reading</h2>
-					<ol class="list-decimal pl-6 body-md text-body flex flex-col gap-3">
-						<li>
-							<strong>Use one finger:</strong> Only your first finger is counted, so extra fingers won't add samples.
-						</li>
-						<li>
-							<strong>Keep moving:</strong> Draw continuous, fast circles. A stationary finger produces no movement samples, so pauses lower the live reading.
-						</li>
-						<li>
-							<strong>Turn off battery saver:</strong> Power saving modes commonly lower both the display refresh rate and the touch scan rate.
-						</li>
-						<li>
-							<strong>Run it a few times:</strong> Lift your finger between runs. The average covers every stroke in the session, and the peak shows the best half-second window.
-						</li>
-						<li>
-							<strong>Check the Method line:</strong> Open View Results. "Coalesced pointer events" means you're seeing the hardware rate. "Dispatched events" means your browser is capping the reading at the display refresh rate.
-						</li>
-					</ol>
-				</div>
-
-				<div class="border-t border-hairline pt-xl">
-					<h2 class="display-sm text-ink mb-sm">Reading Your Result</h2>
-					<div class="overflow-x-auto mt-4">
-						<table class="w-full text-left border-collapse border border-hairline text-sm">
-							<thead>
-								<tr class="bg-canvas text-ink border-b border-hairline">
-									<th class="p-3">Average Reading</th>
-									<th class="p-3">What It Usually Means</th>
-								</tr>
-							</thead>
-							<tbody class="text-body divide-y divide-hairline">
-								<tr>
-									<td class="p-3 font-medium text-ink">Exactly 60Hz or 120Hz</td>
-									<td class="p-3">Often a browser cap. Check whether the Method line says "Dispatched events" before blaming the hardware.</td>
-								</tr>
-								<tr>
-									<td class="p-3 font-medium text-ink">Around 120Hz</td>
-									<td class="p-3">Typical of mid-range phones, tablets, and most touchscreen laptops.</td>
-								</tr>
-								<tr>
-									<td class="p-3 font-medium text-ink">180–240Hz</td>
-									<td class="p-3">Typical of current flagship phones in normal use.</td>
-								</tr>
-								<tr>
-									<td class="p-3 font-medium text-ink">Above 240Hz</td>
-									<td class="p-3">Gaming-class touch layer, or a phone that keeps its high-rate mode on outside games.</td>
-								</tr>
-								<tr>
-									<td class="p-3 font-medium text-ink">Big swings between runs</td>
-									<td class="p-3">Usually thermal throttling or an adaptive power mode. Let the device cool down and test again.</td>
-								</tr>
-							</tbody>
-						</table>
-					</div>
-				</div>
-
-				<div class="border-t border-hairline pt-xl">
-					<h2 class="display-sm text-ink mb-sm">Learn More</h2>
-					<p class="body-md text-body mb-md">
-						For how sampling rate and refresh rate combine into the input lag you feel, read our <a href="/guides/touchscreen-sampling-rate-vs-refresh-rate" class="text-primary hover:underline font-medium">Touch Sampling Rate vs Refresh Rate guide</a>. To check how smoothly the touch path is tracked, try the <a href="/touch-screen-sensitivity-test" class="text-primary hover:underline font-medium">Sensitivity Test</a>.
-					</p>
-				</div>
-
-			</div>
-		</section>
-
-		<GuideFaq heading="Frequently Asked Questions: Touch Sampling Rate" faqs={faqs} />
-
-	</main>
-
-	<Footer />
-</Layout>
+</ToolLayout>

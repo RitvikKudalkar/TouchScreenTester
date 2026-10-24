@@ -1,9 +1,6 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import ToolLayout from '../layouts/ToolLayout.astro';
 import TouchTester from '../components/TouchTester.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import TestModesGrid from '../components/TestModesGrid.astro';
 
 const title = "Multi-Touch Test — Check Screen Multi-Finger Limits Online";
 const description = "Test your device's multi-touch screen capabilities online. Detect how many simultaneous touch points your phone, tablet, or monitor supports directly in your browser.";
@@ -64,145 +61,92 @@ const faqSchema = {
 };
 ---
 
-<Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/multi-touch-test">
-	<script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
-	<Header />
+<ToolLayout
+	title={title}
+	description={description}
+	path="/multi-touch-test"
+	heading="Multi-Touch Test"
+	intro="Place multiple fingers on the screen to test your hardware controller limits, verify gesture recognition, and detect dropped contacts."
+	faqs={faqSchema.mainEntity.map(item => ({ question: item.name, answer: item.acceptedAnswer.text }))}
+	faqHeading="Frequently Asked Questions: Multi-Touch"
+	schema={[faqSchema]}
+	touch
+	focusId="test-area"
+>
+	<TouchTester slot="tool" initialMode="multi" />
 
-	<main class="flex-1 w-full flex flex-col items-center">
 		
-		<section class="w-full max-w-[1400px] flex flex-col items-center text-center px-lg pt-5xl pb-xl relative">
-			<div class="hero-banner mb-lg">
-				<span class="hero-badge mr-2">Hardware Limit</span>
-				<span class="body-sm text-body">10+ Point Simultaneous Detection</span>
-			</div>
-			<h1 class="display-xl text-ink mb-md">Multi-Touch Test</h1>
-			<p class="body-lg text-body max-w-[44rem] mb-xl">
-				Place multiple fingers on the screen to test your hardware controller limits, verify gesture recognition, and detect dropped contacts.
+		<div>
+			<h2 class="display-md text-ink mb-sm">The Engineering Behind Multi-Touch Displays</h2>
+			<p class="body-md text-body mb-md">
+				Multi-touch technology transformed computing by allowing devices to recognize complex multi-finger gestures like pinch-to-zoom, two-finger rotation, three-finger window switching, and multi-finger mobile gaming controls.
 			</p>
+			<p class="body-md text-body mb-md">
+				Under the hood, true multi-touch requires <strong>mutual capacitance sensing</strong>. In this architecture, the digitizer controller pulses drive lines (Tx) and measures charge changes on sense lines (Rx) at every single intersection. Because each intersection is an independent capacitor, the controller can resolve 10 or more fingers simultaneously with zero coordinate ambiguity.
+			</p>
+		</div>
+
+		<div>
+			<h2 class="display-sm text-ink mb-sm">Self-Capacitance vs. Mutual Capacitance Comparison</h2>
 			
-			<div class="flex flex-col items-center gap-md w-full mt-4">
-				<button id="start-test-btn" class="btn-primary text-lg px-8 py-4 mb-2">Start Multi-Touch Test</button>
-				<TestModesGrid />
+			<div class="overflow-x-auto mt-4">
+				<table class="data">
+					<thead>
+						<tr>
+							<th class="p-3">Technology</th>
+							<th class="p-3">Max Touch Contacts</th>
+							<th class="p-3">Ghosting Vulnerability</th>
+							<th class="p-3">Typical Applications</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td class="p-3 font-medium text-ink">Mutual Capacitance (Standard Today)</td>
+							<td class="p-3 text-green-600 font-medium">10 to 20+ Points</td>
+							<td class="p-3 text-green-600">Zero ghosting</td>
+							<td class="p-3 text-body">Modern iPhones, Android flagships, iPad, Surface Pro.</td>
+						</tr>
+						<tr>
+							<td class="p-3 font-medium text-ink">Self-Capacitance (Legacy / Budget)</td>
+							<td class="p-3 text-ink">1 to 2 Points</td>
+							<td class="p-3 text-fail-strong">Severe coordinate ghosting</td>
+							<td class="p-3 text-body">Old GPS navigators, early Androids, budget appliances.</td>
+						</tr>
+						<tr>
+							<td class="p-3 font-medium text-ink">Resistive Touch (Pressure-Based)</td>
+							<td class="p-3 text-fail-strong">1 Point Only</td>
+							<td class="p-3 text-fail-strong">Cannot do multi-touch</td>
+							<td class="p-3 text-body">ATM machines, factory POS terminals, medical gear.</td>
+						</tr>
+					</tbody>
+				</table>
 			</div>
-		</section>
+		</div>
 
-		<!-- Interactive Tester Component initialized to 'multi' mode -->
-		<section id="tester-section" class="w-full max-w-[1400px] px-md md:px-lg py-xl flex justify-center scroll-mt-20">
-			<TouchTester initialMode="multi" />
-		</section>
+		<div>
+			<h2 class="display-sm text-ink mb-sm">Why Multi-Touch Support Matters for Mobile Gaming</h2>
+			<p class="body-md text-body mb-md">
+				In competitive games (like Call of Duty: Mobile, PUBG, and Apex Legends Mobile), professional players use "4-finger claw" or "6-finger claw" grip styles. Players simultaneously control:
+			</p>
+			<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2 mb-md">
+				<li>Left Thumb: Movement Joystick</li>
+				<li>Right Thumb: Aim / Camera Pan</li>
+				<li>Left Index: Aim Down Sights (ADS)</li>
+				<li>Right Index: Fire Trigger</li>
+				<li>Middle Fingers: Crouch and Jump Buttons</li>
+			</ul>
+			<p class="body-sm text-body">
+				If your device's digitizer has poor multi-touch scanning, holding down a directional joystick while rapidly tapping the fire button will cause "touch cancellation"—where one of your fingers abruptly stops registering. Use our Multi-Touch tester above to verify that holding 4 to 6 fingers continuously maintains active tracking without intermittent dropouts.
+			</p>
+		</div>
 
-		<script>
-			const startBtn = document.getElementById('start-test-btn');
-			if (startBtn) {
-				startBtn.addEventListener('click', (e) => {
-					e.preventDefault();
-					const testerSection = document.getElementById('tester-section');
-					if (testerSection) {
-						testerSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
-					}
-				});
-			}
-		</script>
+		<div>
+			<h2 class="display-sm text-ink mb-sm">Troubleshooting Dropped Multi-Touch Contacts</h2>
+			<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+				<li><strong>Disable 3-Finger System Gestures:</strong> On Android, navigate to Settings Gestures "3-Finger Screenshot" and toggle it off to prevent OS interception.</li>
+				<li><strong>Test in Fullscreen Mode:</strong> Browser tab bars and OS navigation docks can steal edge touch points when placing multiple hands on a tablet.</li>
+				<li><strong>Clean Screen Protector:</strong> Air bubbles under tempered glass create capacitance resistance that prevents adjacent fingers from registering simultaneously.</li>
+			</ul>
+		</div>
 
-		<!-- In-Depth Multi-Touch Content Section -->
-		<section class="w-full bg-canvas-soft border-t border-b border-hairline py-5xl">
-			<div class="w-full max-w-[900px] mx-auto px-lg flex flex-col gap-2xl">
-				
-				<div>
-					<h2 class="display-md text-ink mb-sm">The Engineering Behind Multi-Touch Displays</h2>
-					<p class="body-md text-body mb-md">
-						Multi-touch technology transformed computing by allowing devices to recognize complex multi-finger gestures like pinch-to-zoom, two-finger rotation, three-finger window switching, and multi-finger mobile gaming controls.
-					</p>
-					<p class="body-md text-body mb-md">
-						Under the hood, true multi-touch requires <strong>mutual capacitance sensing</strong>. In this architecture, the digitizer controller pulses drive lines (Tx) and measures charge changes on sense lines (Rx) at every single intersection. Because each intersection is an independent capacitor, the controller can resolve 10 or more fingers simultaneously with zero coordinate ambiguity.
-					</p>
-				</div>
-
-				<div class="border-t border-hairline pt-xl">
-					<h2 class="display-sm text-ink mb-sm">Self-Capacitance vs. Mutual Capacitance Comparison</h2>
-					
-					<div class="overflow-x-auto mt-4">
-						<table class="w-full text-left border-collapse border border-hairline text-sm">
-							<thead>
-								<tr class="bg-canvas text-ink border-b border-hairline">
-									<th class="p-3">Technology</th>
-									<th class="p-3">Max Touch Contacts</th>
-									<th class="p-3">Ghosting Vulnerability</th>
-									<th class="p-3">Typical Applications</th>
-								</tr>
-							</thead>
-							<tbody class="text-body divide-y divide-hairline">
-								<tr>
-									<td class="p-3 font-medium text-ink">Mutual Capacitance (Standard Today)</td>
-									<td class="p-3 text-green-600 font-medium">10 to 20+ Points</td>
-									<td class="p-3 text-green-600">Zero ghosting</td>
-									<td class="p-3 text-body">Modern iPhones, Android flagships, iPad, Surface Pro.</td>
-								</tr>
-								<tr>
-									<td class="p-3 font-medium text-ink">Self-Capacitance (Legacy / Budget)</td>
-									<td class="p-3 text-yellow-600">1 to 2 Points</td>
-									<td class="p-3 text-red-500">Severe coordinate ghosting</td>
-									<td class="p-3 text-body">Old GPS navigators, early Androids, budget appliances.</td>
-								</tr>
-								<tr>
-									<td class="p-3 font-medium text-ink">Resistive Touch (Pressure-Based)</td>
-									<td class="p-3 text-red-500">1 Point Only</td>
-									<td class="p-3 text-red-500">Cannot do multi-touch</td>
-									<td class="p-3 text-body">ATM machines, factory POS terminals, medical gear.</td>
-								</tr>
-							</tbody>
-						</table>
-					</div>
-				</div>
-
-				<div class="border-t border-hairline pt-xl">
-					<h2 class="display-sm text-ink mb-sm">Why Multi-Touch Support Matters for Mobile Gaming</h2>
-					<p class="body-md text-body mb-md">
-						In competitive games (like Call of Duty: Mobile, PUBG, and Apex Legends Mobile), professional players use "4-finger claw" or "6-finger claw" grip styles. Players simultaneously control:
-					</p>
-					<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2 mb-md">
-						<li>Left Thumb: Movement Joystick</li>
-						<li>Right Thumb: Aim / Camera Pan</li>
-						<li>Left Index: Aim Down Sights (ADS)</li>
-						<li>Right Index: Fire Trigger</li>
-						<li>Middle Fingers: Crouch and Jump Buttons</li>
-					</ul>
-					<p class="body-sm text-body">
-						If your device's digitizer has poor multi-touch scanning, holding down a directional joystick while rapidly tapping the fire button will cause "touch cancellation"—where one of your fingers abruptly stops registering. Use our Multi-Touch tester above to verify that holding 4 to 6 fingers continuously maintains active tracking without intermittent dropouts.
-					</p>
-				</div>
-
-				<div class="border-t border-hairline pt-xl">
-					<h2 class="display-sm text-ink mb-sm">Troubleshooting Dropped Multi-Touch Contacts</h2>
-					<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
-						<li><strong>Disable 3-Finger System Gestures:</strong> On Android, navigate to Settings &rarr; Gestures &rarr; "3-Finger Screenshot" and toggle it off to prevent OS interception.</li>
-						<li><strong>Test in Fullscreen Mode:</strong> Browser tab bars and OS navigation docks can steal edge touch points when placing multiple hands on a tablet.</li>
-						<li><strong>Clean Screen Protector:</strong> Air bubbles under tempered glass create capacitance resistance that prevents adjacent fingers from registering simultaneously.</li>
-					</ul>
-				</div>
-
-			</div>
-		</section>
-
-		<!-- FAQ Section -->
-		<section class="w-full max-w-[1400px] px-lg py-5xl">
-			<div class="max-w-[48rem] mx-auto">
-				<h2 class="display-lg text-center mb-2xl">Frequently Asked Questions: Multi-Touch</h2>
-				<div class="flex flex-col gap-md">
-					{faqSchema.mainEntity.map((item, idx) => (
-						<details class="faq-item group" open={idx === 0}>
-							<summary class="faq-summary">
-								{item.name}
-								<span class="faq-chevron" aria-hidden="true"></span>
-							</summary>
-							<p class="body-sm text-body mt-4 leading-relaxed">{item.acceptedAnswer.text}</p>
-						</details>
-					))}
-				</div>
-			</div>
-		</section>
-
-	</main>
-
-	<Footer />
-</Layout>
+</ToolLayout>

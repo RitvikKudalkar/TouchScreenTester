@@ -3,7 +3,7 @@
 const speakerIcon = 'M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z';
 ---
 
-<div id="speaker-tester" class="w-full max-w-[44rem] flex flex-col gap-lg relative z-10">
+<div id="speaker-tester" class="w-full max-w-[44rem] flex flex-col gap-lg">
 
 	<p id="speaker-error" class="callout callout-error" role="alert" hidden></p>
 
@@ -21,21 +21,21 @@ const speakerIcon = 'M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010
 	</div>
 
 	<div class="card-surface p-lg flex flex-col gap-md">
-		<div class="flex items-center justify-between caption-mono text-mute uppercase">
+		<div class="flex items-center justify-between caption text-mute">
 			<span>L</span>
 			<span id="speaker-now" aria-live="polite">Pick a channel</span>
 			<span>R</span>
 		</div>
 		<div class="pan-track" id="speaker-pan"><span class="pan-dot" hidden></span></div>
 		<div class="flex flex-wrap justify-center gap-sm">
-			<button type="button" class="btn-secondary text-sm h-10 px-4 py-2" data-channel="both" aria-pressed="false">Both</button>
-			<button type="button" class="btn-secondary text-sm h-10 px-4 py-2" data-channel="sweep" aria-pressed="false">Sweep L → R</button>
-			<button type="button" class="btn-primary text-sm h-10 px-4 py-2" id="speaker-stop-btn">Stop</button>
+			<button type="button" class="btn-secondary h-10 px-4 py-2" data-channel="both" aria-pressed="false">Both</button>
+			<button type="button" class="btn-secondary h-10 px-4 py-2" data-channel="sweep" aria-pressed="false">Sweep L → R</button>
+			<button type="button" class="btn-primary h-10 px-4 py-2" id="speaker-stop-btn">Stop</button>
 		</div>
 		<div class="flex items-center gap-md">
 			<label for="speaker-volume" class="body-sm-strong text-ink">Volume</label>
 			<input id="speaker-volume" type="range" min="0" max="100" value="40" class="tool-range w-full" />
-			<span class="caption-mono text-mute w-10 text-right" id="speaker-volume-value">40%</span>
+			<span class="caption text-mute w-10 text-right" id="speaker-volume-value">40%</span>
 		</div>
 	</div>
 

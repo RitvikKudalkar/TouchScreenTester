@@ -9,35 +9,32 @@ const guide = getGuide('ghost-touch-causes-and-fixes');
 
 <GuideLayout guide={guide}>
 
-	<main class="flex-1 w-full flex flex-col items-center">
-		<article class="w-full max-w-[850px] px-lg py-5xl">
+	<main id="main" tabindex="-1" class="flex-1 w-full outline-none">
+		<article class="guide wrap pt-xl pb-3xl">
 			
 			<!-- Breadcrumbs -->
 			<GuideBreadcrumb guide={guide} />
 
-			<header class="mb-3xl border-b border-hairline pb-xl">
-				<span class="tag-chip mb-3 inline-block">
-					Display Electronics
-				</span>
-				<h1 class="display-xl text-ink mb-md leading-tight">
+			<header class="mb-3xl">
+				<h1 class="display-xl display-fit text-ink mb-lg" style="--chars: 34">
 					Ghost Touch Explained: Why Screens Tap by Themselves & How to Stop It
 				</h1>
-				<p class="body-lg text-body mb-lg leading-relaxed">
+				<p class="body-lg text-body mb-lg">
 					Few smartphone glitches are as unsettling as "ghost touch"—when your phone or laptop begins opening apps, frantically typing gibberish, or zooming into web pages without your finger ever making contact. Here is the technical science behind phantom inputs and how to isolate the exact cause.
 				</p>
 				<GuideByline guide={guide} />
 			</header>
 
 			<!-- Quick Tool Recommendation -->
-			<div class="bg-canvas-soft border border-hairline rounded-xl p-lg mb-2xl flex flex-col sm:flex-row items-center justify-between gap-md">
+			<div class="field-pass p-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-md">
 				<div>
 					<p class="body-sm-strong text-ink">See ghost touches visually as they occur</p>
 					<p class="body-xs text-body">Run our 30-second hands-off monitor. It counts phantom taps and marks where they land.</p>
 				</div>
-				<a href="/ghost-touch-test" class="btn-primary text-xs py-2 px-4 whitespace-nowrap">Launch Ghost Touch Monitor &rarr;</a>
+				<a href="/ghost-touch-test" class="btn-primary py-2 px-4 whitespace-nowrap">Launch Ghost Touch Monitor</a>
 			</div>
 
-			<div class="flex flex-col gap-2xl body-md text-body leading-relaxed">
+			<div class="guide-body article">
 				
 				<section>
 					<h2 class="display-sm text-ink mb-sm">What Exactly Is "Ghost Touch"?</h2>
@@ -52,7 +49,7 @@ const guide = getGuide('ghost-touch-causes-and-fixes');
 					</p>
 				</section>
 
-				<section class="border-t border-hairline pt-xl">
+				<section>
 					<h2 class="display-sm text-ink mb-md">The Top 5 Causes of Ghost Touch</h2>
 					
 					<div class="flex flex-col gap-xl">
@@ -61,10 +58,10 @@ const guide = getGuide('ghost-touch-causes-and-fixes');
 							<p>
 								By far the most common cause of temporary ghost touching is the use of cheap, counterfeit, or deteriorating USB-C or Lightning chargers. 
 							</p>
-							<p class="mt-2 text-sm">
+							<p class="mt-2">
 								Switching-mode power supplies (SMPS) convert high-voltage AC mains power (110V/220V) into low-voltage DC (5V/9V/20V) by cycling transistors at hundreds of kilohertz. Quality chargers include robust EMI shielding, common-mode chokes, and Y-capacitors to filter out electrical ripple. Budget knock-offs omit these expensive safety components. 
 							</p>
-							<p class="mt-2 text-sm">
+							<p class="mt-2">
 								This unshielded AC ripple flows straight into your phone's ground plane. Because the capacitive screen's baseline voltage references that very ground, the entire digitizer grid becomes electrically unstable, reading phantom touches across the entire surface.
 							</p>
 						</div>
@@ -74,7 +71,7 @@ const guide = getGuide('ghost-touch-causes-and-fixes');
 							<p>
 								After a hard drop or significant pressure (such as sitting on a phone in a back pocket), the flexible glass digitizer can sustain microscopic fractures across the transparent Indium Tin Oxide conductive traces.
 							</p>
-							<p class="mt-2 text-sm">
+							<p class="mt-2">
 								When an ITO trace line is broken but rests in near contact, slight thermal expansion or chassis flex causes the two fractured ends to repeatedly make and break electrical connection. The touch controller interprets these microscopic contact oscillations as rapid, continuous tap events at that coordinate.
 							</p>
 						</div>
@@ -84,7 +81,7 @@ const guide = getGuide('ghost-touch-causes-and-fixes');
 							<p>
 								Modern displays are assembled in an autoclave using Optically Clear Adhesive (OCA) to laminate the cover glass, touch sensor, and OLED/LCD panel into a single fused assembly.
 							</p>
-							<p class="mt-2 text-sm">
+							<p class="mt-2">
 								If microscopic air gaps or humidity seep beneath the glass (common after minor water exposure or poor third-party screen replacements), the liquid forms a dielectric bridge between capacitive sensor nodes, causing persistent phantom gestures in that localized quadrant.
 							</p>
 						</div>
@@ -94,7 +91,7 @@ const guide = getGuide('ghost-touch-causes-and-fixes');
 							<p>
 								As smartphone and laptop batteries age or degrade from heat, they can begin outgassing and physically swelling. In tight modern unibody chassis, a swelling battery pushes directly against the rear metal shielding of the display assembly.
 							</p>
-							<p class="mt-2 text-sm">
+							<p class="mt-2">
 								This internal mechanical pressure deforms the digitizer matrix from behind, causing persistent ghost touches right in the center of the panel. If you notice a visible discoloration or "halo" ripple on the screen when pressed, stop using the device immediately—a swollen battery is a serious fire hazard.
 							</p>
 						</div>
@@ -108,7 +105,7 @@ const guide = getGuide('ghost-touch-causes-and-fixes');
 					</div>
 				</section>
 
-				<section class="border-t border-hairline pt-xl">
+				<section>
 					<h2 class="display-sm text-ink mb-md">How to Diagnose Ghost Touch Step-by-Step</h2>
 					<ol class="list-decimal pl-6 flex flex-col gap-3">
 						<li>
@@ -126,18 +123,18 @@ const guide = getGuide('ghost-touch-causes-and-fixes');
 					</ol>
 				</section>
 
-				<section class="border-t border-hairline pt-xl">
+				<section>
 					<h2 class="display-sm text-ink mb-md">Permanent Solutions & Fixes</h2>
 					<div class="overflow-x-auto mt-3">
-						<table class="w-full text-left border-collapse border border-hairline text-sm">
+						<table class="data">
 							<thead>
-								<tr class="bg-canvas-soft text-ink border-b border-hairline">
+								<tr>
 									<th class="p-3">Identified Cause</th>
 									<th class="p-3">Immediate Remedy</th>
 									<th class="p-3">Estimated Cost</th>
 								</tr>
 							</thead>
-							<tbody class="text-body divide-y divide-hairline">
+							<tbody>
 								<tr>
 									<td class="p-3 font-medium text-ink">Charger EMI Ripple</td>
 									<td class="p-3">Switch to an official, certified USB-PD or Apple charger.</td>
@@ -164,7 +161,7 @@ const guide = getGuide('ghost-touch-causes-and-fixes');
 				</section>
 
 				<!-- Related Guides & Tools -->
-				<section class="border-t border-hairline pt-xl">
+				<section>
 					<h3 class="display-xs text-ink mb-md">Related Diagnostic Tools & Guides</h3>
 					<div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
 						<a href="/guides/how-to-fix-touch-screen-not-working" class="card-link p-md block">

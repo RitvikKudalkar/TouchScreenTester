@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import ArchivePhoto from '../components/ArchivePhoto.astro';
 
 const title = "About Us & Engineering Standards — TouchScreenTester.com";
 const description = "Learn about TouchScreenTester, our hardware diagnostic methodology, client-side browser testing architecture, and editorial commitment to display health.";
@@ -10,14 +11,22 @@ const description = "Learn about TouchScreenTester, our hardware diagnostic meth
 <Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/about">
 	<Header />
 
-	<main class="flex-1 w-full flex flex-col items-center">
-		<section class="w-full max-w-[850px] px-lg py-5xl">
-			<h1 class="display-xl text-ink mb-md">About TouchScreenTester</h1>
-			<p class="body-lg text-body mb-xl">
+	<main id="main" tabindex="-1" class="flex-1 w-full outline-none">
+		<section class="wrap pt-3xl pb-5xl">
+			<h1 class="display-xl display-fit text-ink mb-lg" style="--chars: 17; --fit-width: min(1000px, 100vw - 32px)">About TouchScreenTester</h1>
+			<p class="body-lg text-ink max-w-[44ch]">
 				An independent, privacy-first diagnostic platform dedicated to touchscreen hardware verification, digitizer troubleshooting, and display performance education.
 			</p>
 			
-			<div class="flex flex-col gap-2xl body-md text-body leading-relaxed">
+			
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-x-lg gap-y-2xl mt-4xl" aria-label="Input devices these tests grew out of">
+				<ArchivePhoto photo="plato" size={240} />
+				<ArchivePhoto photo="engelbart" size={240} />
+				<ArchivePhoto photo="modelM" size={240} />
+				<ArchivePhoto photo="newton" size={240} />
+			</div>
+
+			<div class="article mt-section">
 				<div>
 					<h2 class="display-sm text-ink mb-sm">Our Mission</h2>
 					<p>
@@ -41,7 +50,7 @@ const description = "Learn about TouchScreenTester, our hardware diagnostic meth
 					</p>
 				</div>
 
-				<div class="bg-canvas-soft border border-hairline rounded-lg p-xl">
+				<div class="field-pass p-xl">
 					<h2 class="display-sm text-ink mb-sm">How Browser-Based Touch Testing Works</h2>
 					<p class="body-sm text-body">
 						A common question is: <em>"How can a web browser test physical hardware?"</em>
@@ -83,7 +92,7 @@ const description = "Learn about TouchScreenTester, our hardware diagnostic meth
 					</ul>
 				</div>
 
-				<div class="border-t border-hairline pt-xl">
+				<div>
 					<h2 class="display-sm text-ink mb-sm">Get in Touch</h2>
 					<p>
 						Whether you're an IT technician verifying a fleet of refurbished enterprise tablets, a mobile gamer testing display response, or an everyday user troubleshooting a dropped phone, I'm always happy to hear your feedback.

@@ -29,21 +29,20 @@ const faqs: Faq[] = [
 
 <GuideLayout guide={guide} faqs={faqs}>
 
-	<main class="flex-1 w-full flex flex-col items-center">
-		<article class="w-full max-w-[850px] px-lg py-5xl">
+	<main id="main" tabindex="-1" class="flex-1 w-full outline-none">
+		<article class="guide wrap pt-xl pb-3xl">
 
 			<GuideBreadcrumb guide={guide} />
 
-			<header class="mb-3xl border-b border-hairline pb-xl">
-				<span class="tag-chip mb-3 inline-block">{guide.tag}</span>
-				<h1 class="display-xl text-ink mb-md leading-tight">Keyboard Ghosting vs N-Key Rollover</h1>
-				<p class="body-lg text-body mb-lg leading-relaxed">
+			<header class="mb-3xl">
+				<h1 class="display-xl display-fit text-ink mb-lg" style="--chars: 17">Keyboard Ghosting vs N-Key Rollover</h1>
+				<p class="body-lg text-body mb-lg">
 					Why some key combinations don't register, what ghosting, blocking, 6KRO and NKRO actually mean, and how to check your own keyboard with the <a href="/keyboard-ghosting-test" class="text-primary hover:underline font-medium">keyboard ghosting test</a>.
 				</p>
 				<GuideByline guide={guide} />
 			</header>
 
-			<div class="flex flex-col gap-2xl body-md text-body leading-relaxed">
+			<div class="guide-body article">
 
 				<section>
 					<h2 class="display-sm text-ink mb-sm">How a Keyboard Matrix Works</h2>
@@ -55,7 +54,7 @@ const faqs: Faq[] = [
 					</p>
 				</section>
 
-				<section class="border-t border-hairline pt-xl">
+				<section>
 					<h2 class="display-sm text-ink mb-sm">Ghosting vs Blocking</h2>
 					<ul class="list-disc pl-6 flex flex-col gap-2">
 						<li><strong>Ghosting</strong> is when the keyboard reports that phantom fourth key. In a game, your character might suddenly move or act on its own.</li>
@@ -66,21 +65,21 @@ const faqs: Faq[] = [
 					</p>
 				</section>
 
-				<section class="border-t border-hairline pt-xl">
+				<section>
 					<h2 class="display-sm text-ink mb-sm">What Rollover Means</h2>
 					<p>
 						Rollover is the number of keys a keyboard can register at once without blocking or ghosting.
 					</p>
 					<div class="overflow-x-auto mt-4">
-						<table class="w-full text-left border-collapse border border-hairline text-sm">
+						<table class="data">
 							<thead>
-								<tr class="bg-canvas-soft text-ink border-b border-hairline">
+								<tr>
 									<th class="p-3">Term</th>
 									<th class="p-3">Meaning</th>
 									<th class="p-3">Typical Keyboard</th>
 								</tr>
 							</thead>
-							<tbody class="text-body divide-y divide-hairline">
+							<tbody>
 								<tr><td class="p-3 font-medium text-ink">2KRO</td><td class="p-3">Any 2 keys always register; more may block</td><td class="p-3">Basic office and laptop keyboards</td></tr>
 								<tr><td class="p-3 font-medium text-ink">Anti-ghosting (zones)</td><td class="p-3">Common gaming keys wired to avoid blocking</td><td class="p-3">Budget gaming keyboards</td></tr>
 								<tr><td class="p-3 font-medium text-ink">6KRO</td><td class="p-3">Any 6 keys plus modifiers</td><td class="p-3">Many gaming keyboards, USB boot mode</td></tr>
@@ -90,7 +89,7 @@ const faqs: Faq[] = [
 					</div>
 				</section>
 
-				<section class="border-t border-hairline pt-xl">
+				<section>
 					<h2 class="display-sm text-ink mb-sm">How Keyboards Achieve N-Key Rollover</h2>
 					<p>
 						To avoid ghosting completely, each key needs a small diode that stops current flowing backwards through the matrix. With a diode on every switch, the controller can always tell exactly which keys are down. Most mechanical keyboards are built this way. Cheaper membrane keyboards skip the diodes and rely on careful matrix layout, putting common gaming keys on separate rows and columns so they rarely collide.
@@ -100,7 +99,7 @@ const faqs: Faq[] = [
 					</p>
 				</section>
 
-				<section class="border-t border-hairline pt-xl">
+				<section>
 					<h2 class="display-sm text-ink mb-sm">How to Test Your Keyboard</h2>
 					<ol class="list-decimal pl-6 flex flex-col gap-2">
 						<li>Open the <a href="/keyboard-ghosting-test" class="text-primary hover:underline font-medium">keyboard ghosting test</a> and click the on-screen keyboard.</li>
@@ -110,7 +109,7 @@ const faqs: Faq[] = [
 					</ol>
 				</section>
 
-				<section class="border-t border-hairline pt-xl">
+				<section>
 					<h2 class="display-sm text-ink mb-sm">What to Do if Your Keyboard Blocks</h2>
 					<ul class="list-disc pl-6 flex flex-col gap-2">
 						<li>Turn on NKRO in the keyboard software, if available.</li>
@@ -120,7 +119,7 @@ const faqs: Faq[] = [
 					</ul>
 				</section>
 
-				<section class="border-t border-hairline pt-xl">
+				<section>
 					<h3 class="display-xs text-ink mb-md">Related Tools</h3>
 					<div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
 						<a href="/keyboard-ghosting-test" class="card-link p-md block">

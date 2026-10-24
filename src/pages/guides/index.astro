@@ -2,70 +2,84 @@
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import ArchivePhoto from '../../components/ArchivePhoto.astro';
 import { guides, formatGuideDate } from '../../data/guides';
+import type { ArchiveKey } from '../../data/archive';
+import { fitStyle } from '../../utils/fit';
 
 const title = "Touchscreen Troubleshooting Guides & Knowledge Base — TouchScreenTester.com";
 const description = "Explore in-depth technical guides on fixing unresponsive touchscreens, diagnosing ghost touch, understanding digitizer vs LCD hardware, and measuring touch latency.";
+const heading = "Touchscreen Guides & Hardware Diagnostics";
+
+// Guides grouped by the hardware they cover, in hub order within each group.
+const groupOf = (slug: string) =>
+	/mic|earbud|speaker/.test(slug) ? 'audio' : /mouse|keyboard/.test(slug) ? 'input' : 'touch';
+const groups: { id: string; label: string; desc: string; photo: ArchiveKey }[] = [
+	{ id: 'touch', label: 'Touchscreens', desc: 'Fix dead zones and ghost touch, test phones, tablets and laptops, and learn how a screen senses a finger.', photo: 'newton' },
+	{ id: 'audio', label: 'Audio', desc: 'Microphones that go quiet and one side that plays softer than the other.', photo: 'shure' },
+	{ id: 'input', label: 'Mouse & keyboard', desc: 'Polling rate, switch chatter and key rollover, explained and fixed.', photo: 'engelbart' },
+];
 ---
 
 <Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/guides">
 	<Header />
 
-	<main class="flex-1 w-full flex flex-col items-center">
-		<!-- Hero Section -->
-		<section class="w-full max-w-[1200px] px-lg pt-5xl pb-2xl text-center">
-			<div class="hero-banner mb-lg">
-				<span class="hero-badge mr-2">Knowledge Hub</span>
-				<span class="body-sm text-body">Display Technology & Troubleshooting</span>
-			</div>
-			<h1 class="display-xl text-ink mb-md">Touchscreen Guides & Hardware Diagnostics</h1>
-			<p class="body-lg text-body max-w-[48rem] mx-auto">
+	<main id="main" tabindex="-1" class="flex-1 w-full outline-none">
+		<section class="wrap pt-3xl pb-4xl">
+			<h1 class="display-xl display-fit text-ink" style={fitStyle(heading, 'min(1100px, 100vw - 32px)')}>{heading}</h1>
+			<p class="body-lg text-ink mt-lg max-w-[44ch]">
 				Expert technical guides, hardware architecture breakdowns, and actionable troubleshooting steps written and maintained by Ritvik Kudalkar.
 			</p>
 		</section>
 
-		<!-- Guides Grid -->
-		<section class="w-full max-w-[1200px] px-lg pb-5xl">
-			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-xl">
-				{guides.map((guide) => (
-					<article class="card-link card-link-lg p-xl flex flex-col justify-between group">
-						<div>
-							<div class="flex items-center justify-between mb-sm">
-								<span class="tag-chip">
-									{guide.tag}
-								</span>
-								<span class="caption text-mute text-xs">{guide.readMinutes} min read</span>
+		{groups.map((group, gi) => {
+			const items = guides.filter(g => groupOf(g.slug) === group.id);
+			return (
+				<section class:list={['section-gap', gi % 2 === 0 ? 'field-surface' : '']} aria-labelledby={`guides-${group.id}`}>
+					<div class="wrap grid grid-cols-1 lg:grid-cols-12 gap-x-lg gap-y-3xl">
+						<div class="lg:col-span-4">
+							<div class="lg:sticky lg:top-[96px] flex flex-col gap-lg" data-reveal>
+								<div class="flex items-baseline justify-between gap-md">
+									<h2 id={`guides-${group.id}`} class="display-md text-ink">{group.label}</h2>
+									<p class="body-md text-muted tabular">{items.length} guides</p>
+								</div>
+								<p class="body-md text-ink max-w-[36ch]">{group.desc}</p>
+								<ArchivePhoto photo={group.photo} size={260} />
 							</div>
-							<h2 class="display-xs text-ink mb-sm group-hover:text-primary transition-colors leading-snug">
-								<a href={`/guides/${guide.slug}`}>
-									{guide.title}
-								</a>
-							</h2>
-							<p class="body-sm text-body line-clamp-4 leading-relaxed mb-md">
-								{guide.summary}
-							</p>
 						</div>
-						<div class="pt-md border-t border-hairline flex items-center justify-between mt-auto">
-							<span class="caption text-mute text-xs">{formatGuideDate(guide.modified ?? guide.published)}</span>
-							<a href={`/guides/${guide.slug}`} class="body-sm-strong text-primary flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-								Read Guide &rarr;
-							</a>
-						</div>
-					</article>
-				))}
-			</div>
+						<ol class="lg:col-span-8 flex flex-col">
+							{items.map((guide, i) => (
+								<li data-reveal style={`--i: ${Math.min(i, 4)}`}>
+									<a href={`/guides/${guide.slug}`} class="guide-row group">
+										<span class="disc disc-accent mt-[0.45em]" style="--d: 14px" aria-hidden="true"></span>
+										<span>
+											<span class="display-sm text-ink block group-hover:underline">{guide.title}</span>
+											<span class="body-md text-ink block mt-sm max-w-[60ch]">{guide.summary}</span>
+											<span class="body-md text-muted block mt-sm">
+												{guide.readMinutes} minute read, {guide.modified ? 'updated' : 'published'} {formatGuideDate(guide.modified ?? guide.published)}
+											</span>
+										</span>
+									</a>
+								</li>
+							))}
+						</ol>
+					</div>
+				</section>
+			);
+		})}
 
-			<!-- Interactive Diagnostic Tools Banner -->
-			<div class="mt-4xl bg-canvas-soft border border-hairline rounded-2xl p-2xl flex flex-col md:flex-row items-center justify-between gap-xl">
-				<div>
-					<h3 class="display-sm text-ink mb-2">Need to test your screen right now?</h3>
-					<p class="body-sm text-body max-w-[36rem]">
+		<section class="wrap section-gap">
+			<div class="field-pass p-xl md:p-3xl flex flex-col lg:flex-row lg:items-center justify-between gap-xl">
+				<ArchivePhoto photo="palm" size={220} class="shrink-0 order-last lg:order-first" />
+				<div class="lg:flex-1">
+					<h2 class="display-md text-ink">Need to test your screen right now?</h2>
+					<p class="body-lg mt-sm max-w-[44ch]">
 						Launch our free, client-side diagnostic suite to check for dead zones, measure multi-touch limits, or test touch tracking latency directly in your browser.
 					</p>
 				</div>
-				<div class="flex gap-3 flex-wrap">
-					<a href="/touch-screen-dead-zone-test" class="btn-primary whitespace-nowrap">Dead Zone Grid</a>
-					<a href="/multi-touch-test" class="btn-secondary whitespace-nowrap">Multi-Touch Test</a>
+				<div class="flex gap-sm flex-wrap">
+					<a href="/touch-screen-dead-zone-test" class="btn-primary">Dead Zone Grid</a>
+					<a href="/multi-touch-test" class="btn-secondary !bg-paper">Multi-Touch Test</a>
 				</div>
 			</div>
 		</section>
@@ -73,3 +87,14 @@ const description = "Explore in-depth technical guides on fixing unresponsive to
 
 	<Footer />
 </Layout>
+
+<style>
+	.guide-row {
+		display: grid;
+		grid-template-columns: 14px 1fr;
+		gap: 20px;
+		padding: 22px 0;
+	}
+	.guide-row .disc { transition: transform 0.2s var(--ease-out); }
+	.guide-row:hover .disc { transform: scale(1.5); }
+</style>

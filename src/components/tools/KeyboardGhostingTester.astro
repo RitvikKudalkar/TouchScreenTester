@@ -23,21 +23,21 @@ const COMBOS = [
 ];
 ---
 
-<div id="ghost-kb-tester" class="w-full max-w-[56rem] flex flex-col items-center gap-lg relative z-10">
+<div id="ghost-kb-tester" class="w-full max-w-[56rem] flex flex-col items-center gap-lg">
 
 	<div class="grid grid-cols-3 gap-2 sm:gap-3 w-full">
 		<div class="stat-tile">
-			<span class="caption-mono text-mute uppercase">Held now</span>
+			<span class="caption text-mute">Held now</span>
 			<span class="stat-value" id="kbg-held">0</span>
 			<span class="caption text-mute">Keys down</span>
 		</div>
 		<div class="stat-tile">
-			<span class="caption-mono text-mute uppercase">Max at once</span>
+			<span class="caption text-mute">Max at once</span>
 			<span class="stat-value" id="kbg-max">0</span>
 			<span class="caption text-mute">Rollover reached</span>
 		</div>
 		<div class="stat-tile">
-			<span class="caption-mono text-mute uppercase">Tested</span>
+			<span class="caption text-mute">Tested</span>
 			<span class="stat-value" id="kbg-tested">0</span>
 			<span class="caption text-mute" id="kbg-total">Keys pressed</span>
 		</div>
@@ -66,17 +66,17 @@ const COMBOS = [
 		</div>
 	</div>
 
-	<p id="kbg-status" class="body-sm text-body text-center" aria-live="polite">Click the keyboard above, then press and hold keys. Held keys turn blue.</p>
+	<p id="kbg-status" class="body-sm text-body text-center" aria-live="polite">Click the keyboard above, then press and hold keys. Held keys turn green.</p>
 
 	<div class="card-surface p-md w-full">
 		<div class="flex items-center justify-between mb-2">
-			<span class="caption-mono text-mute uppercase">Gaming combos: hold every key at once</span>
-			<button id="kbg-reset" class="btn-secondary text-sm h-9 px-3 py-1" type="button">Reset</button>
+			<span class="caption text-mute">Gaming combos: hold every key at once</span>
+			<button id="kbg-reset" class="btn-secondary h-9 px-3 py-1" type="button">Reset</button>
 		</div>
 		<ul class="grid grid-cols-1 sm:grid-cols-2 gap-1 body-sm text-body">
 			{COMBOS.map((combo, i) => (
 				<li class="flex items-center gap-2" data-combo={i} data-codes={combo.codes.join(' ')}>
-					<span class="caption-mono w-4 text-center" data-role="mark" aria-hidden="true">○</span>
+					<span class="caption w-4 text-center" data-role="mark" aria-hidden="true">○</span>
 					<span>{combo.label}</span>
 					<span class="sr-only" data-role="state">not yet registered</span>
 				</li>

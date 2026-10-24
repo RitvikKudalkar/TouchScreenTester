@@ -4,7 +4,14 @@ import TouchTester from '../components/TouchTester.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import TestModesGrid from '../components/TestModesGrid.astro';
+import StatusBand from '../components/StatusBand.astro';
+import AttractMode from '../components/AttractMode.astro';
+import Telemetry from '../components/Telemetry.astro';
+import CheckSheetList from '../components/CheckSheetList.astro';
+import ArchivePhoto from '../components/ArchivePhoto.astro';
+import GuideFaq from '../components/guides/GuideFaq.astro';
 import { tests } from '../data/tests';
+import { fitStyle } from '../utils/fit';
 
 const title = "Touch Screen Test Online — Free Touchscreen & Digitizer Tester";
 const description = "Test your touchscreen online for touch responsiveness, multi-touch limits, and dead zones. Free, privacy-first diagnostic tool that works directly in any browser.";
@@ -95,296 +102,321 @@ const webAppSchema = {
   "description": "Comprehensive client-side diagnostic suite to test touchscreen responsiveness, dead zones, multi-touch limits, and input latency on any device."
 };
 
-// Non-touch tests for the "More device tests" section.
-const deviceTests = tests.filter(t => t.category !== 'touch');
+const heading = "Touch Screen Test Online";
 
 const featuredGuides = [
   {
     title: "How to Fix a Touchscreen That Is Not Working (7-Step Diagnostic Workflow)",
     href: "/guides/how-to-fix-touch-screen-not-working",
-    tag: "Troubleshooting",
+    link: "Read the touchscreen repair guide",
     desc: "A methodical hardware and software troubleshooting triage to isolate operating system freezes, charger EMI noise, and digitizer fractures."
   },
   {
     title: "Ghost Touch Explained: Why Screens Tap by Themselves & How to Stop It",
     href: "/guides/ghost-touch-causes-and-fixes",
-    tag: "Hardware Physics",
+    link: "Read the ghost touch guide",
     desc: "The science of charger electromagnetic interference (EMI), Indium Tin Oxide micro-fractures, and static electricity."
   },
   {
     title: "Touch Screen Digitizer vs. Display Panel: What Is the Difference?",
     href: "/guides/digitizer-vs-display-panel",
-    tag: "Display Tech",
+    link: "Read the screen anatomy guide",
     desc: "Understand screen anatomy: cover glass, ITO capacitive sensor grid, OCA adhesive, and OLED/LCD matrices."
   }
 ];
+
+const faqs = faqSchema.mainEntity.map(item => ({ question: item.name, answer: item.acceptedAnswer.text }));
 ---
 
 <Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/">
-	
+
 	<!-- JSON-LD Structured Data -->
 	<script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
 	<script type="application/ld+json" set:html={JSON.stringify(webAppSchema)}></script>
 
-	<!-- Header / Nav -->
 	<Header />
 
-	<main class="flex-1 w-full flex flex-col items-center">
-		
-		<!-- Hero Section -->
-		<section class="w-full max-w-[1400px] flex flex-col items-center text-center px-lg pt-5xl pb-xl relative">
-			<div class="hero-banner mb-lg">
-				<span class="hero-badge mr-2">Free Tool</span>
-				<span class="body-sm text-body">100% Client-Side • No App Required</span>
-			</div>
-			<h1 class="display-xl text-ink mb-md">Touch Screen Test Online</h1>
-			<p class="body-lg text-body max-w-[44rem] mb-xl">
-				Test your smartphone, tablet, or laptop touchscreen online for touch responsiveness, digitizer dead zones, and multi-touch capabilities.
-			</p>
-			
-			<div class="flex flex-col items-center gap-md w-full mt-4">
-				<button id="start-test-btn" class="btn-primary text-lg px-8 py-4 mb-2">Start Touch Test</button>
-				<TestModesGrid />
-			</div>
-		</section>
+	<main id="main" tabindex="-1" class="flex-1 w-full outline-none">
 
-		<!-- Interactive Tester Component -->
-		<section id="tester-section" class="w-full max-w-[1400px] px-md md:px-lg py-xl flex justify-center scroll-mt-20">
-			<TouchTester />
-		</section>
-		
-		<script>
-			const startBtn = document.getElementById('start-test-btn');
-			if (startBtn) {
-				startBtn.addEventListener('click', (e) => {
-					e.preventDefault();
-					const testerSection = document.getElementById('tester-section');
-					if (testerSection) {
-						testerSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
-					}
-				});
-			}
-		</script>
+		<!-- First screen: the test itself -->
+		<section class="wrap pt-md pb-xl lg:pb-4xl">
+			<div class="tool-split">
+				<div class="tool-intro bg-paper p-lg sm:p-xl">
+					<StatusBand />
+					<h1 class="display-xl display-fit text-ink mt-xl" style={fitStyle(heading)}>{heading}</h1>
+					<p class="body-lg text-ink mt-lg max-w-[36ch]">
+						Test your smartphone, tablet, or laptop touchscreen online for touch responsiveness, digitizer dead zones, and multi-touch capabilities.
+					</p>
+					<div class="hidden lg:block">
+						<Telemetry class="mt-lg max-w-[40ch]" />
+						<p class="body-md text-muted mt-lg max-w-[40ch]">
+							Your test runs 100% client-side in your browser. Touch coordinates are never transmitted or stored.
+						</p>
+						<TestModesGrid class="mt-xl" />
+					</div>
+				</div>
 
-		<!-- Privacy Notice -->
-		<section class="w-full text-center py-md">
-			<p class="caption text-mute max-w-[28rem] mx-auto">
-				<svg class="w-4 h-4 inline-block mr-1 -mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-				Your test runs 100% client-side in your browser. Touch coordinates are never transmitted or stored.
-			</p>
-		</section>
+				<div id="tester-section" class="tool-stage bg-surface p-sm sm:p-lg min-w-0">
+					<TouchTester />
+					<AttractMode />
+				</div>
 
-		<!-- Device Information Live Telemetry -->
-		<section class="w-full max-w-[1400px] px-lg py-3xl flex flex-col items-center">
-			<div class="card-marketing w-full max-w-[42rem]">
-				<h2 class="display-sm mb-md">Hardware Telemetry Detected</h2>
-				<p class="body-sm text-body mb-lg">Hardware display parameters detected by your device's browser rendering engine.</p>
-				
-				<div class="flex flex-col gap-sm" id="device-info-container">
-					<div class="flex justify-between py-2 border-b border-hairline">
-						<span class="body-sm text-body">Touch Support</span>
-						<span class="body-sm-strong text-ink" id="info-touch-support">Detecting...</span>
-					</div>
-					<div class="flex justify-between py-2 border-b border-hairline">
-						<span class="body-sm text-body">Max Touch Points</span>
-						<span class="body-sm-strong text-ink" id="info-max-touches">Detecting...</span>
-					</div>
-					<div class="flex justify-between py-2 border-b border-hairline">
-						<span class="body-sm text-body">Viewport Resolution</span>
-						<span class="body-sm-strong text-ink" id="info-resolution">Detecting...</span>
-					</div>
-					<div class="flex justify-between py-2">
-						<span class="body-sm text-body">Device Pixel Ratio (DPR)</span>
-						<span class="body-sm-strong text-ink" id="info-dpr">Detecting...</span>
-					</div>
+				<div class="lg:hidden bg-paper p-lg">
+					<Telemetry class="max-w-[40ch] mb-lg" />
+					<p class="body-md text-muted max-w-[40ch]">
+						Your test runs 100% client-side in your browser. Touch coordinates are never transmitted or stored.
+					</p>
+					<TestModesGrid class="mt-xl" />
 				</div>
 			</div>
 		</section>
 
-		<!-- More Device Tests -->
-		<section class="w-full max-w-[1400px] px-lg py-3xl">
-			<div class="max-w-[1100px] mx-auto">
-				<div class="flex flex-col sm:flex-row sm:items-end justify-between mb-lg gap-sm">
-					<div>
-						<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Beyond Touch</span>
-						<h2 class="display-lg text-ink">More Device Tests</h2>
-					</div>
-					<a href="/tests" class="body-sm-strong text-primary hover:underline">
-						View All Tests &rarr;
-					</a>
-				</div>
-				{deviceTests.length > 0 ? (
-					<div class="grid grid-cols-1 min-[420px]:grid-cols-2 md:grid-cols-3 gap-2 sm:gap-3">
-						{deviceTests.map(test => (
-							<a href={test.href} class="mode-card" style={`--mode: ${test.color}`}>
-								<span class="mode-icon" aria-hidden="true">
-									<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d={test.icon}></path></svg>
-								</span>
-								<span class="flex flex-col min-w-0">
-									<span class="body-sm-strong text-ink">{test.label}</span>
-									<span class="caption text-mute">{test.desc}</span>
-								</span>
-							</a>
-						))}
-					</div>
-				) : (
-					<p class="body-md text-body">Browse every touchscreen diagnostic in one place on the <a href="/tests" class="text-primary hover:underline">tests hub</a>.</p>
-				)}
+		<!-- Every test, with this device's last result -->
+		<section class="wrap section-gap" aria-labelledby="sheet-heading">
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-x-lg gap-y-lg mb-3xl" data-reveal>
+				<h2 id="sheet-heading" class="display-md text-ink lg:col-span-5">More Device Tests</h2>
+				<p class="body-lg text-ink lg:col-span-6 lg:col-start-7">
+					Touch is one part of the check. Run the mic, speakers, mouse, keyboard and controller tests too, and each result lands on your check sheet in this browser.
+				</p>
 			</div>
+			<div data-reveal style="--i: 1">
+				<CheckSheetList tests={tests} photos />
+			</div>
+			<p class="mt-3xl" data-reveal><a href="/tests" class="link-strong body-lg">Open the tests hub</a></p>
 		</section>
 
-		<!-- Featured Educational Knowledge Hub Section -->
-		<section class="w-full max-w-[1400px] px-lg py-4xl">
-			<div class="max-w-[1100px] mx-auto">
-				<div class="flex flex-col sm:flex-row sm:items-end justify-between mb-xl gap-sm">
-					<div>
-						<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Knowledge Hub</span>
-						<h2 class="display-lg text-ink">Touchscreen Troubleshooting Guides</h2>
-					</div>
-					<a href="/guides" class="body-sm-strong text-primary hover:underline">
-						View All Guides &rarr;
-					</a>
+		<!-- How a test works: one result slip at four stages -->
+		<section class="how" aria-labelledby="how-heading">
+			<div class="how-field field-pass">
+				<h2 id="how-heading" class="display-md text-ink">How a test works</h2>
+				<div class="slip" data-ui>
+					<p class="slip-label">Basic mode</p>
+					<div class="slip-canvas"><span class="disc disc-pass" style="--d: 44px"></span></div>
+					<p class="slip-text">Start touching to test</p>
 				</div>
-
-				<div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
-					{featuredGuides.map((guide) => (
-						<article class="card-link card-link-lg p-xl flex flex-col justify-between group">
-							<div>
-								<span class="tag-chip mb-2 inline-block">
-									{guide.tag}
-								</span>
-								<h3 class="body-md-strong text-ink mb-2 group-hover:text-primary transition-colors">
-									<a href={guide.href}>{guide.title}</a>
-								</h3>
-								<p class="body-xs text-mute leading-relaxed mb-4">
-									{guide.desc}
-								</p>
-							</div>
-							<a href={guide.href} class="body-xs-strong text-primary flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-								Read Full Guide &rarr;
-							</a>
-						</article>
-					))}
-				</div>
+				<p class="how-clause">First, put a finger on the canvas.</p>
 			</div>
-		</section>
-
-		<!-- In-Depth Technical Content Section -->
-		<section class="w-full bg-canvas-soft border-t border-b border-hairline py-5xl">
-			<div class="w-full max-w-[900px] mx-auto px-lg flex flex-col gap-2xl">
-				
-				<div class="prose max-w-none">
-					<h2 class="display-md mb-sm text-ink">What Is an Online Touch Screen Test?</h2>
-					<p class="body-md text-body mb-md">
-						An online touch screen test is a browser-based hardware diagnostic utility that inspects the health and functionality of your display's touch digitizer. Whether you've just repaired your phone, dropped your tablet on a hard floor, or noticed erratic typing behavior, a touchscreen test verifies that your device is accurately registering touch inputs across every physical quadrant.
-					</p>
-					<p class="body-md text-body mb-md">
-						Because TouchScreenTester executes entirely within modern web rendering engines via standardized W3C Touch and Pointer specifications, you can perform comprehensive hardware diagnostics across iOS, Android, Windows, and ChromeOS without installing untrusted third-party apps.
-					</p>
-
-					<h2 class="display-md mb-sm text-ink mt-xl">How to Test Your Touchscreen in 4 Steps</h2>
-					<ol class="list-decimal pl-6 body-md text-body mb-md flex flex-col gap-2">
-						<li><strong>Launch the Tester:</strong> Tap the <em>Start Touch Test</em> button to focus the interactive canvas.</li>
-						<li><strong>Test General Responsiveness:</strong> Tap and swipe across the canvas. Verify that visual touch circles appear directly beneath your fingers with zero coordinate drift.</li>
-						<li><strong>Map Out Dead Zones:</strong> Switch to the <a href="/touch-screen-dead-zone-test" class="text-primary hover:underline">Dead Zone Mode</a> and swipe methodically across the grid until all blocks turn green.</li>
-						<li><strong>Check Multi-Touch Capacity:</strong> Switch to the <a href="/multi-touch-test" class="text-primary hover:underline">Multi-Touch Mode</a> and place 5 to 10 fingers on the screen to verify simultaneous point detection.</li>
-					</ol>
-
-					<h2 class="display-md mb-sm text-ink mt-xl">Common Touchscreen Failures You Can Detect</h2>
-					<p class="body-md text-body mb-md">
-						Our diagnostic suite is engineered to identify the most common physical and electronic touch failures encountered in modern consumer hardware:
-					</p>
-					<div class="grid grid-cols-1 sm:grid-cols-2 gap-md mt-4">
-						<div class="card-surface p-lg">
-							<h3 class="body-sm-strong text-ink mb-1">Digitizer Dead Zones</h3>
-							<p class="body-xs text-body">
-								Specific bands or corners of the screen where touch is completely ignored, caused by severed Indium Tin Oxide (ITO) sensor traces or a loose ribbon cable.
-							</p>
-						</div>
-						<div class="card-surface p-lg">
-							<h3 class="body-sm-strong text-ink mb-1">Ghost Touching (Phantom Taps)</h3>
-							<p class="body-xs text-body">
-								The screen taps and navigates by itself, commonly triggered by electromagnetic interference (EMI) from noisy chargers or moisture trapped under the glass.
-							</p>
-						</div>
-						<div class="card-surface p-lg">
-							<h3 class="body-sm-strong text-ink mb-1">Coordinate Tracking Jitter</h3>
-							<p class="body-xs text-body">
-								Wavy, jagged lines during straight diagonal swipes, signaling poor digitizer interpolation filters or low-quality aftermarket replacement panels.
-							</p>
-						</div>
-						<div class="card-surface p-lg">
-							<h3 class="body-sm-strong text-ink mb-1">Multi-Touch Point Cancellation</h3>
-							<p class="body-xs text-body">
-								Touches dropping out when placing 3 or more fingers on the screen, common on budget hardware or devices with conflicting OS system gesture binds.
-							</p>
-						</div>
-					</div>
-
-					<h2 class="display-md mb-sm text-ink mt-xl">Platform-Specific Testing Hubs</h2>
-					<p class="body-md text-body mb-md">
-						Different operating systems process touch input through distinct architectural layers. Explore our specialized testing suites:
-					</p>
-					<ul class="list-disc pl-6 body-md text-body mb-md flex flex-col gap-2">
-						<li><strong><a href="/guides/how-to-test-android-touch-screen" class="text-primary hover:underline">Android Touch Screen Testing Guide</a>:</strong> Detailed guide covering Android Developer Options (Pointer Location & Show Taps), Samsung secret codes, and screen protector sensitivity modes.</li>
-						<li><strong><a href="/guides/how-to-test-iphone-touch-screen" class="text-primary hover:underline">iPhone Touch Screen Testing Guide</a>:</strong> Optimized for Mobile Safari, ProMotion 120Hz displays, 240Hz touch sampling, and iOS system gesture reserve zones.</li>
-						<li><strong><a href="/guides/how-to-test-laptop-touchscreen" class="text-primary hover:underline">Laptop Touchscreen Testing Guide</a>:</strong> Tailored for Windows 11/10 2-in-1s and Chromebooks, covering HID-compliant touch drivers, 360-degree hinge flex fatigue, and active stylus pens.</li>
-						<li><strong><a href="/guides/how-to-test-phone-touch-screen" class="text-primary hover:underline">Phone Touch Screen Testing Guide</a>:</strong> Universal mobile test suite covering drop shockwave damage, hairline crack diagnostics, and thermal throttling latency.</li>
+			<div class="how-field field-surface">
+				<div class="slip" data-ui>
+					<p class="slip-label">Dead zone mode</p>
+					<div class="slip-grid">{Array.from({ length: 24 }, (_, i) => <span class:list={[i < 13 && 'hit']}></span>)}</div>
+					<p class="slip-text">13 of 24 cells</p>
+				</div>
+				<p class="how-clause">Then swipe until every square fills.</p>
+			</div>
+			<div class="how-field field-fail">
+				<div class="slip" data-ui>
+					<p class="slip-label">Dead zone mode</p>
+					<div class="slip-grid">{Array.from({ length: 24 }, (_, i) => <span class:list={[i !== 17 ? 'hit' : 'miss']}></span>)}</div>
+					<p class="slip-text">23 of 24 cells, one dead spot</p>
+				</div>
+				<p class="how-clause">Any square that stays empty is your dead zone.</p>
+			</div>
+			<div class="how-field field-paper">
+				<div class="slip" data-ui>
+					<p class="slip-label">Check sheet</p>
+					<ul class="slip-rows">
+						<li><span class="disc disc-fail" style="--d: 14px"></span>Dead zone<b>1 missed</b></li>
+						<li><span class="disc disc-pass" style="--d: 14px"></span>Multi-touch<b>10 points</b></li>
+						<li><span class="disc disc-pass" style="--d: 14px"></span>Mic test<b>Heard</b></li>
 					</ul>
 				</div>
-
+				<p class="how-clause">Every result stays on your check sheet.</p>
 			</div>
 		</section>
 
-		<!-- FAQ Section -->
-		<section class="w-full max-w-[1400px] px-lg py-5xl">
-			<div class="max-w-[48rem] mx-auto">
-				<h2 class="display-lg text-center mb-2xl">Frequently Asked Questions</h2>
-				
-				<div class="flex flex-col gap-md">
-					{faqSchema.mainEntity.map((item, idx) => (
-						<details class="faq-item group" open={idx === 0}>
-							<summary class="faq-summary">
-								{item.name}
-								<span class="faq-chevron" aria-hidden="true"></span>
-							</summary>
-							<p class="body-sm text-body mt-4 leading-relaxed">{item.acceptedAnswer.text}</p>
-						</details>
-					))}
+		<!-- The privacy statement, with the tools it names -->
+		<section class="wrap section-gap">
+			<p class="statement text-ink" data-reveal>
+				Every test runs inside your browser, reads your fingers
+				<span class="inline-frame" data-ui aria-hidden="true"><span class="disc disc-accent" style="--d: 0.5em"></span></span>,
+				your mic
+				<span class="inline-frame" data-ui aria-hidden="true"><span class="bars"><i></i><i></i><i></i><i></i></span></span>
+				and your keys
+				<span class="inline-frame" data-ui aria-hidden="true"><span class="cap">W</span></span>,
+				and sends none of it anywhere.
+			</p>
+		</section>
+
+		<!-- In-depth article (existing copy) -->
+		<section class="field-surface section-gap">
+			<div class="wrap">
+				<div class="article">
+					<div>
+						<h2>What Is an Online Touch Screen Test?</h2>
+						<p class="mb-md">
+							An online touch screen test is a browser-based hardware diagnostic utility that inspects the health and functionality of your display's touch digitizer. Whether you've just repaired your phone, dropped your tablet on a hard floor, or noticed erratic typing behavior, a touchscreen test verifies that your device is accurately registering touch inputs across every physical quadrant.
+						</p>
+						<p>
+							Because TouchScreenTester executes entirely within modern web rendering engines via standardized W3C Touch and Pointer specifications, you can perform comprehensive hardware diagnostics across iOS, Android, Windows, and ChromeOS without installing untrusted third-party apps.
+						</p>
+					</div>
+
+					<div>
+						<h2>How to Test Your Touchscreen in 4 Steps</h2>
+						<ol class="list-decimal pl-6 flex flex-col gap-2">
+							<li><strong>Launch the Tester:</strong> Tap the <em>Start Touch Test</em> button to focus the interactive canvas.</li>
+							<li><strong>Test General Responsiveness:</strong> Tap and swipe across the canvas. Verify that visual touch circles appear directly beneath your fingers with zero coordinate drift.</li>
+							<li><strong>Map Out Dead Zones:</strong> Switch to the <a href="/touch-screen-dead-zone-test">Dead Zone Mode</a> and swipe methodically across the grid until all blocks turn green.</li>
+							<li><strong>Check Multi-Touch Capacity:</strong> Switch to the <a href="/multi-touch-test">Multi-Touch Mode</a> and place 5 to 10 fingers on the screen to verify simultaneous point detection.</li>
+						</ol>
+					</div>
+
+					<div>
+						<h2>Common Touchscreen Failures You Can Detect</h2>
+						<p class="mb-lg">
+							Our diagnostic suite is engineered to identify the most common physical and electronic touch failures encountered in modern consumer hardware:
+						</p>
+						<dl class="failures">
+							<div>
+								<dt><span class="disc disc-fail" style="--d: 18px" aria-hidden="true"></span>Digitizer Dead Zones</dt>
+								<dd>Specific bands or corners of the screen where touch is completely ignored, caused by severed Indium Tin Oxide (ITO) sensor traces or a loose ribbon cable.</dd>
+							</div>
+							<div>
+								<dt><span class="disc disc-fail" style="--d: 18px" aria-hidden="true"></span>Ghost Touching (Phantom Taps)</dt>
+								<dd>The screen taps and navigates by itself, commonly triggered by electromagnetic interference (EMI) from noisy chargers or moisture trapped under the glass.</dd>
+							</div>
+							<div>
+								<dt><span class="disc disc-fail" style="--d: 18px" aria-hidden="true"></span>Coordinate Tracking Jitter</dt>
+								<dd>Wavy, jagged lines during straight diagonal swipes, signaling poor digitizer interpolation filters or low-quality aftermarket replacement panels.</dd>
+							</div>
+							<div>
+								<dt><span class="disc disc-fail" style="--d: 18px" aria-hidden="true"></span>Multi-Touch Point Cancellation</dt>
+								<dd>Touches dropping out when placing 3 or more fingers on the screen, common on budget hardware or devices with conflicting OS system gesture binds.</dd>
+							</div>
+						</dl>
+					</div>
+
+					<div>
+						<h2>Platform-Specific Testing Hubs</h2>
+						<p class="mb-md">
+							Different operating systems process touch input through distinct architectural layers. Explore our specialized testing suites:
+						</p>
+						<ul class="list-disc pl-6 flex flex-col gap-2">
+							<li><strong><a href="/guides/how-to-test-android-touch-screen">Android Touch Screen Testing Guide</a>:</strong> Detailed guide covering Android Developer Options (Pointer Location & Show Taps), Samsung secret codes, and screen protector sensitivity modes.</li>
+							<li><strong><a href="/guides/how-to-test-iphone-touch-screen">iPhone Touch Screen Testing Guide</a>:</strong> Optimized for Mobile Safari, ProMotion 120Hz displays, 240Hz touch sampling, and iOS system gesture reserve zones.</li>
+							<li><strong><a href="/guides/how-to-test-laptop-touchscreen">Laptop Touchscreen Testing Guide</a>:</strong> Tailored for Windows 11/10 2-in-1s and Chromebooks, covering HID-compliant touch drivers, 360-degree hinge flex fatigue, and active stylus pens.</li>
+							<li><strong><a href="/guides/how-to-test-phone-touch-screen">Phone Touch Screen Testing Guide</a>:</strong> Universal mobile test suite covering drop shockwave damage, hairline crack diagnostics, and thermal throttling latency.</li>
+						</ul>
+					</div>
 				</div>
 			</div>
 		</section>
+
+		<!-- Featured guides -->
+		<section class="wrap section-gap" aria-labelledby="guides-heading">
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-x-lg gap-y-3xl">
+				<div class="lg:col-span-5 flex flex-col gap-xl" data-reveal>
+					<h2 id="guides-heading" class="display-md text-ink">Touchscreen Troubleshooting Guides</h2>
+					<ArchivePhoto photo="newton" size={360} />
+				</div>
+				<div class="lg:col-span-7 flex flex-col">
+					{featuredGuides.map((guide, i) => (
+						<article class="guide-feature" data-reveal style={`--i: ${i + 1}`}>
+							<h3 class="display-sm text-ink"><a href={guide.href} class="hover:underline">{guide.title}</a></h3>
+							<p class="body-md text-ink mt-sm max-w-[60ch]">{guide.desc}</p>
+							<a href={guide.href} class="link-strong inline-block mt-md">{guide.link}</a>
+						</article>
+					))}
+					<p class="mt-xl" data-reveal><a href="/guides" class="btn-secondary">View All Guides</a></p>
+				</div>
+			</div>
+		</section>
+
+		<GuideFaq heading="Frequently Asked Questions" faqs={faqs} />
 
 	</main>
 
-	<!-- Footer -->
 	<Footer />
-
-	<script>
-		document.addEventListener('DOMContentLoaded', () => {
-			const touchSupportEl = document.getElementById('info-touch-support');
-			const maxTouchesEl = document.getElementById('info-max-touches');
-			const resolutionEl = document.getElementById('info-resolution');
-			const dprEl = document.getElementById('info-dpr');
-
-			if (touchSupportEl) {
-				const hasTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-				touchSupportEl.textContent = hasTouch ? '✓ Hardware Digitizer Active' : 'Touch Input Not Detected';
-				if (hasTouch) touchSupportEl.classList.add('text-success');
-			}
-
-			if (maxTouchesEl) {
-				const maxPoints = navigator.maxTouchPoints || 0;
-				maxTouchesEl.textContent = maxPoints > 0 ? `${maxPoints} Concurrent Points Supported` : 'Single Touch Only';
-			}
-
-			if (resolutionEl) {
-				resolutionEl.textContent = `${window.screen.width} × ${window.screen.height} px`;
-			}
-
-			if (dprEl) {
-				dprEl.textContent = `${window.devicePixelRatio || 1}x Pixel Scaling`;
-			}
-		});
-	</script>
 </Layout>
+
+<style>
+	/* How a test works: four fields, one slip, further along each time */
+	.how {
+		display: grid;
+		grid-template-columns: 1fr;
+	}
+	.how-field {
+		position: relative;
+		padding: 48px var(--spacing-gutter);
+		display: flex;
+		flex-direction: column;
+		gap: 32px;
+	}
+	@media (min-width: 1024px) {
+		.how { grid-template-columns: repeat(4, 1fr); }
+		.how-field { min-height: 84svh; padding: 32px 28px; }
+		.how-field .slip { position: absolute; top: 38%; left: 50%; transform: translateX(-50%); }
+		.how-field:hover .slip { transform: translate(-50%, -6px); }
+		.how-clause { margin-top: auto; }
+	}
+	.how-clause {
+		font-size: var(--step-lead);
+		font-weight: 500;
+		line-height: 1.2;
+		max-width: 16ch;
+	}
+	.slip {
+		width: 240px;
+		padding: 16px;
+		background: var(--color-paper);
+		color: var(--color-ink);
+		transition: transform 0.15s var(--ease-out);
+	}
+	.field-paper .slip { background: var(--color-surface); }
+	.slip-label { font-size: var(--step-small); font-weight: 500; color: var(--color-muted); }
+	.slip-text { font-size: var(--step-body); font-weight: 600; margin-top: 10px; font-variant-numeric: tabular-nums; }
+	.slip-canvas {
+		height: 110px;
+		margin-top: 10px;
+		display: grid;
+		place-items: center;
+		background: var(--color-bg);
+	}
+	.slip-grid {
+		display: grid;
+		grid-template-columns: repeat(6, 1fr);
+		gap: 3px;
+		margin-top: 10px;
+	}
+	.slip-grid > span { aspect-ratio: 1; background: var(--color-bg); }
+	.slip-grid > span.hit { background: var(--color-pass); }
+	.slip-grid > span.miss { background: var(--color-fail-strong); }
+	.slip-rows { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; font-size: var(--step-body); }
+	.slip-rows li { display: grid; grid-template-columns: 14px 1fr auto; gap: 10px; align-items: center; }
+	.slip-rows b { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+	/* Statement with inline frames of the tools it names */
+	.statement {
+		font-size: clamp(1.375rem, 0.9rem + 1.6vw, 2.25rem);
+		font-weight: 500;
+		line-height: 1.3;
+		letter-spacing: -0.015em;
+		max-width: 34ch;
+	}
+	.inline-frame {
+		display: inline-grid;
+		place-items: center;
+		width: 1.15em;
+		height: 0.95em;
+		margin: 0 0.08em;
+		vertical-align: -0.12em;
+		border-radius: 9999px;
+		background: var(--color-pass);
+	}
+	.inline-frame .bars { display: inline-flex; align-items: flex-end; gap: 0.06em; height: 0.45em; }
+	.inline-frame .bars i { display: block; width: 0.08em; background: var(--color-pass-strong); border-radius: 9999px; }
+	.inline-frame .bars i:nth-child(1) { height: 40%; }
+	.inline-frame .bars i:nth-child(2) { height: 100%; }
+	.inline-frame .bars i:nth-child(3) { height: 65%; }
+	.inline-frame .bars i:nth-child(4) { height: 85%; }
+	.inline-frame .cap { font-size: 0.42em; font-weight: 600; line-height: 1; }
+
+	.guide-feature { padding-block: 24px; }
+	.guide-feature + .guide-feature { padding-top: 32px; }
+
+	/* Failures list */
+	.failures { display: flex; flex-direction: column; gap: 28px; }
+	.failures dt { display: flex; align-items: center; gap: 14px; font-size: var(--step-lead); font-weight: 600; line-height: 1.2; }
+	.failures dd { margin: 8px 0 0 32px; line-height: 1.6; }
+</style>

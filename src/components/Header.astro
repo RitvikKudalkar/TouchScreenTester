@@ -1,124 +1,284 @@
 ---
+import { CATEGORIES, tests, testsInCategory } from '../data/tests';
+import Logo from './Logo.astro';
+
 // build.format 'file' renders pages as /page.html, so drop the extension too.
 const path = Astro.url.pathname.replace(/(\.html)?\/?$/, '');
 const navLinks = [
 	{ href: '/tests', label: 'Tests', active: path === '/tests' || path.endsWith('-test') },
-	{ href: '/guides', label: 'Guides & Fixes', active: path.startsWith('/guides') },
-	{ href: '/about', label: 'About Us', active: path === '/about' },
+	{ href: '/guides', label: 'Guides', active: path.startsWith('/guides') },
+	{ href: '/about', label: 'About', active: path === '/about' },
 	{ href: '/contact', label: 'Contact', active: path === '/contact' },
 ];
+const groups = CATEGORIES
+	.map(category => ({ ...category, tests: testsInCategory(category.id) }))
+	.filter(group => group.tests.length > 0);
 ---
 
-<header class="w-full border-b border-hairline bg-canvas/70 backdrop-blur-xl backdrop-saturate-150 sticky top-0 z-50 flex items-center justify-between px-lg h-16">
-	<a href="/" class="flex items-center gap-2 font-bold display-sm text-ink tracking-tight flex-shrink-0">
-		<img src="/touchscreentester-icon-light.png" alt="TouchScreenTester Logo" class="w-7 h-7" id="logo-light" />
-		<img src="/touchscreentester-icon-dark.png" alt="TouchScreenTester Logo" class="w-7 h-7" id="logo-dark" />
-		TouchScreenTester
-	</a>
+<header id="site-header" class="site-header sticky top-0 z-50 w-full">
+	<div class="wrap h-[68px] flex items-center justify-between gap-md">
+		<a href="/" class="shrink-0" aria-label="TouchScreenTester home">
+			<Logo />
+		</a>
 
-	<!-- Desktop Navigation -->
-	<nav class="hidden md:flex items-center gap-1">
-		{navLinks.map(link => (
-			<a
-				href={link.href}
-				aria-current={link.active ? 'page' : undefined}
-				class="body-sm px-3 py-1.5 rounded-full text-body hover:text-ink hover:bg-canvas-soft-2 transition-colors aria-[current=page]:text-ink aria-[current=page]:bg-canvas-soft-2 aria-[current=page]:font-medium"
-			>
-				{link.label}
-			</a>
-		))}
-	</nav>
+		<nav class="hidden lg:flex items-center gap-1" aria-label="Main">
+			{navLinks.map(link => (
+				<a href={link.href} aria-current={link.active ? 'page' : undefined} class="nav-link">
+					{link.label}
+				</a>
+			))}
+		</nav>
 
-	<!-- Actions -->
-	<div class="flex items-center gap-sm">
-		<span class="caption-mono text-mute hidden sm:inline-flex items-center gap-2 px-2.5 py-1 rounded-full border border-hairline bg-canvas/60">
-			<span class="live-dot" aria-hidden="true"></span>
-			CLIENT-SIDE ONLY
-		</span>
-		<button id="theme-toggle" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-canvas-soft-2 transition-all group ml-2" aria-label="Toggle Dark Mode">
-			<!-- Sun Icon -->
-			<svg id="theme-toggle-light-icon" class="w-5 h-5 hidden text-ink transition-transform duration-500 group-hover:rotate-90" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-				<path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 21v-2.25m-6.364-.386l1.591-1.591M3 12h2.25m.386-6.364l1.591 1.591M12 15.75a3.75 3.75 0 100-7.5 3.75 3.75 0 000 7.5z"></path>
-			</svg>
-			<!-- Moon Icon -->
-			<svg id="theme-toggle-dark-icon" class="w-5 h-5 hidden text-ink transition-transform duration-500 group-hover:-rotate-12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-				<path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"></path>
-			</svg>
-		</button>
-		
-		<!-- Mobile Menu Toggle Button -->
-		<button id="mobile-menu-btn" class="w-8 h-8 flex items-center justify-center rounded-md hover:bg-canvas-soft-2 transition-colors md:hidden ml-1" aria-label="Toggle Mobile Menu">
-			<svg class="w-5 h-5 text-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
-			</svg>
-		</button>
+		<div class="flex items-center gap-1">
+			<button id="sheet-open" type="button" class="btn-secondary !min-h-10 !px-4 hidden sm:inline-flex" aria-haspopup="dialog">
+				Check sheet <span class="tabular" data-sheet-count>0/{tests.length}</span>
+			</button>
+			<button id="theme-toggle" type="button" class="w-10 h-10 grid place-items-center rounded-full hover:bg-surface transition-colors" aria-label="Switch between light and dark theme">
+				<svg class="theme-icon-dark w-5 h-5" viewBox="0 0 20 20" aria-hidden="true">
+					<circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"></circle>
+					<path d="M10 2a8 8 0 010 16z" fill="currentColor"></path>
+				</svg>
+			</button>
+			<button id="mobile-menu-btn" type="button" class="btn-quiet lg:hidden" aria-controls="mobile-menu" aria-expanded="false">
+				Menu
+			</button>
+		</div>
 	</div>
 </header>
 
-<!-- Mobile Menu Overlay -->
-<div id="mobile-menu" class="fixed inset-0 bg-canvas z-40 hidden flex-col pt-20 px-lg h-screen overflow-y-auto">
-	<nav class="flex flex-col gap-lg items-center mt-xl">
-		<a href="/tests" class="display-sm text-ink hover:text-primary transition-colors mobile-link">All Diagnostic Tests</a>
-		<a href="/guides" class="display-sm text-ink hover:text-primary transition-colors mobile-link">Troubleshooting Guides</a>
-		<a href="/about" class="display-sm text-ink hover:text-primary transition-colors mobile-link">About Us</a>
-		<a href="/contact" class="display-sm text-ink hover:text-primary transition-colors mobile-link">Contact & Support</a>
-		<a href="/privacy-policy" class="body-md text-mute hover:text-ink transition-colors mobile-link mt-4">Privacy Policy</a>
-		<a href="/terms" class="body-md text-mute hover:text-ink transition-colors mobile-link">Terms of Use</a>
-	</nav>
-	<div class="mt-2xl text-center px-xl">
-		<button id="close-mobile-menu" class="btn-secondary w-full" type="button">Close Menu</button>
+<!-- Mobile menu: a full-height sheet with every test -->
+<div id="mobile-menu" class="mobile-menu fixed inset-0 z-[70] bg-bg overflow-y-auto" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+	<div class="wrap h-[68px] flex items-center justify-between sticky top-0 bg-bg">
+		<a href="/" aria-label="TouchScreenTester home"><Logo /></a>
+		<button id="close-mobile-menu" type="button" class="btn-quiet">Close</button>
+	</div>
+	<div class="wrap pt-lg pb-5xl flex flex-col gap-3xl">
+		<nav class="flex flex-col gap-2" aria-label="Main">
+			{navLinks.map(link => (
+				<a href={link.href} class="display-md text-ink mobile-link" aria-current={link.active ? 'page' : undefined}>{link.label}</a>
+			))}
+			<button type="button" class="display-md text-ink text-left mobile-link" data-open-sheet>Check sheet</button>
+		</nav>
+		{groups.map(group => (
+			<div class="flex flex-col gap-sm">
+				<p class="body-md-strong text-muted">{group.label}</p>
+				<ul class="flex flex-col gap-2">
+					{group.tests.map(test => (
+						<li><a href={test.href} class="body-lg text-ink mobile-link">{test.label}</a></li>
+					))}
+				</ul>
+			</div>
+		))}
+		<div class="flex flex-wrap gap-x-lg gap-y-2">
+			<a href="/privacy-policy" class="body-md text-ink mobile-link">Privacy Policy</a>
+			<a href="/terms" class="body-md text-ink mobile-link">Terms of Use</a>
+		</div>
 	</div>
 </div>
 
+<!-- The check sheet: every test's latest result on this device -->
+<dialog id="sheet-dialog" class="sheet-dialog" aria-labelledby="sheet-title">
+	<div class="flex flex-col gap-lg p-lg sm:p-xl">
+		<div class="flex items-start justify-between gap-md">
+			<div>
+				<h2 id="sheet-title" class="display-md text-ink">Your check sheet</h2>
+				<p class="body-md text-ink mt-2">The latest result of each test you've run, saved in this browser only.</p>
+			</div>
+			<button type="button" class="btn-quiet shrink-0" data-close-sheet>Close</button>
+		</div>
+		<ul class="flex flex-col" data-sheet-rows>
+			{tests.map(test => (
+				<li>
+					<a href={test.href} class="sheet-row" data-sheet-row={test.href}>
+						<span class="disc disc-empty" style="--d: 20px" data-role="disc"></span>
+						<span class="body-md-strong text-ink">{test.label}</span>
+						<span class="sheet-result" data-role="result">Not run</span>
+					</a>
+				</li>
+			))}
+		</ul>
+		<div class="flex flex-wrap items-center gap-sm">
+			<button type="button" class="btn-primary" data-sheet-copy>Copy as text</button>
+			<button type="button" class="btn-secondary" data-sheet-print>Print</button>
+			<button type="button" class="btn-quiet" data-sheet-clear>Clear sheet</button>
+			<span class="body-sm text-muted" data-sheet-msg aria-live="polite"></span>
+		</div>
+	</div>
+</dialog>
+
 <style>
-	:global([data-theme="dark"]) #theme-toggle-light-icon {
-		display: block;
+	.site-header {
+		background: var(--color-bg);
+		transition: background-color 0.2s ease;
 	}
-	:global([data-theme="light"]) #theme-toggle-dark-icon {
-		display: block;
+	.site-header[data-scrolled] { background: var(--color-surface); }
+	.nav-link {
+		position: relative;
+		padding: 8px 14px;
+		font-weight: 500;
+		color: var(--color-ink);
+	}
+	.nav-link:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+	.nav-link[aria-current="page"]::after {
+		content: "";
+		position: absolute;
+		left: 50%;
+		bottom: 0;
+		width: 6px;
+		height: 6px;
+		margin-left: -3px;
+		border-radius: 9999px;
+		background: var(--color-accent);
+	}
+	.mobile-menu:not([hidden]) { display: block; }
+	.mobile-link[aria-current="page"] { color: var(--color-accent); }
+	.sheet-dialog {
+		margin: auto;
+		width: min(100% - 2rem, 40rem);
+		max-height: 90dvh;
+		padding: 0;
+		background: var(--color-paper);
+		color: var(--color-ink);
+		box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.35); /* taste-skill-ignore: dialog floats */
+	}
+	.sheet-dialog::backdrop { background: rgb(10 18 13 / 0.55); }
+	.sheet-row {
+		display: grid;
+		grid-template-columns: 20px 1fr auto;
+		align-items: center;
+		gap: 14px;
+		padding: 10px 0;
+	}
+	.sheet-row:hover .body-md-strong { text-decoration: underline; }
+	/* Printing with the sheet open prints only the sheet. */
+	@media print {
+		:global(html:has(.sheet-dialog[open]) .site-header),
+		:global(html:has(.sheet-dialog[open]) main),
+		:global(html:has(.sheet-dialog[open]) footer),
+		:global(html:has(.sheet-dialog[open]) #consent-banner) { display: none !important; }
+		.sheet-dialog[open] { position: static; box-shadow: none; /* taste-skill-ignore: print reset */ max-height: none; width: 100%; }
+		.sheet-dialog [data-sheet-copy], .sheet-dialog [data-sheet-print], .sheet-dialog [data-sheet-clear], .sheet-dialog [data-close-sheet] { display: none; }
 	}
 </style>
 
 <script>
-	const themeToggleBtn = document.getElementById('theme-toggle');
-	if (themeToggleBtn) {
-		themeToggleBtn.addEventListener('click', function() {
-			const currentTheme = document.documentElement.getAttribute('data-theme');
-			const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-			document.documentElement.setAttribute('data-theme', newTheme);
-			try {
-				localStorage.setItem('theme', newTheme);
-			} catch {
-				// Storage blocked: the theme still applies for this page view.
+	import { load, clear, SHEET_EVENT, type Sheet } from '../scripts/check-sheet';
+
+	// Theme
+	document.getElementById('theme-toggle')?.addEventListener('click', () => {
+		const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+		document.documentElement.setAttribute('data-theme', next);
+		try {
+			localStorage.setItem('theme', next);
+		} catch {
+			// Storage blocked: the theme still applies for this page view.
+		}
+	});
+
+	// Tone step once the page scrolls
+	const header = document.getElementById('site-header');
+	const onScroll = () => header?.toggleAttribute('data-scrolled', window.scrollY > 8);
+	window.addEventListener('scroll', onScroll, { passive: true });
+	onScroll();
+
+	// Mobile menu
+	const menu = document.getElementById('mobile-menu');
+	const menuBtn = document.getElementById('mobile-menu-btn');
+	const closeBtn = document.getElementById('close-mobile-menu');
+
+	function focusables(root: HTMLElement) {
+		return [...root.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')].filter(el => el.offsetParent !== null);
+	}
+	function openMenu() {
+		if (!menu) return;
+		menu.hidden = false;
+		document.body.style.overflow = 'hidden';
+		menuBtn?.setAttribute('aria-expanded', 'true');
+		closeBtn?.focus();
+	}
+	function closeMenu() {
+		if (!menu || menu.hidden) return;
+		menu.hidden = true;
+		document.body.style.overflow = '';
+		menuBtn?.setAttribute('aria-expanded', 'false');
+		menuBtn?.focus();
+	}
+	menuBtn?.addEventListener('click', openMenu);
+	closeBtn?.addEventListener('click', closeMenu);
+	menu?.querySelectorAll('a.mobile-link').forEach(link => link.addEventListener('click', closeMenu));
+	menu?.addEventListener('keydown', (e) => {
+		if (e.key === 'Escape') closeMenu();
+		if (e.key !== 'Tab') return;
+		const items = focusables(menu);
+		const first = items[0];
+		const last = items[items.length - 1];
+		if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+		else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+	});
+
+	// Check sheet
+	const dialog = document.getElementById('sheet-dialog') as HTMLDialogElement | null;
+	const msg = dialog?.querySelector<HTMLElement>('[data-sheet-msg]');
+	const total = dialog?.querySelectorAll('[data-sheet-row]').length ?? 0;
+
+	function render(sheet: Sheet) {
+		const done = Object.keys(sheet).length;
+		document.querySelectorAll<HTMLElement>('[data-sheet-count]').forEach(el => {
+			el.textContent = `${done}/${total}`;
+		});
+		// Every list on the page that shows results (dialog, check-sheet lists) uses data-sheet-row.
+		document.querySelectorAll<HTMLElement>('[data-sheet-row]').forEach(row => {
+			const entry = sheet[row.dataset.sheetRow!];
+			const disc = row.querySelector<HTMLElement>('[data-role="disc"]');
+			const result = row.querySelector<HTMLElement>('[data-role="result"]');
+			disc?.classList.toggle('disc-pass', entry?.verdict === 'pass' || entry?.verdict === 'info');
+			disc?.classList.toggle('disc-fail', entry?.verdict === 'fail');
+			disc?.classList.toggle('disc-empty', !entry);
+			if (result) {
+				result.textContent = entry ? entry.summary : 'Not run';
+				if (entry) result.dataset.verdict = entry.verdict;
+				else delete result.dataset.verdict;
 			}
 		});
 	}
 
-	const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-	const closeMobileMenuBtn = document.getElementById('close-mobile-menu');
-	const mobileMenu = document.getElementById('mobile-menu');
-	const mobileLinks = document.querySelectorAll('.mobile-link');
-
-	function openMenu() {
-		if (mobileMenu) {
-			mobileMenu.classList.remove('hidden');
-			mobileMenu.classList.add('flex');
-			document.body.style.overflow = 'hidden';
-		}
+	function sheetText(sheet: Sheet) {
+		const lines = ['TouchScreenTester check sheet', new Date().toLocaleString(), ''];
+		dialog?.querySelectorAll<HTMLElement>('[data-sheet-row]').forEach(row => {
+			const name = row.querySelector('.body-md-strong')?.textContent ?? '';
+			const entry = sheet[row.dataset.sheetRow!];
+			const mark = !entry ? '[ ]' : entry.verdict === 'fail' ? '[x]' : '[✓]'; // taste-skill-ignore: plain-text export
+			lines.push(`${mark} ${name}: ${entry ? entry.summary : 'not run'}`);
+		});
+		return lines.join('\n');
 	}
 
-	function closeMenu() {
-		if (mobileMenu) {
-			mobileMenu.classList.add('hidden');
-			mobileMenu.classList.remove('flex');
-			document.body.style.overflow = '';
-		}
+	function openSheet() {
+		closeMenu();
+		if (msg) msg.textContent = '';
+		dialog?.showModal();
 	}
 
-	if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMenu);
-	if (closeMobileMenuBtn) closeMobileMenuBtn.addEventListener('click', closeMenu);
-	
-	mobileLinks.forEach(link => {
-		link.addEventListener('click', closeMenu);
+	document.getElementById('sheet-open')?.addEventListener('click', openSheet);
+	document.querySelectorAll('[data-open-sheet]').forEach(btn => btn.addEventListener('click', openSheet));
+	dialog?.querySelector('[data-close-sheet]')?.addEventListener('click', () => dialog.close());
+	dialog?.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+	dialog?.querySelector('[data-sheet-print]')?.addEventListener('click', () => window.print());
+	dialog?.querySelector('[data-sheet-clear]')?.addEventListener('click', () => {
+		clear();
+		if (msg) msg.textContent = 'Sheet cleared.';
 	});
+	dialog?.querySelector('[data-sheet-copy]')?.addEventListener('click', async () => {
+		try {
+			await navigator.clipboard.writeText(sheetText(load()));
+			if (msg) msg.textContent = 'Copied.';
+		} catch {
+			if (msg) msg.textContent = 'Copy is blocked in this browser.';
+		}
+	});
+
+	window.addEventListener(SHEET_EVENT, (e) => render((e as CustomEvent<Sheet>).detail));
+	// Another tab saved a result.
+	window.addEventListener('storage', (e) => { if (e.key === 'check-sheet-v1') render(load()); });
+	render(load());
 </script>

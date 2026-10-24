@@ -10,12 +10,12 @@ const description = "Terms of use and conditions for utilizing the free tools pr
 <Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/terms">
 	<Header />
 
-	<main class="flex-1 w-full flex flex-col items-center">
-		<section class="w-full max-w-[800px] px-lg py-5xl">
-			<h1 class="display-xl text-ink mb-md">Terms & Conditions</h1>
-			<p class="caption text-mute mb-xl">Last Updated: {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</p>
+	<main id="main" tabindex="-1" class="flex-1 w-full outline-none">
+		<section class="wrap pt-3xl pb-5xl">
+			<h1 class="display-xl display-fit text-ink mb-lg" style="--chars: 10; --fit-width: min(1000px, 100vw - 32px)">Terms & Conditions</h1>
+			<p class="body-md text-muted mb-3xl">Last Updated: {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</p>
 			
-			<div class="flex flex-col gap-lg body-md text-body">
+			<div class="article">
 				<p>
 					Welcome to TouchScreenTester.com. By accessing and using this website, you agree to comply with and be bound by the following terms and conditions of use.
 				</p>

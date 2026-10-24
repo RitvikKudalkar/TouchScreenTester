@@ -9,26 +9,23 @@ const guide = getGuide('touchscreen-sampling-rate-vs-refresh-rate');
 
 <GuideLayout guide={guide}>
 
-	<main class="flex-1 w-full flex flex-col items-center">
-		<article class="w-full max-w-[850px] px-lg py-5xl">
+	<main id="main" tabindex="-1" class="flex-1 w-full outline-none">
+		<article class="guide wrap pt-xl pb-3xl">
 			
 			<!-- Breadcrumbs -->
 			<GuideBreadcrumb guide={guide} />
 
-			<header class="mb-3xl border-b border-hairline pb-xl">
-				<span class="tag-chip mb-3 inline-block">
-					Performance Science
-				</span>
-				<h1 class="display-xl text-ink mb-md leading-tight">
+			<header class="mb-3xl">
+				<h1 class="display-xl display-fit text-ink mb-lg" style="--chars: 38">
 					Touch Sampling Rate vs. Display Refresh Rate: The Physics of Input Lag
 				</h1>
-				<p class="body-lg text-body mb-lg leading-relaxed">
+				<p class="body-lg text-body mb-lg">
 					Smartphone marketing is overflowing with Hertz (Hz) ratings: "120Hz Fluid AMOLED," "240Hz Touch Response," "480Hz Instant Sampling." But what do these numbers actually mean in practice, and how do they impact input responsiveness?
 				</p>
 				<GuideByline guide={guide} />
 			</header>
 
-			<div class="flex flex-col gap-2xl body-md text-body leading-relaxed">
+			<div class="guide-body article">
 				
 				<section>
 					<h2 class="display-sm text-ink mb-sm">The Fundamental Distinction: Input vs. Output</h2>
@@ -38,7 +35,7 @@ const guide = getGuide('touchscreen-sampling-rate-vs-refresh-rate');
 					
 					<div class="grid grid-cols-1 sm:grid-cols-2 gap-md mt-4">
 						<div class="card-surface-soft p-lg">
-							<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Output (What You See)</span>
+							<span class="caption text-primary font-bold block mb-1">Output (What You See)</span>
 							<h3 class="body-md-strong text-ink mb-2">Display Refresh Rate (Hz)</h3>
 							<p class="body-sm text-body">
 								The number of times per second the display panel updates its visual image buffer. Standard screens refresh at 60Hz (once every 16.6ms), while high-refresh screens (Apple ProMotion, Samsung 120Hz) update at 120Hz (once every 8.3ms). Higher refresh rates make animations and scrolling look buttery smooth.
@@ -46,7 +43,7 @@ const guide = getGuide('touchscreen-sampling-rate-vs-refresh-rate');
 						</div>
 
 						<div class="card-surface-soft p-lg">
-							<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Input (What the Device Feels)</span>
+							<span class="caption text-primary font-bold block mb-1">Input (What the Device Feels)</span>
 							<h3 class="body-md-strong text-ink mb-2">Touch Sampling Rate (Hz)</h3>
 							<p class="body-sm text-body">
 								The frequency at which the touch digitizer hardware scans its electrode matrix to detect finger coordinates. A 120Hz sampling rate polls for touches every 8.3ms; a 240Hz rate polls every 4.16ms; a 480Hz gaming rate polls every 2.08ms. Higher sampling rates minimize input lag.
@@ -55,7 +52,7 @@ const guide = getGuide('touchscreen-sampling-rate-vs-refresh-rate');
 					</div>
 				</section>
 
-				<section class="border-t border-hairline pt-xl">
+				<section>
 					<h2 class="display-sm text-ink mb-md">The Anatomy of Touch Latency</h2>
 					<p>
 						When you tap your finger on a screen to shoot in a mobile game or draw a line in a sketch app, the signal must navigate an entire multi-stage hardware and software pipeline:
@@ -82,17 +79,17 @@ const guide = getGuide('touchscreen-sampling-rate-vs-refresh-rate');
 						</li>
 					</ol>
 
-					<p class="mt-4 p-md bg-canvas-soft border border-hairline rounded-lg body-sm text-body">
+					<p class="mt-4 p-md field-pass body-sm text-body">
 						<strong>Total End-to-End Latency:</strong> On a budget 60Hz screen with 60Hz touch sampling, total touch-to-photon latency often exceeds <strong>65–85 milliseconds</strong>. On a flagship device with a 120Hz screen and 360Hz touch sampling, latency drops to <strong>20–30 milliseconds</strong>.
 					</p>
 				</section>
 
-				<section class="border-t border-hairline pt-xl">
+				<section>
 					<h2 class="display-sm text-ink mb-md">Comparison Table: Common Sampling Rates</h2>
 					<div class="overflow-x-auto mt-4">
-						<table class="w-full text-left border-collapse border border-hairline text-sm">
+						<table class="data">
 							<thead>
-								<tr class="bg-canvas-soft text-ink border-b border-hairline">
+								<tr>
 									<th class="p-3">Device Category</th>
 									<th class="p-3">Display Refresh</th>
 									<th class="p-3">Touch Sampling</th>
@@ -100,7 +97,7 @@ const guide = getGuide('touchscreen-sampling-rate-vs-refresh-rate');
 									<th class="p-3">Primary Benefit</th>
 								</tr>
 							</thead>
-							<tbody class="text-body divide-y divide-hairline">
+							<tbody>
 								<tr>
 									<td class="p-3 font-medium text-ink">Standard Laptops & Budget Phones</td>
 									<td class="p-3">60 Hz</td>
@@ -134,7 +131,7 @@ const guide = getGuide('touchscreen-sampling-rate-vs-refresh-rate');
 					</div>
 				</section>
 
-				<section class="border-t border-hairline pt-xl">
+				<section>
 					<h2 class="display-sm text-ink mb-md">How to Test Tracking & Sensitivity in the Browser</h2>
 					<p>
 						While a web browser cannot override your operating system's kernel to change hardware polling frequencies, our <a href="/touch-sampling-rate-test" class="text-primary hover:underline font-medium">Sampling Rate Test</a> uses the browser's <code>getCoalescedEvents()</code> API to count the intermediate touch points reported between animation frames. Move one finger in fast circles and it reports the live, peak, and average rate in Hz. Browsers without that API (including some versions of Safari) only deliver one event per frame, so the reading there tops out at the display refresh rate.
@@ -145,7 +142,7 @@ const guide = getGuide('touchscreen-sampling-rate-vs-refresh-rate');
 				</section>
 
 				<!-- Related Guides & Tools -->
-				<section class="border-t border-hairline pt-xl">
+				<section>
 					<h3 class="display-xs text-ink mb-md">Related Diagnostic Tools & Guides</h3>
 					<div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
 						<a href="/touch-sampling-rate-test" class="card-link p-md block sm:col-span-2">

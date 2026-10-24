@@ -3,11 +3,11 @@
 // Logic lives in src/scripts/input-lag.ts.
 ---
 
-<div id="lag-tester" class="w-full max-w-[56rem] grid grid-cols-1 md:grid-cols-2 gap-lg relative z-10">
+<div id="lag-tester" class="w-full max-w-[56rem] grid grid-cols-1 md:grid-cols-2 gap-lg">
 
 	<div class="flex flex-col gap-md">
 		<div>
-			<h2 class="display-xs text-ink">1. Input-to-frame delay</h2>
+			<h2 class="display-xs text-ink">Input-to-frame delay</h2>
 			<p class="body-sm text-body">Click or tap the panel, or focus it and press any key, about 20 times.</p>
 		</div>
 		<div id="lag-frame-panel" class="lag-panel" tabindex="0" data-state="idle" role="button" aria-describedby="lag-frame-result">
@@ -15,16 +15,16 @@
 			<span class="body-sm opacity-80" id="lag-frame-hint">Each input flashes the panel</span>
 		</div>
 		<div class="grid grid-cols-3 gap-2">
-			<div class="stat-tile"><span class="caption-mono text-mute uppercase">Average</span><span class="stat-value" id="lag-frame-avg">--</span></div>
-			<div class="stat-tile"><span class="caption-mono text-mute uppercase">Best</span><span class="stat-value" id="lag-frame-min">--</span></div>
-			<div class="stat-tile"><span class="caption-mono text-mute uppercase">Samples</span><span class="stat-value" id="lag-frame-count">0</span></div>
+			<div class="stat-tile"><span class="caption text-mute">Average</span><span class="stat-value" id="lag-frame-avg">--</span></div>
+			<div class="stat-tile"><span class="caption text-mute">Best</span><span class="stat-value" id="lag-frame-min">--</span></div>
+			<div class="stat-tile"><span class="caption text-mute">Samples</span><span class="stat-value" id="lag-frame-count">0</span></div>
 		</div>
 		<p class="body-sm text-body" id="lag-frame-result" aria-live="polite">Display refresh: measuring…</p>
 	</div>
 
 	<div class="flex flex-col gap-md">
 		<div>
-			<h2 class="display-xs text-ink">2. Reaction time</h2>
+			<h2 class="display-xs text-ink">Reaction time</h2>
 			<p class="body-sm text-body">Click when the panel turns green. Five rounds.</p>
 		</div>
 		<div id="lag-react-panel" class="lag-panel" tabindex="0" data-state="idle" role="button" aria-describedby="lag-react-result">
@@ -32,9 +32,9 @@
 			<span class="body-sm opacity-80" id="lag-react-hint">Click or press Space to begin</span>
 		</div>
 		<div class="grid grid-cols-3 gap-2">
-			<div class="stat-tile"><span class="caption-mono text-mute uppercase">Average</span><span class="stat-value" id="lag-react-avg">--</span></div>
-			<div class="stat-tile"><span class="caption-mono text-mute uppercase">Best</span><span class="stat-value" id="lag-react-min">--</span></div>
-			<div class="stat-tile"><span class="caption-mono text-mute uppercase">Round</span><span class="stat-value" id="lag-react-round">0/5</span></div>
+			<div class="stat-tile"><span class="caption text-mute">Average</span><span class="stat-value" id="lag-react-avg">--</span></div>
+			<div class="stat-tile"><span class="caption text-mute">Best</span><span class="stat-value" id="lag-react-min">--</span></div>
+			<div class="stat-tile"><span class="caption text-mute">Round</span><span class="stat-value" id="lag-react-round">0/5</span></div>
 		</div>
 		<p class="body-sm text-body" id="lag-react-result" aria-live="polite">Your times include your own reaction and your whole setup's lag.</p>
 	</div>

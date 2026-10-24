@@ -29,21 +29,20 @@ const faqs: Faq[] = [
 
 <GuideLayout guide={guide} faqs={faqs}>
 
-	<main class="flex-1 w-full flex flex-col items-center">
-		<article class="w-full max-w-[850px] px-lg py-5xl">
+	<main id="main" tabindex="-1" class="flex-1 w-full outline-none">
+		<article class="guide wrap pt-xl pb-3xl">
 
 			<GuideBreadcrumb guide={guide} />
 
-			<header class="mb-3xl border-b border-hairline pb-xl">
-				<span class="tag-chip mb-3 inline-block">{guide.tag}</span>
-				<h1 class="display-xl text-ink mb-md leading-tight">Mouse Polling Rate Explained: 125 Hz to 8000 Hz</h1>
-				<p class="body-lg text-body mb-lg leading-relaxed">
+			<header class="mb-3xl">
+				<h1 class="display-xl display-fit text-ink mb-lg" style="--chars: 28">Mouse Polling Rate Explained: 125 Hz to 8000 Hz</h1>
+				<p class="body-lg text-body mb-lg">
 					Gaming mice now advertise 4000 and 8000 Hz polling. Here is what that number means, what it changes in practice, and how to pick the right setting. You can check your own mouse with our <a href="/polling-rate-test" class="text-primary hover:underline font-medium">polling rate test</a>.
 				</p>
 				<GuideByline guide={guide} />
 			</header>
 
-			<div class="flex flex-col gap-2xl body-md text-body leading-relaxed">
+			<div class="guide-body article">
 
 				<section>
 					<h2 class="display-sm text-ink mb-sm">What Polling Rate Means</h2>
@@ -55,19 +54,19 @@ const faqs: Faq[] = [
 					</p>
 				</section>
 
-				<section class="border-t border-hairline pt-xl">
+				<section>
 					<h2 class="display-sm text-ink mb-md">Polling Rates Compared</h2>
 					<div class="overflow-x-auto">
-						<table class="w-full text-left border-collapse border border-hairline text-sm">
+						<table class="data">
 							<thead>
-								<tr class="bg-canvas-soft text-ink border-b border-hairline">
+								<tr>
 									<th class="p-3">Rate</th>
 									<th class="p-3">Interval</th>
 									<th class="p-3">Max Delay Added</th>
 									<th class="p-3">Notes</th>
 								</tr>
 							</thead>
-							<tbody class="text-body divide-y divide-hairline">
+							<tbody>
 								<tr><td class="p-3 font-medium text-ink">125 Hz</td><td class="p-3">8 ms</td><td class="p-3">Up to 8 ms</td><td class="p-3">USB default, office mice, Bluetooth</td></tr>
 								<tr><td class="p-3 font-medium text-ink">500 Hz</td><td class="p-3">2 ms</td><td class="p-3">Up to 2 ms</td><td class="p-3">Fine for most games, saves battery</td></tr>
 								<tr><td class="p-3 font-medium text-ink">1000 Hz</td><td class="p-3">1 ms</td><td class="p-3">Up to 1 ms</td><td class="p-3">The gaming standard</td></tr>
@@ -78,7 +77,7 @@ const faqs: Faq[] = [
 					</div>
 				</section>
 
-				<section class="border-t border-hairline pt-xl">
+				<section>
 					<h2 class="display-sm text-ink mb-sm">Polling Rate vs DPI vs Refresh Rate</h2>
 					<ul class="list-disc pl-6 flex flex-col gap-2">
 						<li><strong>Polling rate</strong> is how often the mouse reports (time).</li>
@@ -93,14 +92,14 @@ const faqs: Faq[] = [
 					</p>
 				</section>
 
-				<section class="border-t border-hairline pt-xl">
+				<section>
 					<h2 class="display-sm text-ink mb-sm">The Cost of High Polling Rates</h2>
 					<p>
 						Every report is an interrupt the CPU has to handle, and every one moves through Windows and the game's input code. At 1000 Hz this is negligible. At 8000 Hz, some games, especially older ones that process every input event, see higher CPU use and frame time spikes. Wireless mice at 4000 to 8000 Hz also use their battery much faster.
 					</p>
 				</section>
 
-				<section class="border-t border-hairline pt-xl">
+				<section>
 					<h2 class="display-sm text-ink mb-sm">Which Polling Rate Should You Use?</h2>
 					<ul class="list-disc pl-6 flex flex-col gap-2">
 						<li><strong>Office work and browsing:</strong> 125–500 Hz is plenty, and saves battery on wireless mice.</li>
@@ -109,14 +108,14 @@ const faqs: Faq[] = [
 					</ul>
 				</section>
 
-				<section class="border-t border-hairline pt-xl">
+				<section>
 					<h2 class="display-sm text-ink mb-sm">How to Check Your Mouse's Polling Rate</h2>
 					<p>
 						Open the <a href="/polling-rate-test" class="text-primary hover:underline font-medium">mouse polling rate test</a> in Chrome or Edge, then move the mouse in fast circles inside the box for about ten seconds. A 1000 Hz mouse should read close to 1000 Hz. Readings a few percent low are normal. If your mouse reads 125 or 500 Hz, check the setting in its software. Browsers often can't keep up with 8000 Hz, so a high-end mouse reading lower there doesn't mean it is faulty.
 					</p>
 				</section>
 
-				<section class="border-t border-hairline pt-xl">
+				<section>
 					<h3 class="display-xs text-ink mb-md">Related Tools & Guides</h3>
 					<div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
 						<a href="/polling-rate-test" class="card-link p-md block">

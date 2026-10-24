@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # wrangler local state
 .wrangler/
+
+# design-taste-frontend skill working files
+.taste-skill/

@@ -3,6 +3,8 @@
 // browsers fall back to `pointermove` plus `getCoalescedEvents()`. Both are listened
 // to, and once raw updates arrive the pointermove path stands down.
 
+import { savePage, level } from './check-sheet';
+
 type Method = 'raw' | 'coalesced' | 'dispatched';
 
 const WINDOW_MS = 1000;
@@ -127,7 +129,9 @@ function render() {
     averageEl.textContent = `${Math.round(mean(state.readings))} Hz`;
     peakEl.textContent = `${Math.round(state.peak)} Hz`;
     stabilityEl.textContent = state.readings.length > 1 ? `±${Math.round(stdDev(state.readings))}` : '--';
+    savePage('info', `${Math.round(mean(state.readings))} Hz`);
   }
+  level(state.running ? state.live / 1000 : 0);
 }
 
 function drawChart() {
@@ -151,7 +155,7 @@ function drawChart() {
   const top = Math.max(1000, ...history) * 1.1;
   const y = (hz: number) => height - (hz / top) * height;
 
-  chartCtx.font = '10px "JetBrains Mono", ui-monospace, monospace';
+  chartCtx.font = '500 11px Chillax, system-ui, sans-serif';
   chartCtx.lineWidth = 1;
   for (const rate of STANDARD_RATES) {
     if (rate > top) break;

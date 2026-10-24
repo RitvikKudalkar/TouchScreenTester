@@ -6,6 +6,8 @@
 // 2. Reaction time: the panel turns green after a random wait and the time to your click
 //    is measured. It includes your reaction and the whole system's lag.
 
+import { savePage, level } from './check-sheet';
+
 const FRAME_SAMPLES_SHOWN = 20;
 const REACT_ROUNDS = 5;
 const WAIT_MIN_MS = 1500;
@@ -63,6 +65,7 @@ function onFrameInput(e: Event) {
     frameAvg.textContent = ms(mean(recent));
     frameMin.textContent = ms(Math.min(...recent));
     frameCount.textContent = String(delays.length);
+    level(delay / 50);
     if (frameInterval) {
       const hz = Math.round(1000 / frameInterval);
       frameResult.textContent = `Display refresh about ${hz} Hz. On screen after roughly ${ms(mean(recent) + frameInterval)}, plus your monitor's own processing.`;
@@ -133,6 +136,7 @@ function onReactInput(e: Event) {
       if (times.length >= REACT_ROUNDS) {
         setReact('done', ms(mean(times)), 'Average. Click to start again');
         reactResult.textContent = `Average ${ms(mean(times))}, best ${ms(Math.min(...times))}. Most people score 200 to 280 ms.`;
+        savePage('info', `${ms(mean(times))} reaction`);
       } else {
         setReact('idle', ms(time), 'Click for the next round');
       }

@@ -37,43 +37,39 @@ const faqs: Faq[] = [
 
 <GuideLayout guide={guide} faqs={faqs}>
 
-	<main class="flex-1 w-full flex flex-col items-center">
+	<main id="main" tabindex="-1" class="flex-1 w-full outline-none">
 		
-		<section class="w-full max-w-[900px] flex flex-col items-start px-lg pt-5xl pb-2xl">
+		<section class="guide wrap pt-xl pb-4xl">
 			<GuideBreadcrumb guide={guide} />
-			<div class="hero-banner mb-lg">
-				<span class="hero-badge mr-2">Universal Mobile</span>
-				<span class="body-sm text-body">Instant Browser Test for All Smartphones</span>
-			</div>
-			<h1 class="display-xl text-ink mb-md leading-tight">How to Test a Phone Touch Screen</h1>
-			<p class="body-lg text-body mb-lg leading-relaxed">
+			<h1 class="display-xl display-fit text-ink mb-lg" style="--chars: 18">How to Test a Phone Touch Screen</h1>
+			<p class="body-lg text-body mb-lg">
 				A practical walkthrough for diagnosing touchscreen problems on any smartphone: which tests to run, what healthy and faulty results look like, and what to try before paying for a repair.
 			</p>
 			<GuideByline guide={guide} class="mb-xl" />
 
-			<div class="w-full bg-canvas-soft border border-hairline rounded-xl p-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-md">
+			<div class="field-pass p-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-md">
 				<div>
 					<p class="body-sm-strong text-ink">Run the tests while you read</p>
 					<p class="body-xs text-body">Open a test in a new tab, then follow the steps in this guide.</p>
 				</div>
 				<div class="flex flex-wrap gap-2">
-					<a href="/touch-screen-test" target="_blank" class="btn-primary text-xs py-2 px-4 whitespace-nowrap">Basic Touch Test &rarr;</a>
-					<a href="/touch-screen-dead-zone-test" target="_blank" class="btn-secondary text-xs py-2 px-4 whitespace-nowrap">Dead Zone Grid</a>
-					<a href="/multi-touch-test" target="_blank" class="btn-secondary text-xs py-2 px-4 whitespace-nowrap">Multi-Touch</a>
+					<a href="/touch-screen-test" target="_blank" class="btn-primary py-2 px-4 whitespace-nowrap">Basic Touch Test</a>
+					<a href="/touch-screen-dead-zone-test" target="_blank" class="btn-secondary py-2 px-4 whitespace-nowrap">Dead Zone Grid</a>
+					<a href="/multi-touch-test" target="_blank" class="btn-secondary py-2 px-4 whitespace-nowrap">Multi-Touch</a>
 				</div>
 			</div>
 		</section>
 
 		<section class="w-full max-w-[1400px] px-lg py-xl flex flex-col items-center">
 			<div class="flex gap-4 flex-wrap justify-center">
-				<a href="/guides/how-to-test-iphone-touch-screen" class="btn-secondary">iPhone Testing Guide &rarr;</a>
-				<a href="/guides/how-to-test-android-touch-screen" class="btn-secondary">Android Testing Guide &rarr;</a>
+				<a href="/guides/how-to-test-iphone-touch-screen" class="btn-secondary">iPhone Testing Guide</a>
+				<a href="/guides/how-to-test-android-touch-screen" class="btn-secondary">Android Testing Guide</a>
 			</div>
 		</section>
 
 		<!-- In-Depth Phone Diagnostic Content Section -->
-		<section class="w-full bg-canvas-soft border-t border-b border-hairline py-5xl">
-			<div class="w-full max-w-[900px] mx-auto px-lg flex flex-col gap-2xl">
+		<section class="field-surface section-gap">
+			<div class="guide-body article">
 				
 				<div>
 					<h2 class="display-md text-ink mb-sm">Why Smartphone Touchscreens Require Diagnostic Testing</h2>
@@ -85,7 +81,7 @@ const faqs: Faq[] = [
 					</p>
 				</div>
 
-				<div class="border-t border-hairline pt-xl">
+				<div>
 					<h2 class="display-sm text-ink mb-sm">Common Smartphone Touch Failure Modes</h2>
 					
 					<div class="flex flex-col gap-lg mt-3">
@@ -119,7 +115,7 @@ const faqs: Faq[] = [
 					</div>
 				</div>
 
-				<div class="border-t border-hairline pt-xl">
+				<div>
 					<h2 class="display-sm text-ink mb-sm">Smartphone Pre-Repair Diagnostic Checklist</h2>
 					<ol class="list-decimal pl-6 body-md text-body flex flex-col gap-3">
 						<li>

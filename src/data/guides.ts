@@ -20,6 +20,8 @@ export interface Guide {
   published: string;
   /** YYYY-MM-DD; set whenever the guide's content changes. */
   modified?: string;
+  /** The test this guide sends readers to, shown in the strip at the end. */
+  test: { href: string; label: string };
 }
 
 export interface Faq {
@@ -43,6 +45,7 @@ export const guides: Guide[] = [
     breadcrumb: 'Fix Unresponsive Touchscreen',
     readMinutes: 8,
     published: '2026-09-24',
+    test: { href: '/touch-screen-test', label: 'touch screen test' },
   },
   {
     slug: 'ghost-touch-causes-and-fixes',
@@ -55,6 +58,7 @@ export const guides: Guide[] = [
     readMinutes: 7,
     published: '2026-09-24',
     modified: '2026-10-08',
+    test: { href: '/ghost-touch-test', label: 'ghost touch test' },
   },
   {
     slug: 'digitizer-vs-display-panel',
@@ -66,6 +70,7 @@ export const guides: Guide[] = [
     breadcrumb: 'Digitizer vs Display Panel',
     readMinutes: 6,
     published: '2026-09-24',
+    test: { href: '/touch-screen-dead-zone-test', label: 'dead zone test' },
   },
   {
     slug: 'touchscreen-sampling-rate-vs-refresh-rate',
@@ -78,6 +83,7 @@ export const guides: Guide[] = [
     readMinutes: 6,
     published: '2026-09-24',
     modified: '2026-10-08',
+    test: { href: '/touch-sampling-rate-test', label: 'touch sampling rate test' },
   },
   {
     slug: 'touch-screen-dead-zones-causes-and-repair',
@@ -89,6 +95,7 @@ export const guides: Guide[] = [
     breadcrumb: 'Dead Zones Causes & Repair',
     readMinutes: 7,
     published: '2026-09-24',
+    test: { href: '/touch-screen-dead-zone-test', label: 'dead zone test' },
   },
   {
     slug: 'how-to-test-phone-touch-screen',
@@ -101,6 +108,7 @@ export const guides: Guide[] = [
     readMinutes: 6,
     published: '2026-09-24',
     modified: '2026-10-08',
+    test: { href: '/touch-screen-test', label: 'touch screen test' },
   },
   {
     slug: 'how-to-test-iphone-touch-screen',
@@ -113,6 +121,7 @@ export const guides: Guide[] = [
     readMinutes: 6,
     published: '2026-09-24',
     modified: '2026-10-08',
+    test: { href: '/touch-screen-test', label: 'touch screen test' },
   },
   {
     slug: 'how-to-test-android-touch-screen',
@@ -125,6 +134,7 @@ export const guides: Guide[] = [
     readMinutes: 7,
     published: '2026-09-24',
     modified: '2026-10-08',
+    test: { href: '/touch-screen-test', label: 'touch screen test' },
   },
   {
     slug: 'how-to-test-laptop-touchscreen',
@@ -137,6 +147,7 @@ export const guides: Guide[] = [
     readMinutes: 6,
     published: '2026-09-24',
     modified: '2026-10-08',
+    test: { href: '/touch-screen-test', label: 'touch screen test' },
   },
   {
     slug: 'mic-not-working-windows-11',
@@ -148,6 +159,7 @@ export const guides: Guide[] = [
     breadcrumb: 'Mic Not Working on Windows 11',
     readMinutes: 7,
     published: '2026-10-25',
+    test: { href: '/mic-test', label: 'mic test' },
   },
   {
     slug: 'one-earbud-or-speaker-quieter',
@@ -159,6 +171,7 @@ export const guides: Guide[] = [
     breadcrumb: 'One Side Quieter Than the Other',
     readMinutes: 6,
     published: '2026-10-25',
+    test: { href: '/left-right-speaker-test', label: 'left right speaker test' },
   },
   {
     slug: 'mouse-polling-rate-explained',
@@ -170,6 +183,7 @@ export const guides: Guide[] = [
     breadcrumb: 'Mouse Polling Rate Explained',
     readMinutes: 7,
     published: '2026-10-25',
+    test: { href: '/polling-rate-test', label: 'polling rate test' },
   },
   {
     slug: 'how-to-fix-mouse-double-clicking',
@@ -181,6 +195,7 @@ export const guides: Guide[] = [
     breadcrumb: 'Fix Mouse Double Clicking',
     readMinutes: 6,
     published: '2026-10-25',
+    test: { href: '/mouse-double-click-test', label: 'double click test' },
   },
   {
     slug: 'keyboard-ghosting-vs-n-key-rollover',
@@ -192,6 +207,7 @@ export const guides: Guide[] = [
     breadcrumb: 'Ghosting vs N-Key Rollover',
     readMinutes: 6,
     published: '2026-10-25',
+    test: { href: '/keyboard-ghosting-test', label: 'keyboard ghosting test' },
   },
 ];
 

@@ -1,0 +1,63 @@
+---
+// The brand: a dead-zone grid of contact discs with one dead spot (same art as public/favicon.svg),
+// and the wordmark with the "o" of "Touch" set as a contact disc.
+interface Props {
+	/** Show the grid icon before the wordmark. */
+	icon?: boolean;
+	class?: string;
+}
+const { icon = true, class: className } = Astro.props;
+---
+
+<span class:list={['logo', className]} aria-hidden="true">
+	{icon && (
+		<svg class="logo-icon" viewBox="0 0 512 512">
+			<circle cx="256" cy="256" r="256" fill="var(--color-pass)"></circle>
+			<g fill="var(--color-pass-strong)">
+				<circle cx="138" cy="138" r="46"></circle>
+				<circle cx="256" cy="138" r="46"></circle>
+				<circle cx="374" cy="138" r="46"></circle>
+				<circle cx="138" cy="256" r="46"></circle>
+				<circle cx="256" cy="256" r="46"></circle>
+				<circle cx="138" cy="374" r="46"></circle>
+				<circle cx="256" cy="374" r="46"></circle>
+				<circle cx="374" cy="374" r="46"></circle>
+			</g>
+			<circle cx="374" cy="256" r="36" fill="none" stroke="var(--color-fail-strong)" stroke-width="20"></circle>
+		</svg>
+	)}
+	<span class="logo-word">T<span class="logo-o"></span>uchScreenTester</span>
+</span>
+
+<style>
+	.logo {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		color: var(--color-ink);
+	}
+	.logo-icon {
+		width: 30px;
+		height: 30px;
+		flex-shrink: 0;
+		transition: transform 0.3s var(--ease-out);
+	}
+	:global(a:hover) > .logo .logo-icon { transform: rotate(-12deg); }
+	.logo-word {
+		font-size: 1.125rem;
+		font-weight: 600;
+		letter-spacing: -0.02em;
+		line-height: 1;
+		white-space: nowrap;
+	}
+	/* The "o" is a contact disc the size of the lowercase letters. */
+	.logo-o {
+		display: inline-block;
+		width: 0.56em;
+		height: 0.56em;
+		margin: 0 0.04em;
+		border-radius: 9999px;
+		background: var(--color-pass-strong);
+		vertical-align: -0.02em;
+	}
+</style>

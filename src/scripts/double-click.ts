@@ -3,6 +3,8 @@
 // mousedown is used rather than pointerdown because pointerdown only fires for the first
 // button when several are held.
 
+import { savePage } from './check-sheet';
+
 const BUTTON_NAMES = ['Left', 'Middle', 'Right', 'Back', 'Forward'];
 const LOG_LENGTH = 12;
 // A press this soon after the previous release is a bounce even if the press gap looks normal.
@@ -48,10 +50,12 @@ function renderVerdict() {
   if (faulty.length) {
     const list = faulty.map(b => `${b.name} (${b.doubles})`).join(', ');
     verdict.textContent = `Your mouse is double clicking: ${list}. These presses came faster than ${threshold()} ms apart, which is too fast to be deliberate.`;
+    savePage('fail', `${faulty.reduce((n, b) => n + b.doubles, 0)} double clicks`);
   } else if (total < 20) {
     verdict.textContent = total ? `${total} clicks so far, no unwanted double clicks. Keep going: aim for at least 30 clicks per button.` : 'Waiting for clicks…';
   } else {
     verdict.textContent = `No unwanted double clicks in ${total} clicks. If the problem comes and goes, keep testing for a minute or two.`;
+    savePage('pass', `Clean, ${total} clicks`);
   }
 }
 

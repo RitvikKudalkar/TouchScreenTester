@@ -1,4 +1,6 @@
 // Touch testing logic
+import { save, level, type Verdict } from './check-sheet';
+
 type TestMode = 'basic' | 'multi' | 'deadzone' | 'trail' | 'accuracy' | 'sampling' | 'ghost';
 type DeadzoneDensity = 'coarse' | 'fine' | 'max';
 interface Contact { width: number; height: number; pressure: number }
@@ -20,6 +22,23 @@ const DEADZONE_DENSITIES: Record<DeadzoneDensity, [number, number]> = {
   fine: [12, 8],
   max: [18, 12],
 };
+// Each mode's results go on the check sheet under its own test page, wherever it was run.
+const MODE_PAGES: Record<TestMode, string> = {
+  basic: '/touch-screen-test',
+  multi: '/multi-touch-test',
+  deadzone: '/touch-screen-dead-zone-test',
+  trail: '/touch-screen-sensitivity-test',
+  accuracy: '/touch-screen-accuracy-test',
+  sampling: '/touch-sampling-rate-test',
+  ghost: '/ghost-touch-test',
+};
+const lastSaved = new Map<TestMode, string>();
+function record(mode: TestMode, verdict: Verdict, summary: string) {
+  if (lastSaved.get(mode) === verdict + summary) return;
+  lastSaved.set(mode, verdict + summary);
+  save(MODE_PAGES[mode], verdict, summary);
+}
+
 const MODE_LABELS: Record<TestMode, string> = {
   basic: 'Basic',
   multi: 'Multi-Touch',
@@ -239,7 +258,7 @@ function setupDeadZone() {
   deadzoneGrid.style.gridTemplateRows = `repeat(${deadzoneRows}, minmax(0, 1fr))`;
   deadzoneGrid.replaceChildren(...deadzoneTested.map(() => {
     const cell = document.createElement('div');
-    cell.className = 'border border-hairline transition-colors duration-200';
+    cell.className = 'border border-surface-2 transition-colors duration-200';
     return cell;
   }));
   updateDeadzoneStatus();
@@ -247,8 +266,10 @@ function setupDeadZone() {
 
 function updateDeadzoneStatus() {
   const total = deadzoneTested.length;
+  if (total) level(testedCells / total);
   if (testedCells === total) {
-    setStatus('Screen test complete! ✓', undefined, true);
+    setStatus('Screen test complete! ✓', undefined, true); // taste-skill-ignore: text check mark
+    if (total) record('deadzone', 'pass', `All ${total} cells`);
   } else {
     setStatus(`${testedCells} / ${total} areas tested`);
   }
@@ -313,6 +334,8 @@ function handleAccuracyTap(x: number, y: number) {
     const acc = Math.round((accuracyStats.hits / accuracyStats.taps) * 100);
 
     setStatus(`Hit! (Accuracy: ${acc}%)`, `Last: ${Math.round(dist)}px, ${time}ms | Avg: ${avgDist}px, ${avgTime}ms`);
+    level(acc / 100);
+    if (accuracyStats.taps >= 5) record('accuracy', 'info', `${acc}% on target`);
     spawnAccuracyTarget();
   } else {
     const acc = Math.round((accuracyStats.hits / accuracyStats.taps) * 100);
@@ -362,6 +385,8 @@ function endSamplingStroke() {
   if (sampling.strokeCount > 1) {
     sampling.totalIntervals += sampling.strokeCount - 1;
     sampling.totalSpan += sampling.strokeLast - sampling.strokeStart;
+    const average = samplingAverage();
+    if (average > 0) record('sampling', 'info', `${Math.round(average)} Hz`);
   }
   sampling.strokeCount = 0;
   sampling.windowTimes = [];
@@ -464,10 +489,13 @@ function finishGhostMonitor() {
   if (ghost.touches === 0 && !hasTouchscreen) {
     setStatus('No touchscreen to monitor', NO_TOUCHSCREEN_NOTE);
   } else if (ghost.touches === 0) {
-    setStatus('No phantom touches detected ✓', `The screen stayed quiet for ${GHOST_DURATION_MS / 1000} seconds.`, true);
+    setStatus('No phantom touches detected ✓', // taste-skill-ignore: text check mark
+       `The screen stayed quiet for ${GHOST_DURATION_MS / 1000} seconds.`, true);
+    record('ghost', 'pass', 'No phantom taps');
   } else {
     const label = ghost.touches === 1 ? 'phantom touch' : 'phantom touches';
     setStatus(`${ghost.touches} ${label} detected`, 'Red dots mark where they landed inside the test area. Unplug the charger and test again.');
+    record('ghost', 'fail', `${ghost.touches} ${label}`);
   }
 }
 
@@ -523,6 +551,7 @@ function handleStart(id: number, x: number, y: number, contact?: Contact) {
   } else if (currentMode === 'deadzone') {
     markDeadzone(x, y);
   } else if (currentMode === 'trail') {
+    record('trail', 'info', 'Tracking drawn');
     const color = nextFingerColor();
     trailPoints.set(id, { x, y, color });
     if (ctx) {
@@ -589,6 +618,13 @@ function updateStatusText(activeCount: number, isTouch: boolean) {
   if (isTouch) {
     sessionMaxTouches = Math.max(sessionMaxTouches, activeCount);
     if (currentMode === 'multi') runMaxTouches = Math.max(runMaxTouches, activeCount);
+  }
+
+  if (currentMode === 'basic' || currentMode === 'multi') level(activeCount / 10);
+  if (currentMode === 'multi' && runMaxTouches > 0) {
+    record('multi', 'pass', `${runMaxTouches} ${runMaxTouches === 1 ? 'point' : 'points'}`);
+  } else if (currentMode === 'basic' && activeCount > 0 && isTouch) {
+    record('basic', 'pass', 'Responds');
   }
 
   if (currentMode === 'multi') {
@@ -799,6 +835,9 @@ function renderResults() {
 
 function showResults() {
   if (!resultsDialog) return;
+  if (deadzoneTested.length && testedCells > 0 && testedCells < deadzoneTested.length) {
+    record('deadzone', 'info', `${testedCells} of ${deadzoneTested.length} cells`);
+  }
   renderResults();
   resultsDialog.showModal();
   document.body.style.overflow = 'hidden'; // prevent background scrolling
@@ -833,7 +872,7 @@ function generateReportText(): string {
 async function renderReportImage(): Promise<Blob | null> {
   await document.fonts?.ready;
   const sections = collectResults();
-  const font = '"Inter Variable", Inter, system-ui, sans-serif';
+  const font = 'Chillax, system-ui, sans-serif';
   const width = 1080;
   const pad = 64;
   const rowHeight = 40;
@@ -862,34 +901,34 @@ async function renderReportImage(): Promise<Blob | null> {
   c.fillRect(0, 0, width, height);
   c.textBaseline = 'top';
 
-  c.fillStyle = '#171717';
+  c.fillStyle = '#0a0a0a';
   c.font = `600 44px ${font}`;
   c.fillText('Touch Screen Diagnostic Report', pad, pad);
-  c.fillStyle = '#666666';
+  c.fillStyle = '#555555';
   c.font = `400 24px ${font}`;
   c.fillText(new Date().toLocaleString(), pad, pad + 64);
 
   let y = pad + 120;
   for (const section of sections) {
-    c.fillStyle = '#ebebeb';
+    c.fillStyle = '#eeeeee';
     c.fillRect(pad, y, width - pad * 2, 2);
-    c.fillStyle = '#171717';
+    c.fillStyle = '#0a0a0a';
     c.font = `600 28px ${font}`;
     c.fillText(section.title, pad, y + 16);
     y += 56;
 
     c.font = `400 24px ${font}`;
     if (!section.rows.length) {
-      c.fillStyle = '#888888';
+      c.fillStyle = '#555555';
       c.fillText(section.empty, pad, y);
       y += rowHeight;
     }
     for (const [label, value] of section.rows) {
       c.textAlign = 'left';
-      c.fillStyle = '#4d4d4d';
+      c.fillStyle = '#0a0a0a';
       c.fillText(label, pad, y);
       c.textAlign = 'right';
-      c.fillStyle = '#171717';
+      c.fillStyle = '#0a0a0a';
       c.fillText(value, width - pad, y);
       c.textAlign = 'left';
       y += rowHeight;
@@ -913,7 +952,7 @@ async function renderReportImage(): Promise<Blob | null> {
     y += 24;
   }
 
-  c.fillStyle = '#888888';
+  c.fillStyle = '#555555';
   c.font = `400 22px ${font}`;
   c.fillText('Blue = tested · Red = untested · touchscreentester.com', pad, height - pad);
 

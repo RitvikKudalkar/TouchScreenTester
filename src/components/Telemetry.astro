@@ -1,0 +1,23 @@
+---
+// One live sentence about this screen, filled in from the browser. Different on every device.
+interface Props {
+	class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<p class:list={['body-md text-ink', className]} data-telemetry>
+	Your browser reports this screen's touch support once the page has loaded.
+</p>
+
+<script>
+	document.querySelectorAll<HTMLElement>('[data-telemetry]').forEach(el => {
+		const points = navigator.maxTouchPoints || 0;
+		const hasTouch = 'ontouchstart' in window || points > 0;
+		const dpr = Math.round((window.devicePixelRatio || 1) * 1000) / 1000;
+		const size = `${window.screen.width} × ${window.screen.height}`;
+		el.textContent = hasTouch
+			? `Your screen reports ${points > 1 ? `${points} touch points` : 'single touch'}, ${size} px at ${dpr}× pixel density.`
+			: `No touchscreen detected on this device. Screen: ${size} px at ${dpr}× pixel density.`;
+	});
+</script>

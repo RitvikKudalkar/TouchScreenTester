@@ -3,6 +3,8 @@
 //   right    – secondary button presses; the context menu is blocked inside the area only
 //   spacebar – Space keydowns anywhere on the page; held-key auto-repeat is ignored
 
+import { savePage, level } from './check-sheet';
+
 type Mode = 'left' | 'right' | 'spacebar';
 type Phase = 'idle' | 'running' | 'done';
 
@@ -89,6 +91,7 @@ function tick() {
   const left = Math.max(0, state.seconds - elapsed);
   timeEl.textContent = left.toFixed(1);
   rateEl.textContent = (state.count / Math.max(elapsed, 0.1)).toFixed(1);
+  level(state.count / Math.max(elapsed, 0.1) / 15);
   if (left <= 0) finish();
   else state.frame = requestAnimationFrame(tick);
 }
@@ -109,6 +112,7 @@ function finish() {
   resultDetail.textContent = `${state.count} ${noun} in ${state.seconds} ${state.seconds === 1 ? 'second' : 'seconds'}. ${rating(cps)}${isBest && previous ? ' New best!' : ''}`;
   result.hidden = false;
   renderBest();
+  savePage('info', `${cps.toFixed(1)} CPS`);
 }
 
 function hit() {

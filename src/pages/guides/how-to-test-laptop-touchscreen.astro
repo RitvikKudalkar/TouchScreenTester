@@ -37,36 +37,32 @@ const faqs: Faq[] = [
 
 <GuideLayout guide={guide} faqs={faqs}>
 
-	<main class="flex-1 w-full flex flex-col items-center">
+	<main id="main" tabindex="-1" class="flex-1 w-full outline-none">
 		
-		<section class="w-full max-w-[900px] flex flex-col items-start px-lg pt-5xl pb-2xl">
+		<section class="guide wrap pt-xl pb-4xl">
 			<GuideBreadcrumb guide={guide} />
-			<div class="hero-banner mb-lg">
-				<span class="hero-badge mr-2">Laptops & 2-in-1s</span>
-				<span class="body-sm text-body">Supports Windows 11/10, Surface, Chromebooks & Linux</span>
-			</div>
-			<h1 class="display-xl text-ink mb-md leading-tight">How to Test a Laptop Touchscreen</h1>
-			<p class="body-lg text-body mb-lg leading-relaxed">
+			<h1 class="display-xl display-fit text-ink mb-lg" style="--chars: 18">How to Test a Laptop Touchscreen</h1>
+			<p class="body-lg text-body mb-lg">
 				How to diagnose touchscreens on Windows 2-in-1s, Surface tablets, and Chromebooks: finger versus stylus input, the hinge cable failure that causes most laptop touch problems, and a Windows troubleshooting walkthrough.
 			</p>
 			<GuideByline guide={guide} class="mb-xl" />
 
-			<div class="w-full bg-canvas-soft border border-hairline rounded-xl p-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-md">
+			<div class="field-pass p-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-md">
 				<div>
 					<p class="body-sm-strong text-ink">Run the tests while you read</p>
 					<p class="body-xs text-body">Open a test in a new tab, then follow the steps in this guide.</p>
 				</div>
 				<div class="flex flex-wrap gap-2">
-					<a href="/touch-screen-test" target="_blank" class="btn-primary text-xs py-2 px-4 whitespace-nowrap">Basic Touch Test &rarr;</a>
-					<a href="/touch-screen-dead-zone-test" target="_blank" class="btn-secondary text-xs py-2 px-4 whitespace-nowrap">Dead Zone Grid</a>
-					<a href="/multi-touch-test" target="_blank" class="btn-secondary text-xs py-2 px-4 whitespace-nowrap">Multi-Touch</a>
+					<a href="/touch-screen-test" target="_blank" class="btn-primary py-2 px-4 whitespace-nowrap">Basic Touch Test</a>
+					<a href="/touch-screen-dead-zone-test" target="_blank" class="btn-secondary py-2 px-4 whitespace-nowrap">Dead Zone Grid</a>
+					<a href="/multi-touch-test" target="_blank" class="btn-secondary py-2 px-4 whitespace-nowrap">Multi-Touch</a>
 				</div>
 			</div>
 		</section>
 
 		<!-- In-Depth Laptop Diagnostic Content Section -->
-		<section class="w-full bg-canvas-soft border-t border-b border-hairline py-5xl">
-			<div class="w-full max-w-[900px] mx-auto px-lg flex flex-col gap-2xl">
+		<section class="field-surface section-gap">
+			<div class="guide-body article">
 				
 				<div>
 					<h2 class="display-md text-ink mb-sm">Testing Touchscreens on Windows & ChromeOS Laptops</h2>
@@ -78,7 +74,7 @@ const faqs: Faq[] = [
 					</p>
 				</div>
 
-				<div class="border-t border-hairline pt-xl">
+				<div>
 					<h2 class="display-sm text-ink mb-sm">Finger Touch vs. Active Stylus Input (MPP, Wacom, USI)</h2>
 					<p class="body-md text-body mb-md">
 						Modern Windows laptops and Chromebooks frequently feature dual-digitizer layers or hybrid controllers that process both passive capacitive touches and active electrostatic pens:
@@ -100,7 +96,7 @@ const faqs: Faq[] = [
 					</div>
 				</div>
 
-				<div class="border-t border-hairline pt-xl">
+				<div>
 					<h2 class="display-sm text-ink mb-sm">The #1 Laptop Touch Failure: 360-Degree Hinge Ribbon Fatigue</h2>
 					<p class="body-md text-body mb-md">
 						If your convertible laptop (such as a Lenovo Yoga, HP Spectre/Envy x360, Dell 2-in-1, or ASUS ZenBook Flip) has touch problems, the physical display panel is rarely broken.
@@ -113,7 +109,7 @@ const faqs: Faq[] = [
 					</p>
 				</div>
 
-				<div class="border-t border-hairline pt-xl">
+				<div>
 					<h2 class="display-sm text-ink mb-sm">Windows Touchscreen Troubleshooting Walkthrough</h2>
 					
 					<div class="flex flex-col gap-lg mt-3">
@@ -134,7 +130,7 @@ const faqs: Faq[] = [
 						<div class="card-surface p-lg">
 							<h3 class="body-sm-strong text-ink mb-1">3. Prevent Windows USB Power Suspension</h3>
 							<p class="body-sm text-body">
-								In Device Manager, find your touch controller or <strong>USB Input Device</strong> &rarr; right-click <strong>Properties</strong> &rarr; select the <strong>Power Management</strong> tab &rarr; uncheck <em>"Allow the computer to turn off this device to save power"</em>. This prevents touch dropouts when waking from modern sleep.
+								In Device Manager, find your touch controller or <strong>USB Input Device</strong> right-click <strong>Properties</strong> select the <strong>Power Management</strong> tab uncheck <em>"Allow the computer to turn off this device to save power"</em>. This prevents touch dropouts when waking from modern sleep.
 							</p>
 						</div>
 					</div>

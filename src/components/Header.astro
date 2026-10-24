@@ -1,5 +1,6 @@
 ---
 import { CATEGORIES, tests, testsInCategory } from '../data/tests';
+import Logo from './Logo.astro';
 
 // build.format 'file' renders pages as /page.html, so drop the extension too.
 const path = Astro.url.pathname.replace(/(\.html)?\/?$/, '');
@@ -16,12 +17,8 @@ const groups = CATEGORIES
 
 <header id="site-header" class="site-header sticky top-0 z-50 w-full">
 	<div class="wrap h-[68px] flex items-center justify-between gap-md">
-		<a href="/" class="flex items-center gap-[10px] shrink-0 text-ink" aria-label="TouchScreenTester home">
-			<svg class="w-[26px] h-[26px]" viewBox="0 0 26 26" aria-hidden="true">
-				<circle cx="13" cy="13" r="13" fill="var(--color-pass)"></circle>
-				<circle cx="13" cy="13" r="6.5" fill="var(--color-accent)"></circle>
-			</svg>
-			<span class="text-[1.125rem] font-semibold tracking-[-0.02em]">TouchScreenTester</span>
+		<a href="/" class="shrink-0" aria-label="TouchScreenTester home">
+			<Logo />
 		</a>
 
 		<nav class="hidden lg:flex items-center gap-1" aria-label="Main">
@@ -52,7 +49,7 @@ const groups = CATEGORIES
 <!-- Mobile menu: a full-height sheet with every test -->
 <div id="mobile-menu" class="mobile-menu fixed inset-0 z-[70] bg-bg overflow-y-auto" role="dialog" aria-modal="true" aria-label="Menu" hidden>
 	<div class="wrap h-[68px] flex items-center justify-between sticky top-0 bg-bg">
-		<a href="/" class="text-[1.125rem] font-semibold tracking-[-0.02em] text-ink">TouchScreenTester</a>
+		<a href="/" aria-label="TouchScreenTester home"><Logo /></a>
 		<button id="close-mobile-menu" type="button" class="btn-quiet">Close</button>
 	</div>
 	<div class="wrap pt-lg pb-5xl flex flex-col gap-3xl">

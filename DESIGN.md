@@ -10,6 +10,13 @@ The full reasoning, audit and rollout are in `ui-revamp-plan.md`. Tokens and com
 - **Two colours with meanings.** Mint means responded or passed. Pink means missed or failed. Use them for those states and as whole section fields, never as decoration.
 - **The check sheet.** Every test saves its latest verdict in the browser (`src/scripts/check-sheet.ts`). The header button, every test list and the `/tests` hub show it.
 
+## Logo
+
+- **Mark:** a mint disc holding a 3×3 grid of green contact discs, one of which is an empty red ring: a screen tested, one dead spot found. The ring (not just a colour change) keeps it readable without colour vision. The source is `public/favicon.svg`. `favicon.ico`, `apple-touch-icon.png` and the `touchscreentester-icon-*.png` files (used as the publisher logo in guide structured data) are rendered from it.
+- **Wordmark:** "TouchScreenTester" in Chillax 600, with the "o" of "Touch" set as a contact disc.
+- In pages, use `src/components/Logo.astro` (mark plus wordmark, theme-aware). The footer keeps its own large ten-disc mark.
+- `public/og-image.png` (1200×630) is the social preview: wordmark, headline and the mark at scale.
+
 ## Colour
 
 | Token | Light | Dark | Use |

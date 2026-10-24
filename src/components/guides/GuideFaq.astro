@@ -9,17 +9,19 @@ interface Props {
 const { heading, faqs } = Astro.props;
 ---
 
-<section class="w-full max-w-[1400px] px-lg py-5xl">
-	<div class="max-w-[48rem] mx-auto">
-		<h2 class="display-lg text-center mb-2xl">{heading}</h2>
-		<div class="flex flex-col gap-md">
+<section class="wrap section-gap">
+	<div class="grid grid-cols-1 lg:grid-cols-12 gap-x-lg gap-y-xl">
+		<div class="lg:col-span-4">
+			<h2 class:list={[heading.length > 28 ? 'display-sm' : 'display-md', 'text-ink lg:sticky lg:top-[96px]']} data-reveal>{heading}</h2>
+		</div>
+		<div class="lg:col-span-8 faq-list">
 			{faqs.map((faq, idx) => (
-				<details class="faq-item group" open={idx === 0}>
+				<details class="faq-item" name="faq" open={idx === 0} data-reveal style={`--i: ${Math.min(idx, 4)}`}>
 					<summary class="faq-summary">
 						{faq.question}
 						<span class="faq-chevron" aria-hidden="true"></span>
 					</summary>
-					<p class="body-sm text-body mt-4 leading-relaxed">{faq.answer}</p>
+					<p class="faq-answer">{faq.answer}</p>
 				</details>
 			))}
 		</div>

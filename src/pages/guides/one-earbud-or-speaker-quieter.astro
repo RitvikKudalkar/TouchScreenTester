@@ -29,28 +29,27 @@ const faqs: Faq[] = [
 
 <GuideLayout guide={guide} faqs={faqs}>
 
-	<main class="flex-1 w-full flex flex-col items-center">
-		<article class="w-full max-w-[850px] px-lg py-5xl">
+	<main id="main" tabindex="-1" class="flex-1 w-full outline-none">
+		<article class="guide wrap pt-xl pb-3xl">
 
 			<GuideBreadcrumb guide={guide} />
 
-			<header class="mb-3xl border-b border-hairline pb-xl">
-				<span class="tag-chip mb-3 inline-block">{guide.tag}</span>
-				<h1 class="display-xl text-ink mb-md leading-tight">One Earbud or Speaker Quieter Than the Other</h1>
-				<p class="body-lg text-body mb-lg leading-relaxed">
+			<header class="mb-3xl">
+				<h1 class="display-xl display-fit text-ink mb-lg" style="--chars: 22">One Earbud or Speaker Quieter Than the Other</h1>
+				<p class="body-lg text-body mb-lg">
 					A quieter side is usually a setting or a blocked speaker, not a dead driver. Confirm which side is affected with the <a href="/left-right-speaker-test" class="text-primary hover:underline font-medium">left right speaker test</a>, then work through the fixes below.
 				</p>
 				<GuideByline guide={guide} />
 			</header>
 
-			<div class="flex flex-col gap-2xl body-md text-body leading-relaxed">
+			<div class="guide-body article">
 
-				<div class="w-full bg-canvas-soft border border-hairline rounded-xl p-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-md">
+				<div class="field-pass p-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-md">
 					<div>
 						<p class="body-sm-strong text-ink">Find the quiet side first</p>
 						<p class="body-xs text-body">Play tones on each channel separately to compare them.</p>
 					</div>
-					<a href="/left-right-speaker-test" target="_blank" class="btn-primary text-xs py-2 px-4 whitespace-nowrap">Open Speaker Test &rarr;</a>
+					<a href="/left-right-speaker-test" target="_blank" class="btn-primary py-2 px-4 whitespace-nowrap">Open Speaker Test</a>
 				</div>
 
 				<section>
@@ -60,7 +59,7 @@ const faqs: Faq[] = [
 					</p>
 				</section>
 
-				<section class="border-t border-hairline pt-xl">
+				<section>
 					<h2 class="display-sm text-ink mb-sm">Step 2: Centre the Balance Setting</h2>
 					<p>Every major system has a left/right balance control that is easy to move by accident:</p>
 					<ul class="list-disc pl-6 mt-3 flex flex-col gap-2">
@@ -72,7 +71,7 @@ const faqs: Faq[] = [
 					<p class="mt-3">While you are there, make sure Mono audio is off, so each side gets its own channel.</p>
 				</section>
 
-				<section class="border-t border-hairline pt-xl">
+				<section>
 					<h2 class="display-sm text-ink mb-sm">Step 3: Clean the Speaker Mesh</h2>
 					<p>
 						Earwax and skin oil collect on the earbud mesh and muffle the sound, starting with the treble. Use a dry, soft toothbrush or a cotton swab to brush the mesh gently, with the mesh facing down so debris falls out. Blu-Tack or putty pressed lightly and lifted off also works. Don't use water or push anything sharp through the mesh.
@@ -80,46 +79,46 @@ const faqs: Faq[] = [
 					<p class="mt-3">For laptops and phones, brush or use short bursts of compressed air on the speaker grille.</p>
 				</section>
 
-				<section class="border-t border-hairline pt-xl">
+				<section>
 					<h2 class="display-sm text-ink mb-sm">Step 4: Check the Fit and Ear Tips</h2>
 					<p>
 						An earbud that doesn't seal properly loses a lot of bass and volume. Try the next ear tip size up on the quiet side, or re-seat it. Many people need a different tip size for each ear.
 					</p>
 				</section>
 
-				<section class="border-t border-hairline pt-xl">
+				<section>
 					<h2 class="display-sm text-ink mb-sm">Step 5: Reset Bluetooth Earbuds</h2>
 					<p>
 						True wireless earbuds connect to each other as well as to your phone, and the link sometimes gets out of sync. Remove the earbuds from your phone's Bluetooth list, reset them using the maker's instructions (usually holding the case button or both touch panels), and pair them again. Also update the earbuds' firmware in the maker's app.
 					</p>
 				</section>
 
-				<section class="border-t border-hairline pt-xl">
+				<section>
 					<h2 class="display-sm text-ink mb-sm">Step 6: Check Cables and Plugs</h2>
 					<p>
 						For wired headphones, push the plug all the way in. A plug that is partly out often loses one channel. Then play the <a href="/left-right-speaker-test" class="text-primary hover:underline font-medium">speaker test</a> sweep and gently flex the cable near the plug and where it splits. If the sound cuts in and out, the cable is damaged. Clean a dusty headphone jack with a wooden toothpick.
 					</p>
 				</section>
 
-				<section class="border-t border-hairline pt-xl">
+				<section>
 					<h2 class="display-sm text-ink mb-sm">Step 7: Test on Another Device</h2>
 					<p>
 						Connect the headphones or speakers to a different phone or computer and run the test again. If the same side is still quieter, the driver is worn or damaged. Check your warranty, since most earbuds come with a one-year warranty and many makers replace a single bud.
 					</p>
 				</section>
 
-				<section class="border-t border-hairline pt-xl">
+				<section>
 					<h2 class="display-sm text-ink mb-md">Causes at a Glance</h2>
 					<div class="overflow-x-auto">
-						<table class="w-full text-left border-collapse border border-hairline text-sm">
+						<table class="data">
 							<thead>
-								<tr class="bg-canvas-soft text-ink border-b border-hairline">
+								<tr>
 									<th class="p-3">Cause</th>
 									<th class="p-3">Sign</th>
 									<th class="p-3">Fix</th>
 								</tr>
 							</thead>
-							<tbody class="text-body divide-y divide-hairline">
+							<tbody>
 								<tr><td class="p-3 font-medium text-ink">Balance off-centre</td><td class="p-3">Same side quiet on every pair of headphones</td><td class="p-3">Centre the balance slider</td></tr>
 								<tr><td class="p-3 font-medium text-ink">Blocked mesh</td><td class="p-3">Quiet and muffled, worse over time</td><td class="p-3">Clean the mesh</td></tr>
 								<tr><td class="p-3 font-medium text-ink">Poor fit</td><td class="p-3">Quiet with weak bass, better when pressed in</td><td class="p-3">Change ear tip size</td></tr>
@@ -131,7 +130,7 @@ const faqs: Faq[] = [
 					</div>
 				</section>
 
-				<section class="border-t border-hairline pt-xl">
+				<section>
 					<h3 class="display-xs text-ink mb-md">Related Tools</h3>
 					<div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
 						<a href="/left-right-speaker-test" class="card-link p-md block">

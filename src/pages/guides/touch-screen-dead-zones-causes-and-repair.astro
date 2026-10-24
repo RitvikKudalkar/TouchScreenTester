@@ -9,35 +9,32 @@ const guide = getGuide('touch-screen-dead-zones-causes-and-repair');
 
 <GuideLayout guide={guide}>
 
-	<main class="flex-1 w-full flex flex-col items-center">
-		<article class="w-full max-w-[850px] px-lg py-5xl">
+	<main id="main" tabindex="-1" class="flex-1 w-full outline-none">
+		<article class="guide wrap pt-xl pb-3xl">
 			
 			<!-- Breadcrumbs -->
 			<GuideBreadcrumb guide={guide} />
 
-			<header class="mb-3xl border-b border-hairline pb-xl">
-				<span class="tag-chip mb-3 inline-block">
-					Hardware Engineering
-				</span>
-				<h1 class="display-xl text-ink mb-md leading-tight">
+			<header class="mb-3xl">
+				<h1 class="display-xl display-fit text-ink mb-lg" style="--chars: 38">
 					Touchscreen Dead Zones: Why Sections Stop Responding & How to Diagnose Them
 				</h1>
-				<p class="body-lg text-body mb-lg leading-relaxed">
+				<p class="body-lg text-body mb-lg">
 					One of the most frustrating display failures is discovering a "dead zone"—a distinct horizontal band, vertical strip, or corner of your screen where touch gestures are completely ignored. Here is the circuit physics behind digitizer dead zones and the diagnostic workflow to evaluate them.
 				</p>
 				<GuideByline guide={guide} />
 			</header>
 
 			<!-- Quick Tool Recommendation -->
-			<div class="bg-canvas-soft border border-hairline rounded-xl p-lg mb-2xl flex flex-col sm:flex-row items-center justify-between gap-md">
+			<div class="field-pass p-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-md">
 				<div>
 					<p class="body-sm-strong text-ink">Find dead zones on your device right now</p>
 					<p class="body-xs text-body">Swipe across our interactive diagnostic grid to reveal unresponsive blocks.</p>
 				</div>
-				<a href="/touch-screen-dead-zone-test" class="btn-primary text-xs py-2 px-4 whitespace-nowrap">Open Grid Test &rarr;</a>
+				<a href="/touch-screen-dead-zone-test" class="btn-primary py-2 px-4 whitespace-nowrap">Open Grid Test</a>
 			</div>
 
-			<div class="flex flex-col gap-2xl body-md text-body leading-relaxed">
+			<div class="guide-body article">
 				
 				<section>
 					<h2 class="display-sm text-ink mb-sm">The Physics of Capacitive Grids: Rows and Columns</h2>
@@ -56,7 +53,7 @@ const guide = getGuide('touch-screen-dead-zones-causes-and-repair');
 					</p>
 				</section>
 
-				<section class="border-t border-hairline pt-xl">
+				<section>
 					<h2 class="display-sm text-ink mb-md">Why Do Dead Zones Happen?</h2>
 					
 					<div class="flex flex-col gap-xl">
@@ -65,7 +62,7 @@ const guide = getGuide('touch-screen-dead-zones-causes-and-repair');
 							<p>
 								Indium Tin Oxide is a transparent ceramic conductor. While it conducts electricity effectively, ceramics are brittle. If your phone flexes in a pocket or absorbs an impact on its metal frame, a microscopic shear fracture can snap one of the horizontal row traces.
 							</p>
-							<p class="mt-2 text-sm">
+							<p class="mt-2">
 								Because electrical current can no longer travel past the fracture point, every grid intersection along that entire horizontal row goes dark—creating a permanent, razor-straight dead horizontal band across your keyboard or notification bar.
 							</p>
 						</div>
@@ -75,7 +72,7 @@ const guide = getGuide('touch-screen-dead-zones-causes-and-repair');
 							<p>
 								The digitizer matrix connects to your phone or laptop's mainboard via a flexible printed circuit (FPC) ribbon cable containing dozens of miniature contact pins.
 							</p>
-							<p class="mt-2 text-sm">
+							<p class="mt-2">
 								A sudden drop shock can cause the ZIF connector lock to shift by less than a millimeter. If contact pins 12 through 16 become unseated, the controller loses communication with specific coordinate banks, causing a wide vertical band of the screen to become unresponsive even though the glass itself is completely undamaged.
 							</p>
 						</div>
@@ -85,7 +82,7 @@ const guide = getGuide('touch-screen-dead-zones-causes-and-repair');
 							<p>
 								On touchscreen laptops and 2-in-1 convertible devices, the display data and touch digitizer signals must pass through the physical metal hinges connecting the keyboard base to the screen lid.
 							</p>
-							<p class="mt-2 text-sm">
+							<p class="mt-2">
 								Over thousands of lid openings and rotations into tablet mode, the high-density copper traces inside the hinge ribbon cable suffer metal fatigue. This frequently results in intermittent dead zones that appear or disappear depending on the angle at which you position the laptop screen.
 							</p>
 						</div>
@@ -95,14 +92,14 @@ const guide = getGuide('touch-screen-dead-zones-causes-and-repair');
 							<p>
 								Not all dead zones are hardware damage! Modern curved-edge displays and ultra-thin bezel laptops employ aggressive software palm-rejection filters in their driver firmware.
 							</p>
-							<p class="mt-2 text-sm">
+							<p class="mt-2">
 								If the driver's margin calibration algorithm becomes corrupted or misinterprets your phone case as a resting thumb, it will actively suppress all touch events within 5–10 millimeters of the display edge, creating the illusion of a hardware dead zone.
 							</p>
 						</div>
 					</div>
 				</section>
 
-				<section class="border-t border-hairline pt-xl">
+				<section>
 					<h2 class="display-sm text-ink mb-md">How to Diagnose Dead Zones Accurately</h2>
 					<ol class="list-decimal pl-6 flex flex-col gap-3">
 						<li>
@@ -117,7 +114,7 @@ const guide = getGuide('touch-screen-dead-zones-causes-and-repair');
 					</ol>
 				</section>
 
-				<section class="border-t border-hairline pt-xl">
+				<section>
 					<h2 class="display-sm text-ink mb-md">Can Dead Zones Be Repaired?</h2>
 					<p>
 						Your repair options depend directly on where the electrical break occurred:
@@ -136,7 +133,7 @@ const guide = getGuide('touch-screen-dead-zones-causes-and-repair');
 				</section>
 
 				<!-- Related Guides & Tools -->
-				<section class="border-t border-hairline pt-xl">
+				<section>
 					<h3 class="display-xs text-ink mb-md">Related Diagnostic Tools & Guides</h3>
 					<div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
 						<a href="/guides/how-to-fix-touch-screen-not-working" class="card-link p-md block">

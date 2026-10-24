@@ -1,6 +1,8 @@
 // Microphone test: live level meter, short recordings with playback, and an optional
 // live monitor. Audio stays in memory on this device and is never uploaded.
 
+import { savePage, level as pushLevel } from './check-sheet';
+
 const RECORD_MIME_TYPES = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
 // Meter range: -60 dBFS reads as empty, 0 dBFS as full.
 const METER_FLOOR_DB = -60;
@@ -115,6 +117,8 @@ function connectAudio(next: MediaStream) {
   frame = requestAnimationFrame(drawMeter);
 }
 
+let heardSaved = false;
+
 function drawMeter() {
   if (!analyser || !samples) return;
   analyser.getFloatTimeDomainData(samples);
@@ -136,6 +140,7 @@ function drawMeter() {
   if (peak >= CLIP_LEVEL) clipAt = now;
 
   meter.style.setProperty('--level', `${(level * 100).toFixed(1)}%`);
+  pushLevel(level);
   meter.style.setProperty('--peak', `${(peakLevel * 100).toFixed(1)}%`);
   meter.setAttribute('aria-valuenow', String(Math.round(level * 100)));
   dbEl.textContent = Number.isFinite(db) ? `${Math.round(db)} dB` : '-∞ dB';
@@ -146,7 +151,11 @@ function drawMeter() {
     if (now - clipAt < PEAK_HOLD_MS) note = 'Clipping: your input is too loud. Lower the mic gain or move back a little.';
     else if (db < METER_FLOOR_DB + 5) note = 'No sound detected. Say something, or check the mic is not muted.';
     else if (db < QUIET_DB) note = 'Very quiet. Speak up, move closer, or raise the input level in your sound settings.';
-    else note = 'Your microphone is picking up sound.';
+    else {
+      note = 'Your microphone is picking up sound.';
+      if (!heardSaved) savePage('pass', 'Heard');
+      heardSaved = true;
+    }
     if (levelNote.textContent !== note) {
       levelNote.textContent = note;
       noteAt = now;

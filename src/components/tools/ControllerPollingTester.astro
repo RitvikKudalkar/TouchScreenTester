@@ -2,7 +2,7 @@
 // Controller polling rate test via the Gamepad API. Logic lives in src/scripts/controller-polling.ts.
 ---
 
-<div id="pad-tester" class="w-full max-w-[56rem] flex flex-col items-center gap-lg relative z-10">
+<div id="pad-tester" class="w-full max-w-[56rem] flex flex-col items-center gap-lg">
 
 	<div class="card-surface p-md w-full flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
 		<div class="flex items-center gap-sm min-w-0">
@@ -14,22 +14,22 @@
 
 	<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 w-full">
 		<div class="stat-tile">
-			<span class="caption-mono text-mute uppercase">Live</span>
+			<span class="caption text-mute">Live</span>
 			<span class="stat-value" id="pad-live">--</span>
 			<span class="caption text-mute">Updates / second</span>
 		</div>
 		<div class="stat-tile">
-			<span class="caption-mono text-mute uppercase">Average</span>
+			<span class="caption text-mute">Average</span>
 			<span class="stat-value" id="pad-average">--</span>
 			<span class="caption text-mute">This run</span>
 		</div>
 		<div class="stat-tile">
-			<span class="caption-mono text-mute uppercase">Peak</span>
+			<span class="caption text-mute">Peak</span>
 			<span class="stat-value" id="pad-peak">--</span>
 			<span class="caption text-mute">Best 1-second window</span>
 		</div>
 		<div class="stat-tile">
-			<span class="caption-mono text-mute uppercase">Display</span>
+			<span class="caption text-mute">Display</span>
 			<span class="stat-value" id="pad-refresh">--</span>
 			<span class="caption text-mute">Refresh rate</span>
 		</div>
@@ -39,15 +39,15 @@
 		<div class="flex items-center justify-center gap-xl">
 			{['left', 'right'].map(side => (
 				<div class="flex flex-col items-center gap-2">
-					<div class="relative w-28 h-28 rounded-full border border-hairline bg-canvas-soft-2" aria-hidden="true">
+					<div class="relative w-28 h-28 rounded-full bg-surface" aria-hidden="true">
 						<span class="absolute w-4 h-4 rounded-full bg-[var(--color-accent)] -translate-x-1/2 -translate-y-1/2" style="left: 50%; top: 50%" data-stick={side}></span>
 					</div>
-					<span class="caption-mono text-mute uppercase">{side} stick</span>
+					<span class="caption text-mute">{side} stick</span>
 				</div>
 			))}
 		</div>
 		<p class="body-sm text-body text-center max-w-[30rem]">Press Start, then rotate a stick in fast, continuous circles until the 10 second run ends. The controller only sends updates when something changes.</p>
-		<button id="pad-start" class="btn-primary text-sm h-10 px-4 py-2" type="button" disabled>Start 10s Test</button>
+		<button id="pad-start" class="btn-primary h-10 px-4 py-2" type="button" disabled>Start 10s test</button>
 	</div>
 </div>
 

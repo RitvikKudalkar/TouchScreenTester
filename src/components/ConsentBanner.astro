@@ -5,20 +5,25 @@
 
 <div
 	id="consent-banner"
-	class="fixed bottom-4 inset-x-4 md:left-auto md:right-6 md:bottom-6 md:max-w-[26rem] z-[60] card-marketing shadow-lg"
+	class="consent fixed bottom-4 inset-x-4 md:right-auto md:left-6 md:bottom-6 md:max-w-[28rem] z-[60] bg-paper text-ink p-lg"
 	role="region"
 	aria-label="Cookie consent"
 	hidden
 >
-	<p class="body-sm text-body mb-md">
+	<p class="body-md mb-md">
 		We'd like to use Google Analytics cookies to see which tests people use. Your test data never leaves your device.{' '}
-		<a href="/privacy-policy" class="text-link hover:underline">Privacy Policy</a>
+		<a href="/privacy-policy" class="link-strong">Privacy Policy</a>
 	</p>
-	<div class="flex gap-sm justify-end">
-		<button type="button" data-consent="denied" class="btn-secondary text-sm h-10 px-4 py-2">Decline</button>
-		<button type="button" data-consent="granted" class="btn-primary text-sm h-10 px-4 py-2">Allow</button>
+	<div class="flex flex-wrap gap-sm">
+		<button type="button" data-consent="granted" class="btn-primary">Allow analytics</button>
+		<button type="button" data-consent="denied" class="btn-secondary">No thanks</button>
 	</div>
 </div>
+
+<style>
+	/* It floats over the page, so it is the one place outside dialogs with a shadow. */
+	.consent { box-shadow: 0 20px 60px -20px rgb(0 0 0 / 0.35); } /* taste-skill-ignore: banner floats */
+</style>
 
 <script>
 	const STORAGE_KEY = 'analytics-consent';

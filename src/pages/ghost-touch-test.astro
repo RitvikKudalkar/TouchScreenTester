@@ -1,10 +1,6 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import ToolLayout from '../layouts/ToolLayout.astro';
 import TouchTester from '../components/TouchTester.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import TestModesGrid from '../components/TestModesGrid.astro';
-import GuideFaq from '../components/guides/GuideFaq.astro';
 import type { Faq } from '../data/guides';
 
 const title = "Ghost Touch Test — Detect Phantom Touches on Your Screen";
@@ -48,139 +44,102 @@ const faqSchema = {
 };
 ---
 
-<Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/ghost-touch-test">
-	<script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
-	<Header />
+<ToolLayout
+	title={title}
+	description={description}
+	path="/ghost-touch-test"
+	heading="Ghost Touch Test"
+	intro="Press Start, put the device down, and don't touch it. The monitor counts every touch your screen reports on its own and marks where each one lands."
+	faqs={faqs}
+	faqHeading="Frequently Asked Questions: Ghost Touch"
+	schema={[faqSchema]}
+	touch
+	focusId="test-area"
+>
+	<TouchTester slot="tool" initialMode="ghost" />
 
-	<main class="flex-1 w-full flex flex-col items-center">
 
-		<section class="w-full max-w-[1400px] flex flex-col items-center text-center px-lg pt-5xl pb-xl relative">
-			<div class="hero-banner mb-lg">
-				<span class="hero-badge mr-2">Phantom Input Monitor</span>
-				<span class="body-sm text-body">30-Second Hands-Off Test</span>
-			</div>
-			<h1 class="display-xl text-ink mb-md">Ghost Touch Test</h1>
-			<p class="body-lg text-body max-w-[44rem] mb-xl">
-				Press Start, put the device down, and don't touch it. The monitor counts every touch your screen reports on its own and marks where each one lands.
+		<div>
+			<h2 class="display-md text-ink mb-sm">Why a Hands-Off Test Works</h2>
+			<p class="body-md text-body mb-md">
+				When you are using your phone, it's hard to tell a phantom tap from a mis-tap. A hands-off test removes the doubt: if nobody is touching the screen, every touch it reports is a ghost touch.
 			</p>
+			<p class="body-md text-body mb-md">
+				The monitor listens across the whole page, not just the test area, so phantom touches on the header or below the canvas are counted too. Only the touches that land inside the test area can be drawn as red dots.
+			</p>
+			<p class="body-md text-body mb-md">
+				Mouse and trackpad clicks are never counted, because ghost touches only come from a touchscreen. On a touchscreen laptop, run the test with your hands off both the screen and the trackpad.
+			</p>
+		</div>
 
-			<div class="flex flex-col items-center gap-md w-full mt-4">
-				<button id="start-test-btn" class="btn-primary text-lg px-8 py-4 mb-2">Go to Ghost Touch Monitor</button>
-				<TestModesGrid />
+		<div>
+			<h2 class="display-sm text-ink mb-sm">How to Run the Test</h2>
+			<ol class="list-decimal pl-6 body-md text-body flex flex-col gap-3">
+				<li>
+					<strong>Extend the screen timeout:</strong> Set your display to stay on for at least a minute so the screen doesn't lock mid-test.
+				</li>
+				<li>
+					<strong>Lay the device flat:</strong> Put it on a dry, non-metal surface such as a wooden table. Don't hold it, because your hand changes the electrical field around the screen.
+				</li>
+				<li>
+					<strong>Press Start and step back:</strong> You have 3 seconds before monitoring begins. The test runs for 30 seconds.
+				</li>
+				<li>
+					<strong>Run it twice, on and off the charger:</strong> One run on battery and one plugged into your usual charger tells you whether the charger is the source.
+				</li>
+				<li>
+					<strong>Repeat without the case and screen protector:</strong> If the count drops to zero, the accessory was the problem, not the screen.
+				</li>
+			</ol>
+		</div>
+
+		<div>
+			<h2 class="display-sm text-ink mb-sm">Reading Your Result</h2>
+			<div class="overflow-x-auto mt-4">
+				<table class="data">
+					<thead>
+						<tr>
+							<th class="p-3">What You See</th>
+							<th class="p-3">Likely Cause</th>
+							<th class="p-3">Next Step</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td class="p-3 font-medium text-ink">Zero touches across several runs</td>
+							<td class="p-3">No ghost touch under these conditions.</td>
+							<td class="p-3">Retest when the problem usually shows up: charging, warm, or humid.</td>
+						</tr>
+						<tr>
+							<td class="p-3 font-medium text-ink">Touches only while charging</td>
+							<td class="p-3">Electrical noise from the charger or cable.</td>
+							<td class="p-3">Swap to an original or certified charger and cable.</td>
+						</tr>
+						<tr>
+							<td class="p-3 font-medium text-ink">Dots clustered along one edge</td>
+							<td class="p-3">Screen protector edge, trapped moisture, or a tight case.</td>
+							<td class="p-3">Remove accessories, dry and clean the glass, and retest.</td>
+						</tr>
+						<tr>
+							<td class="p-3 font-medium text-ink">Dots repeating in one spot</td>
+							<td class="p-3">Localized digitizer damage or pressure from below.</td>
+							<td class="p-3">Check for cracks and a swollen battery; plan a screen repair.</td>
+						</tr>
+						<tr>
+							<td class="p-3 font-medium text-ink">Scattered dots on battery power</td>
+							<td class="p-3">Failing touch controller or damaged digitizer.</td>
+							<td class="p-3">Restart and update the OS; if it persists, it's a hardware fault.</td>
+						</tr>
+					</tbody>
+				</table>
 			</div>
-		</section>
+		</div>
 
-		<!-- Interactive Tester Component initialized to 'ghost' mode -->
-		<section id="tester-section" class="w-full max-w-[1400px] px-md md:px-lg py-xl flex justify-center scroll-mt-20">
-			<TouchTester initialMode="ghost" />
-		</section>
+		<div>
+			<h2 class="display-sm text-ink mb-sm">Further reading</h2>
+			<p class="body-md text-body mb-md">
+				For the full list of causes and fixes, read our <a href="/guides/ghost-touch-causes-and-fixes" class="text-primary hover:underline font-medium">Ghost Touch Causes & Fixes guide</a>. If parts of your screen ignore real touches instead, run the <a href="/touch-screen-dead-zone-test" class="text-primary hover:underline font-medium">Dead Zone Test</a>.
+			</p>
+		</div>
 
-		<script>
-			const startBtn = document.getElementById('start-test-btn');
-			if (startBtn) {
-				startBtn.addEventListener('click', (e) => {
-					e.preventDefault();
-					const testerSection = document.getElementById('tester-section');
-					if (testerSection) {
-						testerSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
-					}
-				});
-			}
-		</script>
-
-		<!-- In-Depth Ghost Touch Content Section -->
-		<section class="w-full bg-canvas-soft border-t border-b border-hairline py-5xl">
-			<div class="w-full max-w-[900px] mx-auto px-lg flex flex-col gap-2xl">
-
-				<div>
-					<h2 class="display-md text-ink mb-sm">Why a Hands-Off Test Works</h2>
-					<p class="body-md text-body mb-md">
-						When you are using your phone, it's hard to tell a phantom tap from a mis-tap. A hands-off test removes the doubt: if nobody is touching the screen, every touch it reports is a ghost touch.
-					</p>
-					<p class="body-md text-body mb-md">
-						The monitor listens across the whole page, not just the test area, so phantom touches on the header or below the canvas are counted too. Only the touches that land inside the test area can be drawn as red dots.
-					</p>
-					<p class="body-md text-body mb-md">
-						Mouse and trackpad clicks are never counted, because ghost touches only come from a touchscreen. On a touchscreen laptop, run the test with your hands off both the screen and the trackpad.
-					</p>
-				</div>
-
-				<div class="border-t border-hairline pt-xl">
-					<h2 class="display-sm text-ink mb-sm">How to Run the Test</h2>
-					<ol class="list-decimal pl-6 body-md text-body flex flex-col gap-3">
-						<li>
-							<strong>Extend the screen timeout:</strong> Set your display to stay on for at least a minute so the screen doesn't lock mid-test.
-						</li>
-						<li>
-							<strong>Lay the device flat:</strong> Put it on a dry, non-metal surface such as a wooden table. Don't hold it, because your hand changes the electrical field around the screen.
-						</li>
-						<li>
-							<strong>Press Start and step back:</strong> You have 3 seconds before monitoring begins. The test runs for 30 seconds.
-						</li>
-						<li>
-							<strong>Run it twice, on and off the charger:</strong> One run on battery and one plugged into your usual charger tells you whether the charger is the source.
-						</li>
-						<li>
-							<strong>Repeat without the case and screen protector:</strong> If the count drops to zero, the accessory was the problem, not the screen.
-						</li>
-					</ol>
-				</div>
-
-				<div class="border-t border-hairline pt-xl">
-					<h2 class="display-sm text-ink mb-sm">Reading Your Result</h2>
-					<div class="overflow-x-auto mt-4">
-						<table class="w-full text-left border-collapse border border-hairline text-sm">
-							<thead>
-								<tr class="bg-canvas text-ink border-b border-hairline">
-									<th class="p-3">What You See</th>
-									<th class="p-3">Likely Cause</th>
-									<th class="p-3">Next Step</th>
-								</tr>
-							</thead>
-							<tbody class="text-body divide-y divide-hairline">
-								<tr>
-									<td class="p-3 font-medium text-ink">Zero touches across several runs</td>
-									<td class="p-3">No ghost touch under these conditions.</td>
-									<td class="p-3">Retest when the problem usually shows up: charging, warm, or humid.</td>
-								</tr>
-								<tr>
-									<td class="p-3 font-medium text-ink">Touches only while charging</td>
-									<td class="p-3">Electrical noise from the charger or cable.</td>
-									<td class="p-3">Swap to an original or certified charger and cable.</td>
-								</tr>
-								<tr>
-									<td class="p-3 font-medium text-ink">Dots clustered along one edge</td>
-									<td class="p-3">Screen protector edge, trapped moisture, or a tight case.</td>
-									<td class="p-3">Remove accessories, dry and clean the glass, and retest.</td>
-								</tr>
-								<tr>
-									<td class="p-3 font-medium text-ink">Dots repeating in one spot</td>
-									<td class="p-3">Localized digitizer damage or pressure from below.</td>
-									<td class="p-3">Check for cracks and a swollen battery; plan a screen repair.</td>
-								</tr>
-								<tr>
-									<td class="p-3 font-medium text-ink">Scattered dots on battery power</td>
-									<td class="p-3">Failing touch controller or damaged digitizer.</td>
-									<td class="p-3">Restart and update the OS; if it persists, it's a hardware fault.</td>
-								</tr>
-							</tbody>
-						</table>
-					</div>
-				</div>
-
-				<div class="border-t border-hairline pt-xl">
-					<h2 class="display-sm text-ink mb-sm">Learn More</h2>
-					<p class="body-md text-body mb-md">
-						For the full list of causes and fixes, read our <a href="/guides/ghost-touch-causes-and-fixes" class="text-primary hover:underline font-medium">Ghost Touch Causes & Fixes guide</a>. If parts of your screen ignore real touches instead, run the <a href="/touch-screen-dead-zone-test" class="text-primary hover:underline font-medium">Dead Zone Test</a>.
-					</p>
-				</div>
-
-			</div>
-		</section>
-
-		<GuideFaq heading="Frequently Asked Questions: Ghost Touch" faqs={faqs} />
-
-	</main>
-
-	<Footer />
-</Layout>
+</ToolLayout>

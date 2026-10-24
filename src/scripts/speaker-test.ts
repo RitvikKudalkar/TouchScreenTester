@@ -2,6 +2,8 @@
 // Each side gets its own gain into a ChannelMerger, which hard-routes the tone to one
 // channel and works in every browser with Web Audio (StereoPannerNode is missing in old Safari).
 
+import { savePage } from './check-sheet';
+
 type Channel = 'left' | 'right' | 'both' | 'sweep';
 
 const TONE_HZ = 440;
@@ -55,10 +57,15 @@ function audio(): AudioContext | null {
   return ctx;
 }
 
+const played = new Set<string>();
+
 function play(channel: Channel) {
   const c = audio();
   if (!c || !master) return;
   stop();
+  played.add(channel);
+  const sides = (['left', 'right'] as const).filter(side => played.has(side) || played.has('both') || played.has('sweep'));
+  savePage('info', sides.length === 2 ? 'Both sides played' : `${sides[0] === 'left' ? 'Left' : 'Right'} side played`);
 
   const t0 = c.currentTime + 0.03;
   const duration = channel === 'sweep' ? SWEEP_S : BEEP_COUNT * BEEP_PERIOD_S;

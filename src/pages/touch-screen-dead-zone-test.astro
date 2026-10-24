@@ -1,9 +1,6 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import ToolLayout from '../layouts/ToolLayout.astro';
 import TouchTester from '../components/TouchTester.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import TestModesGrid from '../components/TestModesGrid.astro';
 
 const title = "Touch Screen Dead Zone Test — Find Unresponsive Display Areas";
 const description = "Use our interactive diagnostic grid to pinpoint dead zones, unresponsive bands, and digitizer fractures on smartphones, tablets, and laptops. Free, browser-based.";
@@ -64,151 +61,98 @@ const faqSchema = {
 };
 ---
 
-<Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/touch-screen-dead-zone-test">
-	<script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
-	<Header />
+<ToolLayout
+	title={title}
+	description={description}
+	path="/touch-screen-dead-zone-test"
+	heading="Touch Screen Dead Zone Test"
+	intro="Systematically swipe across the grid to identify unresponsive areas, broken digitizer traces, and hardware dead zones on any touch display."
+	faqs={faqSchema.mainEntity.map(item => ({ question: item.name, answer: item.acceptedAnswer.text }))}
+	faqHeading="Frequently Asked Questions: Dead Zones"
+	schema={[faqSchema]}
+	touch
+	focusId="test-area"
+>
+	<TouchTester slot="tool" initialMode="deadzone" />
 
-	<main class="flex-1 w-full flex flex-col items-center">
 		
-		<section class="w-full max-w-[1400px] flex flex-col items-center text-center px-lg pt-5xl pb-xl relative">
-			<div class="hero-banner mb-lg">
-				<span class="hero-badge mr-2">Digitizer Health Check</span>
-				<span class="body-sm text-body">Precision Grid Sector Mapping</span>
-			</div>
-			<h1 class="display-xl text-ink mb-md">Touch Screen Dead Zone Test</h1>
-			<p class="body-lg text-body max-w-[44rem] mb-xl">
-				Systematically swipe across the grid to identify unresponsive areas, broken digitizer traces, and hardware dead zones on any touch display.
+		<div>
+			<h2 class="display-md text-ink mb-sm">What Is a Touchscreen Dead Zone?</h2>
+			<p class="body-md text-body mb-md">
+				A "dead zone" is a localized region of a touchscreen display where finger taps, swipes, and multi-touch gestures fail to register. Unlike a cracked display glass or blown OLED pixels (which produce immediately visible black ink spots or colored vertical lines), a digitizer dead zone can hide behind a visually pristine, flawless screen image.
+			</p>
+			<p class="body-md text-body mb-md">
+				Users often only discover dead zones when attempting to type specific letters on their virtual keyboard (e.g., the "E" or "R" key refusing to respond), when trying to pull down the notification shade, or when navigating through mobile games.
+			</p>
+		</div>
+
+		<div>
+			<h2 class="display-sm text-ink mb-sm">How to Read Dead Zone Grid Patterns</h2>
+			<p class="body-md text-body mb-md">
+				When using our interactive grid tester above, the geometric shape of the unresponsive blocks reveals the exact physical or electrical origin of the failure:
 			</p>
 			
-			<div class="flex flex-col items-center gap-md w-full mt-4">
-				<button id="start-test-btn" class="btn-primary text-lg px-8 py-4 mb-2">Start Dead Zone Test</button>
-				<TestModesGrid />
+			<div class="overflow-x-auto mt-4">
+				<table class="data">
+					<thead>
+						<tr>
+							<th class="p-3">Grid Failure Pattern</th>
+							<th class="p-3">Physical Root Cause</th>
+							<th class="p-3">Diagnosis Severity</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td class="p-3 font-medium text-ink">Horizontal Band Across Screen</td>
+							<td class="p-3">Severed X-axis drive line or cracked horizontal ITO trace.</td>
+							<td class="p-3 text-fail-strong font-medium">Critical (Hardware repair needed)</td>
+						</tr>
+						<tr>
+							<td class="p-3 font-medium text-ink">Vertical Band Down the Screen</td>
+							<td class="p-3">Dislodged ZIF ribbon cable pin or broken Y-axis sense trace.</td>
+							<td class="p-3 text-fail-strong font-medium">Critical (Hardware repair needed)</td>
+						</tr>
+						<tr>
+							<td class="p-3 font-medium text-ink">Isolated Outer Edges / Corners</td>
+							<td class="p-3">Corner drop impact shockwave or aggressive palm-rejection margin.</td>
+							<td class="p-3 text-ink font-medium">Moderate (Check case & software)</td>
+						</tr>
+						<tr>
+							<td class="p-3 font-medium text-ink">Center Circular Dead Zone</td>
+							<td class="p-3">Swollen lithium battery applying pressure from behind display.</td>
+							<td class="p-3 text-fail-strong font-medium">Immediate battery replacement</td>
+						</tr>
+					</tbody>
+				</table>
 			</div>
-		</section>
+		</div>
 
-		<!-- Interactive Tester Component initialized to 'deadzone' mode -->
-		<section id="tester-section" class="w-full max-w-[1400px] px-md md:px-lg py-xl flex justify-center scroll-mt-20">
-			<TouchTester initialMode="deadzone" />
-		</section>
+		<div>
+			<h2 class="display-sm text-ink mb-sm">Methodical Testing Protocol</h2>
+			<ol class="list-decimal pl-6 body-md text-body flex flex-col gap-3">
+				<li>
+					<strong>Wipe the Glass Clean:</strong> Before testing, ensure your screen is dry and free of oily residue or condensation, which can mask touch events.
+				</li>
+				<li>
+					<strong>Enter Fullscreen Mode:</strong> Click the "Enter Fullscreen" button on the tester to expand the grid to the absolute physical borders of your panel.
+				</li>
+				<li>
+					<strong>Mow the Lawn:</strong> Drag your finger methodically back and forth in continuous horizontal rows starting from the top bezel and working your way to the bottom.
+				</li>
+				<li>
+					<strong>Trace the Outer Perimeter:</strong> Run your finger along all four outer edges to confirm that bezel palm-rejection filters are not over-compensating.
+				</li>
+				<li>
+					<strong>Review Remaining Blocks:</strong> Any blocks that remain un-activated indicate a dead coordinate sector.
+				</li>
+			</ol>
+		</div>
 
-		<script>
-			const startBtn = document.getElementById('start-test-btn');
-			if (startBtn) {
-				startBtn.addEventListener('click', (e) => {
-					e.preventDefault();
-					const testerSection = document.getElementById('tester-section');
-					if (testerSection) {
-						testerSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
-					}
-				});
-			}
-		</script>
+		<div>
+			<h2 class="display-sm text-ink mb-sm">Next Steps If Dead Zones Are Found</h2>
+			<p class="body-md text-body mb-md">
+				If our test reveals a clear dead zone, read our comprehensive <a href="/guides/touch-screen-dead-zones-causes-and-repair" class="text-primary hover:underline font-medium">Dead Zones Causes & Repair Guide</a> to learn about flex cable reseating, digitizer warranty coverage, and repair costs before replacing your screen assembly.
+			</p>
+		</div>
 
-		<!-- In-Depth Dead Zone Content Section -->
-		<section class="w-full bg-canvas-soft border-t border-b border-hairline py-5xl">
-			<div class="w-full max-w-[900px] mx-auto px-lg flex flex-col gap-2xl">
-				
-				<div>
-					<h2 class="display-md text-ink mb-sm">What Is a Touchscreen Dead Zone?</h2>
-					<p class="body-md text-body mb-md">
-						A "dead zone" is a localized region of a touchscreen display where finger taps, swipes, and multi-touch gestures fail to register. Unlike a cracked display glass or blown OLED pixels (which produce immediately visible black ink spots or colored vertical lines), a digitizer dead zone can hide behind a visually pristine, flawless screen image.
-					</p>
-					<p class="body-md text-body mb-md">
-						Users often only discover dead zones when attempting to type specific letters on their virtual keyboard (e.g., the "E" or "R" key refusing to respond), when trying to pull down the notification shade, or when navigating through mobile games.
-					</p>
-				</div>
-
-				<div class="border-t border-hairline pt-xl">
-					<h2 class="display-sm text-ink mb-sm">How to Read Dead Zone Grid Patterns</h2>
-					<p class="body-md text-body mb-md">
-						When using our interactive grid tester above, the geometric shape of the unresponsive blocks reveals the exact physical or electrical origin of the failure:
-					</p>
-					
-					<div class="overflow-x-auto mt-4">
-						<table class="w-full text-left border-collapse border border-hairline text-sm">
-							<thead>
-								<tr class="bg-canvas text-ink border-b border-hairline">
-									<th class="p-3">Grid Failure Pattern</th>
-									<th class="p-3">Physical Root Cause</th>
-									<th class="p-3">Diagnosis Severity</th>
-								</tr>
-							</thead>
-							<tbody class="text-body divide-y divide-hairline">
-								<tr>
-									<td class="p-3 font-medium text-ink">Horizontal Band Across Screen</td>
-									<td class="p-3">Severed X-axis drive line or cracked horizontal ITO trace.</td>
-									<td class="p-3 text-red-500 font-medium">Critical (Hardware repair needed)</td>
-								</tr>
-								<tr>
-									<td class="p-3 font-medium text-ink">Vertical Band Down the Screen</td>
-									<td class="p-3">Dislodged ZIF ribbon cable pin or broken Y-axis sense trace.</td>
-									<td class="p-3 text-red-500 font-medium">Critical (Hardware repair needed)</td>
-								</tr>
-								<tr>
-									<td class="p-3 font-medium text-ink">Isolated Outer Edges / Corners</td>
-									<td class="p-3">Corner drop impact shockwave or aggressive palm-rejection margin.</td>
-									<td class="p-3 text-yellow-600 font-medium">Moderate (Check case & software)</td>
-								</tr>
-								<tr>
-									<td class="p-3 font-medium text-ink">Center Circular Dead Zone</td>
-									<td class="p-3">Swollen lithium battery applying pressure from behind display.</td>
-									<td class="p-3 text-red-600 font-medium">Immediate battery replacement</td>
-								</tr>
-							</tbody>
-						</table>
-					</div>
-				</div>
-
-				<div class="border-t border-hairline pt-xl">
-					<h2 class="display-sm text-ink mb-sm">Methodical Testing Protocol</h2>
-					<ol class="list-decimal pl-6 body-md text-body flex flex-col gap-3">
-						<li>
-							<strong>Wipe the Glass Clean:</strong> Before testing, ensure your screen is dry and free of oily residue or condensation, which can mask touch events.
-						</li>
-						<li>
-							<strong>Enter Fullscreen Mode:</strong> Click the "Enter Fullscreen" button on the tester to expand the grid to the absolute physical borders of your panel.
-						</li>
-						<li>
-							<strong>Mow the Lawn:</strong> Drag your finger methodically back and forth in continuous horizontal rows starting from the top bezel and working your way to the bottom.
-						</li>
-						<li>
-							<strong>Trace the Outer Perimeter:</strong> Run your finger along all four outer edges to confirm that bezel palm-rejection filters are not over-compensating.
-						</li>
-						<li>
-							<strong>Review Remaining Blocks:</strong> Any blocks that remain un-activated indicate a dead coordinate sector.
-						</li>
-					</ol>
-				</div>
-
-				<div class="border-t border-hairline pt-xl">
-					<h2 class="display-sm text-ink mb-sm">Next Steps If Dead Zones Are Found</h2>
-					<p class="body-md text-body mb-md">
-						If our test reveals a clear dead zone, read our comprehensive <a href="/guides/touch-screen-dead-zones-causes-and-repair" class="text-primary hover:underline font-medium">Dead Zones Causes & Repair Guide</a> to learn about flex cable reseating, digitizer warranty coverage, and repair costs before replacing your screen assembly.
-					</p>
-				</div>
-
-			</div>
-		</section>
-
-		<!-- FAQ Section -->
-		<section class="w-full max-w-[1400px] px-lg py-5xl">
-			<div class="max-w-[48rem] mx-auto">
-				<h2 class="display-lg text-center mb-2xl">Frequently Asked Questions: Dead Zones</h2>
-				<div class="flex flex-col gap-md">
-					{faqSchema.mainEntity.map((item, idx) => (
-						<details class="faq-item group" open={idx === 0}>
-							<summary class="faq-summary">
-								{item.name}
-								<span class="faq-chevron" aria-hidden="true"></span>
-							</summary>
-							<p class="body-sm text-body mt-4 leading-relaxed">{item.acceptedAnswer.text}</p>
-						</details>
-					))}
-				</div>
-			</div>
-		</section>
-
-	</main>
-
-	<Footer />
-</Layout>
+</ToolLayout>

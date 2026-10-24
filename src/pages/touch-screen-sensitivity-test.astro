@@ -1,9 +1,6 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import ToolLayout from '../layouts/ToolLayout.astro';
 import TouchTester from '../components/TouchTester.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import TestModesGrid from '../components/TestModesGrid.astro';
 
 const title = "Touch Screen Sensitivity & Tracking Test — Check Jitter & Input Lag";
 const description = "Test your touch screen sensitivity, tracking stability, and input latency online. Draw continuous touch trails to check for digitizer jitter, dropped points, and lag.";
@@ -64,120 +61,67 @@ const faqSchema = {
 };
 ---
 
-<Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/touch-screen-sensitivity-test">
-	<script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
-	<Header />
+<ToolLayout
+	title={title}
+	description={description}
+	path="/touch-screen-sensitivity-test"
+	heading={"Touch Sensitivity & Tracking Test"}
+	intro="Evaluate digitizer tracking smoothness, check for coordinate jitter, and detect dropped touch events by drawing continuous touch trails."
+	faqs={faqSchema.mainEntity.map(item => ({ question: item.name, answer: item.acceptedAnswer.text }))}
+	faqHeading="Frequently Asked Questions: Sensitivity & Tracking"
+	schema={[faqSchema]}
+	touch
+	focusId="test-area"
+>
+	<TouchTester slot="tool" initialMode="trail" />
 
-	<main class="flex-1 w-full flex flex-col items-center">
 		
-		<section class="w-full max-w-[1400px] flex flex-col items-center text-center px-lg pt-5xl pb-xl relative">
-			<div class="hero-banner mb-lg">
-				<span class="hero-badge mr-2">Tracking Stability</span>
-				<span class="body-sm text-body">Jitter Analysis & Latency Verification</span>
-			</div>
-			<h1 class="display-xl text-ink mb-md">Touch Sensitivity & Tracking Test</h1>
-			<p class="body-lg text-body max-w-[44rem] mb-xl">
-				Evaluate digitizer tracking smoothness, check for coordinate jitter, and detect dropped touch events by drawing continuous touch trails.
+		<div>
+			<h2 class="display-md text-ink mb-sm">Understanding Touch Sensitivity & Tracking Jitter</h2>
+			<p class="body-md text-body mb-md">
+				When users complain that a screen "lacks sensitivity," they usually mean one of two things: either light taps fail to register (capacitance threshold problem), or moving a finger across the screen produces choppy, jittery tracking instead of a smooth path (coordinate interpolation problem).
 			</p>
+			<p class="body-md text-body mb-md">
+				While web browsers cannot measure the physical gram-force pressure you exert on the glass, they can analyze the continuity and consistency of incoming touch coordinates. By drawing continuous curves and diagonal lines in the canvas above, you can instantly reveal digitizer flaws.
+			</p>
+		</div>
+
+		<div>
+			<h2 class="display-sm text-ink mb-sm">The 3 Critical Tracking Tests to Perform</h2>
 			
-			<div class="flex flex-col items-center gap-md w-full mt-4">
-				<button id="start-test-btn" class="btn-primary text-lg px-8 py-4 mb-2">Start Tracking Test</button>
-				<TestModesGrid />
-			</div>
-		</section>
-
-		<!-- Interactive Tester Component initialized to 'trail' mode -->
-		<section id="tester-section" class="w-full max-w-[1400px] px-md md:px-lg py-xl flex justify-center scroll-mt-20">
-			<TouchTester initialMode="trail" />
-		</section>
-
-		<script>
-			const startBtn = document.getElementById('start-test-btn');
-			if (startBtn) {
-				startBtn.addEventListener('click', (e) => {
-					e.preventDefault();
-					const testerSection = document.getElementById('tester-section');
-					if (testerSection) {
-						testerSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
-					}
-				});
-			}
-		</script>
-
-		<!-- In-Depth Sensitivity Content Section -->
-		<section class="w-full bg-canvas-soft border-t border-b border-hairline py-5xl">
-			<div class="w-full max-w-[900px] mx-auto px-lg flex flex-col gap-2xl">
-				
-				<div>
-					<h2 class="display-md text-ink mb-sm">Understanding Touch Sensitivity & Tracking Jitter</h2>
-					<p class="body-md text-body mb-md">
-						When users complain that a screen "lacks sensitivity," they usually mean one of two things: either light taps fail to register (capacitance threshold problem), or moving a finger across the screen produces choppy, jittery tracking instead of a smooth path (coordinate interpolation problem).
-					</p>
-					<p class="body-md text-body mb-md">
-						While web browsers cannot measure the physical gram-force pressure you exert on the glass, they can analyze the continuity and consistency of incoming touch coordinates. By drawing continuous curves and diagonal lines in the canvas above, you can instantly reveal digitizer flaws.
+			<div class="grid grid-cols-1 sm:grid-cols-3 gap-md mt-4">
+				<div class="card-surface p-lg">
+					<span class="caption text-primary font-bold block mb-1">Test 1</span>
+					<h3 class="body-md-strong text-ink mb-1">Slow Diagonal Line Test</h3>
+					<p class="body-xs text-body">
+						Draw a slow, straight diagonal line from corner to corner. If the rendered line looks like a jagged staircase or wave, your digitizer has poor coordinate smoothing filters.
 					</p>
 				</div>
-
-				<div class="border-t border-hairline pt-xl">
-					<h2 class="display-sm text-ink mb-sm">The 3 Critical Tracking Tests to Perform</h2>
-					
-					<div class="grid grid-cols-1 sm:grid-cols-3 gap-md mt-4">
-						<div class="card-surface p-lg">
-							<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Test 1</span>
-							<h3 class="body-md-strong text-ink mb-1">Slow Diagonal Line Test</h3>
-							<p class="body-xs text-body">
-								Draw a slow, straight diagonal line from corner to corner. If the rendered line looks like a jagged staircase or wave, your digitizer has poor coordinate smoothing filters.
-							</p>
-						</div>
-						<div class="card-surface p-lg">
-							<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Test 2</span>
-							<h3 class="body-md-strong text-ink mb-1">Fast Spiral Loop Test</h3>
-							<p class="body-xs text-body">
-								Draw rapid circular spirals across the canvas. If the trail snaps into straight chords or drops gaps, the touch controller cannot keep pace with high-speed finger movements.
-							</p>
-						</div>
-						<div class="card-surface p-lg">
-							<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Test 3</span>
-							<h3 class="body-md-strong text-ink mb-1">Bezel Edge Glide Test</h3>
-							<p class="body-xs text-body">
-								Glide your finger along the extreme outer borders. If the line drops within 5mm of the bezel, palm-rejection filters are overly aggressive.
-							</p>
-						</div>
-					</div>
+				<div class="card-surface p-lg">
+					<span class="caption text-primary font-bold block mb-1">Test 2</span>
+					<h3 class="body-md-strong text-ink mb-1">Fast Spiral Loop Test</h3>
+					<p class="body-xs text-body">
+						Draw rapid circular spirals across the canvas. If the trail snaps into straight chords or drops gaps, the touch controller cannot keep pace with high-speed finger movements.
+					</p>
 				</div>
-
-				<div class="border-t border-hairline pt-xl">
-					<h2 class="display-sm text-ink mb-sm">Software Sensitivity Toggles Across Platforms</h2>
-					<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
-						<li><strong>Samsung One UI:</strong> Settings &rarr; Display &rarr; <em>Touch sensitivity</em> (Increases sensitivity when using screen protectors).</li>
-						<li><strong>Google Pixel:</strong> Settings &rarr; Display &rarr; <em>Screen protector mode</em> (Lowers detection noise floor on Android 14/15).</li>
-						<li><strong>Apple iOS:</strong> Settings &rarr; Accessibility &rarr; Touch &rarr; <em>Haptic Touch</em> (Adjust touch duration threshold between Fast and Slow).</li>
-						<li><strong>Windows 11:</strong> Settings &rarr; Bluetooth & devices &rarr; Touch &rarr; <em>Three- and four-finger touch gestures</em>.</li>
-					</ul>
-				</div>
-
-			</div>
-		</section>
-
-		<!-- FAQ Section -->
-		<section class="w-full max-w-[1400px] px-lg py-5xl">
-			<div class="max-w-[48rem] mx-auto">
-				<h2 class="display-lg text-center mb-2xl">Frequently Asked Questions: Sensitivity & Tracking</h2>
-				<div class="flex flex-col gap-md">
-					{faqSchema.mainEntity.map((item, idx) => (
-						<details class="faq-item group" open={idx === 0}>
-							<summary class="faq-summary">
-								{item.name}
-								<span class="faq-chevron" aria-hidden="true"></span>
-							</summary>
-							<p class="body-sm text-body mt-4 leading-relaxed">{item.acceptedAnswer.text}</p>
-						</details>
-					))}
+				<div class="card-surface p-lg">
+					<span class="caption text-primary font-bold block mb-1">Test 3</span>
+					<h3 class="body-md-strong text-ink mb-1">Bezel Edge Glide Test</h3>
+					<p class="body-xs text-body">
+						Glide your finger along the extreme outer borders. If the line drops within 5mm of the bezel, palm-rejection filters are overly aggressive.
+					</p>
 				</div>
 			</div>
-		</section>
+		</div>
 
-	</main>
+		<div>
+			<h2 class="display-sm text-ink mb-sm">Software Sensitivity Toggles Across Platforms</h2>
+			<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+				<li><strong>Samsung One UI:</strong> Settings Display <em>Touch sensitivity</em> (Increases sensitivity when using screen protectors).</li>
+				<li><strong>Google Pixel:</strong> Settings Display <em>Screen protector mode</em> (Lowers detection noise floor on Android 14/15).</li>
+				<li><strong>Apple iOS:</strong> Settings Accessibility Touch <em>Haptic Touch</em> (Adjust touch duration threshold between Fast and Slow).</li>
+				<li><strong>Windows 11:</strong> Settings Bluetooth & devices Touch <em>Three- and four-finger touch gestures</em>.</li>
+			</ul>
+		</div>
 
-	<Footer />
-</Layout>
+</ToolLayout>

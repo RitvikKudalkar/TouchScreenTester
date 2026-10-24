@@ -1,12 +1,7 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import MoreTestsGrid from '../components/MoreTestsGrid.astro';
+import ToolLayout from '../layouts/ToolLayout.astro';
 import MicTester from '../components/tools/MicTester.astro';
-import GuideFaq from '../components/guides/GuideFaq.astro';
 import type { Faq } from '../data/guides';
-import { faqSchema } from '../data/schema';
 
 const title = "Mic Test with Playback — Record & Hear Your Microphone";
 const description = "Free online mic test with playback. Check your microphone level live, record a 5 or 10 second clip and hear it back. For headset, USB and laptop mics.";
@@ -43,204 +38,168 @@ const faqs: Faq[] = [
 ];
 ---
 
-<Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/mic-test">
-	<script type="application/ld+json" set:html={JSON.stringify(faqSchema(faqs))}></script>
-	<Header />
+<ToolLayout
+	title={title}
+	description={description}
+	path="/mic-test"
+	heading="Mic Test with Playback"
+	intro="Check that your microphone works, watch the live level meter, then record a short clip and play it back to hear exactly how you sound."
+	faqs={faqs}
+	faqHeading="Frequently Asked Questions: Mic Test"
+	focusId="mic-allow-btn"
+>
+	<MicTester slot="tool" />
 
-	<main class="flex-1 w-full flex flex-col items-center">
 
-		<section class="w-full max-w-[1400px] flex flex-col items-center text-center px-lg pt-5xl pb-xl relative">
-			<div class="hero-banner mb-lg">
-				<span class="hero-badge mr-2">Audio</span>
-				<span class="body-sm text-body">Level Meter, Recording & Playback</span>
-			</div>
-			<h1 class="display-xl text-ink mb-md">Mic Test with Playback</h1>
-			<p class="body-lg text-body max-w-[44rem] mb-xl">
-				Check that your microphone works, watch the live level meter, then record a short clip and play it back to hear exactly how you sound.
+		<div>
+			<h2 class="display-md text-ink mb-sm">How to Test Your Mic with Playback</h2>
+			<ol class="list-decimal pl-6 body-md text-body flex flex-col gap-3">
+				<li><strong>Press Allow Microphone</strong> and accept the browser prompt. If you have several mics, pick the one you want from the Microphone list.</li>
+				<li><strong>Speak normally</strong> and watch the level meter. It should move with your voice and sit mostly in the green.</li>
+				<li><strong>Press Record 5s or Record 10s,</strong> say a sentence or two, and wait for the countdown to finish.</li>
+				<li><strong>Listen to the playback.</strong> Check for low volume, hiss, crackling, a muffled sound or a robotic, choppy voice.</li>
+				<li><strong>Optional:</strong> put on headphones and turn on Live monitor to hear your mic in real time while you adjust its position or settings.</li>
+			</ol>
+			<p class="body-md text-body mt-md">
+				Playback is the most useful part of a mic test. A meter can show that sound is reaching the computer, but only listening tells you whether it sounds clear.
 			</p>
+		</div>
 
-			<div class="flex flex-col items-center gap-md w-full mt-4">
-				<button id="start-test-btn" class="btn-primary text-lg px-8 py-4 mb-2">Start Mic Test</button>
-				<p class="caption text-mute">Runs entirely in your browser. Nothing is uploaded.</p>
+		<div>
+			<h2 class="display-sm text-ink mb-sm">Reading the Level Meter</h2>
+			<div class="overflow-x-auto mt-4">
+				<table class="data">
+					<thead>
+						<tr>
+							<th class="p-3">What You See</th>
+							<th class="p-3">What It Means</th>
+							<th class="p-3">What to Do</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td class="p-3 font-medium text-ink">No movement</td>
+							<td class="p-3">No sound is reaching the browser</td>
+							<td class="p-3">Check the mute switch, the selected device and system privacy settings</td>
+						</tr>
+						<tr>
+							<td class="p-3 font-medium text-ink">Barely moves (below about -45 dB)</td>
+							<td class="p-3">Too quiet for calls</td>
+							<td class="p-3">Move closer or raise the input level in sound settings</td>
+						</tr>
+						<tr>
+							<td class="p-3 font-medium text-ink">Green, touching yellow when loud</td>
+							<td class="p-3">A good level</td>
+							<td class="p-3">Nothing. This is what you want</td>
+						</tr>
+						<tr>
+							<td class="p-3 font-medium text-ink">Red and a "Clipping" warning</td>
+							<td class="p-3">Too loud, so peaks are cut off and distort</td>
+							<td class="p-3">Lower the input level or move the mic back</td>
+						</tr>
+						<tr>
+							<td class="p-3 font-medium text-ink">Moves with no one talking</td>
+							<td class="p-3">Background noise, fan hum or electrical interference</td>
+							<td class="p-3">Turn on noise suppression, move away from fans, or try another port</td>
+						</tr>
+					</tbody>
+				</table>
 			</div>
-		</section>
+		</div>
 
-		<section id="tester-section" class="w-full max-w-[1400px] px-md md:px-lg py-xl flex flex-col items-center scroll-mt-20">
-			<MicTester />
-			<MoreTestsGrid />
-		</section>
+		<div>
+			<h2 class="display-sm text-ink mb-sm">Headset Mic Test (PS5, USB and 3.5 mm)</h2>
+			<p class="body-md text-body mb-md">
+				Headsets fail in a few predictable ways, and the type of connection tells you where to look.
+			</p>
+			<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+				<li><strong>USB and wireless headsets</strong> appear as their own device. Pick them from the Microphone list. If the headset is missing, try another USB port and check the dongle is paired.</li>
+				<li><strong>3.5 mm headsets with one plug</strong> need a combo (TRRS) jack. On a desktop PC with separate pink and green jacks, use a headset splitter, or the mic will not be detected.</li>
+				<li><strong>PS5 and Xbox headsets</strong> can be tested by plugging them into a PC or laptop. If the mic works here, the problem is in the console's sound settings or the controller's mute button.</li>
+				<li><strong>Boom and inline mics</strong> often have a mute switch on the cable or a flip-to-mute boom. Check it before anything else.</li>
+			</ul>
+		</div>
 
-		<script>
-			const startBtn = document.getElementById('start-test-btn');
-			if (startBtn) {
-				startBtn.addEventListener('click', (e) => {
-					e.preventDefault();
-					document.getElementById('tester-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-					document.getElementById('mic-allow-btn')?.focus({ preventScroll: true });
-				});
-			}
-		</script>
+		<div>
+			<h2 class="display-sm text-ink mb-sm">Mic Test for Discord</h2>
+			<p class="body-md text-body mb-md">
+				If your mic passes this test but Discord can't hear you, the mic is fine and the problem is in Discord's settings. Open User Settings, then Voice & Video, and set Input Device to the same microphone you picked here. Lower Input Sensitivity or switch to automatic, and make sure you have not muted yourself or been server-muted.
+			</p>
+		</div>
 
-		<section class="w-full bg-canvas-soft border-t border-b border-hairline py-5xl mt-xl">
-			<div class="w-full max-w-[900px] mx-auto px-lg flex flex-col gap-2xl">
+		<div>
+			<h2 class="display-sm text-ink mb-sm">Mic Not Working on Windows 10 or 11</h2>
+			<ol class="list-decimal pl-6 body-md text-body flex flex-col gap-2">
+				<li>Open Settings &gt; Privacy &amp; security &gt; Microphone. Turn on Microphone access and Let desktop apps access your microphone.</li>
+				<li>Open Settings &gt; System &gt; Sound. Under Input, choose your microphone and speak to check the volume bar moves.</li>
+				<li>Select the mic and raise Input volume. Turn off audio enhancements if your voice sounds robotic.</li>
+				<li>Run the Recording Audio troubleshooter, then restart the browser and test again here.</li>
+			</ol>
+			<p class="body-md text-body mt-md">
+				Our guide <a href="/guides/mic-not-working-windows-11" class="text-primary hover:underline font-medium">Mic Not Working on Windows 11: Fixes</a> covers drivers, privacy settings and hardware checks step by step.
+			</p>
+		</div>
 
-				<div>
-					<h2 class="display-md text-ink mb-sm">How to Test Your Mic with Playback</h2>
-					<ol class="list-decimal pl-6 body-md text-body flex flex-col gap-3">
-						<li><strong>Press Allow Microphone</strong> and accept the browser prompt. If you have several mics, pick the one you want from the Microphone list.</li>
-						<li><strong>Speak normally</strong> and watch the level meter. It should move with your voice and sit mostly in the green.</li>
-						<li><strong>Press Record 5s or Record 10s,</strong> say a sentence or two, and wait for the countdown to finish.</li>
-						<li><strong>Listen to the playback.</strong> Check for low volume, hiss, crackling, a muffled sound or a robotic, choppy voice.</li>
-						<li><strong>Optional:</strong> put on headphones and turn on Live monitor to hear your mic in real time while you adjust its position or settings.</li>
-					</ol>
-					<p class="body-md text-body mt-md">
-						Playback is the most useful part of a mic test. A meter can show that sound is reaching the computer, but only listening tells you whether it sounds clear.
-					</p>
-				</div>
+		<div>
+			<h2 class="display-sm text-ink mb-sm">Mic Not Working on Mac</h2>
+			<p class="body-md text-body mb-md">
+				Open System Settings &gt; Privacy &amp; Security &gt; Microphone and turn on access for your browser. Then go to System Settings &gt; Sound &gt; Input, select the microphone and raise Input volume. If your browser was open when you changed the permission, quit and reopen it before testing again.
+			</p>
+		</div>
 
-				<div class="border-t border-hairline pt-xl">
-					<h2 class="display-sm text-ink mb-sm">Reading the Level Meter</h2>
-					<div class="overflow-x-auto mt-4">
-						<table class="w-full text-left border-collapse border border-hairline text-sm">
-							<thead>
-								<tr class="bg-canvas text-ink border-b border-hairline">
-									<th class="p-3">What You See</th>
-									<th class="p-3">What It Means</th>
-									<th class="p-3">What to Do</th>
-								</tr>
-							</thead>
-							<tbody class="text-body divide-y divide-hairline">
-								<tr>
-									<td class="p-3 font-medium text-ink">No movement</td>
-									<td class="p-3">No sound is reaching the browser</td>
-									<td class="p-3">Check the mute switch, the selected device and system privacy settings</td>
-								</tr>
-								<tr>
-									<td class="p-3 font-medium text-ink">Barely moves (below about -45 dB)</td>
-									<td class="p-3">Too quiet for calls</td>
-									<td class="p-3">Move closer or raise the input level in sound settings</td>
-								</tr>
-								<tr>
-									<td class="p-3 font-medium text-ink">Green, touching yellow when loud</td>
-									<td class="p-3">A good level</td>
-									<td class="p-3">Nothing. This is what you want</td>
-								</tr>
-								<tr>
-									<td class="p-3 font-medium text-ink">Red and a "Clipping" warning</td>
-									<td class="p-3">Too loud, so peaks are cut off and distort</td>
-									<td class="p-3">Lower the input level or move the mic back</td>
-								</tr>
-								<tr>
-									<td class="p-3 font-medium text-ink">Moves with no one talking</td>
-									<td class="p-3">Background noise, fan hum or electrical interference</td>
-									<td class="p-3">Turn on noise suppression, move away from fans, or try another port</td>
-								</tr>
-							</tbody>
-						</table>
-					</div>
-				</div>
+		<div>
+			<h2 class="display-sm text-ink mb-sm">How Loud Should Your Mic Be?</h2>
+			<p class="body-md text-body mb-md">
+				For calls, streaming and gaming chat, aim for your normal speaking voice to land around <strong>-20 to -10 dB</strong> on the meter here, with loud laughs or shouts peaking no higher than about <strong>-6 dB</strong>. That leaves room so loud moments don't clip, while staying well above background noise.
+			</p>
+			<p class="body-md text-body mb-md">
+				If you sit lower than about -30 dB when talking, others will have to turn you up, and their app's automatic gain will raise your background noise along with your voice. If you regularly hit the red, your voice will crackle on loud words. Adjust in this order:
+			</p>
+			<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+				<li><strong>Position first:</strong> a headset boom should sit about two finger widths from the corner of your mouth, slightly to the side so breathing doesn't hit it.</li>
+				<li><strong>Then input volume:</strong> raise or lower it in your system sound settings.</li>
+				<li><strong>Boost last:</strong> microphone boost raises noise as well as your voice, so use the smallest amount that works.</li>
+			</ul>
+		</div>
 
-				<div class="border-t border-hairline pt-xl">
-					<h2 class="display-sm text-ink mb-sm">Headset Mic Test (PS5, USB and 3.5 mm)</h2>
-					<p class="body-md text-body mb-md">
-						Headsets fail in a few predictable ways, and the type of connection tells you where to look.
-					</p>
-					<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
-						<li><strong>USB and wireless headsets</strong> appear as their own device. Pick them from the Microphone list. If the headset is missing, try another USB port and check the dongle is paired.</li>
-						<li><strong>3.5 mm headsets with one plug</strong> need a combo (TRRS) jack. On a desktop PC with separate pink and green jacks, use a headset splitter, or the mic will not be detected.</li>
-						<li><strong>PS5 and Xbox headsets</strong> can be tested by plugging them into a PC or laptop. If the mic works here, the problem is in the console's sound settings or the controller's mute button.</li>
-						<li><strong>Boom and inline mics</strong> often have a mute switch on the cable or a flip-to-mute boom. Check it before anything else.</li>
-					</ul>
-				</div>
+		<div>
+			<h2 class="display-sm text-ink mb-sm">What Your Playback Tells You</h2>
+			<p class="body-md text-body mb-md">
+				Listen to your recording carefully, ideally with headphones. Each kind of problem has a usual cause:
+			</p>
+			<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+				<li><strong>Hiss or static:</strong> too much mic boost, a cheap USB hub, or interference near the cable. Lower boost and plug in directly.</li>
+				<li><strong>Muffled or distant:</strong> the mic is pointing away from you, covered by clothing, or you are using the laptop or webcam mic by mistake. Check the Microphone list.</li>
+				<li><strong>Robotic or choppy:</strong> often audio enhancements, a weak Bluetooth link, or a busy computer. Turn off enhancements and close heavy apps.</li>
+				<li><strong>Echo or room sound:</strong> a hard, empty room reflects your voice. Soft furnishings and a closer mic help more than any setting.</li>
+				<li><strong>Hum or buzz:</strong> electrical interference, often from a charger or a ground loop with speakers. Try another USB port or unplug nearby chargers.</li>
+			</ul>
+		</div>
 
-				<div class="border-t border-hairline pt-xl">
-					<h2 class="display-sm text-ink mb-sm">Mic Test for Discord</h2>
-					<p class="body-md text-body mb-md">
-						If your mic passes this test but Discord can't hear you, the mic is fine and the problem is in Discord's settings. Open User Settings, then Voice & Video, and set Input Device to the same microphone you picked here. Lower Input Sensitivity or switch to automatic, and make sure you have not muted yourself or been server-muted.
-					</p>
-				</div>
+		<div>
+			<h2 class="display-sm text-ink mb-sm">Testing a Laptop or Webcam Mic</h2>
+			<p class="body-md text-body">
+				Laptops usually have a built-in microphone array above the screen or near the keyboard, and webcams add their own mic. Both appear in the Microphone list, so you can test each in turn and compare the playback. Built-in mics pick up keyboard and fan noise easily, so a headset usually sounds clearer on calls. If the built-in mic shows no level at all, check for a mute key with a microphone icon on the keyboard, and check the privacy settings described above.
+			</p>
+		</div>
 
-				<div class="border-t border-hairline pt-xl">
-					<h2 class="display-sm text-ink mb-sm">Mic Not Working on Windows 10 or 11</h2>
-					<ol class="list-decimal pl-6 body-md text-body flex flex-col gap-2">
-						<li>Open Settings &gt; Privacy &amp; security &gt; Microphone. Turn on Microphone access and Let desktop apps access your microphone.</li>
-						<li>Open Settings &gt; System &gt; Sound. Under Input, choose your microphone and speak to check the volume bar moves.</li>
-						<li>Select the mic and raise Input volume. Turn off audio enhancements if your voice sounds robotic.</li>
-						<li>Run the Recording Audio troubleshooter, then restart the browser and test again here.</li>
-					</ol>
-					<p class="body-md text-body mt-md">
-						Our guide <a href="/guides/mic-not-working-windows-11" class="text-primary hover:underline font-medium">Mic Not Working on Windows 11: Fixes</a> covers drivers, privacy settings and hardware checks step by step.
-					</p>
-				</div>
+		<div>
+			<h2 class="display-sm text-ink mb-sm">Limitations</h2>
+			<p class="body-md text-body mb-md">
+				Browsers apply their own echo cancellation, noise suppression and automatic gain to the mic, the same way video call sites do. That means your recording here is close to how you sound in a browser call, but it may differ from a recording app that captures raw audio. The level meter shows level relative to digital full scale, not sound pressure, so it cannot measure how loud a room is.
+			</p>
+		</div>
 
-				<div class="border-t border-hairline pt-xl">
-					<h2 class="display-sm text-ink mb-sm">Mic Not Working on Mac</h2>
-					<p class="body-md text-body mb-md">
-						Open System Settings &gt; Privacy &amp; Security &gt; Microphone and turn on access for your browser. Then go to System Settings &gt; Sound &gt; Input, select the microphone and raise Input volume. If your browser was open when you changed the permission, quit and reopen it before testing again.
-					</p>
-				</div>
+		<div>
+			<h2 class="display-sm text-ink mb-sm">Related Tests</h2>
+			<p class="body-md text-body mb-md">
+				Setting up a headset or a gaming desk? These tests check the rest of your gear:
+			</p>
+			<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+				<li><a href="/left-right-speaker-test" class="text-primary hover:underline font-medium">Left Right Speaker Test</a>: confirm your headset or speakers play the right channel on each side.</li>
+				<li><a href="/polling-rate-test" class="text-primary hover:underline font-medium">Mouse Polling Rate Test</a>: check your mouse reports at the rate it should.</li>
+				<li><a href="/touch-screen-test" class="text-primary hover:underline font-medium">Touch Screen Test</a>: check a phone, tablet or laptop touchscreen.</li>
+			</ul>
+		</div>
 
-				<div class="border-t border-hairline pt-xl">
-					<h2 class="display-sm text-ink mb-sm">How Loud Should Your Mic Be?</h2>
-					<p class="body-md text-body mb-md">
-						For calls, streaming and gaming chat, aim for your normal speaking voice to land around <strong>-20 to -10 dB</strong> on the meter here, with loud laughs or shouts peaking no higher than about <strong>-6 dB</strong>. That leaves room so loud moments don't clip, while staying well above background noise.
-					</p>
-					<p class="body-md text-body mb-md">
-						If you sit lower than about -30 dB when talking, others will have to turn you up, and their app's automatic gain will raise your background noise along with your voice. If you regularly hit the red, your voice will crackle on loud words. Adjust in this order:
-					</p>
-					<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
-						<li><strong>Position first:</strong> a headset boom should sit about two finger widths from the corner of your mouth, slightly to the side so breathing doesn't hit it.</li>
-						<li><strong>Then input volume:</strong> raise or lower it in your system sound settings.</li>
-						<li><strong>Boost last:</strong> microphone boost raises noise as well as your voice, so use the smallest amount that works.</li>
-					</ul>
-				</div>
-
-				<div class="border-t border-hairline pt-xl">
-					<h2 class="display-sm text-ink mb-sm">What Your Playback Tells You</h2>
-					<p class="body-md text-body mb-md">
-						Listen to your recording carefully, ideally with headphones. Each kind of problem has a usual cause:
-					</p>
-					<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
-						<li><strong>Hiss or static:</strong> too much mic boost, a cheap USB hub, or interference near the cable. Lower boost and plug in directly.</li>
-						<li><strong>Muffled or distant:</strong> the mic is pointing away from you, covered by clothing, or you are using the laptop or webcam mic by mistake. Check the Microphone list.</li>
-						<li><strong>Robotic or choppy:</strong> often audio enhancements, a weak Bluetooth link, or a busy computer. Turn off enhancements and close heavy apps.</li>
-						<li><strong>Echo or room sound:</strong> a hard, empty room reflects your voice. Soft furnishings and a closer mic help more than any setting.</li>
-						<li><strong>Hum or buzz:</strong> electrical interference, often from a charger or a ground loop with speakers. Try another USB port or unplug nearby chargers.</li>
-					</ul>
-				</div>
-
-				<div class="border-t border-hairline pt-xl">
-					<h2 class="display-sm text-ink mb-sm">Testing a Laptop or Webcam Mic</h2>
-					<p class="body-md text-body">
-						Laptops usually have a built-in microphone array above the screen or near the keyboard, and webcams add their own mic. Both appear in the Microphone list, so you can test each in turn and compare the playback. Built-in mics pick up keyboard and fan noise easily, so a headset usually sounds clearer on calls. If the built-in mic shows no level at all, check for a mute key with a microphone icon on the keyboard, and check the privacy settings described above.
-					</p>
-				</div>
-
-				<div class="border-t border-hairline pt-xl">
-					<h2 class="display-sm text-ink mb-sm">Limitations</h2>
-					<p class="body-md text-body mb-md">
-						Browsers apply their own echo cancellation, noise suppression and automatic gain to the mic, the same way video call sites do. That means your recording here is close to how you sound in a browser call, but it may differ from a recording app that captures raw audio. The level meter shows level relative to digital full scale, not sound pressure, so it cannot measure how loud a room is.
-					</p>
-				</div>
-
-				<div class="border-t border-hairline pt-xl">
-					<h2 class="display-sm text-ink mb-sm">Related Tests</h2>
-					<p class="body-md text-body mb-md">
-						Setting up a headset or a gaming desk? These tests check the rest of your gear:
-					</p>
-					<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
-						<li><a href="/left-right-speaker-test" class="text-primary hover:underline font-medium">Left Right Speaker Test</a>: confirm your headset or speakers play the right channel on each side.</li>
-						<li><a href="/polling-rate-test" class="text-primary hover:underline font-medium">Mouse Polling Rate Test</a>: check your mouse reports at the rate it should.</li>
-						<li><a href="/touch-screen-test" class="text-primary hover:underline font-medium">Touch Screen Test</a>: check a phone, tablet or laptop touchscreen.</li>
-					</ul>
-				</div>
-
-			</div>
-		</section>
-
-		<GuideFaq heading="Frequently Asked Questions: Mic Test" faqs={faqs} />
-
-	</main>
-
-	<Footer />
-</Layout>
+</ToolLayout>

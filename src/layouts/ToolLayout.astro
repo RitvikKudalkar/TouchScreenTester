@@ -1,78 +1,103 @@
 ---
-// Shared shell for device tool pages: hero, tool, MoreTestsGrid, content and FAQ.
-// Put the tool in the "tool" slot and the long-form content in the default slot.
+// Shared shell for every test page: a split first screen (title and status on the left,
+// the tool itself on the right), then related tests, the long-form article and the FAQ.
+// Put the tool in the "tool" slot and the article in the default slot.
 import Layout from './Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MoreTestsGrid from '../components/MoreTestsGrid.astro';
+import TestModesGrid from '../components/TestModesGrid.astro';
+import StatusBand from '../components/StatusBand.astro';
+import Telemetry from '../components/Telemetry.astro';
 import GuideFaq from '../components/guides/GuideFaq.astro';
 import type { Faq } from '../data/guides';
 import { faqSchema } from '../data/schema';
+import { fitStyle } from '../utils/fit';
+import ArchivePhoto from '../components/ArchivePhoto.astro';
+import { tests, type TestCategory } from '../data/tests';
+import type { ArchiveKey } from '../data/archive';
 
 interface Props {
 	title: string;
 	description: string;
 	/** Route path, e.g. "/cps-test". */
 	path: string;
-	badge: string;
-	tagline: string;
 	heading: string;
 	intro: string;
-	startLabel: string;
 	faqs: Faq[];
 	faqHeading: string;
-	/** Element focused when the start button is pressed. */
+	/** JSON-LD objects to emit instead of the default FAQPage built from `faqs`. */
+	schema?: object[];
+	/** Touch pages show the touch-test tabs and the live screen telemetry. */
+	touch?: boolean;
+	/** Element focused when the page loads with #test in the URL. */
 	focusId?: string;
 }
 
-const { title, description, path, badge, tagline, heading, intro, startLabel, faqs, faqHeading, focusId } = Astro.props;
+const { title, description, path, heading, intro, faqs, faqHeading, schema, touch = false, focusId } = Astro.props;
 const canonicalUrl = new URL(path, Astro.site ?? Astro.url).href;
+const jsonLd = schema ?? [faqSchema(faqs)];
+
+// The article opens beside a photograph of the kind of device the test is for.
+const CATEGORY_PHOTOS: Record<TestCategory, ArchiveKey> = { touch: 'palm', display: 'newton', audio: 'shure', input: 'engelbart', controller: 'atari' };
+const category = tests.find(t => t.href === path)?.category ?? 'touch';
+const photo: ArchiveKey = path.includes('speaker') ? 'horn' : path.includes('keyboard') ? 'modelM' : CATEGORY_PHOTOS[category];
 ---
 
 <Layout title={title} description={description} canonicalUrl={canonicalUrl}>
-	<script type="application/ld+json" set:html={JSON.stringify(faqSchema(faqs))}></script>
+	{jsonLd.map(item => <script type="application/ld+json" set:html={JSON.stringify(item)}></script>)}
 	<Header />
 
-	<main class="flex-1 w-full flex flex-col items-center">
+	<main id="main" tabindex="-1" class="flex-1 w-full outline-none">
+		<section class="wrap pt-md pb-xl lg:pb-4xl">
+			<div class="tool-split">
+				<div class="tool-intro bg-paper p-lg sm:p-xl">
+					<StatusBand />
+					<h1 class="display-xl display-fit text-ink mt-xl" style={fitStyle(heading)}>{heading}</h1>
+					<p class="body-lg text-ink mt-lg max-w-[36ch]">{intro}</p>
+					<div class="hidden lg:block">
+						{touch && <Telemetry class="mt-lg max-w-[40ch]" />}
+						<p class="body-md text-muted mt-lg">Runs in your browser. Nothing is uploaded.</p>
+						{touch && <TestModesGrid class="mt-xl" />}
+					</div>
+				</div>
 
-		<section class="w-full max-w-[1400px] flex flex-col items-center text-center px-lg pt-5xl pb-xl relative">
-			<div class="hero-banner mb-lg">
-				<span class="hero-badge mr-2">{badge}</span>
-				<span class="body-sm text-body">{tagline}</span>
-			</div>
-			<h1 class="display-xl text-ink mb-md">{heading}</h1>
-			<p class="body-lg text-body max-w-[44rem] mb-xl">{intro}</p>
+				<div id="tester-section" class="tool-stage bg-surface p-sm sm:p-lg min-w-0" data-focus={focusId} data-ui>
+					<slot name="tool" />
+				</div>
 
-			<div class="flex flex-col items-center gap-md w-full mt-4">
-				<button id="start-test-btn" class="btn-primary text-lg px-8 py-4 mb-2" data-focus={focusId}>{startLabel}</button>
-				<p class="caption text-mute">Runs entirely in your browser. Nothing is uploaded.</p>
+				<div class="lg:hidden bg-paper p-lg">
+					{touch && <Telemetry class="max-w-[40ch] mb-lg" />}
+					<p class="body-md text-muted">Runs in your browser. Nothing is uploaded.</p>
+					{touch && <TestModesGrid class="mt-xl" />}
+				</div>
 			</div>
 		</section>
 
-		<section id="tester-section" class="w-full max-w-[1400px] px-md md:px-lg py-xl flex flex-col items-center scroll-mt-20">
-			<slot name="tool" />
-			<MoreTestsGrid />
-		</section>
+		<MoreTestsGrid />
 
-		<section class="w-full bg-canvas-soft border-t border-b border-hairline py-5xl mt-xl">
-			<div class="w-full max-w-[900px] mx-auto px-lg flex flex-col gap-2xl">
-				<slot />
+		<section class="field-surface section-gap">
+			<div class="wrap article-split">
+				<div class="article">
+					<slot />
+				</div>
+				<aside class="article-photo">
+					<ArchivePhoto photo={photo} size={320} />
+				</aside>
 			</div>
 		</section>
 
 		<GuideFaq heading={faqHeading} faqs={faqs} />
-
 	</main>
 
 	<Footer />
 </Layout>
 
 <script>
-	const startBtn = document.getElementById('start-test-btn');
-	startBtn?.addEventListener('click', (e) => {
-		e.preventDefault();
-		document.getElementById('tester-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-		const focusId = startBtn.dataset.focus;
-		if (focusId) document.getElementById(focusId)?.focus({ preventScroll: true });
-	});
+	// Deep links like /cps-test#test focus the tool straight away.
+	const stage = document.getElementById('tester-section');
+	const focusId = stage?.dataset.focus;
+	if (focusId && location.hash === '#test') {
+		document.getElementById(focusId)?.focus({ preventScroll: false });
+	}
 </script>

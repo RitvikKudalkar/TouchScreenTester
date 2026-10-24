@@ -3,6 +3,8 @@
 // that doesn't light up is being blocked; a key that lights up without being pressed is
 // a ghost.
 
+import { savePage, level } from './check-sheet';
+
 const board = document.getElementById('kbg-board')!;
 const heldEl = document.getElementById('kbg-held')!;
 const maxEl = document.getElementById('kbg-max')!;
@@ -37,7 +39,7 @@ function render() {
     el.toggleAttribute('data-seen', seen.has(code));
   }
   for (const combo of combos) {
-    combo.el.querySelector('[data-role="mark"]')!.textContent = combo.done ? '✓' : '○';
+    combo.el.querySelector('[data-role="mark"]')!.textContent = combo.done ? '✓' : '○'; // taste-skill-ignore: text check mark
     combo.el.querySelector('[data-role="state"]')!.textContent = combo.done ? 'registered' : 'not yet registered';
     combo.el.style.color = combo.done ? 'var(--color-ink)' : '';
   }
@@ -46,6 +48,8 @@ function render() {
 function status() {
   if (held.size) statusEl.textContent = `Holding ${held.size}: ${[...held].map(label).join(' + ')}`;
   else if (max) statusEl.textContent = `Most keys registered at once: ${max} (${maxKeys.map(label).join(' + ')}).`;
+  level(held.size / 10);
+  if (!held.size && max) savePage(max >= 6 ? 'pass' : 'info', `${max} keys at once`);
 }
 
 board.addEventListener('keydown', (e) => {
@@ -85,7 +89,7 @@ resetBtn.addEventListener('click', () => {
   max = 0;
   maxKeys = [];
   combos.forEach(c => (c.done = false));
-  statusEl.textContent = 'Click the keyboard above, then press and hold keys. Held keys turn blue.';
+  statusEl.textContent = 'Click the keyboard above, then press and hold keys. Held keys turn green.';
   render();
   board.focus();
 });

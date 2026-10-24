@@ -19,7 +19,7 @@ const modes: { id: TestMode; label: string }[] = [
 ];
 ---
 
-<div id="tester-container" class="w-full flex flex-col items-center gap-xl relative z-10" data-initial-mode={initialMode}>
+<div id="tester-container" class="w-full flex flex-col gap-md relative" data-initial-mode={initialMode}>
 
   {showModeSwitcher && (
     <div class="segmented" role="group" aria-label="Test mode">
@@ -35,31 +35,30 @@ const modes: { id: TestMode; label: string }[] = [
     </div>
   )}
 
-  <!-- Test Information Area (Feedback) -->
-  <div id="test-info" class="text-center min-h-16 flex flex-col items-center justify-center gap-1" aria-live="polite">
-    <span class="caption-mono uppercase tracking-wider text-mute inline-flex items-center gap-2 px-2.5 py-1 mb-1 rounded-full border border-hairline bg-canvas/70 backdrop-blur">
-      <span class="live-dot" aria-hidden="true"></span>
-      <span id="test-mode-name">{modes.find(mode => mode.id === initialMode)?.label}</span>
-    </span>
-    <p class="display-md text-ink" id="test-status">Start touching to test</p>
-    <p class="body-sm text-mute" id="test-details">Waiting for input...</p>
+  <!-- Status line (feedback) -->
+  <div id="test-info" class="flex flex-wrap items-end justify-between gap-x-lg gap-y-1 min-h-16" aria-live="polite">
+    <div class="min-w-0">
+      <p class="body-md-strong text-muted"><span id="test-mode-name">{modes.find(mode => mode.id === initialMode)?.label}</span> mode</p>
+      <p class="display-sm text-ink" id="test-status">Start touching to test</p>
+    </div>
+    <p class="body-md text-ink tabular" id="test-details">Waiting for input...</p>
   </div>
 
   <!-- Mode-specific controls -->
   <div id="deadzone-controls" class="flex items-center gap-sm" hidden={initialMode !== 'deadzone'}>
-    <label for="deadzone-density" class="body-sm text-body">Grid size</label>
-    <select id="deadzone-density" class="body-sm bg-canvas text-ink border border-hairline rounded-md px-2 py-1">
-      <option value="coarse">Coarse · 24 cells</option>
-      <option value="fine">Fine · 96 cells</option>
-      <option value="max">Very fine · 216 cells</option>
+    <label for="deadzone-density" class="body-md-strong text-ink">Grid size</label>
+    <select id="deadzone-density" class="field">
+      <option value="coarse">Coarse, 24 cells</option>
+      <option value="fine">Fine, 96 cells</option>
+      <option value="max">Very fine, 216 cells</option>
     </select>
   </div>
   <div id="ghost-controls" hidden={initialMode !== 'ghost'}>
-    <button id="ghost-start-btn" class="btn-primary text-sm px-4 py-2" type="button">Start 30s Monitor</button>
+    <button id="ghost-start-btn" class="btn-primary" type="button">Start 30s monitor</button>
   </div>
 
-  <!-- Test Area -->
-  <div id="test-area" class="w-full max-w-[56rem] h-[60vh] md:h-[520px] touch-surface touch-test-area relative overflow-hidden">
+  <!-- Test area -->
+  <div id="test-area" class="w-full h-[62svh] min-h-[360px] lg:h-[calc(100dvh-330px)] lg:min-h-[420px] touch-surface touch-test-area relative overflow-hidden" data-ui>
 
     <!-- Canvas for trail -->
     <canvas id="trail-canvas" class="absolute inset-0 w-full h-full pointer-events-none" hidden></canvas>
@@ -76,54 +75,61 @@ const modes: { id: TestMode; label: string }[] = [
     <!-- Idle hint / ghost countdown (text set by the script) -->
     <div id="test-hint" class="test-hint">
       <span id="test-hint-icon" class="test-hint-icon" aria-hidden="true">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M10.05 4.575a1.575 1.575 0 10-3.15 0v3m3.15-3v-1.5a1.575 1.575 0 013.15 0v1.5m-3.15 0l.075 5.925m3.075.75V4.575m0 0a1.575 1.575 0 013.15 0V15M6.9 7.575a1.575 1.575 0 10-3.15 0v8.175a6.75 6.75 0 006.75 6.75h2.018a5.25 5.25 0 003.712-1.538l1.732-1.732a5.25 5.25 0 001.538-3.712l.003-2.024a.668.668 0 01.198-.471 1.575 1.575 0 10-2.228-2.228 3.818 3.818 0 00-1.12 2.687M6.9 7.575V12m6.27 4.318A4.49 4.49 0 0116.35 15"></path></svg>
+        <span class="disc" style="--d: 22px; --disc-fill: var(--color-accent)"></span>
       </span>
       <span id="test-hint-count" class="test-hint-count" hidden></span>
-      <p id="test-hint-text" class="body-sm text-body max-w-[22rem]"></p>
+      <p id="test-hint-text" class="body-md text-ink max-w-[24rem]"></p>
     </div>
 
     <!-- Accuracy Target -->
     <div id="accuracy-target" class="accuracy-target absolute pointer-events-none -translate-x-1/2 -translate-y-1/2" hidden></div>
   </div>
 
-  <!-- Action Buttons -->
-  <div class="flex items-center gap-md mt-4">
-    <button id="view-results-btn" class="btn-primary text-sm px-4 py-2" type="button">
-      View Results
-    </button>
-    <button id="fullscreen-btn" class="btn-secondary text-sm px-4 py-2 hidden md:flex" type="button">
-      Toggle Fullscreen
-    </button>
+  <!-- Actions -->
+  <div class="flex flex-wrap items-center gap-sm">
+    <button id="view-results-btn" class="btn-primary" type="button">See results</button>
+    <button id="fullscreen-btn" class="btn-secondary hidden md:inline-flex" type="button">Full screen</button>
   </div>
 </div>
 
-<!-- Results Dialog -->
-<dialog
-  id="results-modal"
-  aria-labelledby="results-title"
-  class="m-auto w-[calc(100%-2rem)] max-w-[42rem] max-h-[90vh] overflow-y-auto p-0 bg-canvas text-ink rounded-2xl shadow-2xl border border-hairline backdrop:bg-black/60 backdrop:backdrop-blur-sm"
->
+<!-- The result slip -->
+<dialog id="results-modal" aria-labelledby="results-title" class="result-slip">
   <div class="flex flex-col">
-    <div class="h-1 bg-linear-to-r from-[#007cf0] via-[#00dfd8] to-[#7928ca]" aria-hidden="true"></div>
-    <div class="p-lg border-b border-hairline flex items-center justify-between">
-      <h2 id="results-title" class="display-md text-ink">Diagnostic Session Results</h2>
-      <button id="close-results-btn" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-canvas-soft transition-colors" aria-label="Close results" type="button">
-        <svg class="w-5 h-5 text-mute" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-      </button>
+    <div class="p-lg sm:px-xl flex items-start justify-between gap-md">
+      <div class="flex items-center gap-md">
+        <span class="disc disc-pass" style="--d: 44px" aria-hidden="true"></span>
+        <h2 id="results-title" class="display-md text-ink">Your results</h2>
+      </div>
+      <button id="close-results-btn" class="btn-quiet shrink-0" aria-label="Close results" type="button">Close</button>
     </div>
 
     <!-- Result sections are rendered by the script -->
-    <div id="results-body" class="p-lg flex flex-col gap-xl"></div>
+    <div id="results-body" class="px-lg sm:px-xl pb-lg flex flex-col gap-xl"></div>
 
-    <div class="p-lg border-t border-hairline bg-canvas-soft flex flex-wrap items-center justify-end gap-md">
+    <div class="p-lg sm:px-xl bg-surface flex flex-wrap items-center gap-sm">
+      <button id="download-report-btn" class="btn-primary" type="button">Download report (.txt)</button>
+      <button id="download-image-btn" class="btn-secondary" type="button">Download image (.png)</button>
       <button id="share-results-btn" class="btn-secondary" type="button" hidden>Share</button>
-      <button id="download-image-btn" class="btn-secondary" type="button">Download Image (.png)</button>
-      <button id="download-report-btn" class="btn-primary" type="button">
-        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-        Download Report (.txt)
-      </button>
+      <p class="body-md text-muted w-full">Each mode you run is saved to your check sheet in this browser.</p>
     </div>
   </div>
 </dialog>
+
+<style>
+  .result-slip {
+    margin: auto;
+    width: min(100% - 2rem, 42rem);
+    max-height: 90dvh;
+    overflow-y: auto;
+    padding: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.35); /* taste-skill-ignore: dialog floats */
+  }
+  .result-slip::backdrop { background: rgb(10 18 13 / 0.55); }
+  .result-slip :global(dl) { font-size: var(--step-body); }
+  /* Dead-zone cells keep a faint grid so missed cells can be located. */
+  #deadzone-grid :global(> *) { border-color: var(--color-surface-2) !important; }
+</style>
 
 <script src="../scripts/touch-tests.ts"></script>

@@ -4,6 +4,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { AUTHOR, type Faq, type Guide } from '../data/guides';
 import { faqSchema as buildFaqSchema } from '../data/schema';
+import ArchivePhoto from '../components/ArchivePhoto.astro';
+import type { ArchiveKey } from '../data/archive';
 
 interface Props {
 	guide: Guide;
@@ -52,6 +54,16 @@ const breadcrumbSchema = {
 };
 
 const faqSchema = faqs.length > 0 && buildFaqSchema(faqs);
+
+// A photograph of the device the guide is about stands beside the title on wide screens.
+const s = guide.slug;
+const heroPhoto: ArchiveKey =
+	/mic/.test(s) ? 'shure'
+	: /earbud|speaker/.test(s) ? 'horn'
+	: /keyboard/.test(s) ? 'modelM'
+	: /mouse/.test(s) ? 'engelbart'
+	: /ghost|sampling|android|iphone/.test(s) ? 'palm'
+	: 'newton';
 ---
 
 <Layout title={guide.title} description={guide.description} canonicalUrl={url} ogType="article">
@@ -59,6 +71,138 @@ const faqSchema = faqs.length > 0 && buildFaqSchema(faqs);
 	<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)}></script>
 	{faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>}
 	<Header />
+	<div class="guide-hero-photo" data-reveal>
+		<ArchivePhoto photo={heroPhoto} size={640} loading="eager" />
+	</div>
 	<slot />
+
+	<!-- Sticky contents for wide screens, filled from the article's h2s -->
+	<nav class="guide-toc" aria-label="On this page" data-toc hidden>
+		<p class="body-md-strong text-ink mb-sm">On this page</p>
+		<ol class="flex flex-col gap-1" data-toc-list></ol>
+	</nav>
+
+	<aside class="wrap pb-section">
+		<a href={guide.test.href} class="run-strip field-fail" data-reveal>
+			<span class="disc" style="--d: clamp(56px, 7vw, 96px); --disc-fill: var(--color-fail-strong)" aria-hidden="true"></span>
+			<span>
+				<span class="display-md block">Check it now</span>
+				<span class="body-lg block mt-2">Open the {guide.test.label}. It runs in your browser and takes about a minute.</span>
+			</span>
+		</a>
+	</aside>
 	<Footer />
 </Layout>
+
+<style>
+	.run-strip {
+		display: flex;
+		align-items: center;
+		gap: clamp(20px, 3vw, 40px);
+		padding: clamp(24px, 4vw, 56px);
+		transition: transform 0.2s var(--ease-out);
+	}
+	.run-strip:hover .display-md { text-decoration: underline; text-decoration-thickness: 3px; }
+	.run-strip:active { transform: scale(0.99); }
+	.pb-section { padding-bottom: clamp(72px, 9vw, 160px); }
+
+	:global(.guide) {
+		--fit-width: min(68ch, calc(100vw - 2 * var(--spacing-gutter)));
+	}
+	:global(.guide) > :global(*) { max-width: 68ch; }
+	:global(.guide-body.article) { margin-top: clamp(80px, 8vw, 120px); }
+	/* Content that sits in its own surface section (device guides) lines up with the wrap. */
+	:global(section.field-surface > .guide-body.article) {
+		margin-top: 0;
+		margin-inline: max(var(--spacing-gutter), calc((100vw - 1440px) / 2 + var(--spacing-gutter)));
+	}
+
+	.guide-hero-photo { display: none; }
+	@media (min-width: 1280px) {
+		.guide-hero-photo {
+			display: block;
+			position: absolute;
+			top: 100px;
+			right: max(var(--spacing-gutter), calc((100vw - 1440px) / 2 + var(--spacing-gutter)));
+			width: min(640px, calc(100vw - 800px));
+		}
+		.guide-hero-photo :global(.archive-photo) { width: 100%; }
+	}
+
+	.guide-toc {
+		display: none;
+	}
+	@media (min-width: 1280px) {
+		.guide-toc:not([hidden]) {
+			display: block;
+			position: fixed;
+			top: 120px;
+			right: max(var(--spacing-gutter), calc((100vw - 1440px) / 2 + var(--spacing-gutter)));
+			width: 280px;
+			max-height: calc(100dvh - 160px);
+			overflow-y: auto;
+			transition: opacity 0.2s ease;
+		}
+		.guide-toc[data-away] { opacity: 0; pointer-events: none; }
+	}
+	.guide-toc :global(a) {
+		display: grid;
+		grid-template-columns: 10px 1fr;
+		gap: 10px;
+		align-items: baseline;
+		padding: 4px 0;
+		font-size: var(--step-body);
+		line-height: 1.35;
+		color: var(--color-ink);
+	}
+	.guide-toc :global(a::before) {
+		content: "";
+		width: 10px;
+		height: 10px;
+		border-radius: 9999px;
+		background: var(--color-surface-2);
+		transform: translateY(1px);
+		transition: background-color 0.2s ease;
+	}
+	.guide-toc :global(a[aria-current="true"]::before) { background: var(--color-accent); }
+	.guide-toc :global(a:hover) { text-decoration: underline; }
+</style>
+
+<script>
+	// Build the contents list from the article's h2s and mark the section being read.
+	const toc = document.querySelector<HTMLElement>('[data-toc]');
+	const list = toc?.querySelector('[data-toc-list]');
+	const headings = [...document.querySelectorAll<HTMLHeadingElement>('main h2')]
+		.filter(h => !h.closest('details, .faq-list') && !h.closest('section')?.querySelector('.faq-list'));
+	const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+	if (toc && list && headings.length >= 3) {
+		const links = headings.map(h => {
+			if (!h.id) h.id = slug(h.textContent ?? '');
+			const li = document.createElement('li');
+			const a = document.createElement('a');
+			a.href = `#${h.id}`;
+			a.textContent = h.textContent?.trim() ?? '';
+			li.append(a);
+			list.append(li);
+			return a;
+		});
+		toc.hidden = false;
+
+		const mark = () => {
+			let current = 0;
+			headings.forEach((h, i) => { if (h.getBoundingClientRect().top < 160) current = i; });
+			links.forEach((a, i) => a.setAttribute('aria-current', String(i === current)));
+		};
+		window.addEventListener('scroll', mark, { passive: true });
+		mark();
+
+		// Step aside while the footer or the closing strip is on screen.
+		const away = new Set<Element>();
+		const io = new IntersectionObserver(entries => {
+			entries.forEach(e => (e.isIntersecting ? away.add(e.target) : away.delete(e.target)));
+			toc.toggleAttribute('data-away', away.size > 0);
+		});
+		document.querySelectorAll('footer, .run-strip, .guide-hero-photo').forEach(el => io.observe(el));
+	}
+</script>

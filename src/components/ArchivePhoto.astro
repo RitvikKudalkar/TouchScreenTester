@@ -1,0 +1,61 @@
+---
+// A credited archival photograph, cropped to the contact disc and set in greyscale.
+import { Image } from 'astro:assets';
+import { archive, type ArchiveKey } from '../data/archive';
+
+interface Props {
+	photo: ArchiveKey;
+	/** Rendered diameter in CSS px (the image is generated at 2x). */
+	size?: number;
+	class?: string;
+	/** Show the caption and credit under the picture. */
+	credit?: boolean;
+	loading?: 'lazy' | 'eager';
+}
+
+const { photo, size = 240, class: className, credit = true, loading = 'lazy' } = Astro.props;
+const p = archive[photo];
+---
+
+<figure class:list={['archive-photo', className]} style={`--size: ${size}px`}>
+	<Image
+		src={p.src}
+		alt={p.alt}
+		width={size * 2}
+		height={size * 2}
+		fit="cover"
+		format="webp"
+		quality={72}
+		loading={loading}
+		style={p.focus ? `object-position: ${p.focus}` : undefined}
+	/>
+	{credit && (
+		<figcaption class="caption text-ink mt-sm">
+			{p.caption}{' '}
+			<span class="text-muted">
+				Photo: <a href={p.sourceUrl} class="underline hover:text-ink" rel="noopener">{p.author}</a>,
+				{' '}<a href={p.licenseUrl} class="underline hover:text-ink" rel="noopener license">{p.license}</a>, via Wikimedia Commons.
+			</span>
+		</figcaption>
+	)}
+</figure>
+
+<style>
+	.archive-photo {
+		width: min(100%, var(--size));
+	}
+	.archive-photo :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 1;
+		object-fit: cover;
+		border-radius: 9999px;
+		filter: grayscale(1) contrast(1.05);
+		transition: filter 0.4s ease, transform 0.6s var(--ease-out);
+	}
+	.archive-photo:hover :global(img) {
+		filter: grayscale(0.2);
+		transform: scale(1.02);
+	}
+</style>

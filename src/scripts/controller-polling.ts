@@ -4,6 +4,8 @@
 // per second. Browsers sample controllers on their own schedule, so the result is the rate
 // the browser sees, which can be lower than the controller's real polling rate.
 
+import { savePage, level } from './check-sheet';
+
 const RUN_MS = 10_000;
 const WINDOW_MS = 1000;
 // Longer gaps mean the stick stopped moving.
@@ -86,10 +88,11 @@ function startRun() {
 function finishRun() {
   run.active = false;
   startBtn.disabled = padIndex === null;
-  startBtn.textContent = 'Start 10s Test';
+  startBtn.textContent = 'Start 10s test';
   if (run.readings.length) {
     const avg = run.readings.reduce((a, b) => a + b, 0) / run.readings.length;
     statusEl.textContent = `Done: average ${Math.round(avg)} Hz, peak ${Math.round(run.peak)} Hz.`;
+    savePage('info', `${Math.round(avg)} Hz`);
   } else {
     statusEl.textContent = 'No movement detected. Rotate a stick continuously during the run.';
   }
@@ -119,6 +122,7 @@ function frame(ts: number) {
       run.peak = Math.max(run.peak, live);
     }
     liveEl.textContent = live > 0 ? `${Math.round(live)} Hz` : '--';
+    level(live / 1000);
     if (run.readings.length) {
       averageEl.textContent = `${Math.round(run.readings.reduce((a, b) => a + b, 0) / run.readings.length)} Hz`;
       peakEl.textContent = `${Math.round(run.peak)} Hz`;

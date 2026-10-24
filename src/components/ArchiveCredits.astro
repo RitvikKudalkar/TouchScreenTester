@@ -1,0 +1,22 @@
+---
+// One credit line for archival photos shown without their own caption.
+import { archive, type ArchiveKey } from '../data/archive';
+
+interface Props {
+	photos: ArchiveKey[];
+	class?: string;
+}
+
+const { photos, class: className } = Astro.props;
+const items = [...new Set(photos)].map(key => archive[key]);
+---
+
+<p class:list={['caption text-muted', className]}>
+	Photos via Wikimedia Commons:{' '}
+	{items.map((p, i) => (
+		<>
+			<a href={p.sourceUrl} class="underline hover:text-ink" rel="noopener">{p.title}</a> by {p.author},{' '}
+			<a href={p.licenseUrl} class="underline hover:text-ink" rel="noopener license">{p.license}</a>{i < items.length - 1 ? '; ' : '.'}
+		</>
+	))}
+</p>

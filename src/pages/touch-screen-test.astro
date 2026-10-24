@@ -1,9 +1,6 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import ToolLayout from '../layouts/ToolLayout.astro';
 import TouchTester from '../components/TouchTester.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import TestModesGrid from '../components/TestModesGrid.astro';
 
 const title = "Full-Screen Touch Screen Test — Online Hardware Diagnostic Lab";
 const description = "Run a comprehensive, full-screen touch diagnostic suite. Test for digitizer dead zones, measure multi-finger capabilities, and analyze touch latency with zero install.";
@@ -64,205 +61,96 @@ const faqSchema = {
 };
 ---
 
-<Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/touch-screen-test">
-	<script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
-	<Header />
+<ToolLayout
+	title={title}
+	description={description}
+	path="/touch-screen-test"
+	heading="Interactive Touch Screen Diagnostic Lab"
+	intro="A comprehensive, distraction-free environment to audit touch digitizer health, verify screen repairs, and detect hardware faults before warranty expiration."
+	faqs={faqSchema.mainEntity.map(item => ({ question: item.name, answer: item.acceptedAnswer.text }))}
+	faqHeading="Frequently Asked Questions: Hardware Diagnostics"
+	schema={[faqSchema]}
+	touch
+	focusId="test-area"
+>
+	<TouchTester slot="tool" showModeSwitcher />
 
-	<main class="flex-1 w-full flex flex-col items-center">
 		
-		<section class="w-full max-w-[1400px] flex flex-col items-center text-center px-lg pt-5xl pb-xl relative">
-			<div class="hero-banner mb-lg">
-				<span class="hero-badge mr-2">Pro Diagnostic Suite</span>
-				<span class="body-sm text-body">Full-Screen Hardware Validation</span>
-			</div>
-			<h1 class="display-xl text-ink mb-md">Interactive Touch Screen Diagnostic Lab</h1>
-			<p class="body-lg text-body max-w-[46rem] mb-xl">
-				A comprehensive, distraction-free environment to audit touch digitizer health, verify screen repairs, and detect hardware faults before warranty expiration.
+		<div>
+			<h2 class="display-md text-ink mb-sm">The Professional 5-Stage Screen Audit Protocol</h2>
+			<p class="body-md text-body mb-md">
+				Whether you manage enterprise device deployments, inspect pre-owned smartphones for resale, or want to audit a recent screen replacement, follow this five-stage testing workflow to thoroughly validate digitizer health:
 			</p>
 			
-			<div class="flex flex-col items-center gap-md w-full mt-4">
-				<button id="start-test-btn" class="btn-primary text-lg px-8 py-4 mb-2">Launch Diagnostic Canvas</button>
-				<TestModesGrid />
-			</div>
-		</section>
-
-		<!-- Interactive Tester Component -->
-		<section id="tester-section" class="w-full max-w-[1400px] px-md md:px-lg py-xl flex justify-center scroll-mt-20">
-			<TouchTester showModeSwitcher />
-		</section>
-
-		<script>
-			const startBtn = document.getElementById('start-test-btn');
-			if (startBtn) {
-				startBtn.addEventListener('click', (e) => {
-					e.preventDefault();
-					const testerSection = document.getElementById('tester-section');
-					if (testerSection) {
-						testerSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
-					}
-				});
-			}
-		</script>
-
-		<!-- Device Information Live Telemetry -->
-		<section class="w-full max-w-[1400px] px-lg py-3xl flex flex-col items-center">
-			<div class="card-marketing w-full max-w-[42rem]">
-				<h2 class="display-sm mb-md">Hardware Sensor Telemetry</h2>
-				<p class="body-sm text-body mb-lg">Real-time display characteristics reported by your operating system's browser engine.</p>
-				
-				<div class="flex flex-col gap-sm" id="device-info-container">
-					<div class="flex justify-between py-2 border-b border-hairline">
-						<span class="body-sm text-body">Touch Digitizer Status</span>
-						<span class="body-sm-strong text-ink" id="info-touch-support">Detecting...</span>
-					</div>
-					<div class="flex justify-between py-2 border-b border-hairline">
-						<span class="body-sm text-body">Hardware Touch Channels</span>
-						<span class="body-sm-strong text-ink" id="info-max-touches">Detecting...</span>
-					</div>
-					<div class="flex justify-between py-2 border-b border-hairline">
-						<span class="body-sm text-body">Viewport Resolution</span>
-						<span class="body-sm-strong text-ink" id="info-resolution">Detecting...</span>
-					</div>
-					<div class="flex justify-between py-2">
-						<span class="body-sm text-body">Display Pixel Ratio (DPR)</span>
-						<span class="body-sm-strong text-ink" id="info-dpr">Detecting...</span>
-					</div>
-				</div>
-			</div>
-		</section>
-
-		<!-- In-Depth Diagnostic Lab Content Section -->
-		<section class="w-full bg-canvas-soft border-t border-b border-hairline py-5xl">
-			<div class="w-full max-w-[900px] mx-auto px-lg flex flex-col gap-2xl">
-				
-				<div>
-					<h2 class="display-md text-ink mb-sm">The Professional 5-Stage Screen Audit Protocol</h2>
-					<p class="body-md text-body mb-md">
-						Whether you manage enterprise device deployments, inspect pre-owned smartphones for resale, or want to audit a recent screen replacement, follow this five-stage testing workflow to thoroughly validate digitizer health:
+			<div class="flex flex-col gap-lg mt-4">
+				<div class="card-surface p-lg">
+					<span class="caption text-primary font-bold block mb-1">Stage 1: Basic Response</span>
+					<h3 class="body-md-strong text-ink mb-1">General Touch Registration</h3>
+					<p class="body-sm text-body">
+						Tap across all quadrants. Ensure touch ripples appear immediately under your fingertip with zero coordinate displacement or input latency.
 					</p>
-					
-					<div class="flex flex-col gap-lg mt-4">
-						<div class="card-surface p-lg">
-							<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Stage 1: Basic Response</span>
-							<h3 class="body-md-strong text-ink mb-1">General Touch Registration</h3>
-							<p class="body-sm text-body">
-								Tap across all quadrants. Ensure touch ripples appear immediately under your fingertip with zero coordinate displacement or input latency.
-							</p>
-						</div>
-
-						<div class="card-surface p-lg">
-							<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Stage 2: Dead Zone Grid Mapping</span>
-							<h3 class="body-md-strong text-ink mb-1">Electrode Continuity Check</h3>
-							<p class="body-sm text-body">
-								Switch to the <a href="/touch-screen-dead-zone-test" class="text-primary hover:underline">Dead Zone Mode</a>. Swipe methodically across every block to ensure no rows or columns suffer from fractured Indium Tin Oxide (ITO) conductive lines.
-							</p>
-						</div>
-
-						<div class="card-surface p-lg">
-							<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Stage 3: Multi-Touch Capacity</span>
-							<h3 class="body-md-strong text-ink mb-1">Mutual Capacitance ADC Audit</h3>
-							<p class="body-sm text-body">
-								Switch to the <a href="/multi-touch-test" class="text-primary hover:underline">Multi-Touch Mode</a>. Place 5 to 10 fingers simultaneously on the screen. Verify that the hardware counter matches your physical finger count without dropping inputs.
-							</p>
-						</div>
-
-						<div class="card-surface p-lg">
-							<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Stage 4: Tracking Jitter & Continuity</span>
-							<h3 class="body-md-strong text-ink mb-1">Controller Interpolation Test</h3>
-							<p class="body-sm text-body">
-								Switch to the <a href="/touch-screen-sensitivity-test" class="text-primary hover:underline">Tracking Mode</a>. Draw slow diagonal lines from corner to corner. Straight lines should remain smooth and continuous without wavy stairstep artifacts.
-							</p>
-						</div>
-
-						<div class="card-surface p-lg">
-							<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Stage 5: Hit Precision & Latency</span>
-							<h3 class="body-md-strong text-ink mb-1">Centroid Estimation Benchmark</h3>
-							<p class="body-sm text-body">
-								Switch to the <a href="/touch-screen-accuracy-test" class="text-primary hover:underline">Accuracy Mode</a>. Tap the spawning bullseyes to calculate your device's average pixel offset distance and hardware response latency.
-							</p>
-						</div>
-
-						<div class="card-surface p-lg">
-							<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Stage 6: Touch Sampling Rate</span>
-							<h3 class="body-md-strong text-ink mb-1">Report Rate Measurement</h3>
-							<p class="body-sm text-body">
-								Switch to the <a href="/touch-sampling-rate-test" class="text-primary hover:underline">Sampling Rate Mode</a>. Move one finger in fast circles to measure how many touch samples per second the controller reports, with live, peak, and average readings.
-							</p>
-						</div>
-
-						<div class="card-surface p-lg">
-							<span class="caption-mono text-primary font-bold text-xs uppercase block mb-1">Stage 7: Ghost Touch Monitor</span>
-							<h3 class="body-md-strong text-ink mb-1">Phantom Input Check</h3>
-							<p class="body-sm text-body">
-								Switch to the <a href="/ghost-touch-test" class="text-primary hover:underline">Ghost Touch Mode</a>, press Start, and leave the device untouched for 30 seconds. Any touch the screen reports in that time is a phantom input, and its position is marked on the canvas.
-							</p>
-						</div>
-					</div>
 				</div>
 
-				<div class="border-t border-hairline pt-xl">
-					<h2 class="display-sm text-ink mb-sm">Understanding Modern Touch Controller Silicon</h2>
-					<p class="body-md text-body mb-md">
-						The touch digitizer controller is an unsung hero of modern mobile engineering. Mounted on the display flexible circuit (FPC), this microchip executes tens of thousands of analog capacitance scans every second:
+				<div class="card-surface p-lg">
+					<span class="caption text-primary font-bold block mb-1">Stage 2: Dead Zone Grid Mapping</span>
+					<h3 class="body-md-strong text-ink mb-1">Electrode Continuity Check</h3>
+					<p class="body-sm text-body">
+						Switch to the <a href="/touch-screen-dead-zone-test" class="text-primary hover:underline">Dead Zone Mode</a>. Swipe methodically across every block to ensure no rows or columns suffer from fractured Indium Tin Oxide (ITO) conductive lines.
 					</p>
-					<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
-						<li><strong>Baseline Capacitance Tracking:</strong> Continuously adjusts baseline charge levels to account for ambient temperature shifts and humidity.</li>
-						<li><strong>Palm & Moisture Rejection:</strong> Runs embedded heuristics to distinguish between intentional small fingertip ellipses versus broad palm contacts or flat water droplets.</li>
-						<li><strong>High-Speed Coordinate Interpolation:</strong> Sub-samples raw electrode data to report sub-pixel coordinates to the operating system at up to 480 times per second.</li>
-					</ul>
 				</div>
 
-			</div>
-		</section>
+				<div class="card-surface p-lg">
+					<span class="caption text-primary font-bold block mb-1">Stage 3: Multi-Touch Capacity</span>
+					<h3 class="body-md-strong text-ink mb-1">Mutual Capacitance ADC Audit</h3>
+					<p class="body-sm text-body">
+						Switch to the <a href="/multi-touch-test" class="text-primary hover:underline">Multi-Touch Mode</a>. Place 5 to 10 fingers simultaneously on the screen. Verify that the hardware counter matches your physical finger count without dropping inputs.
+					</p>
+				</div>
 
-		<!-- FAQ Section -->
-		<section class="w-full max-w-[1400px] px-lg py-5xl">
-			<div class="max-w-[48rem] mx-auto">
-				<h2 class="display-lg text-center mb-2xl">Frequently Asked Questions: Hardware Diagnostics</h2>
-				<div class="flex flex-col gap-md">
-					{faqSchema.mainEntity.map((item, idx) => (
-						<details class="faq-item group" open={idx === 0}>
-							<summary class="faq-summary">
-								{item.name}
-								<span class="faq-chevron" aria-hidden="true"></span>
-							</summary>
-							<p class="body-sm text-body mt-4 leading-relaxed">{item.acceptedAnswer.text}</p>
-						</details>
-					))}
+				<div class="card-surface p-lg">
+					<span class="caption text-primary font-bold block mb-1">Stage 4: Tracking Jitter & Continuity</span>
+					<h3 class="body-md-strong text-ink mb-1">Controller Interpolation Test</h3>
+					<p class="body-sm text-body">
+						Switch to the <a href="/touch-screen-sensitivity-test" class="text-primary hover:underline">Tracking Mode</a>. Draw slow diagonal lines from corner to corner. Straight lines should remain smooth and continuous without wavy stairstep artifacts.
+					</p>
+				</div>
+
+				<div class="card-surface p-lg">
+					<span class="caption text-primary font-bold block mb-1">Stage 5: Hit Precision & Latency</span>
+					<h3 class="body-md-strong text-ink mb-1">Centroid Estimation Benchmark</h3>
+					<p class="body-sm text-body">
+						Switch to the <a href="/touch-screen-accuracy-test" class="text-primary hover:underline">Accuracy Mode</a>. Tap the spawning bullseyes to calculate your device's average pixel offset distance and hardware response latency.
+					</p>
+				</div>
+
+				<div class="card-surface p-lg">
+					<span class="caption text-primary font-bold block mb-1">Stage 6: Touch Sampling Rate</span>
+					<h3 class="body-md-strong text-ink mb-1">Report Rate Measurement</h3>
+					<p class="body-sm text-body">
+						Switch to the <a href="/touch-sampling-rate-test" class="text-primary hover:underline">Sampling Rate Mode</a>. Move one finger in fast circles to measure how many touch samples per second the controller reports, with live, peak, and average readings.
+					</p>
+				</div>
+
+				<div class="card-surface p-lg">
+					<span class="caption text-primary font-bold block mb-1">Stage 7: Ghost Touch Monitor</span>
+					<h3 class="body-md-strong text-ink mb-1">Phantom Input Check</h3>
+					<p class="body-sm text-body">
+						Switch to the <a href="/ghost-touch-test" class="text-primary hover:underline">Ghost Touch Mode</a>, press Start, and leave the device untouched for 30 seconds. Any touch the screen reports in that time is a phantom input, and its position is marked on the canvas.
+					</p>
 				</div>
 			</div>
-		</section>
+		</div>
 
-	</main>
+		<div>
+			<h2 class="display-sm text-ink mb-sm">Understanding Modern Touch Controller Silicon</h2>
+			<p class="body-md text-body mb-md">
+				The touch digitizer controller is an unsung hero of modern mobile engineering. Mounted on the display flexible circuit (FPC), this microchip executes tens of thousands of analog capacitance scans every second:
+			</p>
+			<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+				<li><strong>Baseline Capacitance Tracking:</strong> Continuously adjusts baseline charge levels to account for ambient temperature shifts and humidity.</li>
+				<li><strong>Palm & Moisture Rejection:</strong> Runs embedded heuristics to distinguish between intentional small fingertip ellipses versus broad palm contacts or flat water droplets.</li>
+				<li><strong>High-Speed Coordinate Interpolation:</strong> Sub-samples raw electrode data to report sub-pixel coordinates to the operating system at up to 480 times per second.</li>
+			</ul>
+		</div>
 
-	<!-- Footer -->
-	<Footer />
-
-	<script>
-		document.addEventListener('DOMContentLoaded', () => {
-			const touchSupportEl = document.getElementById('info-touch-support');
-			const maxTouchesEl = document.getElementById('info-max-touches');
-			const resolutionEl = document.getElementById('info-resolution');
-			const dprEl = document.getElementById('info-dpr');
-
-			if (touchSupportEl) {
-				const hasTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-				touchSupportEl.textContent = hasTouch ? '✓ Hardware Digitizer Active' : 'Touch Digitizer Not Detected';
-				if (hasTouch) touchSupportEl.classList.add('text-success');
-			}
-
-			if (maxTouchesEl) {
-				const maxPoints = navigator.maxTouchPoints || 0;
-				maxTouchesEl.textContent = maxPoints > 0 ? `${maxPoints} Concurrent Points Supported` : 'Single Touch Only';
-			}
-
-			if (resolutionEl) {
-				resolutionEl.textContent = `${window.screen.width} × ${window.screen.height} px`;
-			}
-
-			if (dprEl) {
-				dprEl.textContent = `${window.devicePixelRatio || 1}x Pixel Scaling`;
-			}
-		});
-	</script>
-</Layout>
+</ToolLayout>

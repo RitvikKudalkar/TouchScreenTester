@@ -9,11 +9,11 @@ const buttons = [
 ];
 ---
 
-<div id="dbl-tester" class="w-full max-w-[56rem] flex flex-col items-center gap-lg relative z-10">
+<div id="dbl-tester" class="w-full max-w-[56rem] flex flex-col items-center gap-lg">
 
 	<div class="flex flex-wrap items-center justify-center gap-sm">
 		<label for="dbl-threshold" class="body-sm text-body">Flag clicks closer than</label>
-		<select id="dbl-threshold" class="body-sm bg-canvas text-ink border border-hairline rounded-md px-2 py-1">
+		<select id="dbl-threshold" class="field">
 			<option value="50">50 ms (strict)</option>
 			<option value="80" selected>80 ms (recommended)</option>
 			<option value="120">120 ms (sensitive)</option>
@@ -23,7 +23,7 @@ const buttons = [
 	<div class="grid grid-cols-2 sm:grid-cols-5 gap-2 sm:gap-3 w-full">
 		{buttons.map(b => (
 			<div class="stat-tile" data-button={b.id}>
-				<span class="caption-mono text-mute uppercase">{b.label}</span>
+				<span class="caption text-mute">{b.label}</span>
 				<span class="stat-value" data-role="clicks">0</span>
 				<span class="caption text-mute" data-role="detail">No clicks yet</span>
 			</div>
@@ -46,10 +46,10 @@ const buttons = [
 
 	<div class="card-surface p-md w-full">
 		<div class="flex items-center justify-between mb-2">
-			<span class="caption-mono text-mute uppercase">Recent clicks</span>
-			<button id="dbl-reset" class="btn-secondary text-sm h-9 px-3 py-1" type="button">Reset</button>
+			<span class="caption text-mute">Recent clicks</span>
+			<button id="dbl-reset" class="btn-secondary h-9 px-3 py-1" type="button">Reset</button>
 		</div>
-		<ol id="dbl-log" class="caption-mono text-body flex flex-col gap-1 min-h-[2rem]"></ol>
+		<ol id="dbl-log" class="caption text-body flex flex-col gap-1 min-h-[2rem]"></ol>
 	</div>
 </div>
 

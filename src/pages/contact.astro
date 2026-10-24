@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import ArchivePhoto from "../components/ArchivePhoto.astro";
 
 const title = "Contact Us & Diagnostic Support — TouchScreenTester.com";
 const description =
@@ -19,21 +20,21 @@ const WEB3FORMS_ACCESS_KEY = "aaa77c75-7a9d-4690-9af1-063741576c9a";
 >
   <Header />
 
-  <main class="flex-1 w-full flex flex-col items-center">
-    <section class="w-full max-w-[850px] px-lg py-5xl">
-      <h1 class="display-xl text-ink mb-md">Contact & Technical Support</h1>
-      <p class="body-lg text-body mb-xl">
+  <main id="main" tabindex="-1" class="flex-1 w-full outline-none">
+    <section class="wrap pt-3xl pb-5xl">
+      <h1 class="display-xl display-fit text-ink mb-lg" style="--chars: 17; --fit-width: min(1000px, 100vw - 32px)">Contact & Technical Support</h1>
+      <p class="body-lg text-ink max-w-[44ch]">
         Have questions about our testing methodology, spotted a digitizer bug on
         a specific device, or want to suggest a new diagnostic tool? We'd love
         to hear from you.
       </p>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-xl mb-3xl">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-sm mt-3xl mb-3xl">
         <div
-          class="bg-canvas-soft border border-hairline rounded-lg p-xl flex flex-col justify-between"
+          class="field-pass p-xl flex flex-col justify-between"
         >
           <div>
-            <span class="caption-mono text-ink uppercase mb-2 block"
+            <span class="caption text-ink mb-2 block"
               >Direct Email Support</span
             >
             <a
@@ -42,28 +43,28 @@ const WEB3FORMS_ACCESS_KEY = "aaa77c75-7a9d-4690-9af1-063741576c9a";
             >
               ritx8877@gmail.com
             </a>
-            <p class="body-sm text-mute mt-3">
+            <p class="body-md text-ink mt-3">
               I read every message personally and usually reply within a few
               days.
             </p>
           </div>
-          <div class="mt-6 pt-4 border-t border-hairline">
-            <span class="caption-mono text-mute uppercase text-[11px] block"
+          <div class="mt-6">
+            <span class="caption text-mute block"
               >Built & Maintained By</span
             >
             <p class="body-sm text-ink font-medium mt-1">Ritvik Kudalkar</p>
           </div>
         </div>
 
-        <div class="bg-canvas-soft border border-hairline rounded-lg p-xl">
-          <span class="caption-mono text-ink uppercase mb-2 block"
+        <div class="field-surface p-xl">
+          <span class="caption text-ink mb-2 block"
             >Bug Reporting Checklist</span
           >
           <p class="body-sm text-body mb-3">
             To help us reproduce and fix display compatibility issues faster,
             please include:
           </p>
-          <ul class="body-xs text-mute flex flex-col gap-2 list-disc pl-4">
+          <ul class="body-md text-ink flex flex-col gap-2 list-disc pl-5">
             <li>
               <strong>Device Model:</strong> (e.g., iPhone 15 Pro, Samsung Galaxy
               S24, Surface Pro 9)
@@ -89,7 +90,7 @@ const WEB3FORMS_ACCESS_KEY = "aaa77c75-7a9d-4690-9af1-063741576c9a";
       </div>
 
       <!-- Interactive Feedback Form -->
-      <div class="bg-canvas border border-hairline rounded-xl p-xl shadow-sm">
+      <div class="bg-surface p-lg sm:p-xl">
         <h2 class="display-sm text-ink mb-sm">Send a Direct Message</h2>
         <p class="body-sm text-body mb-lg">
           Fill out the form below and I'll get your message by email. If you are
@@ -130,7 +131,7 @@ const WEB3FORMS_ACCESS_KEY = "aaa77c75-7a9d-4690-9af1-063741576c9a";
                 name="name"
                 required
                 placeholder="Jane Doe"
-                class="px-md py-sm rounded-md bg-canvas-soft border border-hairline text-ink text-sm focus:outline-none focus:border-primary"
+                class="field"
               />
             </div>
             <div class="flex flex-col gap-1">
@@ -143,7 +144,7 @@ const WEB3FORMS_ACCESS_KEY = "aaa77c75-7a9d-4690-9af1-063741576c9a";
                 name="email"
                 required
                 placeholder="jane@example.com"
-                class="px-md py-sm rounded-md bg-canvas-soft border border-hairline text-ink text-sm focus:outline-none focus:border-primary"
+                class="field"
               />
             </div>
           </div>
@@ -155,7 +156,7 @@ const WEB3FORMS_ACCESS_KEY = "aaa77c75-7a9d-4690-9af1-063741576c9a";
             <select
               id="contact-subject"
               name="subject"
-              class="px-md py-sm rounded-md bg-canvas-soft border border-hairline text-ink text-sm focus:outline-none focus:border-primary"
+              class="field"
             >
               <option value="bug">Bug Report / Hardware Incompatibility</option>
               <option value="feedback">Tool Suggestion / Feedback</option>
@@ -175,16 +176,16 @@ const WEB3FORMS_ACCESS_KEY = "aaa77c75-7a9d-4690-9af1-063741576c9a";
               rows="5"
               required
               placeholder="Describe your question or issue in detail..."
-              class="px-md py-sm rounded-md bg-canvas-soft border border-hairline text-ink text-sm focus:outline-none focus:border-primary"
+              class="field"
             ></textarea>
           </div>
 
-          <div class="bg-canvas-soft border border-hairline rounded-md p-md">
+          <div class="field-pass p-md">
             <span
-              class="caption-mono text-mute uppercase text-[10px] block mb-1"
+              class="caption text-muted block mb-1"
               >Detected Client Environment (Included with Bug Reports)</span
             >
-            <p class="body-xs font-mono text-body" id="client-env-summary">
+            <p class="body-md text-ink tabular" id="client-env-summary">
               Detecting browser environment...
             </p>
           </div>
@@ -192,7 +193,7 @@ const WEB3FORMS_ACCESS_KEY = "aaa77c75-7a9d-4690-9af1-063741576c9a";
           <button
             type="submit"
             id="contact-submit"
-            class="btn-primary py-3 self-start px-8 text-sm disabled:opacity-60 disabled:cursor-not-allowed"
+            class="btn-primary py-3 self-start px-8 disabled:opacity-60 disabled:cursor-not-allowed"
           >
             Send Message
           </button>
@@ -206,9 +207,14 @@ const WEB3FORMS_ACCESS_KEY = "aaa77c75-7a9d-4690-9af1-063741576c9a";
         </form>
       </div>
 
-      <div class="mt-3xl border-t border-hairline pt-xl">
+      <div class="mt-section grid grid-cols-1 md:grid-cols-[auto_1fr] gap-xl items-center">
+        <ArchivePhoto photo="plato" size={260} />
+        <p class="body-lg text-ink max-w-[40ch]">PLATO terminals like this one carried some of the first online message boards in the 1970s. Today a plain email still works best.</p>
+      </div>
+
+      <div class="mt-3xl">
         <h3 class="display-xs text-ink mb-sm">Hardware Repair Disclaimer</h3>
-        <p class="body-sm text-mute leading-relaxed">
+        <p class="body-md text-ink max-w-[68ch]">
           Please note that TouchScreenTester.com is an independent diagnostic
           software suite. We do not manufacture consumer electronics, nor do we
           sell replacement glass, digitizers, or LCD assemblies. For physical

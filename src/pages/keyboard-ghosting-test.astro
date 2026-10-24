@@ -35,11 +35,8 @@ const faqs: Faq[] = [
 	title="Keyboard Ghosting Test — Check Key Rollover Online"
 	description="Free online keyboard ghosting test. Hold keys to see how many register at once, find blocked combos like W+A+Shift+Space, and check your key rollover."
 	path="/keyboard-ghosting-test"
-	badge="Mouse & Keyboard"
-	tagline="Rollover & Blocked Key Checker"
 	heading="Keyboard Ghosting Test"
 	intro="Click the on-screen keyboard and hold down several keys at once. Held keys light up, so you can see straight away if a key you're pressing is blocked, or if a key you aren't pressing appears."
-	startLabel="Start Ghosting Test"
 	faqs={faqs}
 	faqHeading="Frequently Asked Questions: Keyboard Ghosting"
 	focusId="kbg-board"
@@ -58,7 +55,7 @@ const faqs: Faq[] = [
 		</ul>
 	</div>
 
-	<div class="border-t border-hairline pt-xl">
+	<div>
 		<h2 class="display-sm text-ink mb-sm">How to Use This Keyboard Ghosting Test</h2>
 		<ol class="list-decimal pl-6 body-md text-body flex flex-col gap-3">
 			<li><strong>Click the on-screen keyboard</strong> so it has focus. Keys won't type, scroll or switch focus while you test.</li>
@@ -73,18 +70,18 @@ const faqs: Faq[] = [
 		</p>
 	</div>
 
-	<div class="border-t border-hairline pt-xl">
+	<div>
 		<h2 class="display-sm text-ink mb-sm">Reading Your Result</h2>
 		<div class="overflow-x-auto mt-4">
-			<table class="w-full text-left border-collapse border border-hairline text-sm">
+			<table class="data">
 				<thead>
-					<tr class="bg-canvas text-ink border-b border-hairline">
+					<tr>
 						<th class="p-3">Max Keys at Once</th>
 						<th class="p-3">What It Means</th>
 						<th class="p-3">Good For</th>
 					</tr>
 				</thead>
-				<tbody class="text-body divide-y divide-hairline">
+				<tbody>
 					<tr><td class="p-3 font-medium text-ink">2–3</td><td class="p-3">Basic matrix, blocks often</td><td class="p-3">Typing only</td></tr>
 					<tr><td class="p-3 font-medium text-ink">4–5</td><td class="p-3">Some anti-ghosting in common areas</td><td class="p-3">Casual gaming</td></tr>
 					<tr><td class="p-3 font-medium text-ink">6</td><td class="p-3">6-key rollover, often the USB boot limit</td><td class="p-3">Most games</td></tr>
@@ -97,7 +94,7 @@ const faqs: Faq[] = [
 		</p>
 	</div>
 
-	<div class="border-t border-hairline pt-xl">
+	<div>
 		<h2 class="display-sm text-ink mb-sm">Gaming Combinations to Test</h2>
 		<p class="body-md text-body mb-md">
 			The combos list covers the combinations most likely to cause trouble in games:
@@ -111,7 +108,7 @@ const faqs: Faq[] = [
 		</ul>
 	</div>
 
-	<div class="border-t border-hairline pt-xl">
+	<div>
 		<h2 class="display-sm text-ink mb-sm">How to Fix Keyboard Ghosting or Blocking</h2>
 		<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
 			<li><strong>Turn on NKRO</strong> in your keyboard software or with its key combination, if it has one. Many gaming keyboards ship in 6KRO mode.</li>
@@ -124,7 +121,7 @@ const faqs: Faq[] = [
 		</p>
 	</div>
 
-	<div class="border-t border-hairline pt-xl">
+	<div>
 		<h2 class="display-sm text-ink mb-sm">Testing a Laptop Keyboard</h2>
 		<p class="body-md text-body mb-md">
 			Laptop keyboards often block more combinations than desktop gaming keyboards, because they're built thin and designed for typing. Test the keys you use for movement and abilities. If W + A + Shift + Space fails, try remapping sprint or jump: many laptops handle combinations near the bottom-left corner better when one key moves, for example from Shift to Caps Lock.
@@ -134,35 +131,35 @@ const faqs: Faq[] = [
 		</p>
 	</div>
 
-	<div class="border-t border-hairline pt-xl">
+	<div>
 		<h2 class="display-sm text-ink mb-sm">Using the Test to Find Dead Keys</h2>
 		<p class="body-md text-body">
 			Every key you press stays light blue, so you can check a whole keyboard in under a minute: press each key once and look for any that stay white. A key that never lights up, even pressed on its own, is faulty rather than blocked. Common causes are dirt under the keycap, a liquid spill, or a broken switch. On mechanical keyboards with hot-swap sockets, you can swap the switch with a neighbouring key to see whether the fault moves with the switch.
 		</p>
 	</div>
 
-	<div class="border-t border-hairline pt-xl">
+	<div>
 		<h2 class="display-sm text-ink mb-sm">Non-US Keyboard Layouts</h2>
 		<p class="body-md text-body">
 			The on-screen diagram uses US key labels, but the test tracks keys by their physical position, not the character they type. On a UK, German or French keyboard, the key in the position of the US "Q" lights the Q key here even if it types "A" on your layout. A few keys, such as the extra key next to the left Shift on ISO keyboards, aren't on the diagram, but they still count towards the held and max totals.
 		</p>
 	</div>
 
-	<div class="border-t border-hairline pt-xl">
+	<div>
 		<h2 class="display-sm text-ink mb-sm">Ghosting Test for Rhythm and Fighting Games</h2>
 		<p class="body-md text-body">
 			Rhythm games such as osu! mania and fighting games with complex inputs often need four to eight keys held at once, in fixed positions. Test exactly the keys you bind in those games, all together. The A S D F + J K L ; combo in the list is a good stand-in for a 7K or 8K mania layout. If your keyboard reaches its limit before you do, look for one with full NKRO.
 		</p>
 	</div>
 
-	<div class="border-t border-hairline pt-xl">
+	<div>
 		<h2 class="display-sm text-ink mb-sm">Limitations</h2>
 		<p class="body-md text-body">
 			Your operating system and browser handle some keys before a web page sees them. The Windows key, Fn, media keys, Print Screen and shortcuts like Alt+Tab or Command+Tab can't be tested here, and on a Mac, keys released while Command is held may not report their release. Layout labels follow a US keyboard; other layouts still work by physical key position. Numpad and function keys aren't shown on the diagram.
 		</p>
 	</div>
 
-	<div class="border-t border-hairline pt-xl">
+	<div>
 		<h2 class="display-sm text-ink mb-sm">Related Tests</h2>
 		<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
 			<li><a href="/keyboard-polling-rate-test" class="text-primary hover:underline font-medium">Keyboard Polling Rate Test</a>: estimate how often your keyboard reports.</li>

@@ -31,11 +31,8 @@ const faqs: Faq[] = [
 	title="Input Lag Test — Measure Browser Delay & Reaction Time"
 	description="Free online input lag test. Measure the delay from a click or key press to the next frame, check your refresh rate and test your reaction time."
 	path="/input-lag-test"
-	badge="Mouse & Keyboard"
-	tagline="Input-to-Frame Delay & Reaction Time"
 	heading="Input Lag Test"
 	intro="Measure how long your browser takes to respond to a click or key press, and test your reaction time. The results show the part of input lag a browser can see, and explain the parts it can't."
-	startLabel="Start Input Lag Test"
 	faqs={faqs}
 	faqHeading="Frequently Asked Questions: Input Lag Test"
 	focusId="lag-frame-panel"
@@ -58,7 +55,7 @@ const faqs: Faq[] = [
 		</p>
 	</div>
 
-	<div class="border-t border-hairline pt-xl">
+	<div>
 		<h2 class="display-sm text-ink mb-sm">What This Input Lag Test Measures</h2>
 		<p class="body-md text-body mb-md">
 			A web page can't see your monitor's pixels change, so no browser test can measure true end-to-end, click-to-photon lag. Instead this page gives two honest measurements:
@@ -72,7 +69,7 @@ const faqs: Faq[] = [
 		</p>
 	</div>
 
-	<div class="border-t border-hairline pt-xl">
+	<div>
 		<h2 class="display-sm text-ink mb-sm">How to Run the Test</h2>
 		<ol class="list-decimal pl-6 body-md text-body flex flex-col gap-3">
 			<li><strong>Close other heavy tabs and apps</strong> so the computer isn't busy.</li>
@@ -82,18 +79,18 @@ const faqs: Faq[] = [
 		</ol>
 	</div>
 
-	<div class="border-t border-hairline pt-xl">
+	<div>
 		<h2 class="display-sm text-ink mb-sm">Reading Your Results</h2>
 		<div class="overflow-x-auto mt-4">
-			<table class="w-full text-left border-collapse border border-hairline text-sm">
+			<table class="data">
 				<thead>
-					<tr class="bg-canvas text-ink border-b border-hairline">
+					<tr>
 						<th class="p-3">Measurement</th>
 						<th class="p-3">Good</th>
 						<th class="p-3">Worth Investigating</th>
 					</tr>
 				</thead>
-				<tbody class="text-body divide-y divide-hairline">
+				<tbody>
 					<tr><td class="p-3 font-medium text-ink">Input-to-frame at 60 Hz</td><td class="p-3">Under 17 ms</td><td class="p-3">Regularly over 30 ms</td></tr>
 					<tr><td class="p-3 font-medium text-ink">Input-to-frame at 144 Hz</td><td class="p-3">Under 7 ms</td><td class="p-3">Regularly over 15 ms</td></tr>
 					<tr><td class="p-3 font-medium text-ink">Reaction time</td><td class="p-3">200–250 ms</td><td class="p-3">Much slower on one setup than another</td></tr>
@@ -106,7 +103,7 @@ const faqs: Faq[] = [
 		</p>
 	</div>
 
-	<div class="border-t border-hairline pt-xl">
+	<div>
 		<h2 class="display-sm text-ink mb-sm">Monitor Input Lag</h2>
 		<p class="body-md text-body mb-md">
 			Monitor input lag is the time a display takes to show a frame after receiving it. Gaming monitors usually add only a few milliseconds. Office monitors and TVs can add much more, because they process the image before showing it. Pixel response time, how quickly pixels change colour, is a separate figure that affects motion blur more than lag.
@@ -116,7 +113,7 @@ const faqs: Faq[] = [
 		</p>
 	</div>
 
-	<div class="border-t border-hairline pt-xl">
+	<div>
 		<h2 class="display-sm text-ink mb-sm">Keyboard and Controller Input Lag</h2>
 		<p class="body-md text-body mb-md">
 			Keyboards and controllers add lag through switch debounce, polling rate and their connection. A 125 Hz keyboard adds up to 8 ms just waiting to report; a 1000 Hz one adds up to 1 ms. Bluetooth controllers usually add more delay than wired or dongle connections.
@@ -126,14 +123,14 @@ const faqs: Faq[] = [
 		</p>
 	</div>
 
-	<div class="border-t border-hairline pt-xl">
+	<div>
 		<h2 class="display-sm text-ink mb-sm">TV Game Mode and Lag</h2>
 		<p class="body-md text-body">
 			TVs apply motion smoothing, noise reduction and sharpening by default, and each step adds delay. Game Mode, often switched on automatically with ALLM (Auto Low Latency Mode) on newer TVs and consoles, turns most of it off. If games feel sluggish on a TV, turn on Game Mode, use the HDMI input marked for gaming, and run the reaction test before and after to feel the difference.
 		</p>
 	</div>
 
-	<div class="border-t border-hairline pt-xl">
+	<div>
 		<h2 class="display-sm text-ink mb-sm">How to Reduce Input Lag on PC</h2>
 		<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2 mb-md">
 			<li><strong>Use your monitor's full refresh rate</strong> and connect with DisplayPort or a high-bandwidth HDMI cable.</li>
@@ -145,28 +142,28 @@ const faqs: Faq[] = [
 		</ul>
 	</div>
 
-	<div class="border-t border-hairline pt-xl">
+	<div>
 		<h2 class="display-sm text-ink mb-sm">Why Browser Delay Varies</h2>
 		<p class="body-md text-body">
 			Your input-to-frame delay depends on where in the frame your input lands. An input that arrives just before a new frame starts shows up almost instantly; one that arrives just after must wait almost a full frame. That's why the results vary between samples, and why the average and best values together tell you more than any single reading. A busy page or computer can also make the browser miss a frame, which shows up as an occasional much higher sample.
 		</p>
 	</div>
 
-	<div class="border-t border-hairline pt-xl">
+	<div>
 		<h2 class="display-sm text-ink mb-sm">Using Reaction Time to Compare Setups</h2>
 		<p class="body-md text-body">
 			Your reaction time is mostly you, about 150 to 250 ms of it, but the last 10 to 100 ms comes from your setup. To compare two monitors, mice or TV modes, run five rounds on each in the same session, with the same hand and posture, and compare the averages. A difference of 20 ms or more between setups is usually real; smaller differences can be normal variation in your own reactions.
 		</p>
 	</div>
 
-	<div class="border-t border-hairline pt-xl">
+	<div>
 		<h2 class="display-sm text-ink mb-sm">Limitations</h2>
 		<p class="body-md text-body">
 			This test can't see your monitor's processing or pixel response time, and it can't see delay inside your mouse or keyboard before the operating system receives the input. Event timestamps are slightly coarsened by browsers for privacy. Reaction time varies with attention and fatigue, so compare averages over several rounds rather than single results.
 		</p>
 	</div>
 
-	<div class="border-t border-hairline pt-xl">
+	<div>
 		<h2 class="display-sm text-ink mb-sm">Related Tests</h2>
 		<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
 			<li><a href="/polling-rate-test" class="text-primary hover:underline font-medium">Mouse Polling Rate Test</a>: check your mouse reports at 1000 Hz.</li>

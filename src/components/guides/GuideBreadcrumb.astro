@@ -8,10 +8,12 @@ interface Props {
 const { guide } = Astro.props;
 ---
 
-<nav class="flex items-center gap-2 caption text-mute mb-lg text-xs" aria-label="Breadcrumb">
-	<a href="/" class="hover:text-ink">Home</a>
-	<span aria-hidden="true">/</span>
-	<a href="/guides" class="hover:text-ink">Guides</a>
-	<span aria-hidden="true">/</span>
-	<span class="text-ink" aria-current="page">{guide.breadcrumb}</span>
+<nav class="body-md text-muted mb-lg" aria-label="Breadcrumb">
+	<ol class="flex flex-wrap items-center gap-x-2">
+		<li><a href="/" class="hover:text-ink hover:underline">Home</a></li>
+		<li aria-hidden="true">/</li>
+		<li><a href="/guides" class="hover:text-ink hover:underline">Guides</a></li>
+		<li aria-hidden="true">/</li>
+		<li class="text-ink" aria-current="page">{guide.breadcrumb}</li>
+	</ol>
 </nav>

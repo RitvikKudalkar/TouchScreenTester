@@ -1,0 +1,34 @@
+---
+// Ten discs: the multi-touch row. Tools push a 0..1 level with level() from src/scripts/check-sheet.ts
+// (a 'tst:level' event) and the discs fill from the left. Purely visual, so it is hidden from screen readers.
+interface Props {
+	class?: string;
+	size?: number;
+}
+const { class: className, size = 18 } = Astro.props;
+---
+
+<div class:list={['ten', className]} data-status-band style={`--d: ${size}px`} aria-hidden="true">
+	{Array.from({ length: 10 }, () => <span></span>)}
+</div>
+
+<script>
+	const bands = document.querySelectorAll<HTMLElement>('[data-status-band]');
+	let frame = 0;
+	let pending: { value: number; tone: string } | null = null;
+
+	function paint() {
+		frame = 0;
+		if (!pending) return;
+		const lit = Math.round(pending.value * 10);
+		bands.forEach(band => {
+			band.dataset.tone = pending!.tone;
+			[...band.children].forEach((disc, i) => disc.toggleAttribute('data-on', i < lit));
+		});
+	}
+
+	window.addEventListener('tst:level', (e) => {
+		pending = (e as CustomEvent<{ value: number; tone: string }>).detail;
+		if (!frame) frame = requestAnimationFrame(paint);
+	});
+</script>

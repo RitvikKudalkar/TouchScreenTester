@@ -181,6 +181,42 @@ const faqs: Faq[] = [
 				</div>
 
 				<div class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">How Loud Should Your Mic Be?</h2>
+					<p class="body-md text-body mb-md">
+						For calls, streaming and gaming chat, aim for your normal speaking voice to land around <strong>-20 to -10 dB</strong> on the meter here, with loud laughs or shouts peaking no higher than about <strong>-6 dB</strong>. That leaves room so loud moments don't clip, while staying well above background noise.
+					</p>
+					<p class="body-md text-body mb-md">
+						If you sit lower than about -30 dB when talking, others will have to turn you up, and their app's automatic gain will raise your background noise along with your voice. If you regularly hit the red, your voice will crackle on loud words. Adjust in this order:
+					</p>
+					<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+						<li><strong>Position first:</strong> a headset boom should sit about two finger widths from the corner of your mouth, slightly to the side so breathing doesn't hit it.</li>
+						<li><strong>Then input volume:</strong> raise or lower it in your system sound settings.</li>
+						<li><strong>Boost last:</strong> microphone boost raises noise as well as your voice, so use the smallest amount that works.</li>
+					</ul>
+				</div>
+
+				<div class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">What Your Playback Tells You</h2>
+					<p class="body-md text-body mb-md">
+						Listen to your recording carefully, ideally with headphones. Each kind of problem has a usual cause:
+					</p>
+					<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+						<li><strong>Hiss or static:</strong> too much mic boost, a cheap USB hub, or interference near the cable. Lower boost and plug in directly.</li>
+						<li><strong>Muffled or distant:</strong> the mic is pointing away from you, covered by clothing, or you are using the laptop or webcam mic by mistake. Check the Microphone list.</li>
+						<li><strong>Robotic or choppy:</strong> often audio enhancements, a weak Bluetooth link, or a busy computer. Turn off enhancements and close heavy apps.</li>
+						<li><strong>Echo or room sound:</strong> a hard, empty room reflects your voice. Soft furnishings and a closer mic help more than any setting.</li>
+						<li><strong>Hum or buzz:</strong> electrical interference, often from a charger or a ground loop with speakers. Try another USB port or unplug nearby chargers.</li>
+					</ul>
+				</div>
+
+				<div class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">Testing a Laptop or Webcam Mic</h2>
+					<p class="body-md text-body">
+						Laptops usually have a built-in microphone array above the screen or near the keyboard, and webcams add their own mic. Both appear in the Microphone list, so you can test each in turn and compare the playback. Built-in mics pick up keyboard and fan noise easily, so a headset usually sounds clearer on calls. If the built-in mic shows no level at all, check for a mute key with a microphone icon on the keyboard, and check the privacy settings described above.
+					</p>
+				</div>
+
+				<div class="border-t border-hairline pt-xl">
 					<h2 class="display-sm text-ink mb-sm">Limitations</h2>
 					<p class="body-md text-body mb-md">
 						Browsers apply their own echo cancellation, noise suppression and automatic gain to the mic, the same way video call sites do. That means your recording here is close to how you sound in a browser call, but it may differ from a recording app that captures raw audio. The level meter shows level relative to digital full scale, not sound pressure, so it cannot measure how loud a room is.
@@ -189,9 +225,14 @@ const faqs: Faq[] = [
 
 				<div class="border-t border-hairline pt-xl">
 					<h2 class="display-sm text-ink mb-sm">Related Tests</h2>
-					<p class="body-md text-body">
-						Check your output too with the <a href="/left-right-speaker-test" class="text-primary hover:underline font-medium">Left Right Speaker Test</a>, which plays tones on each stereo channel so you can confirm your headset or speakers are wired correctly.
+					<p class="body-md text-body mb-md">
+						Setting up a headset or a gaming desk? These tests check the rest of your gear:
 					</p>
+					<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+						<li><a href="/left-right-speaker-test" class="text-primary hover:underline font-medium">Left Right Speaker Test</a>: confirm your headset or speakers play the right channel on each side.</li>
+						<li><a href="/polling-rate-test" class="text-primary hover:underline font-medium">Mouse Polling Rate Test</a>: check your mouse reports at the rate it should.</li>
+						<li><a href="/touch-screen-test" class="text-primary hover:underline font-medium">Touch Screen Test</a>: check a phone, tablet or laptop touchscreen.</li>
+					</ul>
 				</div>
 
 			</div>

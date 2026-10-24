@@ -182,6 +182,35 @@ const faqs: Faq[] = [
 				</div>
 
 				<div class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">Testing Bluetooth Headphones and Earbuds</h2>
+					<p class="body-md text-body mb-md">
+						Bluetooth headphones carry both channels over the wireless link, so a left/right fault usually comes from settings or a sync problem rather than wiring. True wireless earbuds are a special case: your phone often talks to one earbud, which then relays sound to the other. If one earbud is silent, put both back in the case for a few seconds, take them out again and replay the test.
+					</p>
+					<p class="body-md text-body">
+						Also check the volume and balance in the earbuds' companion app, where one exists, and turn off any "spatial audio" or virtual surround mode while testing, since these blend the channels together. If one side stays silent after a reset and re-pair, try the test on another phone or computer to rule out the device.
+					</p>
+				</div>
+
+				<div class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">Phone Speaker Test (iPhone and Android)</h2>
+					<p class="body-md text-body mb-md">
+						Most recent phones have stereo speakers: one at the bottom edge and the earpiece at the top acting as the second speaker. Turn the phone sideways, raise the media volume, and play Left and Right. The sound should shift between the two ends of the phone. Which end plays "left" depends on which way you turn the phone.
+					</p>
+					<p class="body-md text-body">
+						If the earpiece side is much quieter than the bottom speaker, that is normal on some models, as the earpiece is smaller. If one end is silent, clean the speaker grille gently with a soft brush. On iPhone, make sure the ring/silent switch or Action button is not set to silent, which mutes web audio on some iOS versions.
+					</p>
+				</div>
+
+				<div class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">Windows and Mac Speaker Settings to Check</h2>
+					<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+						<li><strong>Windows 11:</strong> Settings &gt; System &gt; Sound &gt; your output device. Check that Left and Right volumes match, and that Mono audio is off under Settings &gt; Accessibility &gt; Audio.</li>
+						<li><strong>Windows audio driver apps:</strong> tools such as Realtek Audio Console or your headset's software can swap or virtualise channels. Turn off virtual surround while testing.</li>
+						<li><strong>macOS:</strong> System Settings &gt; Sound &gt; Output, set Balance to the centre, and turn off "Play stereo audio as mono" in Accessibility &gt; Audio.</li>
+					</ul>
+				</div>
+
+				<div class="border-t border-hairline pt-xl">
 					<h2 class="display-sm text-ink mb-sm">Limitations</h2>
 					<p class="body-md text-body mb-md">
 						This is a listening test: it plays sound and relies on your ears to judge it. It cannot measure speaker frequency response, distortion or volume level, and it does not check surround channels beyond left and right. Phones with a single speaker, most Bluetooth speakers and soundbars set to mono will play both channels from the same place.
@@ -190,9 +219,14 @@ const faqs: Faq[] = [
 
 				<div class="border-t border-hairline pt-xl">
 					<h2 class="display-sm text-ink mb-sm">Related Tests</h2>
-					<p class="body-md text-body">
-						Testing a headset? Check the microphone side with our <a href="/mic-test" class="text-primary hover:underline font-medium">Mic Test with Playback</a>, which records a short clip so you can hear how you sound.
+					<p class="body-md text-body mb-md">
+						Checking a whole headset or desk setup? Try these too:
 					</p>
+					<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+						<li><a href="/mic-test" class="text-primary hover:underline font-medium">Mic Test with Playback</a>: record a short clip to hear how your headset mic sounds.</li>
+						<li><a href="/polling-rate-test" class="text-primary hover:underline font-medium">Mouse Polling Rate Test</a>: measure how often your mouse reports, in Hz.</li>
+						<li><a href="/touch-screen-test" class="text-primary hover:underline font-medium">Touch Screen Test</a>: check a phone or tablet touchscreen while you have it out.</li>
+					</ul>
 				</div>
 
 			</div>

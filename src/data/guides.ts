@@ -171,6 +171,17 @@ export const guides: Guide[] = [
     readMinutes: 7,
     published: '2026-10-25',
   },
+  {
+    slug: 'how-to-fix-mouse-double-clicking',
+    title: 'How to Fix a Mouse That Double Clicks (6 Fixes)',
+    description: 'Mouse double clicking on a single click? Learn why switches chatter and fix it: static discharge, debounce time, warranty, contact cleaner or a new switch.',
+    summary: 'Why worn and oxidised switches bounce, and how to fix it: static discharge, debounce settings, warranty claims, contact cleaner and switch replacement.',
+    tag: 'Mouse Fix',
+    section: 'Input Troubleshooting',
+    breadcrumb: 'Fix Mouse Double Clicking',
+    readMinutes: 6,
+    published: '2026-10-25',
+  },
 ];
 
 export function getGuide(slug: string): Guide {

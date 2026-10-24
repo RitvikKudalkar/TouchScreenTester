@@ -1,0 +1,194 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import CpsTester from '../components/tools/CpsTester.astro';
+import type { Faq } from '../data/guides';
+
+const faqs: Faq[] = [
+  {
+    question: "Does holding the spacebar count?",
+    answer: "No. When you hold a key, your computer repeats it automatically, but this test ignores those repeats. Only separate presses count, so you have to release and press the spacebar each time.",
+  },
+  {
+    question: "What is a good spacebar CPS?",
+    answer: "Most people press the spacebar 5 to 7 times per second with one thumb. Alternating two thumbs or two fingers usually reaches 8 to 12, and practised players can go higher over short tests.",
+  },
+  {
+    question: "Why does the page not scroll when I press space?",
+    answer: "On this page the spacebar is used by the test, so its normal scroll action is turned off. Use the scroll wheel, the scrollbar or the arrow keys to move around the page.",
+  },
+  {
+    question: "Does my keyboard affect my spacebar speed?",
+    answer: "Yes. A spacebar with light switches, a short actuation point and smooth stabilisers is easier to tap quickly. Keyboards with adjustable actuation, such as Hall effect or 'rapid trigger' boards, can register a press with less travel. A wobbly or sticky spacebar slows you down.",
+  },
+  {
+    question: "Can I take the spacebar test on a phone?",
+    answer: "Only with a physical keyboard connected. On-screen keyboards don't send separate spacebar key presses to web pages the same way, so use the CPS Test and tap the box instead.",
+  },
+];
+---
+
+<ToolLayout
+	title="Spacebar CPS Test — How Fast Can You Press Space?"
+	description="Free online spacebar CPS test. See how many times per second you can press space in 1 to 60 seconds, with your best score saved. Works with any keyboard."
+	path="/spacebar-cps-test"
+	badge="Mouse & Keyboard"
+	tagline="Spacebar Presses Per Second"
+	heading="Spacebar CPS Test"
+	intro="Press the spacebar as fast as you can. The timer starts on your first press, and holding the key down doesn't count, so every press has to be a real tap."
+	startLabel="Start Spacebar Test"
+	faqs={faqs}
+	faqHeading="Frequently Asked Questions: Spacebar CPS Test"
+	focusId="cps-area"
+>
+	<CpsTester slot="tool" mode="spacebar" seconds={5} />
+
+	<div>
+		<h2 class="display-md text-ink mb-sm">How the Spacebar CPS Test Works</h2>
+		<p class="body-md text-body mb-md">
+			This test counts how many separate times you press the spacebar during the timer, then divides by the length of the test. Your score is presses per second, the keyboard version of clicks per second.
+		</p>
+		<p class="body-md text-body mb-md">
+			The test listens for the spacebar anywhere on the page, so you don't need to click the box first. Two things keep the result fair:
+		</p>
+		<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+			<li><strong>Auto-repeat is ignored.</strong> Holding the key makes your computer repeat it 20 to 30 times a second, but those repeats are flagged by the browser and not counted.</li>
+			<li><strong>Space doesn't scroll the page</strong> while you're on it, so you won't lose your place mid-test.</li>
+		</ul>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">How to Get Your Best Spacebar Score</h2>
+		<ol class="list-decimal pl-6 body-md text-body flex flex-col gap-3">
+			<li><strong>Choose a length.</strong> 5 seconds is the default. Use 1 second for a burst score, or 30 to 60 seconds to test endurance.</li>
+			<li><strong>Find a technique</strong> from the list below and practise it for a few short runs.</li>
+			<li><strong>Press the spacebar</strong> to start, and keep tapping until the timer reaches zero.</li>
+			<li><strong>Compare your result</strong> with the table and your saved best score.</li>
+		</ol>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Spacebar Speed by Technique</h2>
+		<div class="overflow-x-auto mt-4">
+			<table class="w-full text-left border-collapse border border-hairline text-sm">
+				<thead>
+					<tr class="bg-canvas text-ink border-b border-hairline">
+						<th class="p-3">Technique</th>
+						<th class="p-3">Typical Presses/Second</th>
+						<th class="p-3">Notes</th>
+					</tr>
+				</thead>
+				<tbody class="text-body divide-y divide-hairline">
+					<tr><td class="p-3 font-medium text-ink">One thumb</td><td class="p-3">5–7</td><td class="p-3">How most people type</td></tr>
+					<tr><td class="p-3 font-medium text-ink">One finger tapping</td><td class="p-3">6–8</td><td class="p-3">Index or middle finger, wrist resting</td></tr>
+					<tr><td class="p-3 font-medium text-ink">Two thumbs alternating</td><td class="p-3">8–12</td><td class="p-3">One thumb at each end of the spacebar</td></tr>
+					<tr><td class="p-3 font-medium text-ink">Two fingers alternating</td><td class="p-3">9–14</td><td class="p-3">Like a drum roll, the fastest for most people</td></tr>
+					<tr><td class="p-3 font-medium text-ink">Vibrating (jitter) tap</td><td class="p-3">10+</td><td class="p-3">Fast but tiring, and less accurate</td></tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Why Spacebar Speed Matters</h2>
+		<p class="body-md text-body mb-md">
+			The spacebar is the jump key in most PC games, so fast, controlled presses help with movement tricks like bunny hopping in shooters and quick jumps in platformers. Rhythm and reaction games often use it too.
+		</p>
+		<p class="body-md text-body">
+			For everyday use, a spacebar test is also a quick hardware check. If the key sometimes fails to register or registers twice, you'll see it in your count. Compare the number of presses you made with the number shown.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Keyboard Factors That Affect Your Score</h2>
+		<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+			<li><strong>Switch weight:</strong> lighter switches need less force, so you tire more slowly.</li>
+			<li><strong>Actuation point:</strong> the shorter the distance before a press registers, the faster you can tap. Adjustable Hall effect keyboards let you set it very short.</li>
+			<li><strong>Stabilisers:</strong> a long spacebar sits on stabilisers. Rattly or sticky ones make it bounce or drag, which costs presses.</li>
+			<li><strong>Laptop keyboards:</strong> short travel helps, but a shallow, stiff spacebar can be harder to tap repeatedly.</li>
+		</ul>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Spacebar Not Registering Every Press?</h2>
+		<p class="body-md text-body mb-md">
+			If your count is clearly lower than the presses you made, crumbs or dust under the key are the usual cause. Turn the keyboard upside down and tap it gently, or use compressed air around the spacebar. On a mechanical keyboard you can pull the keycap off carefully and clean beneath it.
+		</p>
+		<p class="body-md text-body">
+			If the count is higher than your presses, the switch may be chattering. That's the same fault that makes a mouse double click.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">1 Second vs Longer Spacebar Tests</h2>
+		<p class="body-md text-body mb-md">
+			A 1 second test shows your top burst speed, but a single extra or missed press changes the score a lot. The 5 second default balances speed and reliability. Longer tests show how well you keep the pace up: most people lose 20 to 30 percent of their speed over a full minute as their fingers tire.
+		</p>
+		<p class="body-md text-body">
+			Your best score is stored separately for each length on this device, so you can work on bursts and endurance independently.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Mechanical, Membrane and Laptop Spacebars</h2>
+		<div class="overflow-x-auto mt-4 mb-md">
+			<table class="w-full text-left border-collapse border border-hairline text-sm">
+				<thead><tr class="bg-canvas text-ink border-b border-hairline"><th class="p-3">Keyboard Type</th><th class="p-3">How It Feels</th><th class="p-3">Effect on Speed</th></tr></thead>
+				<tbody class="text-body divide-y divide-hairline">
+					<tr><td class="p-3 font-medium text-ink">Mechanical</td><td class="p-3">Clear actuation point, often lighter</td><td class="p-3">Usually the fastest once you learn the switch</td></tr>
+					<tr><td class="p-3 font-medium text-ink">Hall effect / rapid trigger</td><td class="p-3">Adjustable actuation distance</td><td class="p-3">Can register presses with very little travel</td></tr>
+					<tr><td class="p-3 font-medium text-ink">Membrane</td><td class="p-3">Soft, needs a full press</td><td class="p-3">Slower, as each press must bottom out</td></tr>
+					<tr><td class="p-3 font-medium text-ink">Laptop (scissor)</td><td class="p-3">Short travel, sometimes stiff</td><td class="p-3">Fast taps, but a stiff spacebar tires you</td></tr>
+				</tbody>
+			</table>
+		</div>
+		<p class="body-md text-body">
+			Whatever keyboard you have, a clean, smooth spacebar that returns quickly is the biggest factor. A spacebar that sticks at one end is usually a stabiliser problem, and fixing it can add a press or two per second.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Tips for a Faster Spacebar</h2>
+		<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2 mb-md">
+			<li><strong>Alternate two fingers or thumbs</strong> on either half of the spacebar. It spreads the work and roughly doubles your rate.</li>
+			<li><strong>Stay light:</strong> press only as far as the key actuates. Bottoming out hard wastes time and energy.</li>
+			<li><strong>Keep your wrist still</strong> and let your fingers do the work, like drumming on a table.</li>
+			<li><strong>Practise short runs</strong> of 5 seconds with breaks in between, rather than long sessions that tire your hands.</li>
+			<li><strong>Stop if it hurts.</strong> Rapid tapping strains finger tendons, so rest if you feel pain.</li>
+		</ul>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Using the Spacebar Test to Check a Keyboard</h2>
+		<p class="body-md text-body mb-md">
+			Because every separate press is counted exactly once, this page doubles as a simple spacebar health check. Press the spacebar slowly, 20 times, counting as you go. The counter should match your count exactly:
+		</p>
+		<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2 mb-md">
+			<li><strong>Fewer presses than you made:</strong> the key isn't registering every time. Clean under it, and check the stabilisers aren't binding at one end.</li>
+			<li><strong>More presses than you made:</strong> the switch is chattering, registering one press as two. Mechanical keyboards with hot-swap sockets make this an easy switch replacement.</li>
+			<li><strong>Presses only count in the middle:</strong> if pressing the ends of the spacebar doesn't register, a stabiliser wire has probably come loose.</li>
+		</ul>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Typing vs Gaming Spacebar Speed</h2>
+		<p class="body-md text-body">
+			Spacebar speed in typing is rarely the bottleneck: at 80 words per minute you press space a little over once per second. In games it matters more, because jump inputs come in quick bursts. For gaming, short burst speed and consistency matter more than a high 60 second average, so focus on the 1 and 5 second tests.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Limitations</h2>
+		<p class="body-md text-body">
+			The test counts key presses the browser receives. It can't see presses blocked by your operating system or by another app, and it doesn't measure how long the key takes to register. Software that remaps keys or runs macros can also change the count.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Related Tests</h2>
+		<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+			<li><a href="/cps-test" class="text-primary hover:underline font-medium">CPS Test</a>: your mouse clicks per second.</li>
+			<li><a href="/right-click-cps-test" class="text-primary hover:underline font-medium">Right Click CPS Test</a>: right mouse button speed.</li>
+			<li><a href="/polling-rate-test" class="text-primary hover:underline font-medium">Mouse Polling Rate Test</a>: how often your mouse reports, in Hz.</li>
+		</ul>
+	</div>
+</ToolLayout>

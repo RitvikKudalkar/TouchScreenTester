@@ -1,0 +1,176 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import KeyboardPollingTester from '../components/tools/KeyboardPollingTester.astro';
+import type { Faq } from '../data/guides';
+
+const faqs: Faq[] = [
+  {
+    question: "Can a browser measure my keyboard's polling rate?",
+    answer: "Not directly. A keyboard only sends a report when a key changes, and the browser receives key events, not raw USB reports. This test shows your key event rate and estimates the polling rate from the smallest gaps between key events. It can reliably tell 125 Hz from 1000 Hz, but it can't measure rates above 1000 Hz.",
+  },
+  {
+    question: "Can I test an 8K keyboard polling rate here?",
+    answer: "Only partly. An 8000 Hz keyboard reports every 0.125 ms, which is finer than browsers timestamp keyboard events and faster than operating systems usually deliver them to apps. Here an 8K keyboard will read as 1000+ Hz, the same as a 1000 Hz keyboard. Use the keyboard maker's software to confirm the 8K setting.",
+  },
+  {
+    question: "Why is my event rate much lower than my polling rate?",
+    answer: "Event rate counts key presses and releases per second, which depends on how fast you type. Even very fast rolling across keys produces only a few dozen events per second. Polling rate is how often the keyboard could report a change, whether or not one happens, so the two numbers measure different things.",
+  },
+  {
+    question: "Does keyboard polling rate matter for gaming?",
+    answer: "A little. Going from 125 Hz to 1000 Hz removes up to 7 ms of delay between a key press and the computer seeing it, which can matter in fast competitive games. Beyond 1000 Hz the gain is under a millisecond and other parts of the system, such as switch debounce, the game engine and the monitor, add far more delay.",
+  },
+  {
+    question: "Why does the estimate say 'Roll across keys faster'?",
+    answer: "The estimate needs pairs of key events that happen within a few milliseconds of each other. Press several neighbouring keys in a fast roll, like drumming your fingers across A, S, D and F, so their presses land very close together. Slow, separate key presses don't give enough information.",
+  },
+];
+---
+
+<ToolLayout
+	title="Keyboard Polling Rate Test — Check Key Event Rate Online"
+	description="Free online keyboard polling rate test. Roll across keys to see your key event rate, fastest gap between events and an estimated 125 to 1000+ Hz rate."
+	path="/keyboard-polling-rate-test"
+	badge="Mouse & Keyboard"
+	tagline="Key Event Rate & Polling Estimate"
+	heading="Keyboard Polling Rate Test"
+	intro="Click the box and roll your fingers quickly across neighbouring keys. The test shows your key event rate, the shortest gap between key events, and an estimate of your keyboard's polling rate."
+	startLabel="Start Keyboard Test"
+	faqs={faqs}
+	faqHeading="Frequently Asked Questions: Keyboard Polling Rate"
+	focusId="kbp-area"
+>
+	<KeyboardPollingTester slot="tool" />
+
+	<div>
+		<h2 class="display-md text-ink mb-sm">What Is Keyboard Polling Rate?</h2>
+		<p class="body-md text-body mb-md">
+			Polling rate is how often your computer asks the keyboard whether anything has changed, measured in hertz (Hz). A standard USB keyboard is polled 125 times per second, once every 8 ms. Gaming keyboards usually run at 1000 Hz, once every millisecond, and some now offer 4000 or 8000 Hz.
+		</p>
+		<p class="body-md text-body">
+			A higher polling rate shortens the wait between pressing a key and the computer hearing about it. At 125 Hz that wait can be up to 8 ms. At 1000 Hz it is at most 1 ms. It is the keyboard equivalent of <a href="/polling-rate-test" class="text-primary hover:underline font-medium">mouse polling rate</a>.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Event Rate vs Polling Rate: What This Test Shows</h2>
+		<p class="body-md text-body mb-md">
+			Be careful with any website that claims to measure keyboard polling rate exactly. Browsers receive key events, not the USB reports underneath, and a keyboard only sends a report when a key changes. So this test shows two kinds of number and labels them clearly:
+		</p>
+		<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2 mb-md">
+			<li><strong>Event rate:</strong> how many key presses and releases reached the browser in your busiest second. This depends on your typing speed, not the keyboard.</li>
+			<li><strong>Fastest gap:</strong> the shortest time between two separate key events.</li>
+			<li><strong>Estimate:</strong> an inference about the polling rate, based on the fastest gaps.</li>
+		</ul>
+		<p class="body-md text-body">
+			The estimate works because changes that happen between two polls are sent together in the next report. Two keys pressed 3 ms apart on a 125 Hz keyboard usually arrive in the same report, or a full 8 ms apart. On a 1000 Hz keyboard they arrive about 3 ms apart. Collect enough near-simultaneous presses and the smallest gap reveals the reporting interval.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">How to Test Your Keyboard Polling Rate</h2>
+		<ol class="list-decimal pl-6 body-md text-body flex flex-col gap-3">
+			<li><strong>Click the test box</strong> so it has keyboard focus. Keys you press there won't type or scroll.</li>
+			<li><strong>Roll your fingers</strong> across four neighbouring keys, such as A S D F, as fast as you can, like drumming on a table.</li>
+			<li><strong>Repeat for 10 to 20 seconds.</strong> The estimate appears after 30 usable gaps.</li>
+			<li><strong>Read the estimate</strong> and the histogram. Bars clustered at 8 ms and above point to 125 Hz. Bars spread down to 1 ms point to 1000 Hz or more.</li>
+			<li><strong>Press Reset</strong> after changing a setting in your keyboard software, then test again.</li>
+		</ol>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Reading Your Result</h2>
+		<div class="overflow-x-auto mt-4">
+			<table class="w-full text-left border-collapse border border-hairline text-sm">
+				<thead>
+					<tr class="bg-canvas text-ink border-b border-hairline">
+						<th class="p-3">Fastest Gap</th>
+						<th class="p-3">Estimate</th>
+						<th class="p-3">Typical For</th>
+					</tr>
+				</thead>
+				<tbody class="text-body divide-y divide-hairline">
+					<tr><td class="p-3 font-medium text-ink">8 ms or more</td><td class="p-3">~125 Hz</td><td class="p-3">Office keyboards, laptop keyboards, USB default</td></tr>
+					<tr><td class="p-3 font-medium text-ink">About 4 ms</td><td class="p-3">~250 Hz</td><td class="p-3">Some older or power-saving keyboards</td></tr>
+					<tr><td class="p-3 font-medium text-ink">About 2 ms</td><td class="p-3">~500 Hz</td><td class="p-3">Budget gaming keyboards</td></tr>
+					<tr><td class="p-3 font-medium text-ink">1 ms or less</td><td class="p-3">1000+ Hz</td><td class="p-3">Gaming keyboards at 1000, 4000 or 8000 Hz</td></tr>
+				</tbody>
+			</table>
+		</div>
+		<p class="body-md text-body mt-md">
+			Laptop keyboards are often connected internally rather than by USB and can behave differently. Bluetooth keyboards usually report at lower rates, so expect a 125 Hz-style result.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">8K Keyboard Polling Rate Test</h2>
+		<p class="body-md text-body mb-md">
+			8000 Hz keyboards report every 0.125 ms. No browser test can confirm that: browsers coarsen event timestamps for privacy, and operating systems batch keyboard input before it reaches apps. An 8K keyboard will show "1000+ Hz" here, exactly like a 1000 Hz one.
+		</p>
+		<p class="body-md text-body">
+			To check an 8K setting, use the keyboard maker's software, which reads the setting from the keyboard directly. Also check that the keyboard is plugged straight into a USB port on the computer, since some hubs and front-panel ports can't sustain 8000 Hz.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Does Keyboard Polling Rate Matter?</h2>
+		<p class="body-md text-body mb-md">
+			For typing, no: 125 Hz is plenty. For competitive gaming, 1000 Hz is worth having, as it removes up to 7 ms from every key press. Above 1000 Hz the gains are tiny compared with other sources of delay:
+		</p>
+		<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+			<li><strong>Switch debounce:</strong> mechanical switches wait several milliseconds for the contact to settle. Hall effect and optical switches avoid most of this.</li>
+			<li><strong>Actuation distance:</strong> how far the key travels before it registers. Rapid trigger keyboards shorten this a lot.</li>
+			<li><strong>Game and display:</strong> a game running at 144 fps takes about 7 ms per frame, and your monitor adds its own delay.</li>
+		</ul>
+		<p class="body-md text-body mt-md">
+			You can see how much of that delay your browser and screen add with the <a href="/input-lag-test" class="text-primary hover:underline font-medium">Input Lag Test</a>.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">How to Change Your Keyboard Polling Rate</h2>
+		<p class="body-md text-body">
+			Polling rate is set in the keyboard, not in Windows or macOS. Open your keyboard maker's app and look for Polling Rate or Report Rate, often under performance or device settings. Some keyboards change it with a key combination using the Fn key; check the manual. After changing it, press Reset here and run the test again.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Wired, Wireless and Bluetooth Keyboards</h2>
+		<p class="body-md text-body mb-md">
+			Wired gaming keyboards usually run at 1000 Hz. Wireless gaming keyboards with their own 2.4 GHz receiver often match that, and some reach 4000 or 8000 Hz with a newer receiver, though high rates drain the battery faster. Bluetooth keyboards are different: Bluetooth schedules data in fixed intervals, so they typically behave like a 125 Hz keyboard or slower and add a few milliseconds of delay.
+		</p>
+		<p class="body-md text-body">
+			If you use a keyboard that supports several connections, run the test on each. The estimate and the histogram usually make the difference between a receiver and Bluetooth obvious.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Laptop Keyboards</h2>
+		<p class="body-md text-body">
+			Built-in laptop keyboards are usually connected inside the laptop rather than over USB, so polling rate isn't quoted for them and can't be changed. They're fine for typing and most games. If you play competitively on a laptop, an external 1000 Hz keyboard removes one source of delay and is also easier to replace than a laptop keyboard when keys wear out.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Reading the Histogram</h2>
+		<p class="body-md text-body">
+			The chart below the test box groups the gaps between key events into 1 ms bars. The tall bar at 0 ms is presses that arrived in the same report. On a 125 Hz keyboard, the next bars appear only from 8 ms upward, with an empty stretch in between. On a 1000 Hz keyboard, bars fill in from 1 ms upward with no gap. If you see that empty stretch, the keyboard or its connection is reporting slowly.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Limitations</h2>
+		<p class="body-md text-body">
+			This test sees key events after the keyboard, the operating system and the browser have handled them. It can't read USB reports, and it can't separate rates above 1000 Hz. The estimate depends on you pressing keys close together; if your rolls are slow, it may read low. Treat the result as a guide and confirm exact settings in your keyboard software.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Related Tests</h2>
+		<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+			<li><a href="/keyboard-ghosting-test" class="text-primary hover:underline font-medium">Keyboard Ghosting Test</a>: check how many keys register at once.</li>
+			<li><a href="/polling-rate-test" class="text-primary hover:underline font-medium">Mouse Polling Rate Test</a>: measure your mouse's report rate in Hz.</li>
+			<li><a href="/spacebar-cps-test" class="text-primary hover:underline font-medium">Spacebar CPS Test</a>: how fast you can press space.</li>
+		</ul>
+	</div>
+</ToolLayout>

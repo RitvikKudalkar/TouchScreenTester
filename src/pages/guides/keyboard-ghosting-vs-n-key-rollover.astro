@@ -1,0 +1,143 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideBreadcrumb from '../../components/guides/GuideBreadcrumb.astro';
+import GuideByline from '../../components/guides/GuideByline.astro';
+import GuideFaq from '../../components/guides/GuideFaq.astro';
+import { getGuide, type Faq } from '../../data/guides';
+
+const guide = getGuide('keyboard-ghosting-vs-n-key-rollover');
+
+const faqs: Faq[] = [
+  {
+    question: "Is anti-ghosting the same as N-key rollover?",
+    answer: "Not quite. 'Anti-ghosting' usually means the keyboard blocks keys rather than reporting phantom ones, and often that it handles common gaming keys well. N-key rollover means every key registers no matter how many are held. An NKRO keyboard is always anti-ghosting, but an anti-ghosting keyboard isn't always NKRO.",
+  },
+  {
+    question: "Do I need N-key rollover for gaming?",
+    answer: "Most games rarely need more than 4 to 6 keys at once, so 6-key rollover with good anti-ghosting is enough for most players. NKRO matters for rhythm games, stenography, and players who bind many actions to keys they hold together.",
+  },
+  {
+    question: "Why does my NKRO keyboard stop at 6 keys?",
+    answer: "Many keyboards default to 6KRO for compatibility, especially with BIOS screens and some consoles. Look for an NKRO toggle in the keyboard software or a key combination in the manual. Some only use NKRO over a direct USB connection, not over Bluetooth or a hub.",
+  },
+  {
+    question: "Do laptop keyboards have N-key rollover?",
+    answer: "Rarely. Most laptop keyboards are designed for typing and block some three- and four-key combinations. Gaming laptops often advertise anti-ghosting on the WASD area. Test your own with a keyboard ghosting test.",
+  },
+];
+---
+
+<GuideLayout guide={guide} faqs={faqs}>
+
+	<main class="flex-1 w-full flex flex-col items-center">
+		<article class="w-full max-w-[850px] px-lg py-5xl">
+
+			<GuideBreadcrumb guide={guide} />
+
+			<header class="mb-3xl border-b border-hairline pb-xl">
+				<span class="tag-chip mb-3 inline-block">{guide.tag}</span>
+				<h1 class="display-xl text-ink mb-md leading-tight">Keyboard Ghosting vs N-Key Rollover</h1>
+				<p class="body-lg text-body mb-lg leading-relaxed">
+					Why some key combinations don't register, what ghosting, blocking, 6KRO and NKRO actually mean, and how to check your own keyboard with the <a href="/keyboard-ghosting-test" class="text-primary hover:underline font-medium">keyboard ghosting test</a>.
+				</p>
+				<GuideByline guide={guide} />
+			</header>
+
+			<div class="flex flex-col gap-2xl body-md text-body leading-relaxed">
+
+				<section>
+					<h2 class="display-sm text-ink mb-sm">How a Keyboard Matrix Works</h2>
+					<p>
+						A full-size keyboard has over 100 keys, but its controller doesn't have 100 input pins. Instead, keys sit at the crossing points of a grid of wires: rows and columns. The controller powers one column at a time and reads which rows respond, so it can scan every key with far fewer connections.
+					</p>
+					<p class="mt-3">
+						This works perfectly while you press one or two keys. With three keys held at three corners of a rectangle in the grid, current can flow backwards through them and make the fourth corner look pressed too, even though it isn't.
+					</p>
+				</section>
+
+				<section class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">Ghosting vs Blocking</h2>
+					<ul class="list-disc pl-6 flex flex-col gap-2">
+						<li><strong>Ghosting</strong> is when the keyboard reports that phantom fourth key. In a game, your character might suddenly move or act on its own.</li>
+						<li><strong>Blocking</strong> (or jamming) is how most keyboards prevent ghosting: when a combination could be ambiguous, they ignore the new key. No phantom key appears, but the key you actually pressed is lost.</li>
+					</ul>
+					<p class="mt-3">
+						Real ghosting is rare on modern keyboards. Blocking is common, and it's what players usually mean when they complain about ghosting: "I was holding W, A and Shift and couldn't jump."
+					</p>
+				</section>
+
+				<section class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">What Rollover Means</h2>
+					<p>
+						Rollover is the number of keys a keyboard can register at once without blocking or ghosting.
+					</p>
+					<div class="overflow-x-auto mt-4">
+						<table class="w-full text-left border-collapse border border-hairline text-sm">
+							<thead>
+								<tr class="bg-canvas-soft text-ink border-b border-hairline">
+									<th class="p-3">Term</th>
+									<th class="p-3">Meaning</th>
+									<th class="p-3">Typical Keyboard</th>
+								</tr>
+							</thead>
+							<tbody class="text-body divide-y divide-hairline">
+								<tr><td class="p-3 font-medium text-ink">2KRO</td><td class="p-3">Any 2 keys always register; more may block</td><td class="p-3">Basic office and laptop keyboards</td></tr>
+								<tr><td class="p-3 font-medium text-ink">Anti-ghosting (zones)</td><td class="p-3">Common gaming keys wired to avoid blocking</td><td class="p-3">Budget gaming keyboards</td></tr>
+								<tr><td class="p-3 font-medium text-ink">6KRO</td><td class="p-3">Any 6 keys plus modifiers</td><td class="p-3">Many gaming keyboards, USB boot mode</td></tr>
+								<tr><td class="p-3 font-medium text-ink">NKRO</td><td class="p-3">Every key, in any combination</td><td class="p-3">Mechanical and enthusiast keyboards</td></tr>
+							</tbody>
+						</table>
+					</div>
+				</section>
+
+				<section class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">How Keyboards Achieve N-Key Rollover</h2>
+					<p>
+						To avoid ghosting completely, each key needs a small diode that stops current flowing backwards through the matrix. With a diode on every switch, the controller can always tell exactly which keys are down. Most mechanical keyboards are built this way. Cheaper membrane keyboards skip the diodes and rely on careful matrix layout, putting common gaming keys on separate rows and columns so they rarely collide.
+					</p>
+					<p class="mt-3">
+						Even with diodes, the keyboard must report every key to the computer. The basic USB keyboard format, used by BIOS screens and many older systems, carries only six normal keys plus modifiers. So many NKRO keyboards default to 6KRO and offer NKRO as an option.
+					</p>
+				</section>
+
+				<section class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">How to Test Your Keyboard</h2>
+					<ol class="list-decimal pl-6 flex flex-col gap-2">
+						<li>Open the <a href="/keyboard-ghosting-test" class="text-primary hover:underline font-medium">keyboard ghosting test</a> and click the on-screen keyboard.</li>
+						<li>Hold the keys you use together in games, adding one at a time.</li>
+						<li>If a key you hold doesn't light up, that combination blocks. If an unpressed key lights up, that's ghosting.</li>
+						<li>Check the combos list and the Max at once count for your keyboard's rollover.</li>
+					</ol>
+				</section>
+
+				<section class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">What to Do if Your Keyboard Blocks</h2>
+					<ul class="list-disc pl-6 flex flex-col gap-2">
+						<li>Turn on NKRO in the keyboard software, if available.</li>
+						<li>Rebind the action that gets blocked to a key that works with the rest of your combination.</li>
+						<li>Connect directly to the computer rather than through a hub or KVM switch.</li>
+						<li>When buying, look for "N-key rollover" or "full anti-ghosting", not just "anti-ghosting keys".</li>
+					</ul>
+				</section>
+
+				<section class="border-t border-hairline pt-xl">
+					<h3 class="display-xs text-ink mb-md">Related Tools</h3>
+					<div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+						<a href="/keyboard-ghosting-test" class="card-link p-md block">
+							<span class="body-sm-strong text-ink block mb-1">Tool: Keyboard Ghosting Test</span>
+							<span class="body-xs text-mute">Check rollover and blocked combos.</span>
+						</a>
+						<a href="/keyboard-polling-rate-test" class="card-link p-md block">
+							<span class="body-sm-strong text-ink block mb-1">Tool: Keyboard Polling Rate Test</span>
+							<span class="body-xs text-mute">Estimate how often your keyboard reports.</span>
+						</a>
+					</div>
+				</section>
+
+			</div>
+		</article>
+
+		<GuideFaq heading="Frequently Asked Questions" faqs={faqs} />
+	</main>
+
+</GuideLayout>

@@ -1,0 +1,88 @@
+---
+// Keyboard ghosting / rollover test with an on-screen US (ANSI) layout.
+// Logic lives in src/scripts/keyboard-ghosting.ts.
+
+// [event.code, label, width in key units]. Every row adds up to 15 units.
+type Key = [string, string, number?];
+const rows: Key[][] = [
+	[['Backquote', '`'], ['Digit1', '1'], ['Digit2', '2'], ['Digit3', '3'], ['Digit4', '4'], ['Digit5', '5'], ['Digit6', '6'], ['Digit7', '7'], ['Digit8', '8'], ['Digit9', '9'], ['Digit0', '0'], ['Minus', '-'], ['Equal', '='], ['Backspace', 'Bksp', 2]],
+	[['Tab', 'Tab', 1.5], ['KeyQ', 'Q'], ['KeyW', 'W'], ['KeyE', 'E'], ['KeyR', 'R'], ['KeyT', 'T'], ['KeyY', 'Y'], ['KeyU', 'U'], ['KeyI', 'I'], ['KeyO', 'O'], ['KeyP', 'P'], ['BracketLeft', '['], ['BracketRight', ']'], ['Backslash', '\\', 1.5]],
+	[['CapsLock', 'Caps', 1.75], ['KeyA', 'A'], ['KeyS', 'S'], ['KeyD', 'D'], ['KeyF', 'F'], ['KeyG', 'G'], ['KeyH', 'H'], ['KeyJ', 'J'], ['KeyK', 'K'], ['KeyL', 'L'], ['Semicolon', ';'], ['Quote', "'"], ['Enter', 'Enter', 2.25]],
+	[['ShiftLeft', 'Shift', 2.25], ['KeyZ', 'Z'], ['KeyX', 'X'], ['KeyC', 'C'], ['KeyV', 'V'], ['KeyB', 'B'], ['KeyN', 'N'], ['KeyM', 'M'], ['Comma', ','], ['Period', '.'], ['Slash', '/'], ['ShiftRight', 'Shift', 2.75]],
+	[['ControlLeft', 'Ctrl', 1.25], ['MetaLeft', 'Win', 1.25], ['AltLeft', 'Alt', 1.25], ['Space', 'Space', 6.25], ['AltRight', 'Alt', 1.25], ['MetaRight', 'Win', 1.25], ['ContextMenu', 'Menu', 1.25], ['ControlRight', 'Ctrl', 1.25]],
+];
+const arrows: Key[] = [['ArrowLeft', '←'], ['ArrowUp', '↑'], ['ArrowDown', '↓'], ['ArrowRight', '→']];
+
+const COMBOS = [
+	{ label: 'W + A + Shift + Space', codes: ['KeyW', 'KeyA', 'ShiftLeft', 'Space'] },
+	{ label: 'W + D + Shift + Space', codes: ['KeyW', 'KeyD', 'ShiftLeft', 'Space'] },
+	{ label: 'W + A + S + D', codes: ['KeyW', 'KeyA', 'KeyS', 'KeyD'] },
+	{ label: 'W + Ctrl + Space', codes: ['KeyW', 'ControlLeft', 'Space'] },
+	{ label: 'Q + W + E + R', codes: ['KeyQ', 'KeyW', 'KeyE', 'KeyR'] },
+	{ label: 'A S D F + J K L ;', codes: ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon'] },
+];
+---
+
+<div id="ghost-kb-tester" class="w-full max-w-[56rem] flex flex-col items-center gap-lg relative z-10">
+
+	<div class="grid grid-cols-3 gap-2 sm:gap-3 w-full">
+		<div class="stat-tile">
+			<span class="caption-mono text-mute uppercase">Held now</span>
+			<span class="stat-value" id="kbg-held">0</span>
+			<span class="caption text-mute">Keys down</span>
+		</div>
+		<div class="stat-tile">
+			<span class="caption-mono text-mute uppercase">Max at once</span>
+			<span class="stat-value" id="kbg-max">0</span>
+			<span class="caption text-mute">Rollover reached</span>
+		</div>
+		<div class="stat-tile">
+			<span class="caption-mono text-mute uppercase">Tested</span>
+			<span class="stat-value" id="kbg-tested">0</span>
+			<span class="caption text-mute" id="kbg-total">Keys pressed</span>
+		</div>
+	</div>
+
+	<div
+		id="kbg-board"
+		tabindex="0"
+		class="w-full card-surface p-sm sm:p-md overflow-x-auto cursor-text"
+		aria-label="On-screen keyboard. Focus here, then hold down keys."
+		aria-describedby="kbg-status"
+	>
+		<div class="min-w-[600px] flex flex-col gap-1">
+			{rows.map(row => (
+				<div class="flex gap-1">
+					{row.map(([code, label, width = 1]) => (
+						<span class="kb-key" data-code={code} style={`flex: ${width} 1 0`}>{label}</span>
+					))}
+				</div>
+			))}
+			<div class="flex gap-1 justify-end mt-1">
+				{arrows.map(([code, label]) => (
+					<span class="kb-key w-10" data-code={code}>{label}</span>
+				))}
+			</div>
+		</div>
+	</div>
+
+	<p id="kbg-status" class="body-sm text-body text-center" aria-live="polite">Click the keyboard above, then press and hold keys. Held keys turn blue.</p>
+
+	<div class="card-surface p-md w-full">
+		<div class="flex items-center justify-between mb-2">
+			<span class="caption-mono text-mute uppercase">Gaming combos: hold every key at once</span>
+			<button id="kbg-reset" class="btn-secondary text-sm h-9 px-3 py-1" type="button">Reset</button>
+		</div>
+		<ul class="grid grid-cols-1 sm:grid-cols-2 gap-1 body-sm text-body">
+			{COMBOS.map((combo, i) => (
+				<li class="flex items-center gap-2" data-combo={i} data-codes={combo.codes.join(' ')}>
+					<span class="caption-mono w-4 text-center" data-role="mark" aria-hidden="true">○</span>
+					<span>{combo.label}</span>
+					<span class="sr-only" data-role="state">not yet registered</span>
+				</li>
+			))}
+		</ul>
+	</div>
+</div>
+
+<script src="../../scripts/keyboard-ghosting.ts"></script>

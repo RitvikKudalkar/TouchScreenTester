@@ -1,0 +1,173 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import KeyboardGhostingTester from '../components/tools/KeyboardGhostingTester.astro';
+import type { Faq } from '../data/guides';
+
+const faqs: Faq[] = [
+  {
+    question: "What is keyboard ghosting?",
+    answer: "Ghosting is when your keyboard registers a key you didn't press, usually while you hold several other keys. The related, more common problem is blocking (sometimes called jamming), where a key you do press doesn't register because too many are already held. Both come from how the keyboard's switch matrix is wired.",
+  },
+  {
+    question: "How many keys should my keyboard register at once?",
+    answer: "For gaming, at least 6 keys at once is comfortable. Many office keyboards manage only 2 or 3 in some combinations. Gaming keyboards usually advertise 6-key rollover (6KRO) or N-key rollover (NKRO), which means every key registers no matter how many are held.",
+  },
+  {
+    question: "Why can't I get more than 6 keys over USB?",
+    answer: "Some keyboards use the basic USB boot protocol, which reports at most 6 regular keys plus the modifier keys at once. Keyboards with NKRO over USB use a different report format. Check your keyboard software for an NKRO or 'game mode' option.",
+  },
+  {
+    question: "Some key combinations don't register. Is my keyboard broken?",
+    answer: "Probably not. Most non-gaming keyboards have combinations that block, especially three or more keys in the same area. Try the same combination with different keys: if it's always the same specific combination, that's the matrix design, not a fault. If a single key never lights up, even on its own, the key itself is faulty.",
+  },
+  {
+    question: "Why do some keys not show up at all?",
+    answer: "Your operating system or browser keeps some keys for itself, such as the Windows key, Fn, Print Screen, media keys and shortcuts like Alt+Tab. These never reach the web page, so they can't be tested here. The Fn key is handled inside the keyboard and is invisible to every computer program.",
+  },
+  {
+    question: "Is laptop keyboard rollover worse?",
+    answer: "Often, yes. Laptop keyboards are designed for typing and usually have more blocking combinations than gaming keyboards. Test the combos you use in games: if one doesn't register, try remapping that action to a key that works alongside the others.",
+  },
+];
+---
+
+<ToolLayout
+	title="Keyboard Ghosting Test — Check Key Rollover Online"
+	description="Free online keyboard ghosting test. Hold keys to see how many register at once, find blocked combos like W+A+Shift+Space, and check your key rollover."
+	path="/keyboard-ghosting-test"
+	badge="Mouse & Keyboard"
+	tagline="Rollover & Blocked Key Checker"
+	heading="Keyboard Ghosting Test"
+	intro="Click the on-screen keyboard and hold down several keys at once. Held keys light up, so you can see straight away if a key you're pressing is blocked, or if a key you aren't pressing appears."
+	startLabel="Start Ghosting Test"
+	faqs={faqs}
+	faqHeading="Frequently Asked Questions: Keyboard Ghosting"
+	focusId="kbg-board"
+>
+	<KeyboardGhostingTester slot="tool" />
+
+	<div>
+		<h2 class="display-md text-ink mb-sm">What Is Keyboard Ghosting?</h2>
+		<p class="body-md text-body mb-md">
+			Keyboards don't wire every key separately. Most arrange keys in a grid of rows and columns, called a matrix, and scan it to see which keys are pressed. When several keys are held at once, the electrical paths through the grid can confuse the controller.
+		</p>
+		<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+			<li><strong>Ghosting:</strong> the keyboard reports a key you didn't press, because current found a path through three held keys that looks like a fourth.</li>
+			<li><strong>Blocking (or jamming):</strong> to prevent ghosting, most keyboards ignore the extra key instead. That's safer, but the key you pressed doesn't register.</li>
+			<li><strong>Rollover:</strong> the number of keys that register correctly at once. "6KRO" means six keys; "NKRO" (N-key rollover) means all of them.</li>
+		</ul>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">How to Use This Keyboard Ghosting Test</h2>
+		<ol class="list-decimal pl-6 body-md text-body flex flex-col gap-3">
+			<li><strong>Click the on-screen keyboard</strong> so it has focus. Keys won't type, scroll or switch focus while you test.</li>
+			<li><strong>Hold down the keys</strong> you use together in games, one at a time, without letting go. Each held key turns solid blue.</li>
+			<li><strong>Watch for blocked keys:</strong> if you're holding a key and it isn't blue, the keyboard is blocking it in that combination.</li>
+			<li><strong>Watch for ghost keys:</strong> a key turning blue that you aren't pressing is ghosting.</li>
+			<li><strong>Check the combos list.</strong> Each common gaming combination gets a tick once every key in it registers at the same time.</li>
+			<li><strong>Read Max at once</strong> for the most keys your keyboard registered together.</li>
+		</ol>
+		<p class="body-md text-body mt-md">
+			Keys you've pressed at least once stay light blue, so you can also use this as a quick check that every key on the keyboard works.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Reading Your Result</h2>
+		<div class="overflow-x-auto mt-4">
+			<table class="w-full text-left border-collapse border border-hairline text-sm">
+				<thead>
+					<tr class="bg-canvas text-ink border-b border-hairline">
+						<th class="p-3">Max Keys at Once</th>
+						<th class="p-3">What It Means</th>
+						<th class="p-3">Good For</th>
+					</tr>
+				</thead>
+				<tbody class="text-body divide-y divide-hairline">
+					<tr><td class="p-3 font-medium text-ink">2–3</td><td class="p-3">Basic matrix, blocks often</td><td class="p-3">Typing only</td></tr>
+					<tr><td class="p-3 font-medium text-ink">4–5</td><td class="p-3">Some anti-ghosting in common areas</td><td class="p-3">Casual gaming</td></tr>
+					<tr><td class="p-3 font-medium text-ink">6</td><td class="p-3">6-key rollover, often the USB boot limit</td><td class="p-3">Most games</td></tr>
+					<tr><td class="p-3 font-medium text-ink">7 or more</td><td class="p-3">N-key rollover</td><td class="p-3">Any game, rhythm games, multi-key shortcuts</td></tr>
+				</tbody>
+			</table>
+		</div>
+		<p class="body-md text-body mt-md">
+			A keyboard can reach a high number in one area and block in another, so test the keys you actually use together, not just any random keys.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Gaming Combinations to Test</h2>
+		<p class="body-md text-body mb-md">
+			The combos list covers the combinations most likely to cause trouble in games:
+		</p>
+		<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+			<li><strong>W + A + Shift + Space</strong> and <strong>W + D + Shift + Space:</strong> sprinting diagonally while jumping, the classic blocking combination on cheap keyboards.</li>
+			<li><strong>W + A + S + D:</strong> all movement keys at once, common in fast direction changes.</li>
+			<li><strong>W + Ctrl + Space:</strong> moving forward while crouching and jumping.</li>
+			<li><strong>Q + W + E + R:</strong> ability keys in MOBA and MMO games.</li>
+			<li><strong>A S D F + J K L ;:</strong> eight home-row keys, a demanding test that only NKRO keyboards pass.</li>
+		</ul>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">How to Fix Keyboard Ghosting or Blocking</h2>
+		<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+			<li><strong>Turn on NKRO</strong> in your keyboard software or with its key combination, if it has one. Many gaming keyboards ship in 6KRO mode.</li>
+			<li><strong>Remap the action</strong> that blocks to a key that works with the others. For example, move crouch from Ctrl to C.</li>
+			<li><strong>Use a different USB port</strong> or remove a hub. Some keyboards fall back to the 6-key boot protocol in certain ports or before the operating system loads.</li>
+			<li><strong>Replace the keyboard</strong> with one that advertises NKRO or full anti-ghosting if the blocking affects your games.</li>
+		</ul>
+		<p class="body-md text-body mt-md">
+			Our guide <a href="/guides/keyboard-ghosting-vs-n-key-rollover" class="text-primary hover:underline font-medium">Keyboard Ghosting vs N-Key Rollover</a> explains the matrix, rollover modes and what to look for when buying.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Testing a Laptop Keyboard</h2>
+		<p class="body-md text-body mb-md">
+			Laptop keyboards often block more combinations than desktop gaming keyboards, because they're built thin and designed for typing. Test the keys you use for movement and abilities. If W + A + Shift + Space fails, try remapping sprint or jump: many laptops handle combinations near the bottom-left corner better when one key moves, for example from Shift to Caps Lock.
+		</p>
+		<p class="body-md text-body">
+			If you game on a laptop often, an external keyboard with NKRO avoids the problem entirely and spares the built-in keyboard from wear. Keyboard replacement on a laptop often means replacing the whole top case, so saving wear is worth it.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Using the Test to Find Dead Keys</h2>
+		<p class="body-md text-body">
+			Every key you press stays light blue, so you can check a whole keyboard in under a minute: press each key once and look for any that stay white. A key that never lights up, even pressed on its own, is faulty rather than blocked. Common causes are dirt under the keycap, a liquid spill, or a broken switch. On mechanical keyboards with hot-swap sockets, you can swap the switch with a neighbouring key to see whether the fault moves with the switch.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Non-US Keyboard Layouts</h2>
+		<p class="body-md text-body">
+			The on-screen diagram uses US key labels, but the test tracks keys by their physical position, not the character they type. On a UK, German or French keyboard, the key in the position of the US "Q" lights the Q key here even if it types "A" on your layout. A few keys, such as the extra key next to the left Shift on ISO keyboards, aren't on the diagram, but they still count towards the held and max totals.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Ghosting Test for Rhythm and Fighting Games</h2>
+		<p class="body-md text-body">
+			Rhythm games such as osu! mania and fighting games with complex inputs often need four to eight keys held at once, in fixed positions. Test exactly the keys you bind in those games, all together. The A S D F + J K L ; combo in the list is a good stand-in for a 7K or 8K mania layout. If your keyboard reaches its limit before you do, look for one with full NKRO.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Limitations</h2>
+		<p class="body-md text-body">
+			Your operating system and browser handle some keys before a web page sees them. The Windows key, Fn, media keys, Print Screen and shortcuts like Alt+Tab or Command+Tab can't be tested here, and on a Mac, keys released while Command is held may not report their release. Layout labels follow a US keyboard; other layouts still work by physical key position. Numpad and function keys aren't shown on the diagram.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Related Tests</h2>
+		<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+			<li><a href="/keyboard-polling-rate-test" class="text-primary hover:underline font-medium">Keyboard Polling Rate Test</a>: estimate how often your keyboard reports.</li>
+			<li><a href="/spacebar-cps-test" class="text-primary hover:underline font-medium">Spacebar CPS Test</a>: how fast you can press space.</li>
+			<li><a href="/input-lag-test" class="text-primary hover:underline font-medium">Input Lag Test</a>: browser input delay and reaction time.</li>
+		</ul>
+	</div>
+</ToolLayout>

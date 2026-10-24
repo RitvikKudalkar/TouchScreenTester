@@ -137,6 +137,38 @@ export const tests: TestPage[] = [
     color: 'var(--color-error)',
     icon: 'M12 6a5 5 0 00-5 5v4a5 5 0 0010 0v-4a5 5 0 00-5-5zm0 0v4M3 5l2 1.5M2.5 10H5M21 5l-2 1.5M21.5 10H19',
   },
+  {
+    href: '/keyboard-polling-rate-test',
+    label: 'Keyboard Polling',
+    desc: 'Key event rate and Hz estimate',
+    category: 'input',
+    color: 'var(--color-accent)',
+    icon: 'M3 7a1 1 0 011-1h16a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V7zM7 10h.01M11 10h.01M15 10h.01M7 14h10',
+  },
+  {
+    href: '/keyboard-ghosting-test',
+    label: 'Keyboard Ghosting',
+    desc: 'Key rollover and blocked combos',
+    category: 'input',
+    color: 'var(--color-violet)',
+    icon: 'M4 5h6v6H4zM14 5h6v6h-6zM4 15h16v4H4z',
+  },
+  {
+    href: '/input-lag-test',
+    label: 'Input Lag',
+    desc: 'Browser delay and reaction time',
+    category: 'input',
+    color: 'var(--color-amber)',
+    icon: 'M12 7v5l3 2M12 21a9 9 0 100-18 9 9 0 000 18z',
+  },
+  {
+    href: '/controller-polling-rate-test',
+    label: 'Controller Polling',
+    desc: 'Gamepad update rate in Hz',
+    category: 'controller',
+    color: 'var(--color-pink)',
+    icon: 'M6 8h12a4 4 0 014 4v1a4 4 0 01-7.2 2.4L13.5 14h-3l-1.3 1.4A4 4 0 012 13v-1a4 4 0 014-4zM7 11v3M5.5 12.5h3M16 12h.01M18 11h.01',
+  },
 ];
 
 export function testsInCategory(category: TestCategory): TestPage[] {

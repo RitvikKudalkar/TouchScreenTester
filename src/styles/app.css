@@ -742,4 +742,55 @@
     box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-accent) 20%, transparent);
   }
   input[type="range"].tool-range { accent-color: var(--color-accent); }
+
+  /* On-screen keyboard (keyboard ghosting test) */
+  .kb-key {
+    display: grid;
+    place-items: center;
+    height: 40px;
+    min-width: 0;
+    padding: 0 2px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-hairline);
+    background: var(--color-canvas);
+    color: var(--color-body);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    box-shadow: var(--highlight-inset);
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease;
+  }
+  .kb-key[data-seen] {
+    background: var(--color-accent-soft);
+    border-color: color-mix(in oklab, var(--color-accent) 30%, var(--color-hairline));
+    color: var(--color-ink);
+  }
+  .kb-key[data-down] {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #ffffff;
+  }
+
+  /* Reaction / flash panels (input lag test) */
+  .lag-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    min-height: 220px;
+    padding: var(--spacing-lg);
+    border-radius: 20px;
+    border: 1px solid var(--color-hairline);
+    background: var(--color-canvas);
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+  }
+  .lag-panel[data-state="flash"] { background: var(--color-accent); color: #ffffff; }
+  .lag-panel[data-state="wait"] { background: #c50000; color: #ffffff; }
+  .lag-panel[data-state="go"] { background: #10b981; color: #ffffff; }
 }

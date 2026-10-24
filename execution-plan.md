@@ -28,9 +28,9 @@ Pages are ordered by keyword strength. Small variants (<100 searches) are covere
 | 9 | `/controller-polling-rate-test` | controller polling rate test | Easy | >100 | polling rate test controller (>100) | 3 |
 | 10 | `/keyboard-ghosting-test` | keyboard ghosting test | Easy | >100 | online, website, free | 3 |
 | 11 | `/input-lag-test` | input lag test | Easy | >100 | keyboard input lag test, controller input lag test (Easy), monitor input lag test (Medium) | 3 |
-| — | `/dead-pixel-test` | dead pixel test | **Unchecked** | — | Fits the screen-testing brand. Check in Ahrefs before building | Pending |
-| — | `/controller-tester` | controller tester | **Unchecked** | — | Would share the Gamepad API code with #9 | Pending |
-| — | (section on #3) | stereo test, subwoofer test | **Unchecked** | — | Probably sections on the speaker page | Pending |
+| — | `/dead-pixel-test` | dead pixel test | **Unchecked** | — | Fits the screen-testing brand. Check in Ahrefs before building | Dropped |
+| — | `/controller-tester` | controller tester | **Unchecked** | — | Would share the Gamepad API code with #9 | Dropped |
+| — | (section on #3) | stereo test, subwoofer test | **Unchecked** | — | Probably sections on the speaker page | Dropped |
 
 **Skip (Hard):** cps test (head), cps test unblocked, keyboard cps test, cps test clicker, mouse input lag test, mic test (head), online mic test, webcam mic test.
 
@@ -183,6 +183,8 @@ Follow the structure of the existing test pages (e.g. `src/pages/touch-screen-de
 - H2s cover monitor input lag (Medium), keyboard/controller lag and TV game mode.
 
 ### Pending (check keywords first)
+
+> **Dropped (Oct 2026):** none of these four keywords were worth building after review.
 
 - `/dead-pixel-test`: full-screen solid colours (R/G/B/W/K) via the Fullscreen API, cycled by tap or arrow keys.
   - **Stuck pixel fixer (flashing) must show a photosensitivity warning and require an explicit start.**

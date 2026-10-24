@@ -201,6 +201,34 @@ const faqs: Faq[] = [
 				</div>
 
 				<div class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">Reading the Stability and History Chart</h2>
+					<p class="body-md text-body mb-md">
+						The <strong>Stability</strong> tile shows the standard deviation of your half-second readings: how far they typically sit from the average. A healthy wired 1000 Hz mouse moved steadily usually stays within ±10 to ±40 Hz. A much larger spread means reports are arriving unevenly.
+					</p>
+					<p class="body-md text-body mb-md">
+						The <strong>history chart</strong> draws one bar per half second, with reference lines at the standard rates. Even bars that sit on a line are what you want. Regular dips usually line up with moments you slowed down or changed direction, so they are not a fault. Random drops while you keep moving fast point to something else:
+					</p>
+					<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+						<li><strong>Wireless interference:</strong> move the receiver closer, ideally with a USB extension cable so it sits on the desk a short distance from the mouse.</li>
+						<li><strong>A busy computer:</strong> close games, video calls and other heavy browser tabs, then press Reset and test again.</li>
+						<li><strong>A failing cable or port:</strong> try another USB port. If drops continue on a wired mouse, gently flex the cable near the mouse while testing.</li>
+					</ul>
+				</div>
+
+				<div class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">Wireless, Bluetooth and Touchpad Polling Rates</h2>
+					<p class="body-md text-body mb-md">
+						Modern 2.4 GHz gaming mice that use their own USB receiver poll at 1000 Hz or more, just like wired mice, and many now offer 2000 to 8000 Hz with a newer receiver. Some lower their rate to save battery when the charge is low or after a period of no movement, so test with a charged battery.
+					</p>
+					<p class="body-md text-body mb-md">
+						Bluetooth is different. Most Bluetooth mice report at around 125 to 133 Hz because of how the Bluetooth connection is scheduled, so a dual-mode mouse will read far lower over Bluetooth than on its receiver. That is expected, not a fault.
+					</p>
+					<p class="body-md text-body">
+						Laptop touchpads usually report between 60 and 250 Hz, depending on the hardware and driver. Pens and drawing tablets vary widely, from about 100 Hz to over 200 Hz. All of these can be measured here, though their rates are not adjustable the way a gaming mouse is.
+					</p>
+				</div>
+
+				<div class="border-t border-hairline pt-xl">
 					<h2 class="display-sm text-ink mb-sm">Limitations</h2>
 					<p class="body-md text-body mb-md">
 						This test measures the rate at which pointer reports reach the browser, which is very close to the mouse's polling rate but not identical. It cannot see reports the operating system merges before the browser receives them, and it does not measure click latency or sensor accuracy. Results above 2000 Hz depend heavily on your browser and CPU.
@@ -209,9 +237,14 @@ const faqs: Faq[] = [
 
 				<div class="border-t border-hairline pt-xl">
 					<h2 class="display-sm text-ink mb-sm">Learn More</h2>
-					<p class="body-md text-body">
-						Read <a href="/guides/mouse-polling-rate-explained" class="text-primary hover:underline font-medium">Mouse Polling Rate Explained: 125 Hz to 8000 Hz</a> for how polling rate, DPI and input lag fit together. To compare touch input, try the <a href="/touch-sampling-rate-test" class="text-primary hover:underline font-medium">Touch Sampling Rate Test</a>.
+					<p class="body-md text-body mb-md">
+						Read <a href="/guides/mouse-polling-rate-explained" class="text-primary hover:underline font-medium">Mouse Polling Rate Explained: 125 Hz to 8000 Hz</a> for how polling rate, DPI and input lag fit together. Related tests:
 					</p>
+					<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+						<li><a href="/touch-sampling-rate-test" class="text-primary hover:underline font-medium">Touch Sampling Rate Test</a>: the touchscreen equivalent of polling rate, in Hz.</li>
+						<li><a href="/touch-screen-sensitivity-test" class="text-primary hover:underline font-medium">Touch Sensitivity Test</a>: draw lines to check how smoothly input is tracked.</li>
+						<li><a href="/mic-test" class="text-primary hover:underline font-medium">Mic Test with Playback</a>: check a gaming headset mic while you set up your gear.</li>
+					</ul>
 				</div>
 
 			</div>

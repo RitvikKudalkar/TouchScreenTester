@@ -1,0 +1,180 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import ControllerPollingTester from '../components/tools/ControllerPollingTester.astro';
+import type { Faq } from '../data/guides';
+
+const faqs: Faq[] = [
+  {
+    question: "Why doesn't the test detect my controller?",
+    answer: "Browsers only reveal a controller after you press one of its buttons while the page is open, for privacy. Connect the controller, click on the page, then press any button. If it still doesn't appear, check the controller works in your system's game controller settings and try another USB cable or port.",
+  },
+  {
+    question: "Why does my 1000 Hz controller read lower?",
+    answer: "Browsers read controllers on their own schedule, and some sample them at a fixed rate that is lower than 1000 Hz. Bluetooth connections are also usually slower than wired. A lower reading here doesn't mean the controller is faulty; use the controller's own software or a native tool for an exact figure.",
+  },
+  {
+    question: "Is the result limited by my monitor's refresh rate?",
+    answer: "Not directly. During a test run, the controller is read many times per frame, so the reading can exceed your refresh rate. The Display tile shows your refresh rate for comparison. In games, though, most engines read the controller once per frame, so a 60 Hz game only uses 60 updates per second.",
+  },
+  {
+    question: "Which controllers can I test?",
+    answer: "Any controller your browser recognises through the Gamepad API, including Xbox, PlayStation DualShock 4 and DualSense, Switch Pro and most PC gamepads. PlayStation and Switch controllers work best in Chrome or Edge.",
+  },
+  {
+    question: "Does wired or Bluetooth matter for polling rate?",
+    answer: "Yes. Wired USB connections usually run at the controller's highest rate. Bluetooth typically runs slower and adds latency, and some controllers only offer higher rates through a USB cable or their own wireless dongle.",
+  },
+];
+---
+
+<ToolLayout
+	title="Controller Polling Rate Test — Check Gamepad Hz Online"
+	description="Free online controller polling rate test. Rotate a stick to measure how often your Xbox, PlayStation or PC gamepad updates in the browser, in Hz."
+	path="/controller-polling-rate-test"
+	badge="Controller"
+	tagline="Gamepad Update Rate in Hz"
+	heading="Controller Polling Rate Test"
+	intro="Connect a controller, press any button, then rotate a stick in fast circles for 10 seconds. The test counts how many times per second the browser receives new data from your controller."
+	startLabel="Start Controller Test"
+	faqs={faqs}
+	faqHeading="Frequently Asked Questions: Controller Polling Rate"
+	focusId="pad-start"
+>
+	<ControllerPollingTester slot="tool" />
+
+	<div>
+		<h2 class="display-md text-ink mb-sm">What Is Controller Polling Rate?</h2>
+		<p class="body-md text-body mb-md">
+			A controller's polling rate is how often it sends its stick positions and button states to the computer, measured in hertz (Hz). Many standard controllers report at about 125 to 250 Hz over USB. PC-focused gaming controllers often offer 1000 Hz, and some go higher.
+		</p>
+		<p class="body-md text-body">
+			A higher rate means the computer gets fresher input and less delay between moving a stick and the game reacting. At 125 Hz, input can wait up to 8 ms to be reported. At 1000 Hz, at most 1 ms. It's the same idea as <a href="/polling-rate-test" class="text-primary hover:underline font-medium">mouse polling rate</a>.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">How This Controller Test Works</h2>
+		<p class="body-md text-body mb-md">
+			Browsers expose controllers through the Gamepad API. Each controller has a timestamp that changes whenever new data arrives. During a 10 second run, this test reads that timestamp in a tight loop, many times per display frame, and counts how many distinct updates arrive each second while you move a stick.
+		</p>
+		<p class="body-md text-body">
+			Sticks only send new data when their position changes, so the reading drops if you stop moving. That's why you should rotate a stick in continuous, fast circles. The test skips pauses longer than 50 ms so a short hesitation doesn't drag your average down.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">How to Test Your Controller Polling Rate</h2>
+		<ol class="list-decimal pl-6 body-md text-body flex flex-col gap-3">
+			<li><strong>Connect the controller</strong> by USB cable for the most reliable result.</li>
+			<li><strong>Press any button</strong> so the browser reveals the controller. Its name appears at the top of the tool.</li>
+			<li><strong>Press Start 10s Test,</strong> then rotate the left or right stick in fast, continuous circles.</li>
+			<li><strong>Read the average and peak</strong> when the run ends, and compare them with the table below.</li>
+			<li><strong>Try again over Bluetooth or a dongle</strong> to see how the connection changes the rate.</li>
+		</ol>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Typical Controller Polling Rates</h2>
+		<div class="overflow-x-auto mt-4">
+			<table class="w-full text-left border-collapse border border-hairline text-sm">
+				<thead>
+					<tr class="bg-canvas text-ink border-b border-hairline">
+						<th class="p-3">Controller / Connection</th>
+						<th class="p-3">Typical Rate</th>
+						<th class="p-3">Notes</th>
+					</tr>
+				</thead>
+				<tbody class="text-body divide-y divide-hairline">
+					<tr><td class="p-3 font-medium text-ink">Xbox controllers, USB</td><td class="p-3">~125–250 Hz</td><td class="p-3">Varies with model and firmware</td></tr>
+					<tr><td class="p-3 font-medium text-ink">Xbox controllers, Bluetooth</td><td class="p-3">Lower and less steady</td><td class="p-3">Wireless adapter usually beats Bluetooth</td></tr>
+					<tr><td class="p-3 font-medium text-ink">DualShock 4 / DualSense, USB</td><td class="p-3">~250 Hz and up</td><td class="p-3">Can often be raised with third-party tools on PC</td></tr>
+					<tr><td class="p-3 font-medium text-ink">PlayStation, Bluetooth</td><td class="p-3">Often lower than USB</td><td class="p-3">Depends on the driver and system</td></tr>
+					<tr><td class="p-3 font-medium text-ink">PC gaming controllers</td><td class="p-3">500–1000+ Hz</td><td class="p-3">Often adjustable in the maker's app</td></tr>
+				</tbody>
+			</table>
+		</div>
+		<p class="body-md text-body mt-md">
+			These are rough guides. Exact rates depend on the controller revision, firmware, connection and operating system.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Why Your Result May Read Low</h2>
+		<p class="body-md text-body mb-md">
+			A browser measurement shows how often your controller's data reaches the browser, which isn't always the same as how often the controller sends it:
+		</p>
+		<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+			<li><strong>Browser sampling:</strong> some browsers read controllers on a fixed internal schedule, which can cap readings below 1000 Hz.</li>
+			<li><strong>Bluetooth:</strong> wireless connections often run slower and less evenly than USB.</li>
+			<li><strong>Stopping the stick:</strong> no movement means no new data. Keep rotating.</li>
+			<li><strong>Background load:</strong> a busy computer can delay how quickly new data is picked up.</li>
+		</ul>
+		<p class="callout mt-md">
+			<strong>About refresh rate:</strong> games usually read controller input once per frame, so even a 1000 Hz controller only gives a 60 fps game 60 updates per second. The Display tile shows your refresh rate for comparison. A higher polling rate still helps by making each frame's input fresher.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Controller Input Lag and Stick Drift</h2>
+		<p class="body-md text-body mb-md">
+			Polling rate is only one source of controller input lag. Wireless transmission, the game engine and your display add far more. To see how much your screen and browser add, try the <a href="/input-lag-test" class="text-primary hover:underline font-medium">Input Lag Test</a>.
+		</p>
+		<p class="body-md text-body">
+			While the controller is connected, watch the stick dots. With the sticks untouched, both dots should sit in the centre. A dot that sits off-centre or wanders slowly is a sign of stick drift, usually caused by a worn potentiometer inside the stick.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Testing PlayStation Controllers on PC</h2>
+		<p class="body-md text-body mb-md">
+			DualShock 4 and DualSense controllers work in Chrome and Edge over USB and Bluetooth. Connect the controller, press the PS button or any face button with this page open, and its name appears in the tool. If you have Steam open, Steam Input may take over the controller and present it as a different device, which can change the reading. Close Steam, or turn off Steam Input for the controller, if the result looks wrong.
+		</p>
+		<p class="body-md text-body">
+			Over USB, PlayStation controllers usually report faster than over Bluetooth. If you play on PC with a PlayStation controller, a cable gives the most consistent result.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Can You Raise a Controller's Polling Rate?</h2>
+		<p class="body-md text-body">
+			Some PC gaming controllers let you choose the polling rate in their companion app, often with options from 250 to 1000 Hz or more. Console controllers don't offer the setting officially. Unofficial tools exist on Windows that raise the USB polling rate of some controllers, but they change system drivers, aren't supported by the manufacturers, and can cause instability. If you try one, run this test before and after to see whether it made a real difference.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Wired vs Wireless Controllers</h2>
+		<div class="overflow-x-auto mt-4 mb-md">
+			<table class="w-full text-left border-collapse border border-hairline text-sm">
+				<thead><tr class="bg-canvas text-ink border-b border-hairline"><th class="p-3">Connection</th><th class="p-3">Speed</th><th class="p-3">Notes</th></tr></thead>
+				<tbody class="text-body divide-y divide-hairline">
+					<tr><td class="p-3 font-medium text-ink">USB cable</td><td class="p-3">Highest and steadiest</td><td class="p-3">Best for testing and competitive play</td></tr>
+					<tr><td class="p-3 font-medium text-ink">Maker's wireless dongle</td><td class="p-3">Close to wired</td><td class="p-3">Xbox Wireless Adapter, gaming controller dongles</td></tr>
+					<tr><td class="p-3 font-medium text-ink">Bluetooth</td><td class="p-3">Lower and less steady</td><td class="p-3">Convenient, but adds latency</td></tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Getting a Steady Reading</h2>
+		<p class="body-md text-body">
+			Run the test two or three times and compare the averages. Rotate the stick all the way to the edge in smooth, quick circles, since tiny movements near the centre may be filtered out by the controller's dead zone and send fewer updates. Keep the controller close to the computer if it's wireless, charge it fully, and avoid running other games or heavy apps while testing. If the peak is much higher than the average, short pauses in your movement are pulling the average down.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Limitations</h2>
+		<p class="body-md text-body">
+			The Gamepad API gives browsers controller data after the operating system and driver have handled it, so this test measures the update rate the browser receives, not the USB or Bluetooth report rate directly. It can't change your controller's polling rate. Results vary between browsers, and some controllers need extra drivers or software to report at their highest rate.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Related Tests</h2>
+		<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+			<li><a href="/input-lag-test" class="text-primary hover:underline font-medium">Input Lag Test</a>: measure browser input-to-frame delay and your reaction time.</li>
+			<li><a href="/polling-rate-test" class="text-primary hover:underline font-medium">Mouse Polling Rate Test</a>: measure your mouse's report rate.</li>
+			<li><a href="/keyboard-polling-rate-test" class="text-primary hover:underline font-medium">Keyboard Polling Rate Test</a>: estimate your keyboard's polling rate.</li>
+		</ul>
+	</div>
+</ToolLayout>

@@ -182,6 +182,17 @@ export const guides: Guide[] = [
     readMinutes: 6,
     published: '2026-10-25',
   },
+  {
+    slug: 'keyboard-ghosting-vs-n-key-rollover',
+    title: 'Keyboard Ghosting vs N-Key Rollover Explained',
+    description: 'What keyboard ghosting, blocking, 6KRO and NKRO mean, why some key combos fail in games, how keyboard matrices work, and how to test your keyboard.',
+    summary: 'Why some key combinations fail, the difference between ghosting and blocking, what 6KRO and NKRO mean, and how to check and fix your keyboard.',
+    tag: 'Keyboard Tech',
+    section: 'Input Hardware',
+    breadcrumb: 'Ghosting vs N-Key Rollover',
+    readMinutes: 6,
+    published: '2026-10-25',
+  },
 ];
 
 export function getGuide(slug: string): Guide {

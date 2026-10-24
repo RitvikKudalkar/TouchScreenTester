@@ -1,0 +1,56 @@
+---
+// Keyboard event rate and polling estimate. Logic lives in src/scripts/keyboard-polling.ts.
+const buckets = Array.from({ length: 16 }, (_, i) => i);
+---
+
+<div id="kbp-tester" class="w-full max-w-[56rem] flex flex-col items-center gap-lg relative z-10">
+
+	<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 w-full">
+		<div class="stat-tile">
+			<span class="caption-mono text-mute uppercase">Event rate</span>
+			<span class="stat-value" id="kbp-rate">--</span>
+			<span class="caption text-mute">Peak events / second</span>
+		</div>
+		<div class="stat-tile">
+			<span class="caption-mono text-mute uppercase">Key events</span>
+			<span class="stat-value" id="kbp-count">0</span>
+			<span class="caption text-mute">Presses + releases</span>
+		</div>
+		<div class="stat-tile">
+			<span class="caption-mono text-mute uppercase">Fastest gap</span>
+			<span class="stat-value" id="kbp-gap">--</span>
+			<span class="caption text-mute">Between two events</span>
+		</div>
+		<div class="stat-tile">
+			<span class="caption-mono text-mute uppercase">Estimate</span>
+			<span class="stat-value" id="kbp-estimate">--</span>
+			<span class="caption text-mute" id="kbp-estimate-note">Needs more events</span>
+		</div>
+	</div>
+
+	<div
+		id="kbp-area"
+		tabindex="0"
+		class="w-full h-[30vh] md:h-[260px] touch-surface relative overflow-hidden flex flex-col items-center justify-center gap-sm text-center px-lg cursor-text"
+		aria-label="Keyboard test area. Focus here, then press keys."
+	>
+		<span class="test-hint-icon" aria-hidden="true">
+			<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 7a1 1 0 011-1h16a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V7zM7 10h.01M11 10h.01M15 10h.01M7 14h10"></path></svg>
+		</span>
+		<p class="body-md text-body max-w-[30rem]" id="kbp-hint">Click here, then roll your fingers quickly across neighbouring keys, like A S D F, again and again.</p>
+		<p class="caption-mono text-mute" id="kbp-last" aria-live="off"></p>
+	</div>
+
+	<div class="card-surface p-md w-full">
+		<div class="flex flex-wrap items-center justify-between gap-x-md gap-y-1 mb-2">
+			<span class="caption-mono text-mute uppercase">Gaps between key events (ms)</span>
+			<button id="kbp-reset" class="btn-secondary text-sm h-9 px-3 py-1" type="button">Reset</button>
+		</div>
+		<div class="flex items-end gap-[2px] h-24" id="kbp-histogram" aria-hidden="true">
+			{buckets.map(i => <span class="flex-1 rounded-t-sm bg-[var(--color-accent)] opacity-80" style="height: 0%" data-bucket={i}></span>)}
+		</div>
+		<div class="flex justify-between caption-mono text-mute mt-1"><span>0</span><span>4</span><span>8</span><span>12</span><span>16+</span></div>
+	</div>
+</div>
+
+<script src="../../scripts/keyboard-polling.ts"></script>

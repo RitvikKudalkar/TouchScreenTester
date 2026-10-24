@@ -105,6 +105,38 @@ export const tests: TestPage[] = [
     color: 'var(--color-amber)',
     icon: 'M12 3a6 6 0 00-6 6v6a6 6 0 0012 0V9a6 6 0 00-6-6zm0 0v5',
   },
+  {
+    href: '/cps-test',
+    label: 'CPS Test',
+    desc: 'Clicks per second, 1 to 60 s',
+    category: 'input',
+    color: 'var(--color-pink)',
+    icon: 'M12 8v4l2.5 2.5M9 2h6M12 22a8 8 0 100-16 8 8 0 000 16z',
+  },
+  {
+    href: '/right-click-cps-test',
+    label: 'Right Click CPS',
+    desc: 'Right button speed',
+    category: 'input',
+    color: 'var(--color-violet)',
+    icon: 'M12 3a6 6 0 00-6 6v6a6 6 0 0012 0V9a6 6 0 00-6-6zm0 0v6h6',
+  },
+  {
+    href: '/spacebar-cps-test',
+    label: 'Spacebar CPS',
+    desc: 'Space presses per second',
+    category: 'input',
+    color: 'var(--color-cyan)',
+    icon: 'M4 14h16a1 1 0 011 1v3a1 1 0 01-1 1H4a1 1 0 01-1-1v-3a1 1 0 011-1zM8 10h8',
+  },
+  {
+    href: '/mouse-double-click-test',
+    label: 'Double Click',
+    desc: 'Catch switch chatter',
+    category: 'input',
+    color: 'var(--color-error)',
+    icon: 'M12 6a5 5 0 00-5 5v4a5 5 0 0010 0v-4a5 5 0 00-5-5zm0 0v4M3 5l2 1.5M2.5 10H5M21 5l-2 1.5M21.5 10H19',
+  },
 ];
 
 export function testsInCategory(category: TestCategory): TestPage[] {

@@ -1,0 +1,70 @@
+---
+// Clicks-per-second test shared by /cps-test, /right-click-cps-test and /spacebar-cps-test.
+// Logic lives in src/scripts/cps.ts.
+export type CpsMode = 'left' | 'right' | 'spacebar';
+
+interface Props {
+	mode: CpsMode;
+	/** Timer selected on load, in seconds. */
+	seconds?: 1 | 5 | 10 | 30 | 60;
+}
+
+const { mode, seconds = 5 } = Astro.props;
+const timers = [1, 5, 10, 30, 60];
+const prompt = {
+	left: 'Click here as fast as you can',
+	right: 'Right click here as fast as you can',
+	spacebar: 'Press the spacebar as fast as you can',
+}[mode];
+---
+
+<div id="cps-tester" class="w-full max-w-[56rem] flex flex-col items-center gap-lg relative z-10" data-mode={mode} data-seconds={seconds}>
+
+	<div class="segmented" role="group" aria-label="Test length">
+		{timers.map(t => (
+			<button type="button" data-seconds={t} aria-pressed={t === seconds ? 'true' : 'false'}>{t}s</button>
+		))}
+	</div>
+
+	<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 w-full">
+		<div class="stat-tile">
+			<span class="caption-mono text-mute uppercase">Time</span>
+			<span class="stat-value" id="cps-time">{seconds.toFixed(1)}</span>
+			<span class="caption text-mute">Seconds left</span>
+		</div>
+		<div class="stat-tile">
+			<span class="caption-mono text-mute uppercase">{mode === 'spacebar' ? 'Presses' : 'Clicks'}</span>
+			<span class="stat-value" id="cps-count">0</span>
+			<span class="caption text-mute">This run</span>
+		</div>
+		<div class="stat-tile">
+			<span class="caption-mono text-mute uppercase">CPS</span>
+			<span class="stat-value" id="cps-rate">0.0</span>
+			<span class="caption text-mute">Per second</span>
+		</div>
+		<div class="stat-tile">
+			<span class="caption-mono text-mute uppercase">Best</span>
+			<span class="stat-value" id="cps-best">--</span>
+			<span class="caption text-mute" id="cps-best-label">{seconds}s, this device</span>
+		</div>
+	</div>
+
+	<button
+		type="button"
+		id="cps-area"
+		class="w-full h-[40vh] md:h-[340px] touch-surface touch-test-area relative overflow-hidden flex flex-col items-center justify-center gap-sm cursor-pointer select-none"
+		aria-describedby="cps-prompt"
+	>
+		<span class="test-hint-count" id="cps-big">{mode === 'spacebar' ? 'Space' : 'Click'}</span>
+		<span class="body-md text-body px-lg" id="cps-prompt">{prompt}. The timer starts on your first {mode === 'spacebar' ? 'press' : 'click'}.</span>
+	</button>
+
+	<div id="cps-result" class="card-surface p-lg w-full text-center flex flex-col items-center gap-sm" hidden aria-live="polite">
+		<span class="caption-mono text-mute uppercase">Result</span>
+		<p class="display-lg text-ink" id="cps-result-value"></p>
+		<p class="body-md text-body" id="cps-result-detail"></p>
+		<button type="button" class="btn-primary text-sm h-10 px-4 py-2 mt-2" id="cps-again">Try Again</button>
+	</div>
+</div>
+
+<script src="../../scripts/cps.ts"></script>

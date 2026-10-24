@@ -1,0 +1,152 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideBreadcrumb from '../../components/guides/GuideBreadcrumb.astro';
+import GuideByline from '../../components/guides/GuideByline.astro';
+import GuideFaq from '../../components/guides/GuideFaq.astro';
+import { getGuide, type Faq } from '../../data/guides';
+
+const guide = getGuide('how-to-fix-mouse-double-clicking');
+
+const faqs: Faq[] = [
+  {
+    question: "Will the double clicking go away on its own?",
+    answer: "Rarely for long. A static-related glitch can clear after a power-down, but a worn or oxidised switch almost always gets worse with use. Raising the debounce time or cleaning the switch can buy months; replacing the switch or the mouse fixes it for good.",
+  },
+  {
+    question: "Is it safe to use contact cleaner on a mouse?",
+    answer: "Use a contact cleaner made for electronics that leaves no residue, with the mouse unplugged and its battery removed. Apply a small amount into the switch, click it many times to work it in, and let it dry completely before reconnecting. Never use WD-40 or other lubricants.",
+  },
+  {
+    question: "Do optical switches double click?",
+    answer: "Optical switches detect a press with a light beam instead of metal contacts, so they don't suffer from contact bounce or oxidation. They are a good choice if your mice keep developing the problem.",
+  },
+  {
+    question: "Does Windows double-click speed fix it?",
+    answer: "No. That setting only changes how quickly you must click twice for Windows to treat it as a double click when opening files. It doesn't filter the extra clicks a faulty switch sends.",
+  },
+];
+---
+
+<GuideLayout guide={guide} faqs={faqs}>
+
+	<main class="flex-1 w-full flex flex-col items-center">
+		<article class="w-full max-w-[850px] px-lg py-5xl">
+
+			<GuideBreadcrumb guide={guide} />
+
+			<header class="mb-3xl border-b border-hairline pb-xl">
+				<span class="tag-chip mb-3 inline-block">{guide.tag}</span>
+				<h1 class="display-xl text-ink mb-md leading-tight">How to Fix a Mouse That Double Clicks</h1>
+				<p class="body-lg text-body mb-lg leading-relaxed">
+					Files opening on a single click, drags that drop halfway, links opening twice: these are all signs of a mouse switch that bounces. Confirm it first with the <a href="/mouse-double-click-test" class="text-primary hover:underline font-medium">mouse double click test</a>, then work through these fixes from easiest to most involved.
+				</p>
+				<GuideByline guide={guide} />
+			</header>
+
+			<div class="flex flex-col gap-2xl body-md text-body leading-relaxed">
+
+				<div class="w-full bg-canvas-soft border border-hairline rounded-xl p-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-md">
+					<div>
+						<p class="body-sm-strong text-ink">Confirm the fault first</p>
+						<p class="body-xs text-body">Click slowly in the test box. Flagged clicks under 80 ms mean the switch is chattering.</p>
+					</div>
+					<a href="/mouse-double-click-test" target="_blank" class="btn-primary text-xs py-2 px-4 whitespace-nowrap">Open Double Click Test &rarr;</a>
+				</div>
+
+				<section>
+					<h2 class="display-sm text-ink mb-sm">Why Mice Start Double Clicking</h2>
+					<p>
+						Under each mouse button is a small mechanical switch. Pressing it snaps a springy metal leaf onto a contact. In a new switch, the contact settles almost instantly. As the switch wears or the metal oxidises, the contact bounces, opening and closing several times within a few milliseconds.
+					</p>
+					<p class="mt-3">
+						The mouse's firmware ignores bounces shorter than its <strong>debounce time</strong>. Gaming mice often use a very short debounce to reduce latency, so as the switch ages, its bounces outlast the filter and reach the computer as extra clicks.
+					</p>
+				</section>
+
+				<section class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">1. Rule Out Software and Settings</h2>
+					<ul class="list-disc pl-6 flex flex-col gap-2">
+						<li>In Windows File Explorer options, make sure <strong>Single-click to open an item</strong> is not selected.</li>
+						<li>Check your mouse software for macros or button remapping that sends two clicks.</li>
+						<li>Try the mouse on another computer. If the test still flags double clicks there, the mouse is at fault.</li>
+					</ul>
+				</section>
+
+				<section class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">2. Discharge Static</h2>
+					<p>
+						Unplug the mouse, or switch it off and remove the battery. Click every button ten or so times, then leave it for a minute before reconnecting. This occasionally clears erratic clicking caused by static and costs nothing to try.
+					</p>
+				</section>
+
+				<section class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">3. Increase the Debounce Time</h2>
+					<p>
+						Many gaming mouse apps include a <strong>Debounce Time</strong> or click response setting. Raise it a few milliseconds at a time and retest. A slightly longer debounce adds a tiny delay you won't notice outside competitive play, and it can hide early switch wear for months. Some mice receive firmware updates that improve debounce handling, so update the firmware too.
+					</p>
+				</section>
+
+				<section class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">4. Use the Warranty</h2>
+					<p>
+						Unwanted double clicking is a well-known switch failure, and most manufacturers replace mice that develop it within warranty. Periods vary by brand and region, typically one to two years and longer for some premium mice. Record a short video of the test flagging double clicks to include with your claim.
+					</p>
+				</section>
+
+				<section class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">5. Clean the Switch</h2>
+					<p>
+						If the mouse is out of warranty, open it (usually screws under the feet) and spray a small amount of residue-free electrical contact cleaner into the faulty switch. Click it repeatedly to work the cleaner in, let it dry fully, then reassemble and retest. This can restore an oxidised switch, though the fix may not last.
+					</p>
+				</section>
+
+				<section class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">6. Re-tension or Replace the Switch</h2>
+					<p>
+						Experienced repairers sometimes open the switch and re-bend the metal leaf to restore its spring. It's fiddly and temporary. The lasting fix is to desolder the old switch and solder in a new one of the same size, or to buy a mouse with optical or hot-swappable switches so future replacements need no soldering.
+					</p>
+				</section>
+
+				<section class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-md">Fixes Compared</h2>
+					<div class="overflow-x-auto">
+						<table class="w-full text-left border-collapse border border-hairline text-sm">
+							<thead>
+								<tr class="bg-canvas-soft text-ink border-b border-hairline">
+									<th class="p-3">Fix</th>
+									<th class="p-3">Effort</th>
+									<th class="p-3">How Long It Lasts</th>
+								</tr>
+							</thead>
+							<tbody class="text-body divide-y divide-hairline">
+								<tr><td class="p-3 font-medium text-ink">Discharge static</td><td class="p-3">1 minute</td><td class="p-3">Only fixes static glitches</td></tr>
+								<tr><td class="p-3 font-medium text-ink">Raise debounce time</td><td class="p-3">Minutes</td><td class="p-3">Weeks to months</td></tr>
+								<tr><td class="p-3 font-medium text-ink">Warranty replacement</td><td class="p-3">A support ticket</td><td class="p-3">Permanent</td></tr>
+								<tr><td class="p-3 font-medium text-ink">Contact cleaner</td><td class="p-3">30 minutes, opening the mouse</td><td class="p-3">Weeks to months</td></tr>
+								<tr><td class="p-3 font-medium text-ink">Replace switch</td><td class="p-3">Soldering skills</td><td class="p-3">Years</td></tr>
+							</tbody>
+						</table>
+					</div>
+				</section>
+
+				<section class="border-t border-hairline pt-xl">
+					<h3 class="display-xs text-ink mb-md">Related Tools</h3>
+					<div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+						<a href="/mouse-double-click-test" class="card-link p-md block">
+							<span class="body-sm-strong text-ink block mb-1">Tool: Mouse Double Click Test</span>
+							<span class="body-xs text-mute">Catch unwanted double clicks on every button.</span>
+						</a>
+						<a href="/cps-test" class="card-link p-md block">
+							<span class="body-sm-strong text-ink block mb-1">Tool: CPS Test</span>
+							<span class="body-xs text-mute">Count your clicks per second.</span>
+						</a>
+					</div>
+				</section>
+
+			</div>
+		</article>
+
+		<GuideFaq heading="Frequently Asked Questions" faqs={faqs} />
+	</main>
+
+</GuideLayout>

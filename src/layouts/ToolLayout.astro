@@ -1,0 +1,78 @@
+---
+// Shared shell for device tool pages: hero, tool, MoreTestsGrid, content and FAQ.
+// Put the tool in the "tool" slot and the long-form content in the default slot.
+import Layout from './Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MoreTestsGrid from '../components/MoreTestsGrid.astro';
+import GuideFaq from '../components/guides/GuideFaq.astro';
+import type { Faq } from '../data/guides';
+import { faqSchema } from '../data/schema';
+
+interface Props {
+	title: string;
+	description: string;
+	/** Route path, e.g. "/cps-test". */
+	path: string;
+	badge: string;
+	tagline: string;
+	heading: string;
+	intro: string;
+	startLabel: string;
+	faqs: Faq[];
+	faqHeading: string;
+	/** Element focused when the start button is pressed. */
+	focusId?: string;
+}
+
+const { title, description, path, badge, tagline, heading, intro, startLabel, faqs, faqHeading, focusId } = Astro.props;
+const canonicalUrl = new URL(path, Astro.site ?? Astro.url).href;
+---
+
+<Layout title={title} description={description} canonicalUrl={canonicalUrl}>
+	<script type="application/ld+json" set:html={JSON.stringify(faqSchema(faqs))}></script>
+	<Header />
+
+	<main class="flex-1 w-full flex flex-col items-center">
+
+		<section class="w-full max-w-[1400px] flex flex-col items-center text-center px-lg pt-5xl pb-xl relative">
+			<div class="hero-banner mb-lg">
+				<span class="hero-badge mr-2">{badge}</span>
+				<span class="body-sm text-body">{tagline}</span>
+			</div>
+			<h1 class="display-xl text-ink mb-md">{heading}</h1>
+			<p class="body-lg text-body max-w-[44rem] mb-xl">{intro}</p>
+
+			<div class="flex flex-col items-center gap-md w-full mt-4">
+				<button id="start-test-btn" class="btn-primary text-lg px-8 py-4 mb-2" data-focus={focusId}>{startLabel}</button>
+				<p class="caption text-mute">Runs entirely in your browser. Nothing is uploaded.</p>
+			</div>
+		</section>
+
+		<section id="tester-section" class="w-full max-w-[1400px] px-md md:px-lg py-xl flex flex-col items-center scroll-mt-20">
+			<slot name="tool" />
+			<MoreTestsGrid />
+		</section>
+
+		<section class="w-full bg-canvas-soft border-t border-b border-hairline py-5xl mt-xl">
+			<div class="w-full max-w-[900px] mx-auto px-lg flex flex-col gap-2xl">
+				<slot />
+			</div>
+		</section>
+
+		<GuideFaq heading={faqHeading} faqs={faqs} />
+
+	</main>
+
+	<Footer />
+</Layout>
+
+<script>
+	const startBtn = document.getElementById('start-test-btn');
+	startBtn?.addEventListener('click', (e) => {
+		e.preventDefault();
+		document.getElementById('tester-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+		const focusId = startBtn.dataset.focus;
+		if (focusId) document.getElementById(focusId)?.focus({ preventScroll: true });
+	});
+</script>

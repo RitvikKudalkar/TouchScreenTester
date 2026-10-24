@@ -1,0 +1,180 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import DoubleClickTester from '../components/tools/DoubleClickTester.astro';
+import type { Faq } from '../data/guides';
+
+const faqs: Faq[] = [
+  {
+    question: "How do I know if my mouse is double clicking?",
+    answer: "Single click each button slowly in the test box, about once a second, 30 times or more. A healthy mouse shows gaps of several hundred milliseconds. If the test flags any click less than 80 ms after the last one, the switch registered one press as two, so your mouse is double clicking.",
+  },
+  {
+    question: "Why does my mouse double click when I only click once?",
+    answer: "Almost always it's a worn or dirty switch. Inside the switch, a metal contact snaps closed when you press. As it wears or oxidises, it can bounce, making and breaking contact several times in a few milliseconds. If the mouse's debounce time is shorter than the bounce, the computer sees two clicks.",
+  },
+  {
+    question: "Can a software setting fix double clicking?",
+    answer: "Sometimes. Many gaming mouse apps have a debounce time setting, and raising it filters out short bounces. Windows' double-click speed setting doesn't help, because it only changes how fast you must click to open files. If the switch keeps getting worse, the real fix is cleaning or replacing it.",
+  },
+  {
+    question: "Is a double clicking mouse covered by warranty?",
+    answer: "Usually, yes. Unwanted double clicking is a known switch failure, and most manufacturers replace mice that develop it within the warranty period, typically one to two years and longer for some brands. Keep a note or video of this test flagging the problem to support your claim.",
+  },
+  {
+    question: "Can I test the side buttons?",
+    answer: "Yes. Back and Forward are tracked like the other buttons, and they won't navigate the page while the pointer is inside the test box. Some mice only send side button presses when their software is running.",
+  },
+  {
+    question: "Why does dragging drop or files open by themselves?",
+    answer: "Those are the same fault seen another way. If the switch bounces while you hold it, the computer sees a release and a new press, so a drag stops partway or a single click becomes a double click that opens a file. Hold a button down in the test box: any flagged click while holding confirms it.",
+  },
+];
+---
+
+<ToolLayout
+	title="Mouse Double Click Test — Check for Unwanted Double Clicks"
+	description="Free online mouse double click test. Click each button to catch unwanted double clicks from worn switches, with timings for all five mouse buttons."
+	path="/mouse-double-click-test"
+	badge="Mouse & Keyboard"
+	tagline="Switch Chatter Detector"
+	heading="Mouse Double Click Test"
+	intro="Click each mouse button slowly inside the box. The test times every press and flags any that come too soon after the last one, which means your mouse is double clicking on its own."
+	startLabel="Start Double Click Test"
+	faqs={faqs}
+	faqHeading="Frequently Asked Questions: Mouse Double Click Test"
+>
+	<DoubleClickTester slot="tool" />
+
+	<div>
+		<h2 class="display-md text-ink mb-sm">How the Mouse Double Click Test Works</h2>
+		<p class="body-md text-body mb-md">
+			When you click once, the gap before your next click is at least a few hundred milliseconds, and even a deliberate fast double click takes around 100 to 200 ms. A faulty switch is far faster: it bounces, so one press reaches the computer as two presses only a few milliseconds apart.
+		</p>
+		<p class="body-md text-body">
+			This test records the time between presses of each button separately. Any press that arrives sooner than the threshold after the previous one, 80 ms by default, is flagged as an unwanted double click. It also flags a press that comes almost instantly after a release, which catches bounce while you hold the button.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">How to Test Your Mouse for Double Clicking</h2>
+		<ol class="list-decimal pl-6 body-md text-body flex flex-col gap-3">
+			<li><strong>Single click slowly.</strong> Click the button you suspect about once a second, at least 30 times. Don't double click on purpose.</li>
+			<li><strong>Vary the pressure.</strong> Try light and firm clicks. Worn switches often fail only on light or quick presses.</li>
+			<li><strong>Hold and release.</strong> Hold the button down for two seconds, then release, several times. Bounce while holding is what breaks drag and drop.</li>
+			<li><strong>Repeat for each button,</strong> including middle, back and forward, if you use them.</li>
+			<li><strong>Read the verdict</strong> below the box. Red tiles show which button double clicked and how often.</li>
+		</ol>
+		<p class="body-md text-body mt-md">
+			Double clicking often comes and goes, especially early on. If you don't catch it in the first minute, keep testing for a few minutes, or come back when the problem shows up in everyday use.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">What Your Result Means</h2>
+		<div class="overflow-x-auto mt-4">
+			<table class="w-full text-left border-collapse border border-hairline text-sm">
+				<thead>
+					<tr class="bg-canvas text-ink border-b border-hairline">
+						<th class="p-3">Result</th>
+						<th class="p-3">Meaning</th>
+						<th class="p-3">Next Step</th>
+					</tr>
+				</thead>
+				<tbody class="text-body divide-y divide-hairline">
+					<tr><td class="p-3 font-medium text-ink">No flags after 30+ clicks</td><td class="p-3">Switch is healthy right now</td><td class="p-3">Retest if the problem returns</td></tr>
+					<tr><td class="p-3 font-medium text-ink">Occasional flag, under 10 ms</td><td class="p-3">Early switch wear</td><td class="p-3">Raise debounce time, plan a fix</td></tr>
+					<tr><td class="p-3 font-medium text-ink">Frequent flags</td><td class="p-3">Worn or oxidised switch</td><td class="p-3">Warranty claim, clean or replace the switch</td></tr>
+					<tr><td class="p-3 font-medium text-ink">Flags only while holding</td><td class="p-3">Bouncing during a hold</td><td class="p-3">Same fix: the switch is failing</td></tr>
+					<tr><td class="p-3 font-medium text-ink">Flags around 60–100 ms only</td><td class="p-3">Possibly your own fast clicks</td><td class="p-3">Click slower, or set the threshold to 50 ms</td></tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">What Causes a Mouse to Double Click</h2>
+		<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+			<li><strong>Worn switch contacts:</strong> most mice use small mechanical switches with a springy metal leaf. After millions of clicks, the spring weakens and the contact bounces more.</li>
+			<li><strong>Oxidation:</strong> mechanical switches use metal contacts that tarnish over time, especially in humid rooms, making the connection unreliable.</li>
+			<li><strong>Short debounce time:</strong> mice ignore bounces shorter than their debounce time. Gaming mice often use a very short one to cut latency, which lets bounces through as the switch ages.</li>
+			<li><strong>Heavy clicking techniques:</strong> butterfly and drag clicking wear switches faster.</li>
+			<li><strong>Static build-up:</strong> occasionally, static charge in the mouse causes erratic clicks that clear after a full power-down.</li>
+		</ul>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">How to Fix a Mouse That Double Clicks</h2>
+		<ol class="list-decimal pl-6 body-md text-body flex flex-col gap-2">
+			<li><strong>Raise the debounce time</strong> in your mouse software, if it has that setting.</li>
+			<li><strong>Discharge static:</strong> unplug the mouse or remove its battery, then click every button a few times and wait a minute before reconnecting.</li>
+			<li><strong>Claim the warranty</strong> if the mouse is still covered. This is a known fault.</li>
+			<li><strong>Clean the switch</strong> with electrical contact cleaner, which can help an oxidised switch for a while.</li>
+			<li><strong>Replace the switch</strong> by soldering in a new one, or use a mouse with hot-swappable or optical switches, which don't bounce the same way.</li>
+		</ol>
+		<p class="body-md text-body mt-md">
+			Our guide <a href="/guides/how-to-fix-mouse-double-clicking" class="text-primary hover:underline font-medium">How to Fix a Mouse That Double Clicks</a> covers each fix step by step.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Choosing the Right Threshold</h2>
+		<p class="body-md text-body mb-md">
+			The threshold is the shortest gap between two presses that the test still accepts as deliberate. 80 ms works for most people: it is far shorter than an intentional double click, but long enough to catch every bounce a worn switch produces.
+		</p>
+		<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2 mb-md">
+			<li><strong>50 ms (strict):</strong> use this if you click very quickly and get false alarms. Real chatter is usually under 20 ms, so you will still catch it.</li>
+			<li><strong>80 ms (recommended):</strong> the default for normal testing.</li>
+			<li><strong>120 ms (sensitive):</strong> use this if you suspect slower, irregular bounces, but click slowly so your own clicks aren't flagged.</li>
+		</ul>
+		<p class="body-md text-body">
+			Changing the threshold clears the results, because earlier clicks were judged against the old value.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Mechanical vs Optical Mouse Switches</h2>
+		<div class="overflow-x-auto mt-4 mb-md">
+			<table class="w-full text-left border-collapse border border-hairline text-sm">
+				<thead><tr class="bg-canvas text-ink border-b border-hairline"><th class="p-3">Switch Type</th><th class="p-3">How It Works</th><th class="p-3">Double Click Risk</th></tr></thead>
+				<tbody class="text-body divide-y divide-hairline">
+					<tr><td class="p-3 font-medium text-ink">Mechanical</td><td class="p-3">A metal leaf snaps onto a contact</td><td class="p-3">Rises with wear and oxidation</td></tr>
+					<tr><td class="p-3 font-medium text-ink">Optical</td><td class="p-3">A light beam is broken by the press</td><td class="p-3">Very low, no contacts to bounce</td></tr>
+					<tr><td class="p-3 font-medium text-ink">Hot-swappable mechanical</td><td class="p-3">Mechanical switch in a socket</td><td class="p-3">Same risk, but easy to replace</td></tr>
+				</tbody>
+			</table>
+		</div>
+		<p class="body-md text-body">
+			If you replace a mouse because of double clicking, an optical switch mouse avoids the most common cause. If you prefer the feel of mechanical switches, a hot-swappable model makes the eventual fix a two-minute job.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Testing Side Buttons and the Wheel Click</h2>
+		<p class="body-md text-body">
+			Side buttons and the scroll wheel click use the same kind of switch and can chatter too. A back button that skips two pages, or a middle click that opens two tabs, is the same fault. While the pointer is inside the test box, Back and Forward don't navigate the page, so you can press them freely. Some mice only send side button presses when their software is running, so open it if those tiles never change.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">When to Retest</h2>
+		<p class="body-md text-body">
+			Switch chatter usually starts rarely and becomes more frequent over weeks or months. Retest whenever you notice symptoms in everyday use, such as a folder opening on a single click, text selection that jumps, or a drag that drops early. Also retest after any fix, such as raising the debounce time or cleaning the switch, so you know whether it worked. Testing the same number of clicks each time, say 50 per button, makes results easy to compare.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Limitations</h2>
+		<p class="body-md text-body">
+			The test only sees clicks after your mouse's own debounce filter and your operating system have processed them. It can't detect bounce the mouse already filtered, and it can't tell a very fast deliberate click from chatter at the threshold, so adjust the threshold if you click quickly. Software that remaps buttons or adds macros can also produce extra clicks.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Related Tests</h2>
+		<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+			<li><a href="/cps-test" class="text-primary hover:underline font-medium">CPS Test</a>: count clicks per second, where a chattering switch inflates your score.</li>
+			<li><a href="/right-click-cps-test" class="text-primary hover:underline font-medium">Right Click CPS Test</a>: right button speed.</li>
+			<li><a href="/polling-rate-test" class="text-primary hover:underline font-medium">Mouse Polling Rate Test</a>: check how often your mouse reports.</li>
+		</ul>
+	</div>
+</ToolLayout>

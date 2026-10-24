@@ -1,0 +1,189 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import CpsTester from '../components/tools/CpsTester.astro';
+import type { Faq } from '../data/guides';
+
+const faqs: Faq[] = [
+  {
+    question: "Why doesn't the right-click menu open?",
+    answer: "Inside the test box, the browser's right-click menu is turned off so it doesn't interrupt the test. Everywhere else on the page, right click works as normal.",
+  },
+  {
+    question: "What is a good right click CPS?",
+    answer: "Most people right click a little slower than they left click, because they use their middle finger. Around 5 to 7 CPS is average, 8 to 10 is fast, and jitter or drag clicking on the right button can push past 12.",
+  },
+  {
+    question: "Can I use this on a Mac trackpad?",
+    answer: "Yes. A two-finger click or tap on a Mac trackpad counts as a right click. Control-click does not count, because the browser reports it as a left click with the Control key held.",
+  },
+  {
+    question: "Why do Minecraft players test right click speed?",
+    answer: "Right click places blocks and uses items. Fast, steady right clicking helps with bridging techniques, placing blocks quickly in fights, and throwing items like snowballs or pearls.",
+  },
+  {
+    question: "My right click count is higher than my clicks. Why?",
+    answer: "A worn or dirty switch can register one press as two. Run the Mouse Double Click Test on the right button. If it flags double clicks, the switch is chattering.",
+  },
+];
+---
+
+<ToolLayout
+	title="Right Click CPS Test — Test Your Right Click Speed"
+	description="Free online right click CPS test. Measure how fast you can right click in 1 to 60 seconds. The right-click menu is blocked inside the test box only."
+	path="/right-click-cps-test"
+	badge="Mouse & Keyboard"
+	tagline="Right Clicks Per Second"
+	heading="Right Click CPS Test"
+	intro="Right click inside the box as fast as you can. The timer starts on your first right click, and left clicks don't count."
+	startLabel="Start Right Click Test"
+	faqs={faqs}
+	faqHeading="Frequently Asked Questions: Right Click CPS Test"
+	focusId="cps-area"
+>
+	<CpsTester slot="tool" mode="right" seconds={5} />
+
+	<div>
+		<h2 class="display-md text-ink mb-sm">How the Right Click CPS Test Works</h2>
+		<p class="body-md text-body mb-md">
+			This test counts every press of the secondary mouse button inside the box and divides by the timer length to give your right clicks per second. Left clicks are ignored, so you can't raise your score with the other button by mistake.
+		</p>
+		<p class="body-md text-body">
+			Normally a right click opens the browser's menu. Inside the box that menu is switched off, so you can click freely. Outside the box, right click behaves as usual.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">How to Test Your Right Click Speed</h2>
+		<ol class="list-decimal pl-6 body-md text-body flex flex-col gap-3">
+			<li><strong>Pick a length:</strong> 5 seconds is the default. Choose 1 second for a burst, or 30 to 60 seconds for stamina.</li>
+			<li><strong>Put the pointer inside the box</strong> and rest your middle finger on the right button.</li>
+			<li><strong>Right click as fast as you can</strong> until the timer ends.</li>
+			<li><strong>Check your result</strong> against the table below. Your best score for each length is saved on this device.</li>
+		</ol>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">What Is a Good Right Click CPS?</h2>
+		<div class="overflow-x-auto mt-4">
+			<table class="w-full text-left border-collapse border border-hairline text-sm">
+				<thead>
+					<tr class="bg-canvas text-ink border-b border-hairline">
+						<th class="p-3">Right Click CPS</th>
+						<th class="p-3">Level</th>
+						<th class="p-3">What It Suggests</th>
+					</tr>
+				</thead>
+				<tbody class="text-body divide-y divide-hairline">
+					<tr><td class="p-3 font-medium text-ink">Under 5</td><td class="p-3">Relaxed</td><td class="p-3">Normal everyday clicking</td></tr>
+					<tr><td class="p-3 font-medium text-ink">5–7</td><td class="p-3">Average</td><td class="p-3">Typical with the middle finger</td></tr>
+					<tr><td class="p-3 font-medium text-ink">8–10</td><td class="p-3">Fast</td><td class="p-3">Practised clicking, good for bridging</td></tr>
+					<tr><td class="p-3 font-medium text-ink">10–14</td><td class="p-3">Very fast</td><td class="p-3">Jitter clicking on the right button</td></tr>
+					<tr><td class="p-3 font-medium text-ink">15+</td><td class="p-3">Extreme</td><td class="p-3">Butterfly or drag clicking</td></tr>
+				</tbody>
+			</table>
+		</div>
+		<p class="body-md text-body mt-md">
+			Compare your right click score with your left click score on the <a href="/cps-test" class="text-primary hover:underline font-medium">CPS Test</a>. A big gap usually means your middle finger needs practice, not that the mouse is at fault.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Right Clicking in Minecraft</h2>
+		<p class="body-md text-body mb-md">
+			In Minecraft, right click places blocks and uses items, so right click speed matters in different ways from attacking:
+		</p>
+		<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+			<li><strong>Bridging:</strong> fast, rhythmic right clicks place blocks in front of you as you move. Techniques like speed bridging and god bridging rely on steady clicks more than raw speed.</li>
+			<li><strong>Block clutching:</strong> placing a block under yourself as you fall needs one fast, well-timed click.</li>
+			<li><strong>Throwing items:</strong> snowballs, eggs and ender pearls are thrown with right click.</li>
+		</ul>
+		<p class="body-md text-body mt-md">
+			Many servers limit how many clicks they accept per second and flag unnatural patterns, so check the rules before using butterfly or drag clicking.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Right Click Techniques</h2>
+		<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+			<li><strong>Middle finger tapping:</strong> the normal method. Keep the finger slightly raised so each tap is short.</li>
+			<li><strong>Jitter clicking:</strong> tense your forearm to vibrate the middle finger. Fast, but hard to keep up and tiring.</li>
+			<li><strong>Drag clicking:</strong> drag a fingertip across the right button so it bounces. It works on some mice and not others, and it wears switches faster.</li>
+			<li><strong>Switching fingers:</strong> some players move their index finger to the right button for speed tests. It's faster but impractical in games.</li>
+		</ul>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Right Button Problems</h2>
+		<p class="body-md text-body">
+			The right button gets less use than the left, but its switch can still wear out. If a single right click opens and closes a menu, or this test counts more clicks than you made, the switch is probably chattering. Check it with the <a href="/mouse-double-click-test" class="text-primary hover:underline font-medium">Mouse Double Click Test</a>. A right button that sometimes doesn't respond at all usually has dirt in the switch or a worn contact.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Left vs Right Click Speed: Why They Differ</h2>
+		<p class="body-md text-body mb-md">
+			Most people right click 10 to 30 percent slower than they left click. The middle finger usually rests on the right button, and it is less practised at fast, repeated presses than the index finger. Mice also differ: some have a stiffer right switch, or a right button shaped so your finger sits further from the pivot, which needs more force.
+		</p>
+		<p class="body-md text-body">
+			Test both buttons on the same day and compare. If your right button is far slower, practise short right click runs. If both are slow, the mouse itself may be holding you back, so check it with the <a href="/polling-rate-test" class="text-primary hover:underline font-medium">Mouse Polling Rate Test</a> and the double click test.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Right Clicking on a Laptop Touchpad</h2>
+		<p class="body-md text-body mb-md">
+			You can take this test on a laptop without a mouse:
+		</p>
+		<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2 mb-md">
+			<li><strong>Windows precision touchpads:</strong> tap with two fingers, or press the bottom-right corner of the pad.</li>
+			<li><strong>Mac trackpads:</strong> click or tap with two fingers. Check that Secondary click is turned on in System Settings &gt; Trackpad.</li>
+			<li><strong>Chromebooks:</strong> tap or click with two fingers, or hold Alt and click.</li>
+		</ul>
+		<p class="body-md text-body">
+			Touchpad scores are usually lower than mouse scores, since tapping takes more movement. Compare touchpad results with other touchpad results.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">A Simple Practice Plan</h2>
+		<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2 mb-md">
+			<li><strong>Warm up</strong> with two 5 second runs at a relaxed pace.</li>
+			<li><strong>Do three 10 second runs</strong> at full speed, resting 30 seconds between them.</li>
+			<li><strong>Finish with one 30 second run</strong> to build stamina.</li>
+			<li><strong>Track your best 10 second score</strong> over a week. Steady practice usually adds one or two CPS.</li>
+		</ul>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Mouse Settings That Affect Right Clicks</h2>
+		<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2 mb-md">
+			<li><strong>Swapped buttons:</strong> if your operating system is set for left-handed use, the physical left button becomes the right click. The test counts whichever button the computer treats as secondary, so switch the setting back or use the other button.</li>
+			<li><strong>Button remapping:</strong> gaming mouse software can assign macros or other actions to the right button. Turn these off so each press sends one normal right click.</li>
+			<li><strong>Click lock and accessibility settings:</strong> Windows ClickLock and similar features change how held clicks behave. Turn them off while testing.</li>
+			<li><strong>Wireless sleep:</strong> some wireless mice drop the first click after waking. Move the mouse before starting so it's awake.</li>
+		</ul>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Is Right Click Speed Worth Training?</h2>
+		<p class="body-md text-body">
+			For most people, no: everyday right clicks are single presses. It's worth practising if you play games where the right button places blocks, uses items or fires a secondary weapon in quick succession. Practise in short sessions, and if your clicks start registering twice, stop and check the switch with the <a href="/mouse-double-click-test" class="text-primary hover:underline font-medium">Mouse Double Click Test</a> before it gets worse.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Limitations</h2>
+		<p class="body-md text-body">
+			The test counts the right clicks your browser receives. Clicks remapped by mouse software, extra clicks from a faulty switch and clicks from auto-clickers all count the same way. Mac Control-click is reported as a left click, so it isn't counted. On touchscreens, a long press isn't a right click and won't count either.
+		</p>
+	</div>
+
+	<div class="border-t border-hairline pt-xl">
+		<h2 class="display-sm text-ink mb-sm">Related Tests</h2>
+		<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+			<li><a href="/cps-test" class="text-primary hover:underline font-medium">CPS Test</a>: left click speed in 1 to 60 seconds.</li>
+			<li><a href="/spacebar-cps-test" class="text-primary hover:underline font-medium">Spacebar CPS Test</a>: how fast you can press space.</li>
+			<li><a href="/mouse-double-click-test" class="text-primary hover:underline font-medium">Mouse Double Click Test</a>: check each button for unwanted double clicks.</li>
+		</ul>
+	</div>
+</ToolLayout>

@@ -1,0 +1,56 @@
+---
+// Mouse double-click (switch chatter) test. Logic lives in src/scripts/double-click.ts.
+const buttons = [
+	{ id: 0, label: 'Left' },
+	{ id: 1, label: 'Middle' },
+	{ id: 2, label: 'Right' },
+	{ id: 3, label: 'Back' },
+	{ id: 4, label: 'Forward' },
+];
+---
+
+<div id="dbl-tester" class="w-full max-w-[56rem] flex flex-col items-center gap-lg relative z-10">
+
+	<div class="flex flex-wrap items-center justify-center gap-sm">
+		<label for="dbl-threshold" class="body-sm text-body">Flag clicks closer than</label>
+		<select id="dbl-threshold" class="body-sm bg-canvas text-ink border border-hairline rounded-md px-2 py-1">
+			<option value="50">50 ms (strict)</option>
+			<option value="80" selected>80 ms (recommended)</option>
+			<option value="120">120 ms (sensitive)</option>
+		</select>
+	</div>
+
+	<div class="grid grid-cols-2 sm:grid-cols-5 gap-2 sm:gap-3 w-full">
+		{buttons.map(b => (
+			<div class="stat-tile" data-button={b.id}>
+				<span class="caption-mono text-mute uppercase">{b.label}</span>
+				<span class="stat-value" data-role="clicks">0</span>
+				<span class="caption text-mute" data-role="detail">No clicks yet</span>
+			</div>
+		))}
+	</div>
+
+	<div
+		id="dbl-area"
+		class="w-full h-[40vh] md:h-[340px] touch-surface touch-test-area relative overflow-hidden flex flex-col items-center justify-center gap-sm select-none"
+		role="application"
+		aria-label="Mouse button test area"
+	>
+		<span class="test-hint-icon" aria-hidden="true">
+			<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 3a6 6 0 00-6 6v6a6 6 0 0012 0V9a6 6 0 00-6-6zm0 0v5"></path></svg>
+		</span>
+		<p class="body-md text-body max-w-[26rem] text-center px-lg">Single click each button here, slowly, about once a second. Then hold a button down for a couple of seconds.</p>
+	</div>
+
+	<p id="dbl-verdict" class="card-surface p-lg w-full text-center body-md text-body" aria-live="polite">Waiting for clicks…</p>
+
+	<div class="card-surface p-md w-full">
+		<div class="flex items-center justify-between mb-2">
+			<span class="caption-mono text-mute uppercase">Recent clicks</span>
+			<button id="dbl-reset" class="btn-secondary text-sm h-9 px-3 py-1" type="button">Reset</button>
+		</div>
+		<ol id="dbl-log" class="caption-mono text-body flex flex-col gap-1 min-h-[2rem]"></ol>
+	</div>
+</div>
+
+<script src="../../scripts/double-click.ts"></script>

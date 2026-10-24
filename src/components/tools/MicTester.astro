@@ -1,0 +1,69 @@
+---
+// Microphone test with level meter, recording and playback. Logic lives in src/scripts/mic-test.ts.
+---
+
+<div id="mic-tester" class="w-full max-w-[44rem] flex flex-col gap-lg relative z-10">
+
+	<p id="mic-error" class="callout callout-error" role="alert" hidden></p>
+
+	<!-- Before permission -->
+	<div id="mic-intro" class="card-surface p-xl flex flex-col items-center text-center gap-md">
+		<span class="test-hint-icon" aria-hidden="true">
+			<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"></path></svg>
+		</span>
+		<p class="body-md text-body max-w-[28rem]">Your browser will ask for permission to use the microphone. Audio stays on this device and is never uploaded.</p>
+		<button id="mic-allow-btn" class="btn-primary" type="button">Allow Microphone</button>
+	</div>
+
+	<!-- After permission -->
+	<div id="mic-panel" class="flex flex-col gap-lg" hidden>
+		<div class="card-surface p-lg flex flex-col gap-md">
+			<div class="flex flex-col sm:flex-row sm:items-center gap-sm">
+				<label for="mic-device" class="body-sm-strong text-ink whitespace-nowrap">Microphone</label>
+				<select id="mic-device" class="body-sm bg-canvas text-ink border border-hairline rounded-md px-2 py-1.5 w-full min-w-0"></select>
+			</div>
+
+			<div>
+				<div class="flex items-center justify-between mb-2">
+					<span class="caption-mono text-mute uppercase">Input level</span>
+					<span class="caption-mono text-ink" id="mic-db">-∞ dB</span>
+				</div>
+				<div class="level-meter" id="mic-meter" role="meter" aria-label="Microphone input level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+					<div class="level-meter-fill"></div>
+					<div class="level-meter-peak"></div>
+				</div>
+				<p class="body-sm text-body mt-2" id="mic-level-note" aria-live="polite">Say something to see the meter move.</p>
+			</div>
+		</div>
+
+		<div class="card-surface p-lg flex flex-col gap-md">
+			<div>
+				<h3 class="body-md-strong text-ink">Record and play back</h3>
+				<p class="body-sm text-body">Record a short clip, then listen to hear how you sound to others.</p>
+			</div>
+			<div class="flex flex-wrap items-center gap-sm">
+				<button class="btn-primary text-sm h-10 px-4 py-2" type="button" data-record="5">Record 5s</button>
+				<button class="btn-secondary text-sm h-10 px-4 py-2" type="button" data-record="10">Record 10s</button>
+				<button id="mic-record-stop" class="btn-secondary text-sm h-10 px-4 py-2" type="button" hidden>Stop</button>
+				<span class="caption-mono text-mute" id="mic-record-status" aria-live="polite"></span>
+			</div>
+			<audio id="mic-playback" controls class="w-full" hidden></audio>
+		</div>
+
+		<div class="card-surface p-lg flex flex-col gap-sm">
+			<label class="flex items-center justify-between gap-md cursor-pointer">
+				<span>
+					<span class="body-md-strong text-ink block">Live monitor</span>
+					<span class="body-sm text-body">Hear your microphone in real time. Wear headphones, or speakers will feed back.</span>
+				</span>
+				<input id="mic-monitor" type="checkbox" class="w-5 h-5 shrink-0 accent-[var(--color-accent)]" />
+			</label>
+		</div>
+
+		<div class="flex justify-center">
+			<button id="mic-stop-btn" class="btn-secondary text-sm h-10 px-4 py-2" type="button">Turn Off Microphone</button>
+		</div>
+	</div>
+</div>
+
+<script src="../../scripts/mic-test.ts"></script>

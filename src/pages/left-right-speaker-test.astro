@@ -1,0 +1,206 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MoreTestsGrid from '../components/MoreTestsGrid.astro';
+import SpeakerTester from '../components/tools/SpeakerTester.astro';
+import GuideFaq from '../components/guides/GuideFaq.astro';
+import type { Faq } from '../data/guides';
+import { faqSchema } from '../data/schema';
+
+const title = "Left Right Speaker Test — Check Stereo Channels Online";
+const description = "Free online left right speaker test. Play tones on the left channel, right channel or both, or sweep across, to check speakers, headphones and earbuds.";
+
+const faqs: Faq[] = [
+  {
+    question: "Why do I hear the left tone from both sides?",
+    answer: "Mono audio is almost certainly turned on. On Windows, open Settings > Accessibility > Audio and turn off Mono audio. On a Mac, open System Settings > Accessibility > Audio and turn off Play stereo audio as mono. On iPhone it is under Settings > Accessibility > Audio & Visual > Mono Audio, and on Android under Settings > Accessibility > Audio. A single built-in speaker, a Bluetooth speaker or a TV soundbar may also mix both channels together.",
+  },
+  {
+    question: "Why is one earbud quieter than the other?",
+    answer: "The most common cause is earwax or debris in the speaker mesh of one earbud. Clean it gently with a dry soft brush. Next, check the audio balance slider in your system settings, which may have been nudged to one side. Also re-seat the earbud, since a poor fit loses bass and volume. If both are clean, balance is centred and one side is still quieter, the driver may be failing.",
+  },
+  {
+    question: "How do I fix reversed left and right channels?",
+    answer: "First make sure you are wearing the headphones the right way round, marked L and R. For desktop speakers, swap the cables at the back of the amplifier or the speaker plugs. If channels are still reversed, check your sound driver's software (such as Realtek Audio Console) for a channel swap option, and turn off any spatial audio or surround virtualisation.",
+  },
+  {
+    question: "Why can't I hear anything?",
+    answer: "Check your system volume and the volume slider on this page, and make sure the right output device is selected. Some phones are silent in silent mode for web audio, so flip the ring/silent switch or raise the media volume. Bluetooth headphones sometimes take a moment to wake, so play the test again after a second or two.",
+  },
+  {
+    question: "Is this test different from a YouTube left right video?",
+    answer: "Yes. A YouTube video is a compressed recording that may be played back in mono or with audio enhancements, and you must watch it from the start. This test generates each tone live in your browser on exactly one channel, so you can replay any side instantly and the result is not affected by video compression.",
+  },
+  {
+    question: "Can a speaker test damage my speakers?",
+    answer: "Not at sensible volumes. The tones here are a moderate 440 Hz and capped below full scale. Start with your system volume low and turn it up gradually, especially with headphones, to protect your hearing.",
+  },
+];
+---
+
+<Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/left-right-speaker-test">
+	<script type="application/ld+json" set:html={JSON.stringify(faqSchema(faqs))}></script>
+	<Header />
+
+	<main class="flex-1 w-full flex flex-col items-center">
+
+		<section class="w-full max-w-[1400px] flex flex-col items-center text-center px-lg pt-5xl pb-xl relative">
+			<div class="hero-banner mb-lg">
+				<span class="hero-badge mr-2">Audio</span>
+				<span class="body-sm text-body">Stereo Channel Check</span>
+			</div>
+			<h1 class="display-xl text-ink mb-md">Left &amp; Right Speaker Test</h1>
+			<p class="body-lg text-body max-w-[44rem] mb-xl">
+				Play a tone on the left channel, the right channel or both, or sweep from one side to the other, to check that your speakers, headphones or earbuds are working and wired the right way round.
+			</p>
+
+			<div class="flex flex-col items-center gap-md w-full mt-4">
+				<button id="start-test-btn" class="btn-primary text-lg px-8 py-4 mb-2">Start Speaker Test</button>
+				<p class="caption text-mute">Runs entirely in your browser. Nothing is uploaded.</p>
+			</div>
+		</section>
+
+		<section id="tester-section" class="w-full max-w-[1400px] px-md md:px-lg py-xl flex flex-col items-center scroll-mt-20">
+			<SpeakerTester />
+			<MoreTestsGrid />
+		</section>
+
+		<script>
+			const startBtn = document.getElementById('start-test-btn');
+			if (startBtn) {
+				startBtn.addEventListener('click', (e) => {
+					e.preventDefault();
+					document.getElementById('tester-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+				});
+			}
+		</script>
+
+		<section class="w-full bg-canvas-soft border-t border-b border-hairline py-5xl mt-xl">
+			<div class="w-full max-w-[900px] mx-auto px-lg flex flex-col gap-2xl">
+
+				<div>
+					<h2 class="display-md text-ink mb-sm">How to Test Left and Right Speakers</h2>
+					<ol class="list-decimal pl-6 body-md text-body flex flex-col gap-3">
+						<li><strong>Turn your system volume down</strong> to about a quarter before you start, especially with headphones.</li>
+						<li><strong>Press Left.</strong> You should hear six short beeps from the left speaker or earbud only.</li>
+						<li><strong>Press Right.</strong> The beeps should come from the right side only.</li>
+						<li><strong>Press Both.</strong> The sound should seem to come from the middle, between the two speakers or inside your head with headphones.</li>
+						<li><strong>Press Sweep L → R.</strong> A steady tone should glide smoothly from left to right over five seconds, with no gaps or jumps.</li>
+					</ol>
+					<p class="body-md text-body mt-md">
+						Each test plays a 440 Hz tone that your browser generates live, routed to exactly one channel. Press the same button again, or Stop, to end it early.
+					</p>
+				</div>
+
+				<div class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">What Your Result Means</h2>
+					<div class="overflow-x-auto mt-4">
+						<table class="w-full text-left border-collapse border border-hairline text-sm">
+							<thead>
+								<tr class="bg-canvas text-ink border-b border-hairline">
+									<th class="p-3">What You Hear</th>
+									<th class="p-3">Likely Cause</th>
+									<th class="p-3">Fix</th>
+								</tr>
+							</thead>
+							<tbody class="text-body divide-y divide-hairline">
+								<tr>
+									<td class="p-3 font-medium text-ink">Left from left, right from right</td>
+									<td class="p-3">Everything is working</td>
+									<td class="p-3">Nothing to do</td>
+								</tr>
+								<tr>
+									<td class="p-3 font-medium text-ink">Every tone from both sides</td>
+									<td class="p-3">Mono audio is on, or a single-speaker device</td>
+									<td class="p-3">Turn off Mono audio in accessibility settings</td>
+								</tr>
+								<tr>
+									<td class="p-3 font-medium text-ink">Left and right swapped</td>
+									<td class="p-3">Headphones on backwards or speaker cables swapped</td>
+									<td class="p-3">Check the L/R markings and swap the cables</td>
+								</tr>
+								<tr>
+									<td class="p-3 font-medium text-ink">One side silent</td>
+									<td class="p-3">Balance set fully to one side, a loose plug, or a dead driver</td>
+									<td class="p-3">Centre the balance, push the plug fully in, test another device</td>
+								</tr>
+								<tr>
+									<td class="p-3 font-medium text-ink">One side quieter</td>
+									<td class="p-3">Blocked mesh, balance off-centre, or a worn driver</td>
+									<td class="p-3">Clean the earbud and centre the balance slider</td>
+								</tr>
+								<tr>
+									<td class="p-3 font-medium text-ink">Crackling or cutting out</td>
+									<td class="p-3">A damaged cable or a dirty headphone jack</td>
+									<td class="p-3">Wiggle the cable while testing to find the fault</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+
+				<div class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">Headphones vs Speakers</h2>
+					<p class="body-md text-body mb-md">
+						With headphones and earbuds, each channel goes to one ear, so the result is clear-cut. If the left tone reaches your right ear, the headphones are reversed or the channels are swapped in software.
+					</p>
+					<p class="body-md text-body mb-md">
+						With desktop speakers, sound from one speaker still reaches both ears, so sit centred between them and listen for which speaker the beeps come from. Laptop and phone speakers are close together, so the difference is smaller but you should still hear the sound shift. Many phones play stereo through the earpiece and the bottom speaker when held sideways.
+					</p>
+				</div>
+
+				<div class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">MacBook Left Right Speaker Test</h2>
+					<p class="body-md text-body mb-md">
+						MacBooks have a stereo speaker on each side of the keyboard. Open this page in Safari or Chrome, set the volume to about half, and press Left and Right in turn. If both sides sound the same, open System Settings &gt; Accessibility &gt; Audio and turn off Play stereo audio as mono, then check System Settings &gt; Sound &gt; Output for the Balance slider and set it to the centre.
+					</p>
+					<p class="body-md text-body mb-md">
+						If one side crackles or is silent with the balance centred and mono off, test with headphones. If headphones are fine, the problem is the internal speaker and needs a repair.
+					</p>
+				</div>
+
+				<div class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">Using YouTube vs This Test</h2>
+					<p class="body-md text-body mb-md">
+						A YouTube left right speaker test video works, but it is a compressed recording, so you have to watch it in order and the result can be affected by mono playback, spatial audio or "enhancements" in your player. This page creates each tone in your browser at the moment you press a button, on one channel only, so you can repeat any side straight away and there is no video to buffer.
+					</p>
+				</div>
+
+				<div class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">One Side Quieter or Silent: Causes</h2>
+					<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+						<li><strong>Balance slider off-centre:</strong> Windows (Settings &gt; System &gt; Sound &gt; your device &gt; Left/Right), macOS (Sound &gt; Output &gt; Balance), and Android and iPhone accessibility settings all have one.</li>
+						<li><strong>Earwax or dust:</strong> A partly blocked mesh is the most common cause of one quiet earbud.</li>
+						<li><strong>A plug that is not fully in:</strong> A 3.5 mm plug pulled out slightly often loses one channel.</li>
+						<li><strong>Cable damage:</strong> Wires usually break near the plug or where the cable splits.</li>
+						<li><strong>A failing driver:</strong> If the problem follows the headphones to another device, the speaker itself is worn or damaged.</li>
+					</ul>
+					<p class="body-md text-body mt-md">
+						Our guide <a href="/guides/one-earbud-or-speaker-quieter" class="text-primary hover:underline font-medium">One Earbud or Speaker Quieter Than the Other: Fixes</a> walks through each fix in order.
+					</p>
+				</div>
+
+				<div class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">Limitations</h2>
+					<p class="body-md text-body mb-md">
+						This is a listening test: it plays sound and relies on your ears to judge it. It cannot measure speaker frequency response, distortion or volume level, and it does not check surround channels beyond left and right. Phones with a single speaker, most Bluetooth speakers and soundbars set to mono will play both channels from the same place.
+					</p>
+				</div>
+
+				<div class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">Related Tests</h2>
+					<p class="body-md text-body">
+						Testing a headset? Check the microphone side with our <a href="/mic-test" class="text-primary hover:underline font-medium">Mic Test with Playback</a>, which records a short clip so you can hear how you sound.
+					</p>
+				</div>
+
+			</div>
+		</section>
+
+		<GuideFaq heading="Frequently Asked Questions: Left Right Speaker Test" faqs={faqs} />
+
+	</main>
+
+	<Footer />
+</Layout>

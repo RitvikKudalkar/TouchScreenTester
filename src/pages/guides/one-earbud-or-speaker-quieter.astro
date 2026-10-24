@@ -1,0 +1,154 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideBreadcrumb from '../../components/guides/GuideBreadcrumb.astro';
+import GuideByline from '../../components/guides/GuideByline.astro';
+import GuideFaq from '../../components/guides/GuideFaq.astro';
+import { getGuide, type Faq } from '../../data/guides';
+
+const guide = getGuide('one-earbud-or-speaker-quieter');
+
+const faqs: Faq[] = [
+  {
+    question: "Why is my left AirPod quieter than the right?",
+    answer: "Earwax on the speaker mesh is the most common cause. Clean the mesh with a dry, soft-bristled brush, then check Settings > Accessibility > Audio & Visual > Balance on your iPhone is centred. If it is still quieter, reset the AirPods by holding the case button until the light flashes amber, then white, and pair them again.",
+  },
+  {
+    question: "Can earwax really make an earbud quieter?",
+    answer: "Yes. The speaker mesh is very fine, and even a thin layer of wax or skin oil blocks high frequencies first, making one side sound quieter and muffled. Cleaning often restores the sound completely.",
+  },
+  {
+    question: "Why is one speaker quieter on my laptop?",
+    answer: "Check the balance setting first. On Windows, open Settings > System > Sound, select the speakers and check the Left and Right levels match. Laptop speakers also fire through small grilles that collect dust, and some laptops use audio software that applies different processing to each side.",
+  },
+  {
+    question: "Is it my ears or my headphones?",
+    answer: "Swap the earbuds between ears, or wear the headphones backwards. If the quiet side moves with the earbud, the earbud is the problem. If the same ear stays quieter whichever earbud is in it, have your hearing checked.",
+  },
+];
+---
+
+<GuideLayout guide={guide} faqs={faqs}>
+
+	<main class="flex-1 w-full flex flex-col items-center">
+		<article class="w-full max-w-[850px] px-lg py-5xl">
+
+			<GuideBreadcrumb guide={guide} />
+
+			<header class="mb-3xl border-b border-hairline pb-xl">
+				<span class="tag-chip mb-3 inline-block">{guide.tag}</span>
+				<h1 class="display-xl text-ink mb-md leading-tight">One Earbud or Speaker Quieter Than the Other</h1>
+				<p class="body-lg text-body mb-lg leading-relaxed">
+					A quieter side is usually a setting or a blocked speaker, not a dead driver. Confirm which side is affected with the <a href="/left-right-speaker-test" class="text-primary hover:underline font-medium">left right speaker test</a>, then work through the fixes below.
+				</p>
+				<GuideByline guide={guide} />
+			</header>
+
+			<div class="flex flex-col gap-2xl body-md text-body leading-relaxed">
+
+				<div class="w-full bg-canvas-soft border border-hairline rounded-xl p-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-md">
+					<div>
+						<p class="body-sm-strong text-ink">Find the quiet side first</p>
+						<p class="body-xs text-body">Play tones on each channel separately to compare them.</p>
+					</div>
+					<a href="/left-right-speaker-test" target="_blank" class="btn-primary text-xs py-2 px-4 whitespace-nowrap">Open Speaker Test &rarr;</a>
+				</div>
+
+				<section>
+					<h2 class="display-sm text-ink mb-sm">Step 1: Is It the Device or Your Ears?</h2>
+					<p>
+						Swap the earbuds between your ears, or turn the headphones around. If the quiet side follows the earbud, the earbud is at fault. If the same ear is always quieter, the cause may be your hearing, such as ear wax build-up in the ear canal, and a doctor or audiologist can check it.
+					</p>
+				</section>
+
+				<section class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">Step 2: Centre the Balance Setting</h2>
+					<p>Every major system has a left/right balance control that is easy to move by accident:</p>
+					<ul class="list-disc pl-6 mt-3 flex flex-col gap-2">
+						<li><strong>Windows 11:</strong> Settings &gt; System &gt; Sound, select the output device, and make sure Left and Right show the same value.</li>
+						<li><strong>macOS:</strong> System Settings &gt; Sound &gt; Output, select the device, and centre the Balance slider.</li>
+						<li><strong>iPhone and iPad:</strong> Settings &gt; Accessibility &gt; Audio &amp; Visual &gt; Balance.</li>
+						<li><strong>Android:</strong> Settings &gt; Accessibility &gt; Audio (or Hearing enhancements on Samsung) &gt; Left/right sound balance.</li>
+					</ul>
+					<p class="mt-3">While you are there, make sure Mono audio is off, so each side gets its own channel.</p>
+				</section>
+
+				<section class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">Step 3: Clean the Speaker Mesh</h2>
+					<p>
+						Earwax and skin oil collect on the earbud mesh and muffle the sound, starting with the treble. Use a dry, soft toothbrush or a cotton swab to brush the mesh gently, with the mesh facing down so debris falls out. Blu-Tack or putty pressed lightly and lifted off also works. Don't use water or push anything sharp through the mesh.
+					</p>
+					<p class="mt-3">For laptops and phones, brush or use short bursts of compressed air on the speaker grille.</p>
+				</section>
+
+				<section class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">Step 4: Check the Fit and Ear Tips</h2>
+					<p>
+						An earbud that doesn't seal properly loses a lot of bass and volume. Try the next ear tip size up on the quiet side, or re-seat it. Many people need a different tip size for each ear.
+					</p>
+				</section>
+
+				<section class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">Step 5: Reset Bluetooth Earbuds</h2>
+					<p>
+						True wireless earbuds connect to each other as well as to your phone, and the link sometimes gets out of sync. Remove the earbuds from your phone's Bluetooth list, reset them using the maker's instructions (usually holding the case button or both touch panels), and pair them again. Also update the earbuds' firmware in the maker's app.
+					</p>
+				</section>
+
+				<section class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">Step 6: Check Cables and Plugs</h2>
+					<p>
+						For wired headphones, push the plug all the way in. A plug that is partly out often loses one channel. Then play the <a href="/left-right-speaker-test" class="text-primary hover:underline font-medium">speaker test</a> sweep and gently flex the cable near the plug and where it splits. If the sound cuts in and out, the cable is damaged. Clean a dusty headphone jack with a wooden toothpick.
+					</p>
+				</section>
+
+				<section class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">Step 7: Test on Another Device</h2>
+					<p>
+						Connect the headphones or speakers to a different phone or computer and run the test again. If the same side is still quieter, the driver is worn or damaged. Check your warranty, since most earbuds come with a one-year warranty and many makers replace a single bud.
+					</p>
+				</section>
+
+				<section class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-md">Causes at a Glance</h2>
+					<div class="overflow-x-auto">
+						<table class="w-full text-left border-collapse border border-hairline text-sm">
+							<thead>
+								<tr class="bg-canvas-soft text-ink border-b border-hairline">
+									<th class="p-3">Cause</th>
+									<th class="p-3">Sign</th>
+									<th class="p-3">Fix</th>
+								</tr>
+							</thead>
+							<tbody class="text-body divide-y divide-hairline">
+								<tr><td class="p-3 font-medium text-ink">Balance off-centre</td><td class="p-3">Same side quiet on every pair of headphones</td><td class="p-3">Centre the balance slider</td></tr>
+								<tr><td class="p-3 font-medium text-ink">Blocked mesh</td><td class="p-3">Quiet and muffled, worse over time</td><td class="p-3">Clean the mesh</td></tr>
+								<tr><td class="p-3 font-medium text-ink">Poor fit</td><td class="p-3">Quiet with weak bass, better when pressed in</td><td class="p-3">Change ear tip size</td></tr>
+								<tr><td class="p-3 font-medium text-ink">Bluetooth sync glitch</td><td class="p-3">Started suddenly, earbuds only</td><td class="p-3">Reset and re-pair</td></tr>
+								<tr><td class="p-3 font-medium text-ink">Damaged cable</td><td class="p-3">Cuts out when the cable moves</td><td class="p-3">Replace the cable or headphones</td></tr>
+								<tr><td class="p-3 font-medium text-ink">Worn driver</td><td class="p-3">Quiet or distorted on every device</td><td class="p-3">Warranty or replacement</td></tr>
+							</tbody>
+						</table>
+					</div>
+				</section>
+
+				<section class="border-t border-hairline pt-xl">
+					<h3 class="display-xs text-ink mb-md">Related Tools</h3>
+					<div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+						<a href="/left-right-speaker-test" class="card-link p-md block">
+							<span class="body-sm-strong text-ink block mb-1">Tool: Left Right Speaker Test</span>
+							<span class="body-xs text-mute">Play tones on each stereo channel.</span>
+						</a>
+						<a href="/mic-test" class="card-link p-md block">
+							<span class="body-sm-strong text-ink block mb-1">Tool: Mic Test with Playback</span>
+							<span class="body-xs text-mute">Check your headset microphone too.</span>
+						</a>
+					</div>
+				</section>
+
+			</div>
+		</article>
+
+		<GuideFaq heading="Frequently Asked Questions" faqs={faqs} />
+	</main>
+
+</GuideLayout>

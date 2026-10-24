@@ -81,6 +81,30 @@ export const tests: TestPage[] = [
     color: 'var(--color-error)',
     icon: 'M5 21V10a7 7 0 0114 0v11l-2.33-2-2.34 2L12 19l-2.33 2-2.34-2L5 21zM9.5 10h.01M14.5 10h.01',
   },
+  {
+    href: '/mic-test',
+    label: 'Mic Test',
+    desc: 'Record and play back your mic',
+    category: 'audio',
+    color: 'var(--color-violet)',
+    icon: 'M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z',
+  },
+  {
+    href: '/left-right-speaker-test',
+    label: 'Left Right Speaker',
+    desc: 'Check stereo channels',
+    category: 'audio',
+    color: 'var(--color-cyan)',
+    icon: 'M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z',
+  },
+  {
+    href: '/polling-rate-test',
+    label: 'Polling Rate',
+    desc: 'Measure mouse Hz',
+    category: 'input',
+    color: 'var(--color-amber)',
+    icon: 'M12 3a6 6 0 00-6 6v6a6 6 0 0012 0V9a6 6 0 00-6-6zm0 0v5',
+  },
 ];
 
 export function testsInCategory(category: TestCategory): TestPage[] {

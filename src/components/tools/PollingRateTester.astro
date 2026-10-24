@@ -1,0 +1,56 @@
+---
+// Mouse polling rate tool. Logic lives in src/scripts/polling-rate.ts.
+---
+
+<div id="polling-tester" class="w-full flex flex-col items-center gap-lg relative z-10">
+
+	<p id="polling-browser-note" class="callout w-full max-w-[56rem]" hidden></p>
+
+	<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 w-full max-w-[56rem]">
+		<div class="stat-tile">
+			<span class="caption-mono text-mute uppercase">Live</span>
+			<span class="stat-value" id="polling-live">--</span>
+			<span class="caption text-mute" id="polling-likely">Move the mouse</span>
+		</div>
+		<div class="stat-tile">
+			<span class="caption-mono text-mute uppercase">Average</span>
+			<span class="stat-value" id="polling-average">--</span>
+			<span class="caption text-mute">Whole session</span>
+		</div>
+		<div class="stat-tile">
+			<span class="caption-mono text-mute uppercase">Peak</span>
+			<span class="stat-value" id="polling-peak">--</span>
+			<span class="caption text-mute">Best 1-second window</span>
+		</div>
+		<div class="stat-tile">
+			<span class="caption-mono text-mute uppercase">Stability</span>
+			<span class="stat-value" id="polling-stability">--</span>
+			<span class="caption text-mute">Std. deviation</span>
+		</div>
+	</div>
+
+	<div id="polling-area" class="w-full max-w-[56rem] h-[50vh] md:h-[420px] touch-surface touch-test-area relative overflow-hidden cursor-crosshair">
+		<div class="test-hint" id="polling-hint">
+			<span class="test-hint-icon" aria-hidden="true">
+				<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 3a6 6 0 00-6 6v6a6 6 0 0012 0V9a6 6 0 00-6-6zm0 0v5"></path></svg>
+			</span>
+			<p class="body-sm text-body max-w-[22rem]" id="polling-hint-text">Move your mouse in fast, continuous circles inside this box</p>
+		</div>
+	</div>
+
+	<div class="w-full max-w-[56rem] card-surface p-md">
+		<div class="flex flex-wrap items-center justify-between gap-x-md gap-y-1 mb-2">
+			<span class="caption-mono text-mute uppercase">History (Hz, one bar per half second)</span>
+			<span class="caption-mono text-mute" id="polling-method">Method: waiting for movement</span>
+		</div>
+		<canvas id="polling-chart" class="w-full h-28 block" aria-label="Polling rate history chart" role="img"></canvas>
+	</div>
+
+	<div class="flex items-center gap-md">
+		<button id="polling-stop-btn" class="btn-primary text-sm px-4 py-2" type="button">Stop</button>
+		<button id="polling-reset-btn" class="btn-secondary text-sm px-4 py-2" type="button">Reset</button>
+	</div>
+	<p class="caption text-mute sr-only" id="polling-status" aria-live="polite"></p>
+</div>
+
+<script src="../../scripts/polling-rate.ts"></script>

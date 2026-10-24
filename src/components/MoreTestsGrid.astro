@@ -2,7 +2,8 @@
 // Cross-category test grid for non-touch tool pages. Touch pages keep TestModesGrid.
 import { tests, type TestPage } from '../data/tests';
 
-const current = Astro.url.pathname.replace(/\/$/, '');
+// build.format 'file' renders pages as /page.html, so drop the extension too.
+const current = Astro.url.pathname.replace(/(\.html)?\/?$/, '');
 
 // Every non-touch test plus the main touch test, minus the page we're on.
 const items: TestPage[] = tests.filter(t =>

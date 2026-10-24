@@ -643,4 +643,103 @@
     font-variant-numeric: tabular-nums;
     color: var(--color-ink);
   }
+
+  /* Device tools (polling rate, mic, speaker): readouts and meters */
+  .stat-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px var(--spacing-md);
+    text-align: left;
+    background: var(--color-canvas);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card), var(--highlight-inset);
+  }
+  .stat-value {
+    font-size: 28px;
+    font-weight: 650;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-ink);
+  }
+  .callout {
+    padding: 12px var(--spacing-md);
+    border-radius: var(--radius-md);
+    border: 1px solid color-mix(in oklab, var(--color-warning) 40%, var(--color-hairline));
+    background: color-mix(in oklab, var(--color-warning) 9%, var(--color-canvas));
+    color: var(--color-body);
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .callout-error {
+    border-color: color-mix(in oklab, var(--color-error) 40%, var(--color-hairline));
+    background: color-mix(in oklab, var(--color-error) 8%, var(--color-canvas));
+  }
+  .level-meter {
+    position: relative;
+    height: 14px;
+    border-radius: var(--radius-pill);
+    background: var(--color-canvas-soft-2);
+    border: 1px solid var(--color-hairline);
+    overflow: hidden;
+  }
+  .level-meter-fill {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #10b981, #10b981 60%, var(--color-warning) 82%, var(--color-error));
+    /* The gradient spans the whole meter; the clip reveals it up to --level. */
+    clip-path: inset(0 calc(100% - var(--level, 0%)) 0 0);
+  }
+  .level-meter-peak {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--peak, 0%);
+    width: 2px;
+    background: var(--color-ink);
+    opacity: 0.7;
+  }
+  .speaker-pad {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    min-height: 140px;
+    padding: var(--spacing-md);
+    border-radius: var(--radius-xl);
+    background: var(--color-canvas);
+    border: 1px solid var(--color-hairline);
+    box-shadow: var(--shadow-card), var(--highlight-inset);
+    color: var(--color-body);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+  .speaker-pad:hover { border-color: var(--color-hairline-strong); color: var(--color-ink); }
+  .speaker-pad[data-active="true"] {
+    color: var(--color-accent);
+    border-color: color-mix(in oklab, var(--color-accent) 60%, var(--color-hairline));
+    background: color-mix(in oklab, var(--color-accent) 7%, var(--color-canvas));
+    box-shadow: 0 14px 30px -14px color-mix(in oklab, var(--color-accent) 60%, transparent), var(--highlight-inset);
+  }
+  .pan-track {
+    position: relative;
+    height: 6px;
+    border-radius: var(--radius-pill);
+    background: var(--color-canvas-soft-2);
+    border: 1px solid var(--color-hairline);
+  }
+  .pan-dot {
+    position: absolute;
+    top: 50%;
+    left: var(--pan, 50%);
+    width: 16px;
+    height: 16px;
+    border-radius: 9999px;
+    transform: translate(-50%, -50%);
+    background: var(--color-accent);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-accent) 20%, transparent);
+  }
+  input[type="range"].tool-range { accent-color: var(--color-accent); }
 }

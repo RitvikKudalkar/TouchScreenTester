@@ -1,0 +1,139 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import GuideBreadcrumb from '../../components/guides/GuideBreadcrumb.astro';
+import GuideByline from '../../components/guides/GuideByline.astro';
+import GuideFaq from '../../components/guides/GuideFaq.astro';
+import { getGuide, type Faq } from '../../data/guides';
+
+const guide = getGuide('mouse-polling-rate-explained');
+
+const faqs: Faq[] = [
+  {
+    question: "Is 1000 Hz polling rate good?",
+    answer: "Yes. 1000 Hz is the standard for gaming mice and the right choice for almost everyone. It reports every millisecond, which is faster than any monitor can show, and it costs almost no CPU.",
+  },
+  {
+    question: "Is polling rate the same as DPI?",
+    answer: "No. DPI (or CPI) is how far the cursor moves for each inch you move the mouse. Polling rate is how often the mouse reports that movement. You can change either one without affecting the other.",
+  },
+  {
+    question: "Should I use 8000 Hz?",
+    answer: "Only if you have a fast CPU, a 240 Hz or faster monitor, and you play competitive shooters. The gain over 1000 Hz is under a millisecond, and some games and systems stutter at 8000 Hz. Try it, and drop to 2000 or 4000 Hz if you notice frame drops.",
+  },
+  {
+    question: "Does polling rate affect battery life?",
+    answer: "Yes, on wireless mice. Higher rates mean more radio transmissions, so a mouse at 4000 or 8000 Hz can lose a large share of its battery life compared with 1000 Hz.",
+  },
+];
+---
+
+<GuideLayout guide={guide} faqs={faqs}>
+
+	<main class="flex-1 w-full flex flex-col items-center">
+		<article class="w-full max-w-[850px] px-lg py-5xl">
+
+			<GuideBreadcrumb guide={guide} />
+
+			<header class="mb-3xl border-b border-hairline pb-xl">
+				<span class="tag-chip mb-3 inline-block">{guide.tag}</span>
+				<h1 class="display-xl text-ink mb-md leading-tight">Mouse Polling Rate Explained: 125 Hz to 8000 Hz</h1>
+				<p class="body-lg text-body mb-lg leading-relaxed">
+					Gaming mice now advertise 4000 and 8000 Hz polling. Here is what that number means, what it changes in practice, and how to pick the right setting. You can check your own mouse with our <a href="/polling-rate-test" class="text-primary hover:underline font-medium">polling rate test</a>.
+				</p>
+				<GuideByline guide={guide} />
+			</header>
+
+			<div class="flex flex-col gap-2xl body-md text-body leading-relaxed">
+
+				<section>
+					<h2 class="display-sm text-ink mb-sm">What Polling Rate Means</h2>
+					<p>
+						A mouse doesn't stream movement continuously. Its sensor measures how far it moved, and the mouse sends that measurement to the computer in a small USB report. The polling rate is how many of those reports it sends per second.
+					</p>
+					<p class="mt-3">
+						At 125 Hz, a report goes out every 8 ms. At 1000 Hz, every 1 ms. At 8000 Hz, every 0.125 ms. The time between your hand moving and the computer knowing about it can never be shorter than that interval, so a higher rate lowers the worst-case delay.
+					</p>
+				</section>
+
+				<section class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-md">Polling Rates Compared</h2>
+					<div class="overflow-x-auto">
+						<table class="w-full text-left border-collapse border border-hairline text-sm">
+							<thead>
+								<tr class="bg-canvas-soft text-ink border-b border-hairline">
+									<th class="p-3">Rate</th>
+									<th class="p-3">Interval</th>
+									<th class="p-3">Max Delay Added</th>
+									<th class="p-3">Notes</th>
+								</tr>
+							</thead>
+							<tbody class="text-body divide-y divide-hairline">
+								<tr><td class="p-3 font-medium text-ink">125 Hz</td><td class="p-3">8 ms</td><td class="p-3">Up to 8 ms</td><td class="p-3">USB default, office mice, Bluetooth</td></tr>
+								<tr><td class="p-3 font-medium text-ink">500 Hz</td><td class="p-3">2 ms</td><td class="p-3">Up to 2 ms</td><td class="p-3">Fine for most games, saves battery</td></tr>
+								<tr><td class="p-3 font-medium text-ink">1000 Hz</td><td class="p-3">1 ms</td><td class="p-3">Up to 1 ms</td><td class="p-3">The gaming standard</td></tr>
+								<tr><td class="p-3 font-medium text-ink">4000 Hz</td><td class="p-3">0.25 ms</td><td class="p-3">Up to 0.25 ms</td><td class="p-3">Smoother on 240 Hz+ monitors, more CPU</td></tr>
+								<tr><td class="p-3 font-medium text-ink">8000 Hz</td><td class="p-3">0.125 ms</td><td class="p-3">Up to 0.125 ms</td><td class="p-3">Highest CPU load, can cause stutter</td></tr>
+							</tbody>
+						</table>
+					</div>
+				</section>
+
+				<section class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">Polling Rate vs DPI vs Refresh Rate</h2>
+					<ul class="list-disc pl-6 flex flex-col gap-2">
+						<li><strong>Polling rate</strong> is how often the mouse reports (time).</li>
+						<li><strong>DPI or CPI</strong> is how far the cursor moves per inch of mouse movement (distance).</li>
+						<li><strong>Monitor refresh rate</strong> is how often the screen shows a new frame.</li>
+					</ul>
+					<p class="mt-3">
+						These work together. On a 144 Hz monitor a new frame appears roughly every 7 ms. At 125 Hz, some frames get no fresh mouse position at all, which shows up as uneven, juddery motion. At 1000 Hz, every frame gets about seven fresh reports, so motion looks smooth. Past 1000 Hz, the benefit grows mainly with faster monitors, where frames are short enough for sub-millisecond differences to show.
+					</p>
+					<p class="mt-3">
+						Phones and tablets have the same idea for touch input, called the <a href="/guides/touchscreen-sampling-rate-vs-refresh-rate" class="text-primary hover:underline font-medium">touch sampling rate</a>.
+					</p>
+				</section>
+
+				<section class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">The Cost of High Polling Rates</h2>
+					<p>
+						Every report is an interrupt the CPU has to handle, and every one moves through Windows and the game's input code. At 1000 Hz this is negligible. At 8000 Hz, some games, especially older ones that process every input event, see higher CPU use and frame time spikes. Wireless mice at 4000 to 8000 Hz also use their battery much faster.
+					</p>
+				</section>
+
+				<section class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">Which Polling Rate Should You Use?</h2>
+					<ul class="list-disc pl-6 flex flex-col gap-2">
+						<li><strong>Office work and browsing:</strong> 125–500 Hz is plenty, and saves battery on wireless mice.</li>
+						<li><strong>Most gaming:</strong> 1000 Hz.</li>
+						<li><strong>Competitive play on a 240 Hz+ monitor with a fast CPU:</strong> try 2000–4000 Hz, or 8000 Hz if your system stays smooth.</li>
+					</ul>
+				</section>
+
+				<section class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">How to Check Your Mouse's Polling Rate</h2>
+					<p>
+						Open the <a href="/polling-rate-test" class="text-primary hover:underline font-medium">mouse polling rate test</a> in Chrome or Edge, then move the mouse in fast circles inside the box for about ten seconds. A 1000 Hz mouse should read close to 1000 Hz. Readings a few percent low are normal. If your mouse reads 125 or 500 Hz, check the setting in its software. Browsers often can't keep up with 8000 Hz, so a high-end mouse reading lower there doesn't mean it is faulty.
+					</p>
+				</section>
+
+				<section class="border-t border-hairline pt-xl">
+					<h3 class="display-xs text-ink mb-md">Related Tools & Guides</h3>
+					<div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+						<a href="/polling-rate-test" class="card-link p-md block">
+							<span class="body-sm-strong text-ink block mb-1">Tool: Mouse Polling Rate Test</span>
+							<span class="body-xs text-mute">Measure live, average and peak Hz.</span>
+						</a>
+						<a href="/touch-sampling-rate-test" class="card-link p-md block">
+							<span class="body-sm-strong text-ink block mb-1">Tool: Touch Sampling Rate Test</span>
+							<span class="body-xs text-mute">The touchscreen equivalent of polling rate.</span>
+						</a>
+					</div>
+				</section>
+
+			</div>
+		</article>
+
+		<GuideFaq heading="Frequently Asked Questions" faqs={faqs} />
+	</main>
+
+</GuideLayout>

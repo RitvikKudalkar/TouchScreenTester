@@ -1,0 +1,225 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MoreTestsGrid from '../components/MoreTestsGrid.astro';
+import PollingRateTester from '../components/tools/PollingRateTester.astro';
+import GuideFaq from '../components/guides/GuideFaq.astro';
+import type { Faq } from '../data/guides';
+import { faqSchema } from '../data/schema';
+
+const title = "Polling Rate Test — Check Your Mouse Hz Online (Free)";
+const description = "Free online mouse polling rate test. Move your mouse to see live, average and peak Hz, check 125 to 8000 Hz mice, and spot unstable polling. No download.";
+
+const faqs: Faq[] = [
+  {
+    question: "Why does my 1000 Hz mouse show 500 Hz or less?",
+    answer: "The most common reasons are moving the mouse too slowly, a polling setting that was changed in the mouse software, a wireless mouse in power saving mode, or a USB hub or front-panel port that adds delay. Move in fast, continuous circles, plug the mouse or receiver straight into a rear USB port, and check the polling rate setting in the manufacturer's software. If the Method line does not say 'Raw pointer updates', your browser may also be dropping reports, so try Chrome or Edge.",
+  },
+  {
+    question: "Can a browser measure 2000, 4000 or 8000 Hz?",
+    answer: "Sometimes, but not reliably. Chrome and Edge pass along raw pointer updates and often read 2000 Hz and 4000 Hz mice correctly on a fast PC. At 8000 Hz the operating system, the browser and your CPU all have to keep up with a report every 0.125 ms, and many systems cannot, so the reading often comes out lower or caps around 2000 to 4000 Hz. A low reading at these rates does not mean the mouse is faulty. Use the manufacturer's software to confirm the setting.",
+  },
+  {
+    question: "Does a higher polling rate use more CPU?",
+    answer: "Yes. Each report is an interrupt the computer has to handle. At 1000 Hz the cost is tiny on any modern PC. At 4000 to 8000 Hz some games and older CPUs show higher usage, frame time spikes or stutter. If you see stutter after raising the polling rate, drop back to 1000 or 2000 Hz.",
+  },
+  {
+    question: "Is wireless polling rate worse than wired?",
+    answer: "Not anymore for good gaming mice. Modern 2.4 GHz wireless mice run at 1000 Hz or higher, the same as wired. Bluetooth is different: it is usually limited to around 125 to 133 Hz, so a mouse connected over Bluetooth will read much lower here than the same mouse on its USB receiver.",
+  },
+  {
+    question: "Why does my reading jump around?",
+    answer: "Mice only send reports when they move, so slowing down, changing direction or lifting the mouse makes the live number dip. Background tasks and browser tabs can also delay events. Look at the Average and Stability tiles instead of the live number. A stable 1000 Hz mouse usually shows a spread of a few tens of Hz.",
+  },
+  {
+    question: "Can I test my touchpad or touchscreen here?",
+    answer: "Touchpads work, and most report between 60 and 250 Hz. For touchscreens, use the Touch Sampling Rate Test instead, which is built for finger input.",
+  },
+];
+---
+
+<Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/polling-rate-test">
+	<script type="application/ld+json" set:html={JSON.stringify(faqSchema(faqs))}></script>
+	<Header />
+
+	<main class="flex-1 w-full flex flex-col items-center">
+
+		<section class="w-full max-w-[1400px] flex flex-col items-center text-center px-lg pt-5xl pb-xl relative">
+			<div class="hero-banner mb-lg">
+				<span class="hero-badge mr-2">Mouse & Keyboard</span>
+				<span class="body-sm text-body">Live Mouse Report Rate in Hz</span>
+			</div>
+			<h1 class="display-xl text-ink mb-md">Mouse Polling Rate Test</h1>
+			<p class="body-lg text-body max-w-[44rem] mb-xl">
+				Move your mouse in fast circles inside the box to measure how many times per second it reports its position. You get live, average and peak Hz, plus how stable the rate is.
+			</p>
+
+			<div class="flex flex-col items-center gap-md w-full mt-4">
+				<button id="start-test-btn" class="btn-primary text-lg px-8 py-4 mb-2">Start Polling Rate Test</button>
+				<p class="caption text-mute">Runs entirely in your browser. Nothing is uploaded.</p>
+			</div>
+		</section>
+
+		<section id="tester-section" class="w-full max-w-[1400px] px-md md:px-lg py-xl flex flex-col items-center scroll-mt-20">
+			<PollingRateTester />
+			<MoreTestsGrid />
+		</section>
+
+		<script>
+			const startBtn = document.getElementById('start-test-btn');
+			if (startBtn) {
+				startBtn.addEventListener('click', (e) => {
+					e.preventDefault();
+					document.getElementById('tester-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+				});
+			}
+		</script>
+
+		<section class="w-full bg-canvas-soft border-t border-b border-hairline py-5xl mt-xl">
+			<div class="w-full max-w-[900px] mx-auto px-lg flex flex-col gap-2xl">
+
+				<div>
+					<h2 class="display-md text-ink mb-sm">What Is Mouse Polling Rate?</h2>
+					<p class="body-md text-body mb-md">
+						Polling rate is how often your mouse reports its movement and button state to the computer, measured in hertz (Hz). A 125 Hz mouse sends a report every 8 milliseconds. A 1000 Hz mouse sends one every 1 millisecond, and an 8000 Hz mouse every 0.125 milliseconds.
+					</p>
+					<p class="body-md text-body mb-md">
+						A higher polling rate means less delay between moving your hand and the cursor moving on screen, and smoother motion because each frame has a fresher position to draw. It is the mouse equivalent of the <a href="/touch-sampling-rate-test" class="text-primary hover:underline font-medium">touch sampling rate</a> on phones and tablets.
+					</p>
+				</div>
+
+				<div class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">How This Mouse Polling Rate Test Works</h2>
+					<p class="body-md text-body mb-md">
+						Each report your mouse sends becomes a pointer event in the browser. In Chrome and Edge the test listens for <code>pointerrawupdate</code>, which fires once for every report the operating system delivers. Other browsers combine several reports into one movement event per frame, so the test reads the extra reports back out with <code>getCoalescedEvents()</code>.
+					</p>
+					<p class="body-md text-body mb-md">
+						The test then looks at the last second of reports, skips any gaps where the mouse paused, and divides the number of reports by the time they span. That gives the live reading. Every half second a reading is saved, and those readings make up the average, peak, stability and history chart.
+					</p>
+					<ol class="list-decimal pl-6 body-md text-body flex flex-col gap-3">
+						<li><strong>Move fast and keep moving:</strong> Mice only report when they move. Draw quick, continuous circles inside the box for 5 to 10 seconds.</li>
+						<li><strong>Close other heavy apps:</strong> Games, video calls and busy browser tabs can delay events and lower the reading.</li>
+						<li><strong>Use a direct USB port:</strong> Plug the mouse or wireless receiver into a port on the computer, not a hub or monitor.</li>
+						<li><strong>Press Stop to freeze the results,</strong> then Reset to start a fresh run after you change a setting.</li>
+					</ol>
+				</div>
+
+				<div class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">125 vs 500 vs 1000 vs 8000 Hz</h2>
+					<div class="overflow-x-auto mt-4">
+						<table class="w-full text-left border-collapse border border-hairline text-sm">
+							<thead>
+								<tr class="bg-canvas text-ink border-b border-hairline">
+									<th class="p-3">Polling Rate</th>
+									<th class="p-3">Report Interval</th>
+									<th class="p-3">Typical For</th>
+									<th class="p-3">Browser Reading</th>
+								</tr>
+							</thead>
+							<tbody class="text-body divide-y divide-hairline">
+								<tr>
+									<td class="p-3 font-medium text-ink">125 Hz</td>
+									<td class="p-3">8 ms</td>
+									<td class="p-3">Office mice, Bluetooth mice, USB default</td>
+									<td class="p-3">Reliable everywhere</td>
+								</tr>
+								<tr>
+									<td class="p-3 font-medium text-ink">250 Hz</td>
+									<td class="p-3">4 ms</td>
+									<td class="p-3">Older gaming mice, some touchpads</td>
+									<td class="p-3">Reliable everywhere</td>
+								</tr>
+								<tr>
+									<td class="p-3 font-medium text-ink">500 Hz</td>
+									<td class="p-3">2 ms</td>
+									<td class="p-3">Budget gaming mice, battery-saving mode</td>
+									<td class="p-3">Reliable in Chrome and Edge</td>
+								</tr>
+								<tr>
+									<td class="p-3 font-medium text-ink">1000 Hz</td>
+									<td class="p-3">1 ms</td>
+									<td class="p-3">Most gaming mice, wired and 2.4 GHz wireless</td>
+									<td class="p-3">Reliable in Chrome and Edge</td>
+								</tr>
+								<tr>
+									<td class="p-3 font-medium text-ink">2000–4000 Hz</td>
+									<td class="p-3">0.5–0.25 ms</td>
+									<td class="p-3">High-end esports mice</td>
+									<td class="p-3">Often accurate on a fast PC, may read low</td>
+								</tr>
+								<tr>
+									<td class="p-3 font-medium text-ink">8000 Hz</td>
+									<td class="p-3">0.125 ms</td>
+									<td class="p-3">Flagship esports mice</td>
+									<td class="p-3">Usually reads low or capped</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+
+				<div class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">Why Your Result Is Lower Than Advertised</h2>
+					<p class="body-md text-body mb-md">
+						Readings a few percent under the advertised number are normal. A 1000 Hz mouse commonly reads 950 to 1000 Hz, because the operating system and browser occasionally merge or delay a report. The "Likely" line under the live reading rounds to the nearest standard rate for you.
+					</p>
+					<p class="body-md text-body mb-md">Bigger gaps usually have one of these causes:</p>
+					<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+						<li><strong>Slow movement.</strong> At low speed a mouse may have nothing new to report on some cycles.</li>
+						<li><strong>The polling setting changed.</strong> Many mice reset to 125 or 500 Hz after a firmware update or on a new PC without their software.</li>
+						<li><strong>Wireless power saving.</strong> Some wireless mice lower the rate on low battery or when idle.</li>
+						<li><strong>Bluetooth.</strong> Bluetooth mice are usually limited to about 125 to 133 Hz.</li>
+						<li><strong>The browser.</strong> Firefox and Safari can merge reports, and Safari may limit events to the display refresh rate. Chrome and Edge give the most accurate result.</li>
+					</ul>
+					<p class="callout mt-md">
+						<strong>About 2K, 4K and 8K mice:</strong> a browser cannot always keep up with these rates. If an 8000 Hz mouse reads around 2000 to 4000 Hz here, that is a limit of the browser and computer, not a fault in the mouse.
+					</p>
+				</div>
+
+				<div class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">How to Change Your Mouse Polling Rate</h2>
+					<p class="body-md text-body mb-md">
+						Polling rate is set in the mouse, not in Windows or macOS. Use the software from your mouse's maker, then come back and press Reset to test the new setting.
+					</p>
+					<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+						<li><strong>Logitech:</strong> Open G HUB, select the mouse, then go to Sensitivity (DPI) and change Report Rate.</li>
+						<li><strong>Razer:</strong> Open Synapse, select the mouse, and set Polling Rate on the Performance tab. 4000 and 8000 Hz models may need the HyperPolling dongle.</li>
+						<li><strong>SteelSeries:</strong> Open SteelSeries GG, go to Engine, select the mouse and change Polling Rate.</li>
+						<li><strong>Corsair, Glorious, Zowie and others:</strong> Look for Polling Rate or Report Rate in the maker's app. Some Zowie mice change it with a button combination or a switch on the bottom.</li>
+					</ul>
+				</div>
+
+				<div class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">Does Polling Rate Matter for Gaming?</h2>
+					<p class="body-md text-body mb-md">
+						Going from 125 Hz to 1000 Hz is a clear improvement: it removes up to 7 ms of delay and makes fast flicks look smoother. Going beyond 1000 Hz helps less. The extra gain is under a millisecond, which matters most on high refresh rate monitors (240 Hz and up) where each frame is short enough to show the difference.
+					</p>
+					<p class="body-md text-body mb-md">
+						For most players, 1000 Hz is the right setting. Try 2000 or 4000 Hz if you have a fast PC and a high refresh rate monitor, and drop back down if games start to stutter.
+					</p>
+				</div>
+
+				<div class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">Limitations</h2>
+					<p class="body-md text-body mb-md">
+						This test measures the rate at which pointer reports reach the browser, which is very close to the mouse's polling rate but not identical. It cannot see reports the operating system merges before the browser receives them, and it does not measure click latency or sensor accuracy. Results above 2000 Hz depend heavily on your browser and CPU.
+					</p>
+				</div>
+
+				<div class="border-t border-hairline pt-xl">
+					<h2 class="display-sm text-ink mb-sm">Learn More</h2>
+					<p class="body-md text-body">
+						Read <a href="/guides/mouse-polling-rate-explained" class="text-primary hover:underline font-medium">Mouse Polling Rate Explained: 125 Hz to 8000 Hz</a> for how polling rate, DPI and input lag fit together. To compare touch input, try the <a href="/touch-sampling-rate-test" class="text-primary hover:underline font-medium">Touch Sampling Rate Test</a>.
+					</p>
+				</div>
+
+			</div>
+		</section>
+
+		<GuideFaq heading="Frequently Asked Questions: Mouse Polling Rate" faqs={faqs} />
+
+	</main>
+
+	<Footer />
+</Layout>

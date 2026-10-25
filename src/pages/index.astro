@@ -12,6 +12,7 @@ import ArchivePhoto from '../components/ArchivePhoto.astro';
 import GuideFaq from '../components/guides/GuideFaq.astro';
 import { tests } from '../data/tests';
 import { fitStyle } from '../utils/fit';
+import { siteSchemas } from '../data/schema';
 
 const title = "Touch Screen Test Online — Free Touchscreen & Digitizer Tester";
 const description = "Test your touchscreen online for touch responsiveness, multi-touch limits, and dead zones. Free, privacy-first diagnostic tool that works directly in any browser.";
@@ -99,7 +100,9 @@ const webAppSchema = {
     "price": "0",
     "priceCurrency": "USD"
   },
-  "description": "Comprehensive client-side diagnostic suite to test touchscreen responsiveness, dead zones, multi-touch limits, and input latency on any device."
+  "description": "Comprehensive client-side diagnostic suite to test touchscreen responsiveness, dead zones, multi-touch limits, and input latency on any device.",
+  "isAccessibleForFree": true,
+  "publisher": { "@id": "https://touchscreentester.com/#organization" }
 };
 
 const heading = "Touch Screen Test Online";
@@ -133,6 +136,7 @@ const faqs = faqSchema.mainEntity.map(item => ({ question: item.name, answer: it
 	<!-- JSON-LD Structured Data -->
 	<script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
 	<script type="application/ld+json" set:html={JSON.stringify(webAppSchema)}></script>
+	{siteSchemas().map(item => <script type="application/ld+json" set:html={JSON.stringify(item)}></script>)}
 
 	<Header />
 

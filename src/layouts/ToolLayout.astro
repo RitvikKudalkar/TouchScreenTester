@@ -11,7 +11,7 @@ import StatusBand from '../components/StatusBand.astro';
 import Telemetry from '../components/Telemetry.astro';
 import GuideFaq from '../components/guides/GuideFaq.astro';
 import type { Faq } from '../data/guides';
-import { faqSchema } from '../data/schema';
+import { faqSchema, toolSchemas } from '../data/schema';
 import { fitStyle } from '../utils/fit';
 import ArchivePhoto from '../components/ArchivePhoto.astro';
 import { tests, type TestCategory } from '../data/tests';
@@ -36,7 +36,7 @@ interface Props {
 
 const { title, description, path, heading, intro, faqs, faqHeading, schema, touch = false, focusId } = Astro.props;
 const canonicalUrl = new URL(path, Astro.site ?? Astro.url).href;
-const jsonLd = schema ?? [faqSchema(faqs)];
+const jsonLd = [...(schema ?? [faqSchema(faqs)]), ...toolSchemas({ path, name: heading, description })];
 
 // The article opens beside a photograph of the kind of device the test is for.
 const CATEGORY_PHOTOS: Record<TestCategory, ArchiveKey> = { touch: 'palm', display: 'newton', audio: 'shure', input: 'engelbart', controller: 'atari' };

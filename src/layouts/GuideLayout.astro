@@ -35,7 +35,8 @@ const articleSchema = {
 	"dateModified": guide.modified ?? guide.published,
 	"publisher": {
 		"@type": "Organization",
-		"name": "TouchScreenTester.com",
+		"@id": "https://touchscreentester.com/#organization",
+		"name": "TouchScreenTester",
 		"logo": {
 			"@type": "ImageObject",
 			"url": new URL('/touchscreentester-icon-dark.png', site).href

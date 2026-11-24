@@ -110,6 +110,9 @@ const ogImageUrl = new URL(ogImage, Astro.site ?? Astro.url).href;
 		  gtag('config', 'G-0WD3L9L5JK');
 		</script>
 		<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-0WD3L9L5JK"></script>
+
+		<!-- Google AdSense (Auto ads). Loads after the consent defaults above, so it respects them. -->
+		<script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7449684160629766" crossorigin="anonymous"></script>
 	</head>
 	<body>
 		<div class="min-h-dvh flex flex-col">

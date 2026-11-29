@@ -1,0 +1,58 @@
+---
+// "Gear that helps" cards linking to Amazon with the site's affiliate tag.
+// Renders nothing until a tag is set in src/data/affiliate.ts.
+// Links default to amazon.com (OneLink redirects UK/CA/EU visitors); visitors in India get amazon.in.
+import { affiliateEnabled, AMAZON_TAGS, picksFor, amazonUrl } from '../data/affiliate';
+
+interface Props {
+	/** Test page path whose picks to show, e.g. "/mic-test". */
+	path: string;
+}
+
+const { path } = Astro.props;
+const picks = affiliateEnabled ? picksFor(path) : [];
+const defaultStore = AMAZON_TAGS.us ? 'us' : 'in';
+const hasIndia = Boolean(AMAZON_TAGS.in);
+---
+
+{picks.length > 0 && (
+	<section class="wrap section-gap" aria-labelledby="affiliate-picks" data-affiliate data-has-in={String(hasIndia)} data-has-us={String(Boolean(AMAZON_TAGS.us))}>
+		<h2 id="affiliate-picks" class="display-md text-ink" data-reveal>Gear that helps</h2>
+		<p class="body-md text-muted mt-sm mb-xl">As an Amazon Associate we earn from qualifying purchases, at no extra cost to you.</p>
+		<ul class="grid grid-cols-1 md:grid-cols-3 gap-md">
+			{picks.map(pick => (
+				<li>
+					<a
+						class="pick-card bg-paper p-lg flex flex-col gap-sm h-full group"
+						href={amazonUrl(defaultStore, pick.query)}
+						data-in={hasIndia ? amazonUrl('in', pick.query) : undefined}
+						target="_blank"
+						rel="sponsored nofollow noopener"
+					>
+						<span class="display-sm text-ink group-hover:underline">{pick.name}</span>
+						<span class="body-md text-ink">{pick.why}</span>
+						<span class="body-md-strong text-ink mt-auto pt-sm">See options on Amazon →</span>
+					</a>
+				</li>
+			))}
+		</ul>
+	</section>
+)}
+
+<style>
+	.pick-card { transition: background-color 0.15s ease; }
+	.pick-card:hover { background: var(--color-surface-2); }
+</style>
+
+<script>
+	// Static pages cannot know the visitor's country, so use the browser time zone:
+	// India's zones get amazon.in links (OneLink does not redirect India).
+	const section = document.querySelector<HTMLElement>('[data-affiliate]');
+	if (section?.dataset.hasIn === 'true') {
+		let zone = '';
+		try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { /* keep default */ }
+		if (zone === 'Asia/Kolkata' || zone === 'Asia/Calcutta') {
+			section.querySelectorAll<HTMLAnchorElement>('a[data-in]').forEach(a => { a.href = a.dataset.in!; });
+		}
+	}
+</script>

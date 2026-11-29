@@ -1,0 +1,39 @@
+---
+// Stuck pixel fixer: a block of rapidly changing coloured pixels the visitor moves over a
+// stuck pixel. Logic lives in src/scripts/stuck-pixel-fixer.ts.
+---
+
+<div id="stuck-pixel-fixer" class="w-full max-w-[44rem] flex flex-col gap-lg">
+	<div class="callout" role="note">
+		<strong>Flashing lights warning.</strong> This tool flashes rapidly changing colours. Do not use it if you have photosensitive epilepsy or are sensitive to flashing lights. Look away from the screen while it runs.
+	</div>
+
+	<canvas id="fixer-canvas" class="noise-canvas" width="160" height="120" aria-label="Flashing colour noise area"></canvas>
+
+	<div class="card-surface p-lg flex flex-col gap-md">
+		<label class="flex items-start gap-sm body-md text-ink">
+			<input type="checkbox" id="fixer-ok" class="mt-1" />
+			<span>I understand this flashes and I am not sensitive to flashing lights.</span>
+		</label>
+		<div class="flex flex-wrap items-center gap-md">
+			<label for="fixer-minutes" class="body-sm-strong text-ink">Run for</label>
+			<select id="fixer-minutes" class="btn-secondary h-10 px-3">
+				<option value="10">10 minutes</option>
+				<option value="20" selected>20 minutes</option>
+				<option value="30">30 minutes</option>
+				<option value="60">1 hour</option>
+			</select>
+			<span class="caption text-mute tabular" id="fixer-time" aria-live="off">Not running</span>
+		</div>
+		<div class="flex flex-wrap gap-sm">
+			<button type="button" class="btn-primary" id="fixer-start" disabled data-focus-target>Start fixing</button>
+			<button type="button" class="btn-secondary" id="fixer-full" disabled>Full screen</button>
+			<button type="button" class="btn-quiet" id="fixer-stop" disabled>Stop</button>
+		</div>
+		<p class="caption text-mute">
+			Drag this browser window, or use full screen, so the flashing area covers the stuck pixel. Any key or tap in full screen stops it.
+		</p>
+	</div>
+</div>
+
+<script src="../../scripts/stuck-pixel-fixer.ts"></script>

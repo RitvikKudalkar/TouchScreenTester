@@ -1,0 +1,51 @@
+---
+// Fix guides for the test on this page: guides written for it first, then guides for other tests
+// in the same category. Links every test page to the troubleshooting articles.
+import { guides } from '../data/guides';
+import { tests } from '../data/tests';
+
+interface Props {
+	/** Route path of the test page, e.g. "/ghost-touch-test". */
+	path: string;
+}
+
+const { path } = Astro.props;
+const category = tests.find(t => t.href === path)?.category;
+const categoryOf = (href: string) => tests.find(t => t.href === href)?.category;
+const items = [
+	...guides.filter(g => g.test.href === path),
+	...guides.filter(g => g.test.href !== path && category && categoryOf(g.test.href) === category),
+].slice(0, 3);
+---
+
+{items.length > 0 && (
+	<section class="wrap section-gap" aria-labelledby="related-guides">
+		<h2 id="related-guides" class="display-md text-ink mb-xl" data-reveal>Found a problem? Fix it</h2>
+		<ol class="flex flex-col">
+			{items.map(guide => (
+				<li>
+					<a href={`/guides/${guide.slug}`} class="guide-row group">
+						<span class="disc disc-accent mt-[0.45em]" style="--d: 14px" aria-hidden="true"></span>
+						<span>
+							<span class="display-sm text-ink block group-hover:underline">{guide.title}</span>
+							<span class="body-md text-ink block mt-sm max-w-[60ch]">{guide.summary}</span>
+							<span class="body-md text-muted block mt-sm">{guide.readMinutes} minute read</span>
+						</span>
+					</a>
+				</li>
+			))}
+		</ol>
+		<p class="mt-xl"><a href="/guides" class="btn-secondary">All guides</a></p>
+	</section>
+)}
+
+<style>
+	.guide-row {
+		display: grid;
+		grid-template-columns: 14px 1fr;
+		gap: 20px;
+		padding: 22px 0;
+	}
+	.guide-row .disc { transition: transform 0.2s var(--ease-out); }
+	.guide-row:hover .disc { transform: scale(1.5); }
+</style>

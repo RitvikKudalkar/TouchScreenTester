@@ -64,6 +64,24 @@ export const tests: TestPage[] = [
     category: 'touch',
   },
   {
+    href: '/dead-pixel-test',
+    label: 'Dead Pixel',
+    desc: 'Solid colours to spot bad pixels',
+    category: 'display',
+  },
+  {
+    href: '/stuck-pixel-fixer',
+    label: 'Stuck Pixel Fixer',
+    desc: 'Flash a stuck pixel to free it',
+    category: 'display',
+  },
+  {
+    href: '/backlight-bleed-test',
+    label: 'Backlight Bleed',
+    desc: 'Black screen to find light leaks',
+    category: 'display',
+  },
+  {
     href: '/mic-test',
     label: 'Mic Test',
     desc: 'Record and play back your mic',

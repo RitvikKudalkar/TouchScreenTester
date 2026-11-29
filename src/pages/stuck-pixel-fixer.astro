@@ -1,0 +1,86 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import StuckPixelFixer from '../components/tools/StuckPixelFixer.astro';
+import type { Faq } from '../data/guides';
+
+const title = "Stuck Pixel Fixer — Free Online Tool to Fix Stuck Pixels";
+const description = "Free online stuck pixel fixer. Flash rapidly changing colours over a stuck red, green, blue or white pixel to try to free it. No download, works in your browser.";
+
+const faqs: Faq[] = [
+  {
+    question: "Does a stuck pixel fixer actually work?",
+    answer: "Sometimes. A stuck pixel has a subpixel whose liquid crystal is stuck in one state. Rapidly switching it between colours can free it, and success is most likely on pixels that became stuck recently. It cannot fix a dead pixel, which gets no power at all, and it cannot fix physical damage.",
+  },
+  {
+    question: "How long should I run the stuck pixel fixer?",
+    answer: "Start with 10 to 20 minutes. If the pixel is still stuck, try another run of 30 to 60 minutes. If nothing has changed after a few hours in total, it is unlikely to respond, and a warranty claim is the next step.",
+  },
+  {
+    question: "Can this damage my screen?",
+    answer: "No. The tool only shows ordinary colours that any video could show, just changing quickly. It does not overdrive the panel. The real risk is to people sensitive to flashing light, so look away while it runs and do not use it if you have photosensitive epilepsy.",
+  },
+  {
+    question: "Is it a stuck pixel or a dead pixel?",
+    answer: "Run the dead pixel test first. A stuck pixel shows as a bright red, green, blue or white dot, most visible on a black screen. A dead pixel stays black on every colour, most visible on white. Only stuck pixels are worth trying to fix.",
+  },
+  {
+    question: "Should I press on a stuck pixel?",
+    answer: "Gentle pressure with a soft cloth while the screen is on is a common tip, but it can damage the panel, especially on thin laptop and OLED screens, and may void your warranty. Try the flashing method first and only consider pressure on an old screen that is out of warranty.",
+  },
+  {
+    question: "Does it work on OLED phone screens?",
+    answer: "OLED pixels do not use liquid crystals, so a stuck OLED pixel is usually a driver fault rather than a stuck crystal, and flashing helps less often. It is harmless to try, but if the pixel does not change after a short run, contact the manufacturer.",
+  },
+];
+---
+
+<ToolLayout
+	title={title}
+	description={description}
+	path="/stuck-pixel-fixer"
+	heading={"Stuck Pixel Fixer"}
+	intro="Flash rapidly changing colours over a stuck red, green, blue or white pixel to try to free it. Run it for 10 to 20 minutes, then check the pixel again on a solid colour."
+	faqs={faqs}
+	faqHeading="Frequently Asked Questions: Stuck Pixel Fixer"
+	focusId="fixer-ok"
+>
+	<StuckPixelFixer slot="tool" />
+
+	<div>
+		<h2 class="display-md text-ink mb-sm">How to Fix a Stuck Pixel</h2>
+		<ol class="list-decimal pl-6 body-md text-body flex flex-col gap-3">
+			<li><strong>Find the pixel</strong> with the <a href="/dead-pixel-test" class="text-primary hover:underline font-medium">dead pixel test</a>. Note where it is and which colour it stays.</li>
+			<li><strong>Read the warning</strong> above the tool and tick the box to confirm.</li>
+			<li><strong>Press Start fixing.</strong> Move this browser window so the flashing area sits over the stuck pixel, or press Full screen to cover the whole display.</li>
+			<li><strong>Look away</strong> and leave it running for the time you chose.</li>
+			<li><strong>Check again</strong> with the dead pixel test. If the pixel has changed but not cleared, run the fixer again for longer.</li>
+		</ol>
+	</div>
+
+	<div>
+		<h2 class="display-sm text-ink mb-sm">Why Flashing Can Free a Stuck Pixel</h2>
+		<p class="body-md text-body mb-md">
+			Each pixel on an LCD is made of red, green and blue subpixels, and each subpixel is a tiny shutter of liquid crystal that opens and closes to let the backlight through. When a shutter sticks open, that subpixel stays lit and you see a bright dot. Driving the pixel through fast, full-range changes between pure red, green, blue, black and white repeatedly forces the crystal to switch, which can sometimes knock it back into normal operation.
+		</p>
+		<p class="body-md text-body">
+			It works best on pixels that got stuck recently. A pixel that has been stuck for months, or a fault caused by a crack or pressure damage, usually will not respond.
+		</p>
+	</div>
+
+	<div>
+		<h2 class="display-sm text-ink mb-sm">If the Pixel Stays Stuck</h2>
+		<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+			<li><strong>Check your warranty:</strong> look up your manufacturer's pixel policy. Many replace a panel after a set number of bright pixels, and some guarantee zero bright dots.</li>
+			<li><strong>Use the return window:</strong> if the display is new, a shop return is usually easier than a warranty claim.</li>
+			<li><strong>Record it:</strong> take a photo of the pixel on a black screen, with its position, before you contact support.</li>
+		</ul>
+	</div>
+
+	<div>
+		<h2 class="display-sm text-ink mb-sm">Related Tests</h2>
+		<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+			<li><a href="/dead-pixel-test" class="text-primary hover:underline font-medium">Dead Pixel Test</a>: find dead and stuck pixels with solid colours.</li>
+			<li><a href="/backlight-bleed-test" class="text-primary hover:underline font-medium">Backlight Bleed Test</a>: check for light leaking around the edges.</li>
+		</ul>
+	</div>
+</ToolLayout>

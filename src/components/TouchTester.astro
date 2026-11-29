@@ -83,12 +83,15 @@ const modes: { id: TestMode; label: string }[] = [
 
     <!-- Accuracy Target -->
     <div id="accuracy-target" class="accuracy-target absolute pointer-events-none -translate-x-1/2 -translate-y-1/2" hidden></div>
+
+    <!-- Exit control, shown only while the test area is full screen -->
+    <button id="exit-fullscreen-btn" class="btn-secondary exit-fullscreen" type="button" hidden>Exit full screen</button>
   </div>
 
   <!-- Actions -->
   <div class="flex flex-wrap items-center gap-sm">
     <button id="view-results-btn" class="btn-primary" type="button">See results</button>
-    <button id="fullscreen-btn" class="btn-secondary hidden md:inline-flex" type="button">Full screen</button>
+    <button id="fullscreen-btn" class="btn-secondary" type="button">Full screen</button>
   </div>
 </div>
 
@@ -130,6 +133,31 @@ const modes: { id: TestMode; label: string }[] = [
   .result-slip :global(dl) { font-size: var(--step-body); }
   /* Dead-zone cells keep a faint grid so missed cells can be located. */
   #deadzone-grid :global(> *) { border-color: var(--color-surface-2) !important; }
+
+  .exit-fullscreen {
+    position: absolute;
+    top: max(0.75rem, env(safe-area-inset-top));
+    right: max(0.75rem, env(safe-area-inset-right));
+    z-index: 10;
+  }
+
+  /* Fallback for browsers without the Fullscreen API (iPhone Safari):
+     the test area covers the whole viewport instead. */
+  :global(#test-area.pseudo-fullscreen) {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    z-index: 2147483000;
+  }
+  :global(html.pseudo-fullscreen-lock),
+  :global(html.pseudo-fullscreen-lock body) {
+    overflow: hidden !important;
+    overscroll-behavior: none;
+  }
 </style>
 
 <script src="../scripts/touch-tests.ts"></script>

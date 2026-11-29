@@ -702,16 +702,93 @@ for (const type of ['pointerup', 'pointerleave'] as const) {
 }
 
 // Fullscreen helper
+// iPhone Safari has no element Fullscreen API, and older iPadOS only has the
+// webkit-prefixed one. Where neither exists, the test area is made to cover
+// the viewport instead ("pseudo" full screen).
+type WebkitDocument = Document & {
+  webkitFullscreenElement?: Element | null;
+  webkitExitFullscreen?: () => void;
+};
+type WebkitElement = HTMLElement & { webkitRequestFullscreen?: () => void };
+
 const fullscreenBtn = document.getElementById('fullscreen-btn');
-fullscreenBtn?.addEventListener('click', () => {
-  if (!document.fullscreenElement) {
-    testArea.requestFullscreen().catch(err => {
-      console.log(`Error attempting to enable fullscreen: ${err.message}`);
-    });
-  } else {
-    document.exitFullscreen();
+const exitFullscreenBtn = document.getElementById('exit-fullscreen-btn');
+const wkDoc = document as WebkitDocument;
+const wkArea = testArea as WebkitElement;
+
+function nativeFullscreenElement(): Element | null {
+  return document.fullscreenElement ?? wkDoc.webkitFullscreenElement ?? null;
+}
+
+function isFullscreen(): boolean {
+  return nativeFullscreenElement() === testArea || testArea.classList.contains('pseudo-fullscreen');
+}
+
+function syncFullscreenUi() {
+  const on = isFullscreen();
+  if (exitFullscreenBtn) exitFullscreenBtn.hidden = !on;
+  if (fullscreenBtn) fullscreenBtn.textContent = on ? 'Exit full screen' : 'Full screen';
+}
+
+function setPseudoFullscreen(on: boolean) {
+  testArea.classList.toggle('pseudo-fullscreen', on);
+  document.documentElement.classList.toggle('pseudo-fullscreen-lock', on);
+  syncFullscreenUi();
+}
+
+async function enterFullscreen() {
+  try {
+    if (testArea.requestFullscreen) {
+      await testArea.requestFullscreen({ navigationUI: 'hide' });
+      return;
+    }
+    if (wkArea.webkitRequestFullscreen) {
+      wkArea.webkitRequestFullscreen();
+      return;
+    }
+  } catch (err) {
+    console.log(`Native fullscreen failed, using fallback: ${(err as Error).message}`);
   }
+  setPseudoFullscreen(true);
+}
+
+function exitFullscreen() {
+  if (testArea.classList.contains('pseudo-fullscreen')) {
+    setPseudoFullscreen(false);
+    return;
+  }
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  else if (wkDoc.webkitFullscreenElement) wkDoc.webkitExitFullscreen?.();
+}
+
+fullscreenBtn?.addEventListener('click', () => {
+  if (isFullscreen()) exitFullscreen();
+  else enterFullscreen();
 });
+
+document.addEventListener('fullscreenchange', syncFullscreenUi);
+document.addEventListener('webkitfullscreenchange', syncFullscreenUi);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && testArea.classList.contains('pseudo-fullscreen')) setPseudoFullscreen(false);
+});
+
+// The exit button sits inside the test area, whose touch handlers call
+// preventDefault (which would swallow the click) and would record the tap
+// as a test touch. Stop those events here and exit on touchend directly.
+if (exitFullscreenBtn) {
+  for (const type of ['touchstart', 'touchmove', 'pointerdown', 'pointermove', 'pointerup'] as const) {
+    exitFullscreenBtn.addEventListener(type, (e) => e.stopPropagation());
+  }
+  exitFullscreenBtn.addEventListener('touchend', (e) => {
+    e.stopPropagation();
+    e.preventDefault();
+    exitFullscreen();
+  });
+  exitFullscreenBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    exitFullscreen();
+  });
+}
 
 // Initialize the starting mode
 setMode(currentMode);

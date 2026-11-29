@@ -1,0 +1,116 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import ScreenColorTester from '../components/tools/ScreenColorTester.astro';
+import type { Faq } from '../data/guides';
+
+const title = "Backlight Bleed Test — Check Monitor, Laptop & TV Light Bleed";
+const description = "Free online backlight bleed test. Fill your screen with black to spot light leaking from the edges and corners of a monitor, laptop or TV, and learn what is normal.";
+
+const faqs: Faq[] = [
+  {
+    question: "What is backlight bleed?",
+    answer: "LCD screens are lit from behind by a backlight. Backlight bleed is light escaping around the edges of the panel, where the frame does not press the layers perfectly flat. It shows as brighter patches near the edges and corners when the screen shows black.",
+  },
+  {
+    question: "Is some backlight bleed normal?",
+    answer: "A small amount is normal on almost every LCD, especially on IPS panels. If you can only see it at full brightness in a completely dark room, it is generally considered acceptable. Bleed you can see in normal lighting, or that is distracting in dark scenes in films and games, is worth returning or claiming under warranty.",
+  },
+  {
+    question: "What is the difference between backlight bleed and IPS glow?",
+    answer: "IPS glow is a silvery or warm glow seen in the corners of IPS panels that changes as you move your head or view from an angle. Backlight bleed stays in the same place whatever angle you look from. Move your head while the black screen is up: if the glow shifts or fades, it is IPS glow, which is a normal trait of the panel type.",
+  },
+  {
+    question: "Can backlight bleed be fixed?",
+    answer: "Sometimes it improves slightly. Loosening the screws on the back of a monitor that are overtightened, or gently massaging the bezel near the bleed with a soft cloth, can reduce pressure on the panel, but both carry a risk of damage and may void your warranty. On a new display, a return or exchange is the safer fix.",
+  },
+  {
+    question: "Do OLED screens have backlight bleed?",
+    answer: "No. OLED pixels make their own light, so there is no backlight to leak, and black is truly black. If an OLED screen shows uneven patches on dark grey, that is a different issue called near-black uniformity or banding.",
+  },
+  {
+    question: "How should I set up the room for the test?",
+    answer: "Turn the room lights off, close the curtains if it is daytime, set screen brightness to maximum and sit at your normal viewing distance. Your eyes need half a minute to adjust to the dark. Also take a photo with your phone, but remember phone cameras exaggerate bleed, so judge mainly by eye.",
+  },
+];
+---
+
+<ToolLayout
+	title={title}
+	description={description}
+	path="/backlight-bleed-test"
+	heading={"Backlight Bleed Test"}
+	intro="Fill your screen with black in a dark room to spot light leaking from the edges and corners of an LCD monitor, laptop or TV, and find out whether what you see is normal."
+	faqs={faqs}
+	faqHeading="Frequently Asked Questions: Backlight Bleed Test"
+	focusId="screen-start"
+>
+	<ScreenColorTester slot="tool" mode="bleed" />
+
+	<div>
+		<h2 class="display-md text-ink mb-sm">How to Test for Backlight Bleed</h2>
+		<ol class="list-decimal pl-6 body-md text-body flex flex-col gap-3">
+			<li><strong>Darken the room</strong> completely and set screen brightness to maximum.</li>
+			<li><strong>Press Start.</strong> The screen turns black and goes full screen.</li>
+			<li><strong>Wait 30 seconds</strong> for your eyes to adjust, then look along every edge and into each corner.</li>
+			<li><strong>Move your head</strong> left and right. Glow that moves is IPS glow; patches that stay put are bleed.</li>
+			<li><strong>Tap for the dark grey screen,</strong> then answer the question. Your result is saved to your check sheet.</li>
+		</ol>
+	</div>
+
+	<div>
+		<h2 class="display-sm text-ink mb-sm">What Your Result Means</h2>
+		<div class="overflow-x-auto mt-4">
+			<table class="data">
+				<thead>
+					<tr>
+						<th class="p-3">What You See</th>
+						<th class="p-3">Likely Cause</th>
+						<th class="p-3">Is It Normal?</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td class="p-3 font-medium text-ink">Even, dark black</td>
+						<td class="p-3">Good panel or OLED</td>
+						<td class="p-3">Yes</td>
+					</tr>
+					<tr>
+						<td class="p-3 font-medium text-ink">Faint glow only in a dark room</td>
+						<td class="p-3">Minor bleed</td>
+						<td class="p-3">Usually acceptable</td>
+					</tr>
+					<tr>
+						<td class="p-3 font-medium text-ink">Corner glow that moves with your head</td>
+						<td class="p-3">IPS glow</td>
+						<td class="p-3">Yes, a trait of IPS panels</td>
+					</tr>
+					<tr>
+						<td class="p-3 font-medium text-ink">Bright patches visible with lights on</td>
+						<td class="p-3">Strong backlight bleed</td>
+						<td class="p-3">No: return or claim warranty</td>
+					</tr>
+					<tr>
+						<td class="p-3 font-medium text-ink">Cloudy blotches across the middle</td>
+						<td class="p-3">Clouding or poor uniformity</td>
+						<td class="p-3">Common on cheaper panels; check the warranty</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+
+	<div>
+		<h2 class="display-sm text-ink mb-sm">Laptops, Gaming Monitors and TVs</h2>
+		<p class="body-md text-body mb-md">
+			Thin laptop lids and large TVs flex more than desktop monitors, so they are more prone to bleed along the bottom edge. Gaming monitors with fast IPS panels often show IPS glow in the corners, which is normal. On a TV, open this page in the TV's browser and turn off any dynamic contrast or local dimming while you test, since those can hide or exaggerate bleed.
+		</p>
+	</div>
+
+	<div>
+		<h2 class="display-sm text-ink mb-sm">Related Tests</h2>
+		<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+			<li><a href="/dead-pixel-test" class="text-primary hover:underline font-medium">Dead Pixel Test</a>: check the same screen for dead and stuck pixels.</li>
+			<li><a href="/stuck-pixel-fixer" class="text-primary hover:underline font-medium">Stuck Pixel Fixer</a>: try to free a stuck pixel.</li>
+		</ul>
+	</div>
+</ToolLayout>

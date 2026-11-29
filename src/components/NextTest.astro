@@ -1,0 +1,100 @@
+---
+// A "next test" prompt that appears under the tool once a result is saved on this page.
+// It points to the next test the visitor has not run yet (same category first), plus the fix
+// guide for the test they just ran, so one visit runs several tests instead of one.
+import { tests } from '../data/tests';
+import { guides } from '../data/guides';
+
+// Serialised for the client script: tests in display order, and each test's first fix guide.
+const testList = tests.map(t => ({ href: t.href, label: t.label, category: t.category }));
+const guideFor: Record<string, { href: string; title: string }> = {};
+for (const g of guides) {
+	if (!guideFor[g.test.href]) guideFor[g.test.href] = { href: `/guides/${g.slug}`, title: g.title };
+}
+---
+
+<section class="wrap" aria-live="polite">
+	<div id="next-test" class="next-test bg-paper p-lg sm:p-xl" data-tests={JSON.stringify(testList)} data-guides={JSON.stringify(guideFor)} hidden>
+		<div class="min-w-0">
+			<p class="body-md text-muted"><span data-role="done"></span> saved to your check sheet.</p>
+			<p class="display-sm text-ink mt-1">Next: <span data-role="next-label"></span></p>
+			<p class="body-md mt-sm" data-role="guide-wrap" hidden>
+				Something wrong? <a data-role="guide" class="underline text-ink"></a>
+			</p>
+		</div>
+		<a data-role="next" class="btn-primary shrink-0">Run the next test →</a>
+	</div>
+</section>
+
+<style>
+	.next-test:not([hidden]) {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--spacing-lg, 24px);
+		margin-bottom: var(--spacing-xl, 32px);
+	}
+</style>
+
+<script>
+	import { here, SHEET_EVENT, type Sheet } from '../scripts/check-sheet';
+
+	type T = { href: string; label: string; category: string };
+	const box = document.getElementById('next-test');
+	if (box) {
+		const list: T[] = JSON.parse(box.dataset.tests ?? '[]');
+		const guideFor: Record<string, { href: string; title: string }> = JSON.parse(box.dataset.guides ?? '{}');
+		const page = here();
+		const onPage = list.find(t => t.href === page);
+		// The touch lab saves results for every touch mode, so any touch result counts on a touch page.
+		const counts = (href: string) =>
+			href === page || (onPage?.category === 'touch' && list.find(t => t.href === href)?.category === 'touch');
+
+		function pickNext(justRan: T, sheet: Sheet): T | undefined {
+			const others = list.filter(t => t.href !== justRan.href);
+			const start = list.indexOf(justRan);
+			// Walk forward from the test just run so the order follows the hub; prefer tests not run yet.
+			const ordered = [...list.slice(start + 1), ...list.slice(0, start)].filter(t => others.includes(t));
+			const sameCat = ordered.filter(t => t.category === justRan.category);
+			return sameCat.find(t => !sheet[t.href]) ?? ordered.find(t => !sheet[t.href]) ?? sameCat[0] ?? ordered[0];
+		}
+
+		function show(sheet: Sheet) {
+			// Most recent result that belongs to this page.
+			const latest = Object.entries(sheet)
+				.filter(([href]) => counts(href))
+				.sort((a, b) => b[1].at - a[1].at)[0];
+			if (!latest) return;
+			const justRan = list.find(t => t.href === latest[0]);
+			if (!justRan) return;
+			const next = pickNext(justRan, sheet);
+			if (!next) return;
+
+			box!.querySelector<HTMLElement>('[data-role="done"]')!.textContent = `${justRan.label}: ${latest[1].summary}`;
+			box!.querySelector<HTMLElement>('[data-role="next-label"]')!.textContent = next.label;
+			const link = box!.querySelector<HTMLAnchorElement>('[data-role="next"]')!;
+			link.href = `${next.href}#test`;
+
+			const guide = guideFor[justRan.href];
+			const guideWrap = box!.querySelector<HTMLElement>('[data-role="guide-wrap"]')!;
+			const guideLink = box!.querySelector<HTMLAnchorElement>('[data-role="guide"]')!;
+			if (guide && latest[1].verdict !== 'pass') {
+				guideLink.href = guide.href;
+				guideLink.textContent = guide.title;
+				guideWrap.hidden = false;
+			} else {
+				guideWrap.hidden = true;
+			}
+			box!.hidden = false;
+		}
+
+		// Only appear after a result is saved during this visit, not for old results on page load.
+		const startedAt = Date.now();
+		window.addEventListener(SHEET_EVENT, (e) => {
+			const sheet = (e as CustomEvent<Sheet>).detail;
+			const fresh = Object.entries(sheet).some(([href, entry]) => counts(href) && entry.at >= startedAt);
+			if (fresh) show(sheet);
+		});
+	}
+</script>

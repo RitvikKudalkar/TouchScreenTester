@@ -6,6 +6,8 @@ import Layout from './Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MoreTestsGrid from '../components/MoreTestsGrid.astro';
+import NextTest from '../components/NextTest.astro';
+import RelatedGuides from '../components/RelatedGuides.astro';
 import TestModesGrid from '../components/TestModesGrid.astro';
 import StatusBand from '../components/StatusBand.astro';
 import Telemetry from '../components/Telemetry.astro';
@@ -75,7 +77,11 @@ const photo: ArchiveKey = path.includes('speaker') ? 'horn' : path.includes('key
 			</div>
 		</section>
 
+		<NextTest />
+
 		<MoreTestsGrid />
+
+		<RelatedGuides path={path} />
 
 		<section class="field-surface section-gap">
 			<div class="wrap article-split">

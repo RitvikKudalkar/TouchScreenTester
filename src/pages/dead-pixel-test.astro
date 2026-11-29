@@ -1,0 +1,130 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import ScreenColorTester from '../components/tools/ScreenColorTester.astro';
+import type { Faq } from '../data/guides';
+
+const title = "Dead Pixel Test — Check Your Screen for Dead & Stuck Pixels";
+const description = "Free online dead pixel test. Fill your screen with black, white, red, green, blue and grey to spot dead or stuck pixels on a monitor, laptop, phone or TV.";
+
+const faqs: Faq[] = [
+  {
+    question: "What is the difference between a dead pixel and a stuck pixel?",
+    answer: "A dead pixel gets no power, so it stays black on every colour and shows up best on the white screen. A stuck pixel has one or more subpixels (red, green or blue) stuck on, so it shows as a bright red, green, blue or white dot, most visible on the black screen. Stuck pixels can sometimes be fixed; dead pixels almost never can.",
+  },
+  {
+    question: "How do I check a new monitor for dead pixels?",
+    answer: "Clean the screen first so dust is not mistaken for a pixel. Set the monitor to its native resolution and full brightness, open this test in full screen, and step through every colour slowly, scanning the screen in sections from a normal viewing distance and then up close. Do it within your retailer's return window, since many return policies are more generous than the manufacturer's pixel policy.",
+  },
+  {
+    question: "Can a dead pixel spread?",
+    answer: "A single dead pixel does not normally spread. If you see more dead pixels appearing over days or a line of pixels failing, that points to a failing panel or connector rather than individual pixels, and it is worth a warranty claim.",
+  },
+  {
+    question: "Is one dead pixel covered by warranty?",
+    answer: "It depends on the manufacturer's pixel policy. Many follow the ISO 9241-307 class system and only replace a panel after a set number of bright or dark pixel faults, often between one and five. Some brands offer zero bright-dot guarantees on premium monitors. Check your model's policy and note the exact position of each fault with photos.",
+  },
+  {
+    question: "Does this test work on phones and TVs?",
+    answer: "Yes. It runs in any modern browser. On a phone, tap Start and then tap to move through each colour. On a smart TV, open this page in the TV's browser and use the remote's select button. On iPhone, Safari does not allow true full screen, but the colour still covers the whole page.",
+  },
+  {
+    question: "Is it a pixel or dust?",
+    answer: "Dust on the surface looks soft, moves when you wipe the screen and is visible when the display is off. A pixel fault is sharp, sits exactly on the pixel grid and only shows when the screen is on. Looking at the spot from an angle also helps: dust sits on top and shifts against the image.",
+  },
+];
+---
+
+<ToolLayout
+	title={title}
+	description={description}
+	path="/dead-pixel-test"
+	heading={"Dead Pixel Test"}
+	intro="Fill your screen with solid colours one at a time to find dead pixels that stay black and stuck pixels that stay bright, on any monitor, laptop, phone, tablet or TV."
+	faqs={faqs}
+	faqHeading="Frequently Asked Questions: Dead Pixel Test"
+	focusId="screen-start"
+>
+	<ScreenColorTester slot="tool" mode="dead-pixel" />
+
+	<div>
+		<h2 class="display-md text-ink mb-sm">How to Run a Dead Pixel Test</h2>
+		<ol class="list-decimal pl-6 body-md text-body flex flex-col gap-3">
+			<li><strong>Wipe the screen</strong> with a dry microfibre cloth so dust is not mistaken for a fault.</li>
+			<li><strong>Turn brightness up</strong> and close other apps so nothing pops up mid-test.</li>
+			<li><strong>Press Start.</strong> The screen fills with black. Scan it in sections, corner to corner.</li>
+			<li><strong>Tap, click or press Space</strong> to step through white, red, green, blue and grey, scanning each one.</li>
+			<li><strong>Answer the question</strong> at the end. Your result is saved to your check sheet.</li>
+		</ol>
+		<p class="body-md text-body mt-md">
+			Each colour lights a different set of subpixels. Black shows pixels stuck on, white shows pixels that never light, and the pure red, green and blue screens show a single faulty subpixel that the others can hide.
+		</p>
+	</div>
+
+	<div>
+		<h2 class="display-sm text-ink mb-sm">What Your Result Means</h2>
+		<div class="overflow-x-auto mt-4">
+			<table class="data">
+				<thead>
+					<tr>
+						<th class="p-3">What You See</th>
+						<th class="p-3">Fault</th>
+						<th class="p-3">What to Do</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td class="p-3 font-medium text-ink">Black dot on every colour</td>
+						<td class="p-3">Dead pixel</td>
+						<td class="p-3">Check the warranty or return policy; it rarely fixes itself</td>
+					</tr>
+					<tr>
+						<td class="p-3 font-medium text-ink">Red, green or blue dot on black</td>
+						<td class="p-3">Stuck subpixel</td>
+						<td class="p-3">Try the <a href="/stuck-pixel-fixer" class="text-primary hover:underline font-medium">stuck pixel fixer</a></td>
+					</tr>
+					<tr>
+						<td class="p-3 font-medium text-ink">White dot on black</td>
+						<td class="p-3">Hot pixel (all subpixels stuck on)</td>
+						<td class="p-3">Try the fixer, then claim warranty if it stays</td>
+					</tr>
+					<tr>
+						<td class="p-3 font-medium text-ink">A dot only on one colour</td>
+						<td class="p-3">One dead subpixel</td>
+						<td class="p-3">Usually minor; note it for the warranty</td>
+					</tr>
+					<tr>
+						<td class="p-3 font-medium text-ink">A line or block of wrong pixels</td>
+						<td class="p-3">Panel or cable fault</td>
+						<td class="p-3">Warranty repair; not fixable by software</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+
+	<div>
+		<h2 class="display-sm text-ink mb-sm">Testing a New Monitor or Laptop</h2>
+		<p class="body-md text-body mb-md">
+			Run this test on the day a new display arrives. Pixel faults are cheapest to deal with inside the shop's return window, and many monitor makers only replace a panel once it has several faults under their pixel policy. Take a close-up photo of any fault with the coloured screen behind it so you can show exactly where it is.
+		</p>
+		<p class="body-md text-body">
+			Also run the <a href="/backlight-bleed-test" class="text-primary hover:underline font-medium">backlight bleed test</a> while you're here. Bleed and uneven brightness are the other common new-panel faults, and they show up best on the same dark screens.
+		</p>
+	</div>
+
+	<div>
+		<h2 class="display-sm text-ink mb-sm">Phones, Tablets and TVs</h2>
+		<p class="body-md text-body mb-md">
+			OLED phone screens can also have dead pixels, and OLED faults often look like a dark spot rather than a bright one. Check the white and grey screens closely. On a TV, open this page in the TV's browser and step through the colours with the remote, standing back a little and then checking up close.
+		</p>
+	</div>
+
+	<div>
+		<h2 class="display-sm text-ink mb-sm">Related Tests</h2>
+		<ul class="list-disc pl-6 body-md text-body flex flex-col gap-2">
+			<li><a href="/stuck-pixel-fixer" class="text-primary hover:underline font-medium">Stuck Pixel Fixer</a>: flash a stuck pixel to try to free it.</li>
+			<li><a href="/backlight-bleed-test" class="text-primary hover:underline font-medium">Backlight Bleed Test</a>: check the edges for light leaking through.</li>
+			<li><a href="/touch-screen-dead-zone-test" class="text-primary hover:underline font-medium">Touch Screen Dead Zone Test</a>: on a touchscreen, check that every area responds to touch too.</li>
+		</ul>
+	</div>
+</ToolLayout>

@@ -14,4 +14,4 @@ jobs:
       - run: npm ci
       - run: npm run build
       - name: Show affiliate output (temporary)
-        run: grep -o 'pick-card[^>]*href="[^"]*"' dist/mic-test.html | head -3; grep -c 'Gear that helps' dist/guides/ghost-touch-causes-and-fixes.html
+        run: grep -o 'pick-card[^>]*href="[^"]*"' dist/mic-test.html | head -3; grep -c 'Gear that helps' dist/guides/ghost-touch-causes-and-fixes.html dist/dead-pixel-test.html

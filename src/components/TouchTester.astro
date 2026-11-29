@@ -84,8 +84,14 @@ const modes: { id: TestMode; label: string }[] = [
     <!-- Accuracy Target -->
     <div id="accuracy-target" class="accuracy-target absolute pointer-events-none -translate-x-1/2 -translate-y-1/2" hidden></div>
 
-    <!-- Exit control, shown only while the test area is full screen -->
-    <button id="exit-fullscreen-btn" class="btn-secondary exit-fullscreen" type="button" hidden>Exit full screen</button>
+    <!-- Touch devices: the test runs full screen, started from here -->
+    <div id="start-overlay" class="start-overlay" data-control hidden>
+      <button id="start-test-btn" class="btn-primary" type="button">Start test</button>
+      <p class="body-md text-muted max-w-88">Opens full screen, so you can test right up to the edges.</p>
+    </div>
+
+    <!-- Shown only while the test area is full screen -->
+    <button id="done-btn" class="btn-primary done-fullscreen" type="button" data-control hidden>Done</button>
   </div>
 
   <!-- Actions -->
@@ -106,13 +112,22 @@ const modes: { id: TestMode; label: string }[] = [
       <button id="close-results-btn" class="btn-quiet shrink-0" aria-label="Close results" type="button">Close</button>
     </div>
 
+    <!-- Picture of the test area with a results strip, rendered by the script -->
+    <div class="px-lg sm:px-xl pb-lg">
+      <img id="results-shot" class="results-shot" alt="Screenshot of your touch test with the result" hidden />
+    </div>
+
+    <div class="px-lg sm:px-xl pb-lg flex flex-wrap items-center gap-sm">
+      <button id="share-results-btn" class="btn-primary" type="button" hidden>Share screenshot</button>
+      <button id="download-shot-btn" class="btn-primary" type="button">Download screenshot (.png)</button>
+    </div>
+
     <!-- Result sections are rendered by the script -->
     <div id="results-body" class="px-lg sm:px-xl pb-lg flex flex-col gap-xl"></div>
 
     <div class="p-lg sm:px-xl bg-surface flex flex-wrap items-center gap-sm">
-      <button id="download-report-btn" class="btn-primary" type="button">Download report (.txt)</button>
-      <button id="download-image-btn" class="btn-secondary" type="button">Download image (.png)</button>
-      <button id="share-results-btn" class="btn-secondary" type="button" hidden>Share</button>
+      <button id="download-image-btn" class="btn-secondary" type="button">Download full report (.png)</button>
+      <button id="download-report-btn" class="btn-quiet" type="button">Text version (.txt)</button>
       <p class="body-md text-muted w-full">Each mode you run is saved to your check sheet in this browser.</p>
     </div>
   </div>
@@ -134,11 +149,34 @@ const modes: { id: TestMode; label: string }[] = [
   /* Dead-zone cells keep a faint grid so missed cells can be located. */
   #deadzone-grid :global(> *) { border-color: var(--color-surface-2) !important; }
 
-  .exit-fullscreen {
+  .done-fullscreen {
     position: absolute;
     top: max(0.75rem, env(safe-area-inset-top));
     right: max(0.75rem, env(safe-area-inset-right));
     z-index: 10;
+  }
+  .start-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    text-align: center;
+    background: color-mix(in srgb, var(--color-paper) 88%, transparent);
+  }
+  .start-overlay[hidden] { display: none; }
+  .start-overlay .btn-primary { font-size: 1.125rem; padding-inline: 2rem; min-height: 3.25rem; }
+  .results-shot {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 45dvh;
+    margin-inline: auto;
+    border: 1px solid var(--color-surface-2);
   }
 
   /* Fallback for browsers without the Fullscreen API (iPhone Safari):

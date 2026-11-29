@@ -60,6 +60,17 @@ const MODE_HINTS: Partial<Record<TestMode, string>> = {
 
 // One color per finger, so multi-touch points and trails are easy to tell apart.
 const FINGER_COLORS = ['#0070f3', '#7928ca', '#ff0080', '#00b8a9', '#f5a623', '#eb367f', '#3291ff', '#ff4d4d', '#8a63d2', '#29bc9b'];
+// The exported screenshot always uses the light palette so it reads well when shared.
+const SHOT_COLORS = {
+  paper: '#ffffff',
+  ink: '#0a0a0a',
+  muted: '#555555',
+  grid: '#e3e3e3',
+  pass: '#c3edce',
+  passStrong: '#1f6b3a',
+  fail: '#f8c7c9',
+  failStrong: '#a3262e',
+};
 const ACCURACY_HIT_RADIUS = 40;
 const SAMPLING_WINDOW_MS = 500;
 const GHOST_COUNTDOWN_MS = 3000;
@@ -103,6 +114,11 @@ function showHint(text: string, count?: string) {
 
 function hideHint() {
   if (testHint) testHint.hidden = true;
+}
+
+/** Buttons inside the test area (Start, Done) carry data-control and never count as test input. */
+function isControl(target: EventTarget | null): boolean {
+  return target instanceof Element && target.closest('[data-control]') !== null;
 }
 
 // Pages with a mode switcher accept ?mode=sampling etc., so guides can link straight to a mode.
@@ -155,7 +171,13 @@ function resizeCanvas() {
   canvasCssWidth = width;
   canvasCssHeight = height;
 }
-new ResizeObserver(resizeCanvas).observe(testArea);
+new ResizeObserver(() => {
+  resizeCanvas();
+  // Entering or leaving full screen changes the area's shape. A run that hasn't
+  // started yet is laid out again so the grid and targets fit the new size.
+  if (currentMode === 'deadzone' && testedCells === 0) setupDeadZone();
+  if (currentMode === 'accuracy' && accuracyStats.taps === 0) spawnAccuracyTarget();
+}).observe(testArea);
 resizeCanvas();
 
 function clearTrail() {
@@ -165,6 +187,19 @@ function clearTrail() {
 // --- Session state ---
 const activeTouches = new Map<number, HTMLDivElement>();
 const trailPoints = new Map<number, { x: number; y: number; color: string }>();
+
+// Where touches landed this run, as fractions of the test area, so the
+// screenshot can draw them after the on-screen dots have faded.
+interface Mark { x: number; y: number; color: string }
+const MAX_MARKS = 400;
+const tapMarks: Mark[] = [];
+const ghostPoints: Mark[] = [];
+function addMark(list: Mark[], x: number, y: number, color: string) {
+  list.push({ x: x / Math.max(testArea.clientWidth, 1), y: y / Math.max(testArea.clientHeight, 1), color });
+  if (list.length > MAX_MARKS) list.shift();
+}
+// The screenshot taken when the user taps Done, while the area is still full screen.
+let shotCache: HTMLCanvasElement | null = null;
 
 function nextFingerColor(): string {
   return FINGER_COLORS[Math.max(activeTouches.size, trailPoints.size) % FINGER_COLORS.length];
@@ -195,6 +230,8 @@ function setMode(mode: TestMode) {
   if (currentMode === 'ghost' && mode !== 'ghost') stopGhostMonitor();
   currentMode = mode;
   clearTouches();
+  tapMarks.length = 0;
+  shotCache = null;
 
   trailCanvas.hidden = mode !== 'trail';
   deadzoneGrid.hidden = mode !== 'deadzone';
@@ -270,6 +307,8 @@ function updateDeadzoneStatus() {
   if (testedCells === total) {
     setStatus('Screen test complete! ✓', undefined, true); // taste-skill-ignore: text check mark
     if (total) record('deadzone', 'pass', `All ${total} cells`);
+    // Every cell responded: nothing left to do, so wrap up on the user's behalf.
+    if (total && isFullscreen()) window.setTimeout(() => { if (isFullscreen()) finishTest(); }, 700);
   } else {
     setStatus(`${testedCells} / ${total} areas tested`);
   }
@@ -311,8 +350,9 @@ function resetAccuracyStats() {
 
 function spawnAccuracyTarget() {
   const padding = 40; // keep away from edges
+  const top = 80; // and clear of the Done button in full screen
   targetX = padding + Math.random() * (testArea.clientWidth - padding * 2);
-  targetY = padding + Math.random() * (testArea.clientHeight - padding * 2);
+  targetY = top + Math.random() * Math.max(testArea.clientHeight - top - padding, 0);
 
   accuracyTarget.style.left = `${targetX}px`;
   accuracyTarget.style.top = `${targetY}px`;
@@ -323,6 +363,7 @@ function handleAccuracyTap(x: number, y: number) {
   accuracyStats.taps++;
   const dist = Math.hypot(x - targetX, y - targetY);
   const time = Math.round(performance.now() - accuracyStartTime);
+  addMark(tapMarks, x, y, dist < ACCURACY_HIT_RADIUS ? SHOT_COLORS.passStrong : SHOT_COLORS.failStrong);
 
   if (dist < ACCURACY_HIT_RADIUS) {
     accuracyStats.hits++;
@@ -402,7 +443,7 @@ function renderSampling() {
 }
 
 testArea.addEventListener('pointermove', (e) => {
-  if (currentMode !== 'sampling' || !e.isPrimary || e.buttons === 0) return;
+  if (currentMode !== 'sampling' || !e.isPrimary || e.buttons === 0 || isControl(e.target)) return;
   const coalesced = e.getCoalescedEvents?.() ?? [];
   if (coalesced.length) sampling.coalesced = true;
   for (const ev of coalesced.length ? coalesced : [e]) recordSample(ev.timeStamp);
@@ -446,6 +487,7 @@ function renderGhostIdle() {
 function startGhostMonitor() {
   stopGhostMonitor();
   ghostMarkers.replaceChildren();
+  ghostPoints.length = 0;
   ghost.touches = 0;
   ghost.ignoredClicks = 0;
   ghost.state = 'countdown';
@@ -520,7 +562,7 @@ ghostStartBtn?.addEventListener('click', () => {
 document.addEventListener('pointerdown', (e) => {
   if (ghost.state !== 'monitoring') return;
   // Pressing the Stop button is deliberate, not a phantom touch.
-  if (ghostControls?.contains(e.target as Node)) return;
+  if (ghostControls?.contains(e.target as Node) || isControl(e.target)) return;
   if (e.pointerType === 'mouse') {
     ghost.ignoredClicks++;
     tickGhost();
@@ -532,11 +574,13 @@ document.addEventListener('pointerdown', (e) => {
   const x = e.clientX - rect.left;
   const y = e.clientY - rect.top;
   if (x >= 0 && y >= 0 && x <= rect.width && y <= rect.height) {
+    // Placed in percent so markers stay put when full screen changes the area's size.
     const marker = document.createElement('div');
     marker.className = 'ghost-marker';
-    marker.style.left = `${x}px`;
-    marker.style.top = `${y}px`;
+    marker.style.left = `${(x / rect.width) * 100}%`;
+    marker.style.top = `${(y / rect.height) * 100}%`;
     ghostMarkers.appendChild(marker);
+    addMark(ghostPoints, x, y, SHOT_COLORS.failStrong);
   }
   tickGhost();
 }, { capture: true });
@@ -545,6 +589,7 @@ document.addEventListener('pointerdown', (e) => {
 function handleStart(id: number, x: number, y: number, contact?: Contact) {
   if (contact) recordContact(contact);
   if (currentMode !== 'ghost') hideHint();
+  shotCache = null; // more input after Done: the screenshot is drawn fresh
 
   if (currentMode === 'accuracy') {
     handleAccuracyTap(x, y);
@@ -562,9 +607,11 @@ function handleStart(id: number, x: number, y: number, contact?: Contact) {
       ctx.fill();
     }
   } else if (currentMode === 'basic' || currentMode === 'multi') {
+    const color = nextFingerColor();
+    addMark(tapMarks, x, y, color);
     const el = document.createElement('div');
     el.className = 'touch-dot';
-    el.style.setProperty('--dot', nextFingerColor());
+    el.style.setProperty('--dot', color);
 
     const text = document.createElement('span');
     text.textContent = currentMode === 'multi' ? `P${activeTouches.size + 1}` : `${Math.round(x)},${Math.round(y)}`;
@@ -647,6 +694,7 @@ function touchContact(t: Touch): Contact {
 
 // Bind Touch Events (Primary)
 testArea.addEventListener('touchstart', (e) => {
+  if (isControl(e.target)) return; // let the button receive its click
   e.preventDefault(); // Prevent scrolling
   const rect = testArea.getBoundingClientRect();
   for (const t of Array.from(e.changedTouches)) {
@@ -656,6 +704,7 @@ testArea.addEventListener('touchstart', (e) => {
 }, { passive: false });
 
 testArea.addEventListener('touchmove', (e) => {
+  if (isControl(e.target)) return;
   e.preventDefault();
   const rect = testArea.getBoundingClientRect();
   for (const t of Array.from(e.changedTouches)) {
@@ -665,6 +714,7 @@ testArea.addEventListener('touchmove', (e) => {
 
 for (const type of ['touchend', 'touchcancel'] as const) {
   testArea.addEventListener(type, (e) => {
+    if (isControl(e.target)) return;
     e.preventDefault();
     for (const t of Array.from(e.changedTouches)) handleEnd(t.identifier);
     updateStatusText(e.touches.length, true);
@@ -679,7 +729,7 @@ function pointerContact(e: PointerEvent): Contact | undefined {
 
 let isPointerDown = false;
 testArea.addEventListener('pointerdown', (e) => {
-  if (e.pointerType === 'touch') return;
+  if (e.pointerType === 'touch' || isControl(e.target)) return;
   isPointerDown = true;
   const rect = testArea.getBoundingClientRect();
   handleStart(e.pointerId, e.clientX - rect.left, e.clientY - rect.top, pointerContact(e));
@@ -712,7 +762,11 @@ type WebkitDocument = Document & {
 type WebkitElement = HTMLElement & { webkitRequestFullscreen?: () => void };
 
 const fullscreenBtn = document.getElementById('fullscreen-btn');
-const exitFullscreenBtn = document.getElementById('exit-fullscreen-btn');
+const doneBtn = document.getElementById('done-btn');
+const startOverlay = document.getElementById('start-overlay');
+const startTestBtn = document.getElementById('start-test-btn');
+// Phones and tablets run the test full screen, started from the Start button.
+const isTouchFirst = window.matchMedia('(pointer: coarse)').matches;
 const wkDoc = document as WebkitDocument;
 const wkArea = testArea as WebkitElement;
 
@@ -726,7 +780,9 @@ function isFullscreen(): boolean {
 
 function syncFullscreenUi() {
   const on = isFullscreen();
-  if (exitFullscreenBtn) exitFullscreenBtn.hidden = !on;
+  if (doneBtn) doneBtn.hidden = !on;
+  // The ghost monitor has its own Start button and needs no full screen.
+  if (startOverlay) startOverlay.hidden = on || !isTouchFirst || currentMode === 'ghost';
   if (fullscreenBtn) fullscreenBtn.textContent = on ? 'Exit full screen' : 'Full screen';
 }
 
@@ -772,26 +828,23 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && testArea.classList.contains('pseudo-fullscreen')) setPseudoFullscreen(false);
 });
 
-// The exit button sits inside the test area, whose touch handlers call
-// preventDefault (which would swallow the click) and would record the tap
-// as a test touch. Stop those events here and exit on touchend directly.
-if (exitFullscreenBtn) {
-  for (const type of ['touchstart', 'touchmove', 'pointerdown', 'pointermove', 'pointerup'] as const) {
-    exitFullscreenBtn.addEventListener(type, (e) => e.stopPropagation());
-  }
-  exitFullscreenBtn.addEventListener('touchend', (e) => {
-    e.stopPropagation();
-    e.preventDefault();
-    exitFullscreen();
-  });
-  exitFullscreenBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    exitFullscreen();
-  });
+/** Ends a full-screen run: keeps a screenshot of the full-size area, leaves full screen, shows results. */
+function finishTest() {
+  shotCache = renderScreenshot();
+  exitFullscreen();
+  showResults();
 }
+
+startTestBtn?.addEventListener('click', () => {
+  setMode(currentMode); // a fresh run; the grid is laid out again once the area is full size
+  enterFullscreen();
+});
+doneBtn?.addEventListener('click', finishTest);
 
 // Initialize the starting mode
 setMode(currentMode);
+syncFullscreenUi();
+modeButtons.forEach(btn => btn.addEventListener('click', syncFullscreenUi));
 
 // --- Results & Diagnostics ---
 const resultsDialog = document.getElementById('results-modal') as HTMLDialogElement | null;
@@ -800,7 +853,10 @@ const viewResultsBtn = document.getElementById('view-results-btn');
 const closeResultsBtn = document.getElementById('close-results-btn');
 const downloadReportBtn = document.getElementById('download-report-btn');
 const downloadImageBtn = document.getElementById('download-image-btn');
+const downloadShotBtn = document.getElementById('download-shot-btn');
 const shareResultsBtn = document.getElementById('share-results-btn');
+const resultsShot = document.getElementById('results-shot') as HTMLImageElement | null;
+let resultsShotUrl = '';
 
 function collectResults(): ResultSection[] {
   const hasTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
@@ -918,6 +974,160 @@ function showResults() {
   renderResults();
   resultsDialog.showModal();
   document.body.style.overflow = 'hidden'; // prevent background scrolling
+  updateResultsShot();
+}
+
+async function updateResultsShot() {
+  if (!resultsShot) return;
+  const blob = await canvasToBlob(await currentScreenshot());
+  if (!blob) return;
+  if (resultsShotUrl) URL.revokeObjectURL(resultsShotUrl);
+  resultsShotUrl = URL.createObjectURL(blob);
+  resultsShot.src = resultsShotUrl;
+  resultsShot.hidden = false;
+}
+
+// --- Screenshot: the test area as the user left it, plus a results strip ---
+function modeSummary(): { text: string; verdict: Verdict } {
+  switch (currentMode) {
+    case 'deadzone': {
+      const total = deadzoneTested.length;
+      if (!total || testedCells === 0) return { text: 'Dead zone test not started', verdict: 'info' };
+      if (testedCells === total) return { text: `All ${total} areas respond to touch`, verdict: 'pass' };
+      return { text: `${total - testedCells} of ${total} areas not touched or not responding`, verdict: 'fail' };
+    }
+    case 'multi':
+      return runMaxTouches > 0
+        ? { text: `${runMaxTouches} ${runMaxTouches === 1 ? 'finger' : 'fingers'} detected at once`, verdict: 'pass' }
+        : { text: 'No touches recorded', verdict: 'info' };
+    case 'basic':
+      return tapMarks.length
+        ? { text: `Screen responds · ${tapMarks.length} ${tapMarks.length === 1 ? 'touch' : 'touches'} recorded`, verdict: 'pass' }
+        : { text: 'No touches recorded', verdict: 'info' };
+    case 'trail':
+      return { text: 'Check the lines for gaps or jumps', verdict: 'info' };
+    case 'accuracy': {
+      if (!accuracyStats.taps) return { text: 'No taps recorded', verdict: 'info' };
+      const acc = Math.round((accuracyStats.hits / accuracyStats.taps) * 100);
+      const offset = accuracyStats.hits ? ` · average offset ${(accuracyStats.totalDistance / accuracyStats.hits).toFixed(1)}px` : '';
+      return { text: `${acc}% of taps on target${offset}`, verdict: 'info' };
+    }
+    case 'sampling': {
+      const average = samplingAverage();
+      return average > 0
+        ? { text: `${Math.round(average)} Hz average · ${Math.round(sampling.peak)} Hz peak`, verdict: 'info' }
+        : { text: 'No movement recorded', verdict: 'info' };
+    }
+    case 'ghost':
+      if (ghost.lastResult === null) return { text: 'Ghost touch monitor not run', verdict: 'info' };
+      return ghost.lastResult === 0
+        ? { text: `No phantom touches in ${GHOST_DURATION_MS / 1000} seconds`, verdict: 'pass' }
+        : { text: `${ghost.lastResult} phantom ${ghost.lastResult === 1 ? 'touch' : 'touches'} detected`, verdict: 'fail' };
+  }
+}
+
+const SHOT_LEGENDS: Partial<Record<TestMode, string>> = {
+  deadzone: 'Green = responded · Red = not touched or no response',
+  accuracy: 'Green = on target · Red = missed',
+  ghost: 'Red = phantom touch',
+};
+
+function renderScreenshot(): HTMLCanvasElement {
+  const areaW = Math.max(testArea.clientWidth, 1);
+  const areaH = Math.max(testArea.clientHeight, 1);
+  // About 1080px wide, but tall phone screens are capped so the file stays a sensible size.
+  const scale = Math.min(1080 / areaW, 2000 / areaH);
+  const w = Math.round(areaW * scale);
+  const h = Math.round(areaH * scale);
+  const pad = 40;
+  const stripH = 200;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(w, 720);
+  canvas.height = h + stripH;
+  const c = canvas.getContext('2d');
+  if (!c) return canvas;
+  const offsetX = Math.round((canvas.width - w) / 2);
+
+  c.fillStyle = SHOT_COLORS.paper;
+  c.fillRect(0, 0, canvas.width, canvas.height);
+
+  // The test area
+  c.save();
+  c.translate(offsetX, 0);
+  if (currentMode === 'deadzone' && deadzoneTested.length) {
+    const cw = w / deadzoneCols;
+    const ch = h / deadzoneRows;
+    deadzoneTested.forEach((hit, i) => {
+      const x = (i % deadzoneCols) * cw;
+      const y = Math.floor(i / deadzoneCols) * ch;
+      c.fillStyle = hit ? SHOT_COLORS.pass : SHOT_COLORS.fail;
+      c.fillRect(x, y, cw, ch);
+      c.strokeStyle = SHOT_COLORS.paper;
+      c.lineWidth = 3;
+      c.strokeRect(x, y, cw, ch);
+    });
+  } else if (currentMode === 'trail') {
+    c.drawImage(trailCanvas, 0, 0, w, h);
+  }
+  const marks = currentMode === 'ghost' ? ghostPoints
+    : currentMode === 'basic' || currentMode === 'multi' || currentMode === 'accuracy' ? tapMarks : [];
+  const r = Math.max(8, 10 * scale);
+  for (const mark of marks) {
+    c.fillStyle = mark.color;
+    c.globalAlpha = 0.85;
+    c.beginPath();
+    c.arc(mark.x * w, mark.y * h, r, 0, Math.PI * 2);
+    c.fill();
+  }
+  c.globalAlpha = 1;
+  c.strokeStyle = SHOT_COLORS.grid;
+  c.lineWidth = 2;
+  c.strokeRect(1, 1, w - 2, h - 2);
+  c.restore();
+
+  // The results strip
+  const summary = modeSummary();
+  const font = 'Chillax, system-ui, sans-serif';
+  c.textBaseline = 'top';
+  let y = h + pad;
+  c.fillStyle = summary.verdict === 'pass' ? SHOT_COLORS.passStrong : summary.verdict === 'fail' ? SHOT_COLORS.failStrong : SHOT_COLORS.ink;
+  c.beginPath();
+  c.arc(pad + 14, y + 20, 14, 0, Math.PI * 2);
+  c.fill();
+  c.fillStyle = SHOT_COLORS.ink;
+  c.font = `600 38px ${font}`;
+  c.fillText(summary.text, pad + 44, y, canvas.width - pad * 2 - 44);
+  y += 60;
+  c.fillStyle = SHOT_COLORS.muted;
+  c.font = `400 24px ${font}`;
+  const meta = `${MODE_LABELS[currentMode]} test · ${new Date().toLocaleString()} · Screen ${window.screen.width}×${window.screen.height}`;
+  c.fillText(meta, pad, y, canvas.width - pad * 2);
+  y += 40;
+  const site = 'touchscreentester.com';
+  c.font = `600 24px ${font}`;
+  const siteWidth = c.measureText(site).width;
+  const legend = SHOT_LEGENDS[currentMode];
+  if (legend) {
+    c.font = `400 24px ${font}`;
+    c.fillText(legend, pad, y, canvas.width - pad * 2 - siteWidth - 24);
+  }
+  c.textAlign = 'right';
+  c.fillStyle = SHOT_COLORS.passStrong;
+  c.font = `600 24px ${font}`;
+  c.fillText(site, canvas.width - pad, y);
+  c.textAlign = 'left';
+
+  return canvas;
+}
+
+async function currentScreenshot(): Promise<HTMLCanvasElement> {
+  await document.fonts?.ready;
+  return shotCache ?? renderScreenshot();
+}
+
+function canvasToBlob(canvas: HTMLCanvasElement): Promise<Blob | null> {
+  return new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
 }
 
 function generateReportText(): string {
@@ -1056,21 +1266,34 @@ async function downloadImage() {
   if (blob) downloadBlob(blob, reportFilename('png'));
 }
 
+function screenshotFilename() {
+  return `touch-screen-test-${currentMode}-${Date.now()}.png`;
+}
+
+async function downloadScreenshot() {
+  const blob = await canvasToBlob(await currentScreenshot());
+  if (blob) downloadBlob(blob, screenshotFilename());
+}
+
 async function shareResults() {
-  const blob = await renderReportImage();
+  const blob = await canvasToBlob(await currentScreenshot());
   if (!blob) return;
-  const file = new File([blob], reportFilename('png'), { type: 'image/png' });
+  const file = new File([blob], screenshotFilename(), { type: 'image/png' });
   try {
-    await navigator.share({ files: [file], title: 'Touch screen test results' });
+    await navigator.share({ files: [file], title: 'Touch screen test result' });
   } catch (err) {
     // Fall back to a download unless the user just closed the share sheet.
     if ((err as DOMException).name !== 'AbortError') downloadBlob(blob, file.name);
   }
 }
 
+// Where the share sheet works (mostly phones), Share leads and Download steps back.
 const canShareFiles = typeof navigator.canShare === 'function'
   && navigator.canShare({ files: [new File([''], 'report.png', { type: 'image/png' })] });
-if (shareResultsBtn && canShareFiles) shareResultsBtn.hidden = false;
+if (shareResultsBtn && canShareFiles) {
+  shareResultsBtn.hidden = false;
+  downloadShotBtn?.classList.replace('btn-primary', 'btn-secondary');
+}
 
 viewResultsBtn?.addEventListener('click', showResults);
 closeResultsBtn?.addEventListener('click', () => resultsDialog?.close());
@@ -1085,4 +1308,5 @@ downloadReportBtn?.addEventListener('click', () => {
   downloadBlob(new Blob([generateReportText()], { type: 'text/plain' }), reportFilename('txt'));
 });
 downloadImageBtn?.addEventListener('click', downloadImage);
+downloadShotBtn?.addEventListener('click', downloadScreenshot);
 shareResultsBtn?.addEventListener('click', shareResults);

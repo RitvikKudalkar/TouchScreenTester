@@ -10,8 +10,8 @@ import { tests } from './tests';
 //   - India tag: from Amazon Associates India (affiliate.amazon.in), e.g. "touchscreente-21".
 //     Visitors whose browser time zone is India get amazon.in links instead (see AffiliatePicks).
 export const AMAZON_TAGS = {
-  us: 'dummy-20',
-  in: 'dummy-21',
+  us: '',
+  in: '',
 };
 
 export const affiliateEnabled = Boolean(AMAZON_TAGS.us || AMAZON_TAGS.in);

@@ -5,7 +5,7 @@ import Logo from './Logo.astro';
 // build.format 'file' renders pages as /page.html, so drop the extension too.
 const path = Astro.url.pathname.replace(/(\.html)?\/?$/, '');
 const navLinks = [
-	{ href: '/tests', label: 'Tests', active: path === '/tests' || path.endsWith('-test') },
+	{ href: '/tests', label: 'Tests', active: path === '/tests' || path.endsWith('-test') || path.endsWith('-fixer') },
 	{ href: '/guides', label: 'Guides', active: path.startsWith('/guides') },
 	{ href: '/about', label: 'About', active: path === '/about' },
 	{ href: '/contact', label: 'Contact', active: path === '/contact' },

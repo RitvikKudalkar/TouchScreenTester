@@ -16,7 +16,7 @@ export const GET: APIRoute = ({ site }) => {
   const body = [
     '# TouchScreenTester',
     '',
-    '> Free online hardware tests that run entirely in the browser: touchscreen (multi-touch, dead zones, ghost touch, sampling rate), mouse (polling rate, CPS, double click), keyboard (polling rate, ghosting), microphone, left/right speakers and game controllers. No install, no account, and nothing is uploaded.',
+    '> Free online hardware tests that run entirely in the browser: touchscreen (multi-touch, dead zones, ghost touch, sampling rate), display (dead pixels, stuck pixel fixer, backlight bleed), mouse (polling rate, CPS, double click), keyboard (polling rate, ghosting), microphone, left/right speakers and game controllers. No install, no account, and nothing is uploaded.',
     '',
     'Each test page explains what the test measures, how to run it and how to read the result. The guides cover diagnosis and repair of the faults the tests find. Written and maintained by Ritvik Kudalkar.',
     '',

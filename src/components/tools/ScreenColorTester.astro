@@ -1,0 +1,69 @@
+---
+// Full-screen colour test, used by the dead pixel test and the backlight bleed test.
+// Logic lives in src/scripts/screen-color-test.ts; the panel itself in src/scripts/screen-panel.ts.
+interface Props {
+	mode: 'dead-pixel' | 'bleed';
+}
+const { mode } = Astro.props;
+
+const COPY = {
+	'dead-pixel': {
+		colors: [
+			{ name: 'Black', value: '#000000' },
+			{ name: 'White', value: '#ffffff' },
+			{ name: 'Red', value: '#ff0000' },
+			{ name: 'Green', value: '#00ff00' },
+			{ name: 'Blue', value: '#0000ff' },
+			{ name: 'Grey', value: '#808080' },
+		],
+		start: 'Start dead pixel test',
+		steps: 'The screen fills with one colour at a time. Look closely across the whole screen for dots that stay black, white or a different colour. Tap, click or press Space for the next colour.',
+		question: 'Did you spot any dots that did not match the colour?',
+		answers: [
+			{ verdict: 'pass', label: 'No, the screen looks clean', summary: 'No bad pixels' },
+			{ verdict: 'fail', label: 'Yes, a dot stayed one colour', summary: 'Stuck pixel found' },
+			{ verdict: 'fail', label: 'Yes, a dot stayed black', summary: 'Dead pixel found' },
+		],
+	},
+	bleed: {
+		colors: [
+			{ name: 'Black', value: '#000000' },
+			{ name: 'Dark grey', value: '#0d0d0d' },
+		],
+		start: 'Start backlight bleed test',
+		steps: 'Turn the room lights off and screen brightness up to full. The screen goes black: look at the edges and corners for light leaking in. Tap, click or press Space to move on.',
+		question: 'Did you see light leaking from the edges or corners?',
+		answers: [
+			{ verdict: 'pass', label: 'No, the black looks even', summary: 'No bleed' },
+			{ verdict: 'info', label: 'A faint glow I can only see in the dark', summary: 'Minor bleed' },
+			{ verdict: 'fail', label: 'Yes, clear patches of light', summary: 'Strong bleed' },
+		],
+	},
+}[mode];
+---
+
+<div id="screen-color-tester" class="w-full max-w-[44rem] flex flex-col gap-lg" data-colors={JSON.stringify(COPY.colors)}>
+	<div class="card-surface p-lg flex flex-col gap-md">
+		<div class="swatch-row" aria-hidden="true">
+			{COPY.colors.map((c, i) => <span class="swatch" style={`background:${c.value}`} data-swatch={i}></span>)}
+		</div>
+		<p class="body-md text-ink">{COPY.steps}</p>
+		<div class="flex flex-wrap gap-sm">
+			<button type="button" class="btn-primary" id="screen-start" data-focus-target>{COPY.start}</button>
+		</div>
+		<p class="caption text-mute">Esc or ← → keys work on a keyboard. Works on phones, tablets, laptops and monitors.</p>
+	</div>
+
+	<div id="screen-verdict" class="card-surface p-lg flex flex-col gap-md" hidden>
+		<p class="display-xs text-ink">{COPY.question}</p>
+		<div class="flex flex-col sm:flex-row flex-wrap gap-sm">
+			{COPY.answers.map(a => (
+				<button type="button" class="btn-secondary" data-verdict={a.verdict} data-summary={a.summary} aria-pressed="false">{a.label}</button>
+			))}
+		</div>
+		<p class="body-md text-ink" id="screen-verdict-msg" aria-live="polite"></p>
+		<button type="button" class="btn-quiet self-start" id="screen-again">Run it again</button>
+	</div>
+</div>
+
+<script src="../../scripts/screen-color-test.ts"></script>

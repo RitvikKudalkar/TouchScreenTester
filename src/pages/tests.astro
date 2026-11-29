@@ -7,15 +7,15 @@ import { CATEGORIES, tests, testsInCategory } from '../data/tests';
 import { fitStyle } from '../utils/fit';
 
 const title = "All Device Tests: Free Online Hardware Testers";
-const description = "Free online device tests in one place: touchscreen, mic, speaker and mouse polling rate testers. Everything runs in your browser and nothing is uploaded.";
+const description = "Free online device tests in one place: touchscreen, dead pixel, mic, speaker and mouse polling rate testers. Everything runs in your browser and nothing is uploaded.";
 const heading = "All Device Tests";
 
 // Category order for each kind of device. Every test stays on the page; only the order changes.
 const devices = [
-	{ id: 'phone', label: 'Phone or tablet', order: ['touch', 'audio', 'input', 'controller'] },
-	{ id: 'laptop', label: 'Touch laptop', order: ['touch', 'input', 'audio', 'controller'] },
-	{ id: 'desktop', label: 'Desktop', order: ['input', 'audio', 'controller', 'touch'] },
-	{ id: 'console', label: 'Gaming setup', order: ['controller', 'input', 'audio', 'touch'] },
+	{ id: 'phone', label: 'Phone or tablet', order: ['touch', 'display', 'audio', 'input', 'controller'] },
+	{ id: 'laptop', label: 'Touch laptop', order: ['touch', 'display', 'input', 'audio', 'controller'] },
+	{ id: 'desktop', label: 'Desktop', order: ['input', 'display', 'audio', 'controller', 'touch'] },
+	{ id: 'console', label: 'Gaming setup', order: ['controller', 'input', 'display', 'audio', 'touch'] },
 ];
 const live = CATEGORIES.filter(c => testsInCategory(c.id).length > 0);
 ---

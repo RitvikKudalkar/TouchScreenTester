@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import { AUTHOR, type Faq, type Guide } from '../data/guides';
 import { faqSchema as buildFaqSchema } from '../data/schema';
 import ArchivePhoto from '../components/ArchivePhoto.astro';
+import AffiliatePicks from '../components/AffiliatePicks.astro';
 import type { ArchiveKey } from '../data/archive';
 
 interface Props {
@@ -82,6 +83,8 @@ const heroPhoto: ArchiveKey =
 		<p class="body-md-strong text-ink mb-sm">On this page</p>
 		<ol class="flex flex-col gap-1" data-toc-list></ol>
 	</nav>
+
+	<AffiliatePicks path={guide.test.href} />
 
 	<aside class="wrap pb-section">
 		<a href={guide.test.href} class="run-strip field-fail" data-reveal>

@@ -12,6 +12,7 @@ import TestModesGrid from '../components/TestModesGrid.astro';
 import StatusBand from '../components/StatusBand.astro';
 import Telemetry from '../components/Telemetry.astro';
 import GuideFaq from '../components/guides/GuideFaq.astro';
+import AffiliatePicks from '../components/AffiliatePicks.astro';
 import type { Faq } from '../data/guides';
 import { faqSchema, toolSchemas } from '../data/schema';
 import { fitStyle } from '../utils/fit';
@@ -92,6 +93,8 @@ const photo: ArchiveKey = path.includes('speaker') ? 'horn' : path.includes('key
 				</aside>
 			</div>
 		</section>
+
+		<AffiliatePicks path={path} />
 
 		<GuideFaq heading={faqHeading} faqs={faqs} />
 	</main>

@@ -41,4 +41,9 @@ const { icon = true, class: className } = Astro.props;
 		line-height: 1;
 		white-space: nowrap;
 	}
+	/* Small phones (360px): keep the header row inside the screen. */
+	@media (max-width: 399px) {
+		.logo { gap: 8px; }
+		.logo-word { font-size: 1.0625rem; }
+	}
 </style>

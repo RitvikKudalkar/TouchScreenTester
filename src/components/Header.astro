@@ -29,11 +29,13 @@ const groups = CATEGORIES
 			))}
 		</nav>
 
-		<div class="flex items-center gap-1">
+		<div class="flex items-center gap-1 shrink-0">
+			<!-- Phones show only the count: logo, label, theme toggle and Menu don't fit in 360px. -->
 			<button id="sheet-open" type="button" class="results-pill" aria-haspopup="dialog" hidden>
-				<span class="hidden sm:inline">Your results</span><span class="sm:hidden">Results</span> <span class="results-count mono" data-sheet-count>0/{tests.length}</span>
+				<span class="sr-only sm:not-sr-only">Your results</span> <span class="results-count mono" data-sheet-count>0/{tests.length}</span>
 			</button>
-			<button id="theme-toggle" type="button" class="w-10 h-10 grid place-items-center rounded-full hover:bg-surface transition-colors" aria-label="Switch between light and dark theme">
+			<!-- On phones the theme toggle lives in the menu's top bar instead. -->
+			<button type="button" class="theme-toggle hidden sm:grid" data-theme-toggle aria-label="Switch between light and dark theme">
 				<svg class="theme-icon-dark w-5 h-5" viewBox="0 0 20 20" aria-hidden="true">
 					<circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"></circle>
 					<path d="M10 2a8 8 0 010 16z" fill="currentColor"></path>
@@ -50,7 +52,15 @@ const groups = CATEGORIES
 <div id="mobile-menu" class="mobile-menu fixed inset-0 z-[70] bg-bg overflow-y-auto" role="dialog" aria-modal="true" aria-label="Menu" hidden>
 	<div class="wrap h-16 flex items-center justify-between sticky top-0 bg-bg border-b border-line">
 		<a href="/" aria-label="TouchScreenTester home"><Logo /></a>
-		<button id="close-mobile-menu" type="button" class="btn-quiet">Close</button>
+		<div class="flex items-center gap-1 shrink-0">
+			<button type="button" class="theme-toggle grid sm:hidden" data-theme-toggle aria-label="Switch between light and dark theme">
+				<svg class="theme-icon-dark w-5 h-5" viewBox="0 0 20 20" aria-hidden="true">
+					<circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"></circle>
+					<path d="M10 2a8 8 0 010 16z" fill="currentColor"></path>
+				</svg>
+			</button>
+			<button id="close-mobile-menu" type="button" class="btn-quiet">Close</button>
+		</div>
 	</div>
 	<div class="wrap pt-lg pb-5xl flex flex-col gap-3xl">
 		<nav class="flex flex-col gap-2" aria-label="Main">
@@ -130,19 +140,29 @@ const groups = CATEGORIES
 		height: 2px;
 		background: var(--color-accent);
 	}
+	.theme-toggle {
+		width: 40px;
+		height: 40px;
+		place-items: center;
+		border-radius: 9999px;
+		transition: background-color 0.18s ease;
+	}
+	.theme-toggle:hover { background: var(--color-surface); }
 	.results-pill {
 		display: inline-flex;
 		align-items: center;
 		gap: 8px;
 		min-height: 40px;
-		margin-left: 8px;
-		padding: 4px 6px 4px 14px;
-		border: 1px solid var(--color-ink);
+		padding: 4px 2px;
+		border: 1px solid transparent;
 		border-radius: 9999px;
 		font-size: 0.875rem;
 		font-weight: 600;
 		color: var(--color-ink);
 		transition: background-color 0.18s ease;
+	}
+	@media (min-width: 640px) {
+		.results-pill { margin-left: 8px; padding: 4px 6px 4px 14px; border-color: var(--color-ink); }
 	}
 	.results-pill[hidden] { display: none; }
 	.results-pill:hover { background: var(--color-surface); }
@@ -190,7 +210,7 @@ const groups = CATEGORIES
 	import { load, clear, SHEET_EVENT, type Sheet } from '../scripts/check-sheet';
 
 	// Theme
-	document.getElementById('theme-toggle')?.addEventListener('click', () => {
+	document.querySelectorAll('[data-theme-toggle]').forEach(btn => btn.addEventListener('click', () => {
 		const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
 		document.documentElement.setAttribute('data-theme', next);
 		try {
@@ -198,7 +218,7 @@ const groups = CATEGORIES
 		} catch {
 			// Storage blocked: the theme still applies for this page view.
 		}
-	});
+	}));
 
 
 	// Mobile menu

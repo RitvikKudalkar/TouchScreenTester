@@ -17,6 +17,16 @@ Sources:
 - **No SEO regressions.** Keep every URL, `<title>`, meta description, H1, JSON-LD block and the long-form copy. The footer lists every test page.
 - **Tool logic stays put.** Restyle through CSS and markup. The IDs and classes that the scripts in `src/scripts/` use must keep working.
 
+## Logo and icons
+
+- **Mark:** an orange touch inside its ring, on an ink disc (`src/components/Logo.astro`, `public/favicon.svg`). The wordmark is "TouchScreenTester" in Geist 800.
+- Rendered from the same art:
+  - `favicon.ico` (16, 32 and 48px)
+  - `apple-touch-icon.png` (180px, on an ink square)
+  - `touchscreentester-icon-dark.png` (ink disc, the publisher logo in structured data)
+  - `touchscreentester-icon-light.png` (light disc, for dark backgrounds)
+- `og-image.png` (1200×630) is the share preview: wordmark, "Touch screen test" headline and a white test stage with touch trails.
+
 ## Colour
 
 Light first: a warm off-white ground, ink type, one orange. Colour always means something.

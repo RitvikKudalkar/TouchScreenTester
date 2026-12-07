@@ -622,6 +622,10 @@
   }
   .segmented::-webkit-scrollbar { display: none; }
   .tool-intro .segmented, .lg\:hidden > nav .segmented { mask-image: linear-gradient(to right, #000 85%, transparent); }
+  /* Desktop: there is room and a mouse can't swipe, so the chips wrap and every test shows. */
+  @media (min-width: 1024px) {
+    .segmented { flex-wrap: wrap; overflow: visible; mask-image: none; }
+  }
   .segmented > button,
   .segmented > a {
     flex: none;

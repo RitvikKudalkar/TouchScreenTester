@@ -59,17 +59,17 @@ const MODE_HINTS: Partial<Record<TestMode, string>> = {
 };
 
 // One color per finger, so multi-touch points and trails are easy to tell apart.
-const FINGER_COLORS = ['#0070f3', '#7928ca', '#ff0080', '#00b8a9', '#f5a623', '#eb367f', '#3291ff', '#ff4d4d', '#8a63d2', '#29bc9b'];
+const FINGER_COLORS = ['#FF5A1F', '#0E0F12', '#3E63DD', '#12B76A', '#D6409F', '#F5A623', '#8E4EC6', '#0D9488', '#E5484D', '#6B6F76'];
 // The exported screenshot always uses the light palette so it reads well when shared.
 const SHOT_COLORS = {
-  paper: '#ffffff',
-  ink: '#0a0a0a',
-  muted: '#555555',
-  grid: '#e3e3e3',
-  pass: '#c3edce',
-  passStrong: '#1f6b3a',
-  fail: '#f8c7c9',
-  failStrong: '#a3262e',
+  paper: '#FFFFFF',
+  ink: '#0E0F12',
+  muted: '#6B6F76',
+  grid: '#E3E3DE',
+  pass: '#FFB599',
+  passStrong: '#0B7A47',
+  fail: '#FBD3D4',
+  failStrong: '#C4282D',
 };
 const ACCURACY_HIT_RADIUS = 40;
 const SAMPLING_WINDOW_MS = 500;
@@ -1088,7 +1088,7 @@ function renderScreenshot(): HTMLCanvasElement {
 
   // The results strip
   const summary = modeSummary();
-  const font = 'Chillax, system-ui, sans-serif';
+  const font = 'Geist, system-ui, sans-serif';
   c.textBaseline = 'top';
   let y = h + pad;
   c.fillStyle = summary.verdict === 'pass' ? SHOT_COLORS.passStrong : summary.verdict === 'fail' ? SHOT_COLORS.failStrong : SHOT_COLORS.ink;
@@ -1159,7 +1159,7 @@ function generateReportText(): string {
 async function renderReportImage(): Promise<Blob | null> {
   await document.fonts?.ready;
   const sections = collectResults();
-  const font = 'Chillax, system-ui, sans-serif';
+  const font = 'Geist, system-ui, sans-serif';
   const width = 1080;
   const pad = 64;
   const rowHeight = 40;
@@ -1188,34 +1188,34 @@ async function renderReportImage(): Promise<Blob | null> {
   c.fillRect(0, 0, width, height);
   c.textBaseline = 'top';
 
-  c.fillStyle = '#0a0a0a';
+  c.fillStyle = '#0E0F12';
   c.font = `600 44px ${font}`;
   c.fillText('Touch Screen Diagnostic Report', pad, pad);
-  c.fillStyle = '#555555';
+  c.fillStyle = '#6B6F76';
   c.font = `400 24px ${font}`;
   c.fillText(new Date().toLocaleString(), pad, pad + 64);
 
   let y = pad + 120;
   for (const section of sections) {
-    c.fillStyle = '#eeeeee';
+    c.fillStyle = '#F4F4F1';
     c.fillRect(pad, y, width - pad * 2, 2);
-    c.fillStyle = '#0a0a0a';
+    c.fillStyle = '#0E0F12';
     c.font = `600 28px ${font}`;
     c.fillText(section.title, pad, y + 16);
     y += 56;
 
     c.font = `400 24px ${font}`;
     if (!section.rows.length) {
-      c.fillStyle = '#555555';
+      c.fillStyle = '#6B6F76';
       c.fillText(section.empty, pad, y);
       y += rowHeight;
     }
     for (const [label, value] of section.rows) {
       c.textAlign = 'left';
-      c.fillStyle = '#0a0a0a';
+      c.fillStyle = '#0E0F12';
       c.fillText(label, pad, y);
       c.textAlign = 'right';
-      c.fillStyle = '#0a0a0a';
+      c.fillStyle = '#0E0F12';
       c.fillText(value, width - pad, y);
       c.textAlign = 'left';
       y += rowHeight;
@@ -1228,7 +1228,7 @@ async function renderReportImage(): Promise<Blob | null> {
       deadzoneTested.forEach((tested, i) => {
         const x = pad + (i % deadzoneCols) * cellW;
         const cy = y + Math.floor(i / deadzoneCols) * cellH;
-        c.fillStyle = tested ? 'rgba(0, 112, 243, 0.25)' : 'rgba(238, 0, 0, 0.18)';
+        c.fillStyle = tested ? 'rgba(255, 90, 31, 0.3)' : 'rgba(238, 0, 0, 0.18)';
         c.fillRect(x, cy, cellW, cellH);
         c.strokeStyle = '#ffffff';
         c.lineWidth = 2;
@@ -1239,7 +1239,7 @@ async function renderReportImage(): Promise<Blob | null> {
     y += 24;
   }
 
-  c.fillStyle = '#555555';
+  c.fillStyle = '#6B6F76';
   c.font = `400 22px ${font}`;
   c.fillText('Blue = tested · Red = untested · touchscreentester.com', pad, height - pad);
 

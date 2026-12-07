@@ -21,15 +21,15 @@ const items = [
 {items.length > 0 && (
 	<section class="wrap section-gap" aria-labelledby="related-guides">
 		<h2 id="related-guides" class="display-md text-ink mb-xl" data-reveal>Found a problem? Fix it</h2>
-		<ol class="flex flex-col">
+		<ol class="flex flex-col guide-rows">
 			{items.map(guide => (
 				<li>
 					<a href={`/guides/${guide.slug}`} class="guide-row group">
-						<span class="disc disc-accent mt-[0.45em]" style="--d: 14px" aria-hidden="true"></span>
+						<span class="mono text-sm text-muted pt-[0.3em]" aria-hidden="true">{String(items.indexOf(guide) + 1).padStart(2, '0')}</span>
 						<span>
 							<span class="display-sm text-ink block group-hover:underline">{guide.title}</span>
-							<span class="body-md text-ink block mt-sm max-w-[60ch]">{guide.summary}</span>
-							<span class="body-md text-muted block mt-sm">{guide.readMinutes} minute read</span>
+							<span class="body-md text-muted block mt-sm max-w-[60ch]">{guide.summary}</span>
+							<span class="kicker block mt-sm">{guide.readMinutes} min read</span>
 						</span>
 					</a>
 				</li>
@@ -40,12 +40,13 @@ const items = [
 )}
 
 <style>
+	.guide-rows { border-top: 1px solid var(--color-ink); }
+	.guide-rows > li { border-bottom: 1px solid var(--color-ink); }
 	.guide-row {
 		display: grid;
-		grid-template-columns: 14px 1fr;
+		grid-template-columns: 32px 1fr;
 		gap: 20px;
-		padding: 22px 0;
+		padding: 24px 0;
 	}
-	.guide-row .disc { transition: transform 0.2s var(--ease-out); }
-	.guide-row:hover .disc { transform: scale(1.5); }
+	.guide-row:hover .display-sm { text-decoration-color: var(--color-accent); text-decoration-thickness: 3px; }
 </style>

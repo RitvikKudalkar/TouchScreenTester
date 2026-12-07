@@ -1,11 +1,10 @@
----
+﻿---
 import Layout from './Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { AUTHOR, type Faq, type Guide } from '../data/guides';
 import { faqSchema as buildFaqSchema } from '../data/schema';
-import ArchivePhoto from '../components/ArchivePhoto.astro';
-import type { ArchiveKey } from '../data/archive';
+import AdSlot from '../components/AdSlot.astro';
 
 interface Props {
 	guide: Guide;
@@ -56,15 +55,6 @@ const breadcrumbSchema = {
 
 const faqSchema = faqs.length > 0 && buildFaqSchema(faqs);
 
-// A photograph of the device the guide is about stands beside the title on wide screens.
-const s = guide.slug;
-const heroPhoto: ArchiveKey =
-	/mic/.test(s) ? 'shure'
-	: /earbud|speaker/.test(s) ? 'horn'
-	: /keyboard/.test(s) ? 'modelM'
-	: /mouse/.test(s) ? 'engelbart'
-	: /ghost|sampling|android|iphone/.test(s) ? 'palm'
-	: 'newton';
 ---
 
 <Layout title={guide.title} description={guide.description} canonicalUrl={url} ogType="article">
@@ -72,9 +62,6 @@ const heroPhoto: ArchiveKey =
 	<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)}></script>
 	{faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>}
 	<Header />
-	<div class="guide-hero-photo" data-reveal>
-		<ArchivePhoto photo={heroPhoto} size={640} loading="eager" />
-	</div>
 	<slot />
 
 	<!-- Sticky contents for wide screens, filled from the article's h2s -->
@@ -83,9 +70,12 @@ const heroPhoto: ArchiveKey =
 		<ol class="flex flex-col gap-1" data-toc-list></ol>
 	</nav>
 
+	<div class="wrap pb-2xl">
+		<AdSlot size="leaderboard" />
+	</div>
 	<aside class="wrap pb-section">
-		<a href={guide.test.href} class="run-strip field-fail" data-reveal>
-			<span class="disc" style="--d: clamp(56px, 7vw, 96px); --disc-fill: var(--color-fail-strong)" aria-hidden="true"></span>
+		<a href={guide.test.href} class="run-strip" data-reveal>
+			<span class="run-disc" aria-hidden="true"></span>
 			<span>
 				<span class="display-md block">Check it now</span>
 				<span class="body-lg block mt-2">Open the {guide.test.label}. It runs in your browser and takes about a minute.</span>
@@ -101,7 +91,18 @@ const heroPhoto: ArchiveKey =
 		align-items: center;
 		gap: clamp(20px, 3vw, 40px);
 		padding: clamp(24px, 4vw, 56px);
+		border-radius: 20px;
+		background: var(--color-accent);
+		color: var(--color-accent-ink);
 		transition: transform 0.2s var(--ease-out);
+	}
+	.run-disc {
+		flex: none;
+		width: clamp(56px, 7vw, 96px);
+		height: clamp(56px, 7vw, 96px);
+		border-radius: 9999px;
+		background: var(--color-ink);
+		box-shadow: inset 0 0 0 clamp(14px, 2vw, 26px) var(--color-ink), inset 0 0 0 999px var(--color-accent);
 	}
 	.run-strip:hover .display-md { text-decoration: underline; text-decoration-thickness: 3px; }
 	.run-strip:active { transform: scale(0.99); }
@@ -111,23 +112,14 @@ const heroPhoto: ArchiveKey =
 		--fit-width: min(68ch, calc(100vw - 2 * var(--spacing-gutter)));
 	}
 	:global(.guide) > :global(*) { max-width: 68ch; }
+	/* The H1 always outranks the section headings (critique: guide H1 was smaller than its H2s). */
+	:global(.guide h1.display-xl) { font-size: clamp(2.5rem, 1.4rem + 3.6vw, 4.5rem); max-width: 22ch; }
+	:global(.guide-body.article h2) { font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem); }
 	:global(.guide-body.article) { margin-top: clamp(80px, 8vw, 120px); }
 	/* Content that sits in its own surface section (device guides) lines up with the wrap. */
 	:global(section.field-surface > .guide-body.article) {
 		margin-top: 0;
 		margin-inline: max(var(--spacing-gutter), calc((100vw - 1440px) / 2 + var(--spacing-gutter)));
-	}
-
-	.guide-hero-photo { display: none; }
-	@media (min-width: 1280px) {
-		.guide-hero-photo {
-			display: block;
-			position: absolute;
-			top: 100px;
-			right: max(var(--spacing-gutter), calc((100vw - 1440px) / 2 + var(--spacing-gutter)));
-			width: min(640px, calc(100vw - 800px));
-		}
-		.guide-hero-photo :global(.archive-photo) { width: 100%; }
 	}
 
 	.guide-toc {
@@ -160,7 +152,7 @@ const heroPhoto: ArchiveKey =
 		content: "";
 		width: 10px;
 		height: 10px;
-		border-radius: 9999px;
+		border-radius: 2px;
 		background: var(--color-surface-2);
 		transform: translateY(1px);
 		transition: background-color 0.2s ease;
@@ -204,6 +196,6 @@ const heroPhoto: ArchiveKey =
 			entries.forEach(e => (e.isIntersecting ? away.add(e.target) : away.delete(e.target)));
 			toc.toggleAttribute('data-away', away.size > 0);
 		});
-		document.querySelectorAll('footer, .run-strip, .guide-hero-photo').forEach(el => io.observe(el));
+		document.querySelectorAll('footer, .run-strip, .ad-slot').forEach(el => io.observe(el));
 	}
 </script>

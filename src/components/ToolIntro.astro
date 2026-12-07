@@ -1,0 +1,83 @@
+---
+// Left side of a test's first screen: where it sits in the suite, the H1, one line of instruction,
+// a Start button and the privacy promise. Touch pages also get the live screen readout and the
+// other touch tests as chips (on phones those move below the tool, see ToolLayout).
+import StatusBand from './StatusBand.astro';
+import Telemetry from './Telemetry.astro';
+import TestModesGrid from './TestModesGrid.astro';
+import { CATEGORIES, tests, testsInCategory } from '../data/tests';
+import { fitStyle } from '../utils/fit';
+
+interface Props {
+	heading: string;
+	intro: string;
+	/** Route path of the test, e.g. "/cps-test". */
+	path: string;
+	touch?: boolean;
+	startLabel?: string;
+	/** Replaces the "Touch · 1 of 7 touch tests" line. */
+	kicker?: string;
+}
+
+const { heading, intro, path, touch = false, startLabel = 'Start test', kicker: kickerProp } = Astro.props;
+const test = tests.find(t => t.href === path);
+const category = CATEGORIES.find(c => c.id === (test?.category ?? 'touch'))!;
+const siblings = testsInCategory(category.id);
+const index = siblings.findIndex(t => t.href === path);
+const kicker = kickerProp ?? (index >= 0
+	? `${category.label} · ${index + 1} of ${siblings.length} ${category.label.toLowerCase()} ${siblings.length === 1 ? 'test' : 'tests'}`
+	: `${category.label} tests`);
+---
+
+<div class="tool-intro">
+	<p class="kicker">{kicker}</p>
+	<h1 class="display-xl display-fit text-ink mt-md" style={fitStyle(heading)}>{heading}</h1>
+	<p class="body-lg text-ink mt-lg max-w-[32ch]">{intro}</p>
+
+	<div class="flex flex-wrap items-center gap-sm mt-xl">
+		<button type="button" class="btn-primary btn-lg" data-start-test>{startLabel}</button>
+		<StatusBand class="w-[160px]" size={16} />
+	</div>
+
+	<p class="privacy-line mt-lg">
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>
+		Runs in your browser. Nothing is uploaded.
+	</p>
+
+	{touch && (
+		<div class="hidden lg:block">
+			<Telemetry class="body-sm text-muted mt-md max-w-[40ch]" />
+			<TestModesGrid class="mt-2xl" />
+		</div>
+	)}
+</div>
+
+<style>
+	.privacy-line {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		font-size: 0.875rem;
+		color: var(--color-muted);
+	}
+</style>
+
+<script>
+	// Start: bring the tool into view and focus it. On touch screens with a full-screen start
+	// overlay, open that instead so the test reaches the edges.
+	document.querySelectorAll<HTMLButtonElement>('[data-start-test]').forEach(btn => {
+		btn.addEventListener('click', () => {
+			const stage = document.getElementById('tester-section');
+			const overlayStart = document.getElementById('start-test-btn');
+			if (overlayStart && overlayStart.offsetParent !== null) {
+				overlayStart.click();
+				return;
+			}
+			const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+			stage?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+			const target = (stage?.dataset.focus && document.getElementById(stage.dataset.focus))
+				|| stage?.querySelector<HTMLElement>('button, [tabindex], canvas, input, select');
+			target?.focus({ preventScroll: true });
+		});
+	});
+</script>

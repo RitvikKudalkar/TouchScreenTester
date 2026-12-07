@@ -155,7 +155,7 @@ function drawChart() {
   const top = Math.max(1000, ...history) * 1.1;
   const y = (hz: number) => height - (hz / top) * height;
 
-  chartCtx.font = '500 11px Chillax, system-ui, sans-serif';
+  chartCtx.font = '500 11px Geist, system-ui, sans-serif';
   chartCtx.lineWidth = 1;
   for (const rate of STANDARD_RATES) {
     if (rate > top) break;

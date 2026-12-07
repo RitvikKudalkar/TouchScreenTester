@@ -1,23 +1,18 @@
 ---
-// Every test page is listed here (README rule). The ten discs are the multi-touch row, built large.
+// Every test page is listed here (README rule). An ink field with the wordmark built large.
 ---
 
-<footer class="mt-auto w-full field-pass">
+<footer class="mt-auto w-full field-ink">
 	<div class="wrap pt-4xl md:pt-5xl pb-xl">
-		<svg class="w-full h-auto block text-accent" viewBox="0 0 848 100" fill="currentColor" role="img" aria-label="TouchScreenTester">
-			<circle cx="50" cy="50" r="50"></circle>
-			<circle cx="140" cy="64" r="36"></circle>
-			<circle cx="224" cy="56" r="44"></circle>
-			<circle cx="304" cy="68" r="32"></circle>
-			<circle cx="388" cy="52" r="48"></circle>
-			<circle cx="480" cy="60" r="40"></circle>
-			<circle cx="554" cy="70" r="30"></circle>
-			<circle cx="634" cy="54" r="46"></circle>
-			<circle cx="722" cy="62" r="38"></circle>
-			<circle cx="806" cy="58" r="42"></circle>
-		</svg>
+		<div class="flex flex-wrap items-end justify-between gap-xl">
+			<p class="footer-word">
+				<svg width="44" height="44" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="currentColor"></circle><circle cx="14" cy="14" r="9" fill="none" stroke="var(--color-accent)" stroke-width="1.5" opacity="0.6"></circle><circle cx="14" cy="14" r="5" fill="var(--color-accent)"></circle></svg>
+				<span>TouchScreenTester</span>
+			</p>
+			<p class="body-md max-w-[36ch] footer-muted">21 free tests for screens, mics, speakers, mice, keyboards and controllers. Nothing you touch, say or type leaves your device.</p>
+		</div>
 
-		<div class="grid grid-cols-2 lg:grid-cols-12 gap-x-lg gap-y-3xl mt-4xl">
+		<div class="grid grid-cols-2 lg:grid-cols-12 gap-x-lg gap-y-3xl mt-4xl pt-3xl border-t footer-rule">
 			<div class="lg:col-span-3 flex flex-col gap-sm">
 				<p class="body-md-strong">Touch tests</p>
 				<a href="/touch-screen-test" class="footer-link">Basic Touch Test</a>
@@ -69,7 +64,7 @@
 
 			<div class="col-span-2 sm:col-span-1 lg:col-span-3 flex flex-col gap-sm">
 				<p class="body-md-strong">TouchScreenTester</p>
-				<p class="body-md">A free, privacy-first diagnostic platform for device hardware. All calculations execute locally in your browser.</p>
+				<p class="body-md footer-muted">A free, privacy-first diagnostic platform for device hardware. All calculations execute locally in your browser.</p>
 				<a href="/about" class="footer-link mt-sm">About Us</a>
 				<a href="/contact" class="footer-link">Contact & Support</a>
 				<a href="/privacy-policy" class="footer-link">Privacy Policy</a>
@@ -79,19 +74,31 @@
 		</div>
 
 		<div class="mt-4xl flex flex-col sm:flex-row sm:items-center justify-between gap-md">
-			<p class="body-sm">&copy; {new Date().getFullYear()} TouchScreenTester.com. Runs in your browser, nothing is uploaded.</p>
+			<p class="body-sm footer-muted">&copy; {new Date().getFullYear()} TouchScreenTester.com. Runs in your browser, nothing is uploaded.</p>
 			<a href="#site-header" class="btn-primary self-start" data-back-to-top>Back to top</a>
 		</div>
 	</div>
 </footer>
 
 <style>
+	.footer-word {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		font-size: clamp(2rem, 1rem + 4vw, 4.5rem);
+		font-weight: 900;
+		letter-spacing: -0.05em;
+		line-height: 1;
+	}
 	.footer-link {
-		font-size: var(--step-body);
-		color: var(--color-pass-ink);
+		font-size: 0.9375rem;
+		color: inherit;
 		width: fit-content;
 	}
-	.footer-link:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+	.footer-link:hover { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; }
+	.footer-muted { color: color-mix(in srgb, currentColor 72%, transparent); }
+	.footer-rule { border-color: color-mix(in srgb, currentColor 18%, transparent); }
+	footer :global(.body-md-strong) { font-weight: 700; }
 </style>
 
 <script>

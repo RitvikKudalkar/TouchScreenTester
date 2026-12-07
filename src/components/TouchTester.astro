@@ -36,12 +36,12 @@ const modes: { id: TestMode; label: string }[] = [
   )}
 
   <!-- Status line (feedback) -->
-  <div id="test-info" class="flex flex-wrap items-end justify-between gap-x-lg gap-y-1 min-h-16" aria-live="polite">
+  <div id="test-info" class="test-readout" aria-live="polite">
     <div class="min-w-0">
-      <p class="body-md-strong text-muted"><span id="test-mode-name">{modes.find(mode => mode.id === initialMode)?.label}</span> mode</p>
-      <p class="display-sm text-ink" id="test-status">Start touching to test</p>
+      <p class="kicker"><span class="live-dot mr-1.5 align-[1px]" aria-hidden="true"></span><span id="test-mode-name">{modes.find(mode => mode.id === initialMode)?.label}</span> mode</p>
+      <p class="display-sm text-ink mt-1" id="test-status">Start touching to test</p>
     </div>
-    <p class="body-md text-ink tabular" id="test-details">Waiting for input...</p>
+    <p class="body-md font-semibold text-ink" id="test-details">Waiting for input...</p>
   </div>
 
   <!-- Mode-specific controls -->
@@ -58,7 +58,7 @@ const modes: { id: TestMode; label: string }[] = [
   </div>
 
   <!-- Test area -->
-  <div id="test-area" class="w-full h-[62svh] min-h-[360px] lg:h-[calc(100dvh-330px)] lg:min-h-[420px] touch-surface touch-test-area relative overflow-hidden" data-ui>
+  <div id="test-area" class="w-full h-[58svh] min-h-[340px] lg:h-[min(560px,calc(100dvh-300px))] lg:min-h-[420px] touch-surface touch-test-area relative overflow-hidden" data-ui>
 
     <!-- Canvas for trail -->
     <canvas id="trail-canvas" class="absolute inset-0 w-full h-full pointer-events-none" hidden></canvas>
@@ -98,6 +98,7 @@ const modes: { id: TestMode; label: string }[] = [
   <div class="flex flex-wrap items-center gap-sm">
     <button id="view-results-btn" class="btn-primary" type="button">See results</button>
     <button id="fullscreen-btn" class="btn-secondary" type="button">Full screen</button>
+    <p class="body-sm text-muted ml-auto hidden sm:block">Results save to this browser only.</p>
   </div>
 </div>
 
@@ -140,14 +141,25 @@ const modes: { id: TestMode; label: string }[] = [
     max-height: 90dvh;
     overflow-y: auto;
     padding: 0;
+    border-radius: 20px;
     background: var(--color-paper);
     color: var(--color-ink);
-    box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.35); /* taste-skill-ignore: dialog floats */
+    box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.35);
   }
-  .result-slip::backdrop { background: rgb(10 18 13 / 0.55); }
+  .result-slip::backdrop { background: rgb(14 15 18 / 0.6); }
+  .test-readout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 4px 24px;
+    min-height: 64px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--color-line);
+  }
   .result-slip :global(dl) { font-size: var(--step-body); }
   /* Dead-zone cells keep a faint grid so missed cells can be located. */
-  #deadzone-grid :global(> *) { border-color: var(--color-surface-2) !important; }
+  #deadzone-grid :global(> *) { border-color: var(--color-line) !important; }
 
   .done-fullscreen {
     position: absolute;
@@ -176,7 +188,8 @@ const modes: { id: TestMode; label: string }[] = [
     max-width: 100%;
     max-height: 45dvh;
     margin-inline: auto;
-    border: 1px solid var(--color-surface-2);
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
   }
 
   /* Fallback for browsers without the Fullscreen API (iPhone Safari):

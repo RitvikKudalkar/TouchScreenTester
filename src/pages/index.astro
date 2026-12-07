@@ -3,15 +3,15 @@ import Layout from '../layouts/Layout.astro';
 import TouchTester from '../components/TouchTester.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import TestModesGrid from '../components/TestModesGrid.astro';
-import StatusBand from '../components/StatusBand.astro';
 import AttractMode from '../components/AttractMode.astro';
-import Telemetry from '../components/Telemetry.astro';
 import CheckSheetList from '../components/CheckSheetList.astro';
-import ArchivePhoto from '../components/ArchivePhoto.astro';
+import ToolIntro from '../components/ToolIntro.astro';
+import TestModesGrid from '../components/TestModesGrid.astro';
+import Telemetry from '../components/Telemetry.astro';
+import ResultsBar from '../components/ResultsBar.astro';
+import AdSlot from '../components/AdSlot.astro';
 import GuideFaq from '../components/guides/GuideFaq.astro';
 import { tests } from '../data/tests';
-import { fitStyle } from '../utils/fit';
 import { siteSchemas } from '../data/schema';
 
 const title = "Touch Screen Test Online — Free Touchscreen & Digitizer Tester";
@@ -106,24 +106,25 @@ const webAppSchema = {
 };
 
 const heading = "Touch Screen Test Online";
+const intro = "Test your smartphone, tablet, or laptop touchscreen online for touch responsiveness, digitizer dead zones, and multi-touch capabilities.";
 
 const featuredGuides = [
   {
     title: "How to Fix a Touchscreen That Is Not Working (7-Step Diagnostic Workflow)",
     href: "/guides/how-to-fix-touch-screen-not-working",
-    link: "Read the touchscreen repair guide",
+    meta: "7 steps",
     desc: "A methodical hardware and software troubleshooting triage to isolate operating system freezes, charger EMI noise, and digitizer fractures."
   },
   {
     title: "Ghost Touch Explained: Why Screens Tap by Themselves & How to Stop It",
     href: "/guides/ghost-touch-causes-and-fixes",
-    link: "Read the ghost touch guide",
+    meta: "Guide",
     desc: "The science of charger electromagnetic interference (EMI), Indium Tin Oxide micro-fractures, and static electricity."
   },
   {
     title: "Touch Screen Digitizer vs. Display Panel: What Is the Difference?",
     href: "/guides/digitizer-vs-display-panel",
-    link: "Read the screen anatomy guide",
+    meta: "Guide",
     desc: "Understand screen anatomy: cover glass, ITO capacitive sensor grid, OCA adhesive, and OLED/LCD matrices."
   }
 ];
@@ -143,108 +144,80 @@ const faqs = faqSchema.mainEntity.map(item => ({ question: item.name, answer: it
 	<main id="main" tabindex="-1" class="flex-1 w-full outline-none">
 
 		<!-- First screen: the test itself -->
-		<section class="wrap pt-md pb-xl lg:pb-4xl">
+		<section class="wrap pt-lg sm:pt-2xl pb-xl">
 			<div class="tool-split">
-				<div class="tool-intro bg-paper p-lg sm:p-xl">
-					<StatusBand />
-					<h1 class="display-xl display-fit text-ink mt-xl" style={fitStyle(heading)}>{heading}</h1>
-					<p class="body-lg text-ink mt-lg max-w-[36ch]">
-						Test your smartphone, tablet, or laptop touchscreen online for touch responsiveness, digitizer dead zones, and multi-touch capabilities.
-					</p>
-					<div class="hidden lg:block">
-						<Telemetry class="mt-lg max-w-[40ch]" />
-						<p class="body-md text-muted mt-lg max-w-[40ch]">
-							Your test runs 100% client-side in your browser. Touch coordinates are never transmitted or stored.
-						</p>
-						<TestModesGrid class="mt-xl" />
-					</div>
-				</div>
+				<ToolIntro
+					heading={heading}
+					intro={intro}
+					path="/touch-screen-test"
+					kicker={`Free · ${tests.length} device tests · no app`}
+					startLabel="Start touch test"
+					touch
+				/>
 
-				<div id="tester-section" class="tool-stage bg-surface p-sm sm:p-lg min-w-0">
+				<div id="tester-section" class="tool-stage" data-focus="test-area" data-ui>
 					<TouchTester />
 					<AttractMode />
 				</div>
 
-				<div class="lg:hidden bg-paper p-lg">
-					<Telemetry class="max-w-[40ch] mb-lg" />
-					<p class="body-md text-muted max-w-[40ch]">
-						Your test runs 100% client-side in your browser. Touch coordinates are never transmitted or stored.
-					</p>
-					<TestModesGrid class="mt-xl" />
+				<div class="lg:hidden min-w-0">
+					<TestModesGrid />
+					<Telemetry class="body-sm text-muted mt-md" />
 				</div>
 			</div>
 		</section>
+
+		<div class="wrap pb-lg">
+			<AdSlot size="leaderboard" />
+		</div>
 
 		<!-- Every test, with this device's last result -->
 		<section class="wrap section-gap" aria-labelledby="sheet-heading">
-			<div class="grid grid-cols-1 lg:grid-cols-12 gap-x-lg gap-y-lg mb-3xl" data-reveal>
-				<h2 id="sheet-heading" class="display-md text-ink lg:col-span-5">More Device Tests</h2>
-				<p class="body-lg text-ink lg:col-span-6 lg:col-start-7">
-					Touch is one part of the check. Run the mic, speakers, mouse, keyboard and controller tests too, and each result lands on your check sheet in this browser.
-				</p>
+			<div class="flex flex-wrap items-end justify-between gap-x-3xl gap-y-xl mb-3xl" data-reveal>
+				<div class="max-w-[40rem]">
+					<h2 id="sheet-heading" class="display-md text-ink">More Device Tests</h2>
+					<p class="body-lg text-ink mt-md">
+						Touch is one part of the check. Run the mic, speakers, mouse, keyboard and controller tests too, and each result lands on your check sheet in this browser.
+					</p>
+				</div>
+				<ResultsBar />
 			</div>
 			<div data-reveal style="--i: 1">
-				<CheckSheetList tests={tests} photos />
+				<CheckSheetList tests={tests} />
 			</div>
-			<p class="mt-3xl" data-reveal><a href="/tests" class="link-strong body-lg">Open the tests hub</a></p>
+			<p class="mt-3xl" data-reveal><a href="/tests" class="btn-secondary">Open the tests hub</a></p>
 		</section>
 
-		<!-- How a test works: one result slip at four stages -->
-		<section class="how" aria-labelledby="how-heading">
-			<div class="how-field field-pass">
-				<h2 id="how-heading" class="display-md text-ink">How a test works</h2>
-				<div class="slip" data-ui>
-					<p class="slip-label">Basic mode</p>
-					<div class="slip-canvas"><span class="disc disc-pass" style="--d: 44px"></span></div>
-					<p class="slip-text">Start touching to test</p>
-				</div>
-				<p class="how-clause">First, put a finger on the canvas.</p>
-			</div>
-			<div class="how-field field-surface">
-				<div class="slip" data-ui>
-					<p class="slip-label">Dead zone mode</p>
-					<div class="slip-grid">{Array.from({ length: 24 }, (_, i) => <span class:list={[i < 13 && 'hit']}></span>)}</div>
-					<p class="slip-text">13 of 24 cells</p>
-				</div>
-				<p class="how-clause">Then swipe until every square fills.</p>
-			</div>
-			<div class="how-field field-fail">
-				<div class="slip" data-ui>
-					<p class="slip-label">Dead zone mode</p>
-					<div class="slip-grid">{Array.from({ length: 24 }, (_, i) => <span class:list={[i !== 17 ? 'hit' : 'miss']}></span>)}</div>
-					<p class="slip-text">23 of 24 cells, one dead spot</p>
-				</div>
-				<p class="how-clause">Any square that stays empty is your dead zone.</p>
-			</div>
-			<div class="how-field field-paper">
-				<div class="slip" data-ui>
-					<p class="slip-label">Check sheet</p>
-					<ul class="slip-rows">
-						<li><span class="disc disc-fail" style="--d: 14px"></span>Dead zone<b>1 missed</b></li>
-						<li><span class="disc disc-pass" style="--d: 14px"></span>Multi-touch<b>10 points</b></li>
-						<li><span class="disc disc-pass" style="--d: 14px"></span>Mic test<b>Heard</b></li>
-					</ul>
-				</div>
-				<p class="how-clause">Every result stays on your check sheet.</p>
-			</div>
-		</section>
-
-		<!-- The privacy statement, with the tools it names -->
-		<section class="wrap section-gap">
-			<p class="statement text-ink" data-reveal>
-				Every test runs inside your browser, reads your fingers
-				<span class="inline-frame" data-ui aria-hidden="true"><span class="disc disc-accent" style="--d: 0.5em"></span></span>,
-				your mic
-				<span class="inline-frame" data-ui aria-hidden="true"><span class="bars"><i></i><i></i><i></i><i></i></span></span>
-				and your keys
-				<span class="inline-frame" data-ui aria-hidden="true"><span class="cap">W</span></span>,
-				and sends none of it anywhere.
-			</p>
+		<!-- How a test works: touch, fill the grid, read the verdict -->
+		<section class="wrap pb-section-sm" aria-labelledby="how-heading">
+			<h2 id="how-heading" class="display-md text-ink mb-xl" data-reveal>How a test works</h2>
+			<ol class="how">
+				<li class="how-card" data-reveal>
+					<p class="kicker">Step 1</p>
+					<p class="how-title">Touch</p>
+					<div class="how-art" aria-hidden="true"><span class="how-disc"></span></div>
+					<p class="how-text">First, put a finger on the canvas. One finger, or all ten.</p>
+				</li>
+				<li class="how-card" data-reveal style="--i: 1">
+					<p class="kicker">Step 2</p>
+					<p class="how-title">Fill the grid</p>
+					<div class="how-art" aria-hidden="true">
+						<div class="how-grid">{Array.from({ length: 24 }, (_, i) => <span class:list={[i < 20 && i !== 17 && 'hit', i === 17 && 'miss']}></span>)}</div>
+					</div>
+					<p class="how-text">Then swipe until every square fills. Any square that stays empty is your dead zone.</p>
+				</li>
+				<li class="how-card how-verdict" data-reveal style="--i: 2">
+					<p class="kicker">Step 3 · Verdict</p>
+					<p class="how-title">Failed</p>
+					<p class="how-big">1 dead spot, bottom right</p>
+					<p class="how-text">Every result stays on your check sheet, with a fix guide one tap away.</p>
+				</li>
+			</ol>
 		</section>
 
 		<!-- In-depth article (existing copy) -->
 		<section class="field-surface section-gap">
-			<div class="wrap">
+			<div class="wrap article-split">
 				<div class="article">
 					<div>
 						<h2>What Is an Online Touch Screen Test?</h2>
@@ -304,28 +277,36 @@ const faqs = faqSchema.mainEntity.map(item => ({ question: item.name, answer: it
 						</ul>
 					</div>
 				</div>
+				<aside class="article-photo">
+					<AdSlot size="rectangle" />
+				</aside>
 			</div>
 		</section>
 
 		<!-- Featured guides -->
 		<section class="wrap section-gap" aria-labelledby="guides-heading">
-			<div class="grid grid-cols-1 lg:grid-cols-12 gap-x-lg gap-y-3xl">
-				<div class="lg:col-span-5 flex flex-col gap-xl" data-reveal>
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-x-lg gap-y-2xl">
+				<div class="lg:col-span-4" data-reveal>
 					<h2 id="guides-heading" class="display-md text-ink">Touchscreen Troubleshooting Guides</h2>
-					<ArchivePhoto photo="newton" size={360} />
+					<p class="mt-xl"><a href="/guides" class="btn-secondary">View All Guides</a></p>
 				</div>
-				<div class="lg:col-span-7 flex flex-col">
+				<div class="lg:col-span-8 guide-list">
 					{featuredGuides.map((guide, i) => (
 						<article class="guide-feature" data-reveal style={`--i: ${i + 1}`}>
-							<h3 class="display-sm text-ink"><a href={guide.href} class="hover:underline">{guide.title}</a></h3>
-							<p class="body-md text-ink mt-sm max-w-[60ch]">{guide.desc}</p>
-							<a href={guide.href} class="link-strong inline-block mt-md">{guide.link}</a>
+							<div class="min-w-0">
+								<h3 class="display-sm text-ink"><a href={guide.href} class="guide-link">{guide.title}</a></h3>
+								<p class="body-md text-muted mt-sm max-w-[60ch]">{guide.desc}</p>
+							</div>
+							<span class="kicker whitespace-nowrap">{guide.meta}</span>
 						</article>
 					))}
-					<p class="mt-xl" data-reveal><a href="/guides" class="btn-secondary">View All Guides</a></p>
 				</div>
 			</div>
 		</section>
+
+		<div class="wrap pb-lg">
+			<AdSlot size="leaderboard" />
+		</div>
 
 		<GuideFaq heading="Frequently Asked Questions" faqs={faqs} />
 
@@ -335,92 +316,43 @@ const faqs = faqSchema.mainEntity.map(item => ({ question: item.name, answer: it
 </Layout>
 
 <style>
-	/* How a test works: four fields, one slip, further along each time */
-	.how {
-		display: grid;
-		grid-template-columns: 1fr;
-	}
-	.how-field {
-		position: relative;
-		padding: 48px var(--spacing-gutter);
+	.pb-section-sm { padding-bottom: clamp(64px, 8vw, 120px); }
+	/* How a test works: three cards, the last one is a verdict */
+	.how { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+	.how-card {
 		display: flex;
 		flex-direction: column;
-		gap: 32px;
-	}
-	@media (min-width: 1024px) {
-		.how { grid-template-columns: repeat(4, 1fr); }
-		.how-field { min-height: 84svh; padding: 32px 28px; }
-		.how-field .slip { position: absolute; top: 38%; left: 50%; transform: translateX(-50%); }
-		.how-field:hover .slip { transform: translate(-50%, -6px); }
-		.how-clause { margin-top: auto; }
-	}
-	.how-clause {
-		font-size: var(--step-lead);
-		font-weight: 500;
-		line-height: 1.2;
-		max-width: 16ch;
-	}
-	.slip {
-		width: 240px;
-		padding: 16px;
+		min-height: 300px;
+		padding: 28px;
 		background: var(--color-paper);
-		color: var(--color-ink);
-		transition: transform 0.15s var(--ease-out);
+		border: 1px solid var(--color-line);
+		border-radius: 20px;
 	}
-	.field-paper .slip { background: var(--color-surface); }
-	.slip-label { font-size: var(--step-small); font-weight: 500; color: var(--color-muted); }
-	.slip-text { font-size: var(--step-body); font-weight: 600; margin-top: 10px; font-variant-numeric: tabular-nums; }
-	.slip-canvas {
-		height: 110px;
-		margin-top: 10px;
-		display: grid;
-		place-items: center;
-		background: var(--color-bg);
-	}
-	.slip-grid {
-		display: grid;
-		grid-template-columns: repeat(6, 1fr);
-		gap: 3px;
-		margin-top: 10px;
-	}
-	.slip-grid > span { aspect-ratio: 1; background: var(--color-bg); }
-	.slip-grid > span.hit { background: var(--color-pass); }
-	.slip-grid > span.miss { background: var(--color-fail-strong); }
-	.slip-rows { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; font-size: var(--step-body); }
-	.slip-rows li { display: grid; grid-template-columns: 14px 1fr auto; gap: 10px; align-items: center; }
-	.slip-rows b { font-weight: 600; font-variant-numeric: tabular-nums; }
+	.how-title { margin-top: 8px; font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+	.how-art { flex: 1; display: flex; align-items: center; justify-content: center; padding: 20px 0; }
+	.how-disc { width: 72px; height: 72px; border-radius: 9999px; background: var(--color-hit); box-shadow: 0 0 0 14px var(--color-hit-soft); }
+	.how-grid { width: 100%; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+	.how-grid > span { aspect-ratio: 1; border-radius: 3px; background: var(--color-surface); }
+	.how-grid > span.hit { background: var(--color-hit); }
+	.how-grid > span.miss { background: var(--color-fail); }
+	.how-text { font-size: 0.9375rem; line-height: 1.45; }
+	.how-verdict { background: var(--color-fail); border-color: var(--color-fail); color: var(--color-fail-ink); }
+	.how-verdict .kicker { color: inherit; font-weight: 700; }
+	.how-big { margin: auto 0 20px; font-size: clamp(2rem, 1.4rem + 1.6vw, 2.5rem); line-height: 1; font-weight: 900; letter-spacing: -0.04em; }
 
-	/* Statement with inline frames of the tools it names */
-	.statement {
-		font-size: clamp(1.375rem, 0.9rem + 1.6vw, 2.25rem);
-		font-weight: 500;
-		line-height: 1.3;
-		letter-spacing: -0.015em;
-		max-width: 34ch;
+	.guide-list { border-top: 1px solid var(--color-ink); }
+	.guide-feature {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 24px;
+		padding: 24px 0;
+		border-bottom: 1px solid var(--color-ink);
 	}
-	.inline-frame {
-		display: inline-grid;
-		place-items: center;
-		width: 1.15em;
-		height: 0.95em;
-		margin: 0 0.08em;
-		vertical-align: -0.12em;
-		border-radius: 9999px;
-		background: var(--color-pass);
-	}
-	.inline-frame .bars { display: inline-flex; align-items: flex-end; gap: 0.06em; height: 0.45em; }
-	.inline-frame .bars i { display: block; width: 0.08em; background: var(--color-pass-strong); border-radius: 9999px; }
-	.inline-frame .bars i:nth-child(1) { height: 40%; }
-	.inline-frame .bars i:nth-child(2) { height: 100%; }
-	.inline-frame .bars i:nth-child(3) { height: 65%; }
-	.inline-frame .bars i:nth-child(4) { height: 85%; }
-	.inline-frame .cap { font-size: 0.42em; font-weight: 600; line-height: 1; }
-
-	.guide-feature { padding-block: 24px; }
-	.guide-feature + .guide-feature { padding-top: 32px; }
+	.guide-link:hover { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 3px; }
 
 	/* Failures list */
 	.failures { display: flex; flex-direction: column; gap: 28px; }
-	.failures dt { display: flex; align-items: center; gap: 14px; font-size: var(--step-lead); font-weight: 600; line-height: 1.2; }
+	.failures dt { display: flex; align-items: center; gap: 14px; font-size: var(--step-lead); font-weight: 700; line-height: 1.2; }
 	.failures dd { margin: 8px 0 0 32px; line-height: 1.6; }
 </style>

@@ -1,15 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <!-- TouchScreenTester mark: a 3x3 dead-zone grid of contact discs with one dead spot found. -->
-  <circle cx="256" cy="256" r="256" fill="#c3edce"/>
-  <g fill="#1f6b3a">
-    <circle cx="138" cy="138" r="46"/>
-    <circle cx="256" cy="138" r="46"/>
-    <circle cx="374" cy="138" r="46"/>
-    <circle cx="138" cy="256" r="46"/>
-    <circle cx="256" cy="256" r="46"/>
-    <circle cx="138" cy="374" r="46"/>
-    <circle cx="256" cy="374" r="46"/>
-    <circle cx="374" cy="374" r="46"/>
-  </g>
-  <circle cx="374" cy="256" r="36" fill="none" stroke="#a3262e" stroke-width="20"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" width="512" height="512">
+  <!-- TouchScreenTester mark: a live touch (orange) inside its ring, on an ink disc. -->
+  <circle cx="14" cy="14" r="14" fill="#0E0F12"/>
+  <circle cx="14" cy="14" r="9" fill="none" stroke="#FF5A1F" stroke-width="1.6" opacity="0.65"/>
+  <circle cx="14" cy="14" r="5.2" fill="#FF5A1F"/>
 </svg>

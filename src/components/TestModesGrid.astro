@@ -1,5 +1,5 @@
 ---
-// Links between the dedicated touch test pages, as text tabs. The current page is marked.
+// Links between the dedicated touch test pages, as one scrolling row of chips. The current page is marked.
 import { testsInCategory } from '../data/tests';
 
 interface Props {
@@ -9,12 +9,12 @@ const { class: className } = Astro.props;
 
 // build.format 'file' renders pages as /page.html, so drop the extension too.
 const current = Astro.url.pathname.replace(/(\.html)?\/?$/, '');
-const modes = testsInCategory('touch').filter(t => t.href !== '/touch-screen-test');
+const modes = testsInCategory('touch');
 ---
 
-<nav class:list={['flex flex-col gap-sm', className]} aria-label="Touch tests">
-	<p class="body-md-strong text-ink">Other touch tests</p>
-	<div class="segmented -ml-4">
+<nav class:list={['flex flex-col gap-sm min-w-0', className]} aria-label="Touch tests">
+	<p class="kicker">Touch tests</p>
+	<div class="segmented">
 		{modes.map(mode => (
 			<a href={mode.href} aria-current={mode.href === current ? 'page' : undefined}>{mode.label}</a>
 		))}

@@ -1,6 +1,6 @@
 ---
-// Shared shell for every test page: a split first screen (title and status on the left,
-// the tool itself on the right), then related tests, the long-form article and the FAQ.
+// Shared shell for every test page: a split first screen (kicker, title, instruction and Start on the left,
+// the tool on a white stage on the right), then next test, an ad slot, related tests, guides, the article and the FAQ.
 // Put the tool in the "tool" slot and the article in the default slot.
 import Layout from './Layout.astro';
 import Header from '../components/Header.astro';
@@ -8,14 +8,14 @@ import Footer from '../components/Footer.astro';
 import MoreTestsGrid from '../components/MoreTestsGrid.astro';
 import NextTest from '../components/NextTest.astro';
 import RelatedGuides from '../components/RelatedGuides.astro';
-import TestModesGrid from '../components/TestModesGrid.astro';
-import StatusBand from '../components/StatusBand.astro';
-import Telemetry from '../components/Telemetry.astro';
 import GuideFaq from '../components/guides/GuideFaq.astro';
 import type { Faq } from '../data/guides';
 import { faqSchema, toolSchemas } from '../data/schema';
-import { fitStyle } from '../utils/fit';
 import ArchivePhoto from '../components/ArchivePhoto.astro';
+import AdSlot from '../components/AdSlot.astro';
+import ToolIntro from '../components/ToolIntro.astro';
+import TestModesGrid from '../components/TestModesGrid.astro';
+import Telemetry from '../components/Telemetry.astro';
 import { tests, type TestCategory } from '../data/tests';
 import type { ArchiveKey } from '../data/archive';
 
@@ -51,32 +51,28 @@ const photo: ArchiveKey = path.includes('speaker') ? 'horn' : path.includes('key
 	<Header />
 
 	<main id="main" tabindex="-1" class="flex-1 w-full outline-none">
-		<section class="wrap pt-md pb-xl lg:pb-4xl">
+		<section class="wrap pt-lg sm:pt-2xl pb-xl">
 			<div class="tool-split">
-				<div class="tool-intro bg-paper p-lg sm:p-xl">
-					<StatusBand />
-					<h1 class="display-xl display-fit text-ink mt-xl" style={fitStyle(heading)}>{heading}</h1>
-					<p class="body-lg text-ink mt-lg max-w-[36ch]">{intro}</p>
-					<div class="hidden lg:block">
-						{touch && <Telemetry class="mt-lg max-w-[40ch]" />}
-						<p class="body-md text-muted mt-lg">Runs in your browser. Nothing is uploaded.</p>
-						{touch && <TestModesGrid class="mt-xl" />}
-					</div>
-				</div>
+				<ToolIntro heading={heading} intro={intro} path={path} touch={touch} />
 
-				<div id="tester-section" class="tool-stage bg-surface p-sm sm:p-lg min-w-0" data-focus={focusId} data-ui>
+				<div id="tester-section" class="tool-stage" data-focus={focusId} data-ui>
 					<slot name="tool" />
 				</div>
 
-				<div class="lg:hidden bg-paper p-lg">
-					{touch && <Telemetry class="max-w-[40ch] mb-lg" />}
-					<p class="body-md text-muted">Runs in your browser. Nothing is uploaded.</p>
-					{touch && <TestModesGrid class="mt-xl" />}
-				</div>
+				{touch && (
+					<div class="lg:hidden min-w-0">
+						<TestModesGrid />
+						<Telemetry class="body-sm text-muted mt-md" />
+					</div>
+				)}
 			</div>
 		</section>
 
 		<NextTest />
+
+		<div class="wrap pt-md pb-lg">
+			<AdSlot size="leaderboard" />
+		</div>
 
 		<MoreTestsGrid />
 
@@ -87,8 +83,9 @@ const photo: ArchiveKey = path.includes('speaker') ? 'horn' : path.includes('key
 				<div class="article">
 					<slot />
 				</div>
-				<aside class="article-photo">
+				<aside class="article-photo flex flex-col gap-3xl">
 					<ArchivePhoto photo={photo} size={320} />
+					<AdSlot size="rectangle" />
 				</aside>
 			</div>
 		</section>

@@ -23,14 +23,15 @@
 		width: 56px;
 		height: 56px;
 		margin: -28px 0 0 -28px;
-		background: var(--color-pass);
-		opacity: 0.9;
+		background: var(--color-hit);
+		box-shadow: 0 0 0 12px var(--color-hit-soft);
+		opacity: 0.95;
 	}
 	.attract-trace {
 		width: 18px;
 		height: 18px;
 		margin: -9px 0 0 -9px;
-		background: var(--color-pass-strong);
+		background: var(--color-hit);
 		animation: attract-fade 1.6s ease-out forwards;
 	}
 	.attract-layer.is-leaving { opacity: 0; transition: opacity 0.3s ease; }

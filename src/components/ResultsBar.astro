@@ -1,0 +1,53 @@
+---
+// One segment per test, filled green or red from this browser's results, with a plain count.
+import { tests } from '../data/tests';
+interface Props { class?: string }
+const { class: className } = Astro.props;
+---
+
+<div class:list={['results-bar', className]} data-results-bar>
+	<p class="body-sm text-muted">Your results, saved in this browser</p>
+	<div class="results-segs" aria-hidden="true">
+		{tests.map(t => <span data-seg={t.href}></span>)}
+	</div>
+	<p class="mono text-sm font-bold mt-2" data-results-text>{tests.length} tests · none run yet</p>
+</div>
+
+<style>
+	.results-bar { min-width: min(100%, 300px); }
+	.results-segs { display: flex; gap: 3px; margin-top: 10px; }
+	.results-segs > span {
+		flex: 1;
+		height: 10px;
+		border-radius: 2px;
+		background: var(--color-surface-2);
+		transition: background-color 0.3s var(--ease-out);
+	}
+	.results-segs > span[data-v="pass"], .results-segs > span[data-v="info"] { background: var(--color-pass); }
+	.results-segs > span[data-v="fail"] { background: var(--color-fail); }
+</style>
+
+<script>
+	import { load, SHEET_EVENT, type Sheet } from '../scripts/check-sheet';
+
+	function paint(sheet: Sheet) {
+		document.querySelectorAll<HTMLElement>('[data-results-bar]').forEach(bar => {
+			const segs = [...bar.querySelectorAll<HTMLElement>('[data-seg]')];
+			// Results first (passed, then failed), then the tests not run yet.
+			const entries = segs.map(s => sheet[s.dataset.seg!]?.verdict);
+			const passed = entries.filter(v => v === 'pass' || v === 'info').length;
+			const failed = entries.filter(v => v === 'fail').length;
+			segs.forEach((s, i) => {
+				const v = i < passed ? 'pass' : i < passed + failed ? 'fail' : '';
+				if (v) s.dataset.v = v; else delete s.dataset.v;
+			});
+			const text = bar.querySelector<HTMLElement>('[data-results-text]');
+			const notRun = segs.length - passed - failed;
+			if (text) text.textContent = passed + failed === 0
+				? `${segs.length} tests · none run yet`
+				: `${passed} passed · ${failed} failed · ${notRun} not run`;
+		});
+	}
+	window.addEventListener(SHEET_EVENT, (e) => paint((e as CustomEvent<Sheet>).detail));
+	paint(load());
+</script>

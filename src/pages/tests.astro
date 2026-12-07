@@ -26,14 +26,14 @@ const live = CATEGORIES.filter(c => testsInCategory(c.id).length > 0);
 	<main id="main" tabindex="-1" class="flex-1 w-full outline-none">
 		<section class="wrap pt-md pb-4xl">
 			<div class="grid grid-cols-1 lg:grid-cols-12 gap-sm">
-				<div class="lg:col-span-7 bg-paper p-lg sm:p-xl flex flex-col">
+				<div class="lg:col-span-7 bg-paper p-lg sm:p-xl rounded-[20px] border border-line flex flex-col">
 					<h1 class="display-xl display-fit text-ink" style={fitStyle(heading, 'min(760px, 100vw - 80px)')}>{heading}</h1>
 					<p class="body-lg text-ink mt-lg max-w-[40ch]">
 						Pick a test for the hardware you want to check. Every tool runs entirely in your browser. Nothing is uploaded.
 					</p>
 					<div class="mt-auto pt-2xl">
 						<p class="body-md-strong text-ink mb-sm" id="device-label">Show tests for</p>
-						<div class="segmented -ml-4" role="group" aria-labelledby="device-label">
+						<div class="segmented" role="group" aria-labelledby="device-label">
 							{devices.map(d => (
 								<button type="button" data-device={d.id} data-order={d.order.join(' ')} aria-pressed="false">{d.label}</button>
 							))}
@@ -46,7 +46,7 @@ const live = CATEGORIES.filter(c => testsInCategory(c.id).length > 0);
 					<p class="body-lg max-w-[34ch]" data-next>Start with the test at the top of the list. Each result is saved in this browser only.</p>
 					<div class="flex flex-wrap gap-sm mt-auto">
 						<a href={tests[0].href} class="btn-primary" data-next-link>Start the {tests[0].label.toLowerCase()}</a>
-						<button type="button" class="btn-secondary !bg-paper" data-open-sheet>Open check sheet</button>
+						<button type="button" class="btn-secondary" data-open-sheet>Open check sheet</button>
 					</div>
 				</div>
 			</div>

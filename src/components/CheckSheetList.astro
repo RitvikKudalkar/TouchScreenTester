@@ -39,7 +39,7 @@ const used = photos && !flat ? groups.map(g => CATEGORY_PHOTOS[g.id as TestCateg
 				<div class="sheet-group-title">
 					{photos && <ArchivePhoto photo={CATEGORY_PHOTOS[group.id as TestCategory]} size={200} credit={false} class="sheet-photo" />}
 					<div>
-						<Heading class="display-md text-ink">{group.label}</Heading>
+						<Heading class="display-sm text-ink">{group.label}</Heading>
 						<p class="body-md text-muted mt-1">{group.desc}</p>
 					</div>
 				</div>

@@ -9,7 +9,8 @@ const { class: className } = Astro.props;
 
 // build.format 'file' renders pages as /page.html, so drop the extension too.
 const current = Astro.url.pathname.replace(/(\.html)?\/?$/, '');
-const modes = testsInCategory('touch');
+// Leave out /touch-screen-test: the homepage targets the same search, so it should not be promoted here.
+const modes = testsInCategory('touch').filter(t => t.href !== '/touch-screen-test');
 ---
 
 <nav class:list={['flex flex-col gap-sm min-w-0', className]} aria-label="Touch tests">

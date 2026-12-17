@@ -36,6 +36,7 @@ export default defineConfig({
     format: 'file'
   },
   integrations: [sitemap({
+    filter: (page) => !page.includes('/phone-check'), // unlisted, noindex
     serialize(item) {
       const date = guideDates.get(item.url.replace(/\/$/, '')) ?? pageDate(item.url);
       if (date) item.lastmod = date;

@@ -56,6 +56,10 @@ const iphones = ['SE (2nd gen)', 'SE (3rd gen)', 'XR', 'XS', '11', '11 Pro', '12
 			<section data-step="fingers" hidden>
 				<div class="bar"><strong>Test 2 of 4: fingers</strong><span id="finger-live" class="num"></span></div>
 				<div id="finger-area" class="area"><p class="hint"><span>Put fingers down <b>one at a time</b> and keep them there. Use both hands, up to 10.</span></p></div>
+				<div class="used">
+					<label for="used">Fingers you put down</label>
+					<select id="used"><option value="">Choose</option>{Array.from({ length: 10 }, (_, i) => <option>{i + 1}</option>)}</select>
+				</div>
 				<button type="button" id="finger-done" class="btn-primary" disabled>Done</button>
 			</section>
 
@@ -100,6 +104,7 @@ const iphones = ['SE (2nd gen)', 'SE (3rd gen)', 'XR', 'XS', '11', '11 Pro', '12
 			.note { color: var(--color-muted); font-size: 0.9375rem; }
 			.note:empty { display: none; }
 			.warn { color: var(--color-fail-strong); font-weight: 600; }
+			.used { display: grid; grid-template-columns: 1fr 8rem; align-items: center; gap: 12px; }
 			.num { font-family: var(--font-mono); }
 			.big { font-size: 4rem; line-height: 1; text-align: center; min-height: 4rem; }
 			.bar { display: flex; justify-content: space-between; gap: 12px; }

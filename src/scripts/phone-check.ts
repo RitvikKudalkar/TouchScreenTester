@@ -212,12 +212,17 @@ function startFingers() {
   show('fingers');
   $('finger-live').textContent = 'Most: 0';
 }
+const used = $<HTMLSelectElement>('used');
+function updateFingerDone() {
+  $<HTMLButtonElement>('finger-done').disabled = maxFingers === 0 || !used.value;
+}
+used.addEventListener('change', updateFingerDone);
 function onFingers(e: TouchEvent) {
   e.preventDefault();
   const touches = [...e.targetTouches];
   maxFingers = Math.max(maxFingers, touches.length);
   $('finger-live').textContent = `Now: ${touches.length}  Most: ${maxFingers}`;
-  $<HTMLButtonElement>('finger-done').disabled = maxFingers === 0;
+  updateFingerDone();
   const box = fingerArea.getBoundingClientRect();
   fingerArea.querySelectorAll('.dot').forEach((d) => d.remove());
   for (const t of touches) {
@@ -331,7 +336,7 @@ function summary(): string {
     `Screen refresh during test: ${refreshHz ? `${Math.round(refreshHz)} Hz` : 'not measured'}`,
     `Method: ${hasCoalesced ? 'Coalesced pointer events' : 'Dispatched events'}, ${perEvent.toFixed(2)} samples per event`,
     '',
-    `Most fingers: ${maxFingers} (phone reports ${navigator.maxTouchPoints})`,
+    `Fingers: ${maxFingers} detected, ${used.value} used (browser reports at least ${navigator.maxTouchPoints})`,
     `Grid: ${gridTotal - gridMissed.length} of ${gridTotal} squares${places ? `, missed: ${places}` : ''}`,
     `Ghost touches: ${ghostTouches} in ${GHOST_MS / 1000} seconds${ghostInterrupted ? ' (interrupted)' : ''}`,
     `Date: ${new Date().toLocaleDateString('en-CA')}`,

@@ -1,0 +1,155 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { AUTHOR } from '../data/guides';
+import { middleRate, phones, resultsIndexable } from '../data/phone-results';
+
+const title = 'Real Touch Test Results by Phone | TouchScreenTester';
+const description = 'Touch sampling rate, fingers detected and dead zone results from real phones, tested by hand in the browser. See every reading and how we test.';
+const url = 'https://touchscreentester.com/phone-touch-test-results';
+
+const updated = phones.map((p) => p.tested).sort().at(-1)!;
+const updatedText = new Date(`${updated}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const count = `${phones.length} ${phones.length === 1 ? 'phone' : 'phones'}`;
+
+const schemas = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'Article',
+		headline: 'Real Touch Test Results by Phone',
+		description,
+		mainEntityOfPage: url,
+		author: { '@type': 'Person', name: AUTHOR.name, url: AUTHOR.url },
+		publisher: { '@id': 'https://touchscreentester.com/#organization' },
+		datePublished: '2026-12-18',
+		dateModified: updated,
+	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'BreadcrumbList',
+		itemListElement: [
+			{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://touchscreentester.com/' },
+			{ '@type': 'ListItem', position: 2, name: 'Phone results', item: url },
+		],
+	},
+];
+---
+
+<Layout title={title} description={description} canonicalUrl={url} ogType="article" noindex={!resultsIndexable}>
+	{schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+	<Header />
+	<main id="main" tabindex="-1" class="flex-1 w-full outline-none">
+		<article class="wrap pt-xl pb-5xl results">
+			<header class="mb-3xl">
+				<h1 class="display-xl text-ink mb-lg">Real touch test results by phone</h1>
+				<p class="body-lg text-body mb-md">
+					How fast does a phone's touchscreen respond in a browser, and how many fingers does it detect? We test real phones by hand and publish every reading.
+				</p>
+				<p class="body-md text-mute">By {AUTHOR.name}. {count} so far. Updated {updatedText}.</p>
+			</header>
+
+			<div class="article">
+				<section>
+					<h2 class="display-sm text-ink mb-md">Results</h2>
+					<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Results table">
+						<table class="data summary">
+							<thead>
+								<tr>
+									<th scope="col">Phone</th>
+									<th scope="col">Screen refresh</th>
+									<th scope="col">Touch rate</th>
+									<th scope="col">Fingers detected</th>
+									<th scope="col">Squares filled</th>
+									<th scope="col">Ghost touches</th>
+								</tr>
+							</thead>
+							<tbody>
+								{phones.flatMap((p) => p.runs.map((r) => (
+									<tr>
+										<th scope="row">{p.name}</th>
+										<td>{r.refresh} Hz</td>
+										<td><strong>{Math.round(middleRate(r))} Hz</strong>{r.method === 'Dispatched events' && ' *'}</td>
+										<td>{r.fingersDetected} of {r.fingersUsed} used</td>
+										<td>{r.squares[0]} of {r.squares[1]}</td>
+										<td>{r.ghostTouches}</td>
+									</tr>
+								)))}
+							</tbody>
+						</table>
+					</div>
+					<p class="mt-3">
+						Touch rate is how many finger positions per second reached the browser. It is the middle of three rounds. "Fingers detected" is limited by how many we put down, so the phone may support more.
+					</p>
+					{phones.some((p) => p.runs.some((r) => r.method === 'Dispatched events')) && (
+						<p class="mt-3">* This browser shares one position per screen update, so the real touch rate may be higher.</p>
+					)}
+				</section>
+
+				<section>
+					<h2 class="display-sm text-ink mb-md">What we have found so far</h2>
+					<h3 class="body-md-strong text-ink mb-2">A faster screen setting did not make touch faster</h3>
+					<p>
+						We tested the Galaxy S24 with its screen running at 60 Hz, then again at 120 Hz. Chrome received 120 finger positions per second both times. The 120 Hz setting makes movement look smoother, but on this phone it didn't change the touch rate we measured.
+					</p>
+					<h3 class="body-md-strong text-ink mb-2 mt-4">The browser's touch point number can be too low</h3>
+					<p>
+						Chrome reported 5 touch points on the same S24, yet the phone detected 6 fingers when we put 6 down. A website that only shows the reported number can undersell the screen. To know what yours supports, <a href="/multi-touch-test">count real fingers with the multi-touch test</a>.
+					</p>
+				</section>
+
+				{phones.map((p) => (
+					<section>
+						<h2 class="display-sm text-ink mb-md">{p.name}: every reading</h2>
+						<p>
+							Model {p.model}, {p.system}, {p.browser}. Screen protector {p.screenProtector ? 'on' : 'off'}. {p.screenReplaced === null ? 'We do not know if the screen was replaced.' : p.screenReplaced ? 'The screen has been replaced.' : 'Original screen.'} Not charging. One phone tested.
+						</p>
+						<div class="overflow-x-auto mt-4" tabindex="0" role="region" aria-label={`${p.name} readings`}>
+							<table class="data">
+								<thead>
+									<tr><th scope="col">Screen</th><th scope="col">Round</th><th scope="col">Average</th><th scope="col">Peak</th></tr>
+								</thead>
+								<tbody>
+									{p.runs.flatMap((r) => r.rounds.map(([average, peak], i) => (
+										<tr><td>{r.refresh} Hz</td><td>{i + 1}</td><td>{average} Hz</td><td>{peak} Hz</td></tr>
+									)))}
+								</tbody>
+							</table>
+						</div>
+					</section>
+				))}
+
+				<section>
+					<h2 class="display-sm text-ink mb-md">How we test</h2>
+					<ol class="list-decimal pl-6 flex flex-col gap-3">
+						<li><strong>Prepare:</strong> we unplug the phone and turn off battery saver.</li>
+						<li><strong>Touch rate:</strong> one finger draws fast circles for three rounds. Each round has 8 seconds of movement. Pauses longer than 50 milliseconds are left out.</li>
+						<li><strong>Fingers:</strong> we add fingers one at a time and record the most the screen detects.</li>
+						<li><strong>Whole screen:</strong> we swipe until every square fills. A square that stays empty may be a dead zone.</li>
+						<li><strong>Ghost touches:</strong> the phone is left alone for 30 seconds while the page counts any touch.</li>
+					</ol>
+					<p class="mt-3">A real finger makes every touch. We don't use emulators or software taps, because they skip the screen's touch sensor.</p>
+				</section>
+
+				<section>
+					<h2 class="display-sm text-ink mb-md">What these numbers can't tell you</h2>
+					<ul class="list-disc pl-6 flex flex-col gap-3">
+						<li>They are measured in a browser. Games and other apps may get a different touch rate.</li>
+						<li>We usually test one phone of each model. Yours may behave differently.</li>
+						<li>No ghost touches in 30 seconds doesn't prove a phone never has them.</li>
+					</ul>
+					<p class="mt-3">Want to check your own phone? Run the <a href="/touch-sampling-rate-test">touch sampling rate test</a> or <a href="/touch-screen-dead-zone-test">look for dead zones</a>.</p>
+				</section>
+			</div>
+		</article>
+	</main>
+	<Footer />
+</Layout>
+
+<style>
+	.results > header { max-width: 68ch; }
+	.results h1 { font-size: clamp(2.5rem, 1.4rem + 3.6vw, 4.5rem); max-width: 18ch; }
+	.results .article { max-width: 68ch; }
+	.results .summary { min-width: 34rem; }
+	.results tbody th { text-align: left; border-bottom: 1px solid var(--color-line); }
+</style>

@@ -4,6 +4,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { guides } from './src/data/guides.ts';
+import { resultsIndexable } from './src/data/phone-results.ts';
 
 // Guides carry their own dates; the sitemap passes them on so crawlers can see what changed.
 const guideDates = new Map(guides.map(g => [`https://touchscreentester.com/guides/${g.slug}`, g.modified ?? g.published]));
@@ -36,7 +37,8 @@ export default defineConfig({
     format: 'file'
   },
   integrations: [sitemap({
-    filter: (page) => !page.includes('/phone-check'), // unlisted, noindex
+    // Leave out pages that are noindex.
+    filter: (page) => !page.includes('/phone-check') && (resultsIndexable || !page.includes('/phone-touch-test-results')),
     serialize(item) {
       const date = guideDates.get(item.url.replace(/\/$/, '')) ?? pageDate(item.url);
       if (date) item.lastmod = date;

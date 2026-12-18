@@ -63,6 +63,19 @@ export const phones: PhoneResult[] = [
       { refresh: 59, rounds: [[118, 120], [119, 120], [120, 120]], method: 'Coalesced pointer events', samplesPerEvent: 1.99, fingers: null, fingersReported: 5, squares: [88, 88], ghostTouches: 0 },
     ],
   },
+  {
+    name: 'Samsung Galaxy M14 5G',
+    model: 'SM-M146B',
+    system: 'Android 15',
+    browser: 'Chrome 158',
+    screenProtector: true,
+    screenReplaced: false,
+    charging: false,
+    tested: '2026-12-18',
+    runs: [
+      { refresh: 90, rounds: [[90, 90], [90, 90], [90, 90]], method: 'Coalesced pointer events', samplesPerEvent: 1.01, fingers: { used: 2, detected: 2 }, fingersReported: 5, squares: [72, 72], ghostTouches: 0 },
+    ],
+  },
 ];
 
 export const resultsIndexable = phones.length >= MIN_PHONES_TO_INDEX;

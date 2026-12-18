@@ -13,6 +13,7 @@ import AdSlot from '../components/AdSlot.astro';
 import GuideFaq from '../components/guides/GuideFaq.astro';
 import { tests } from '../data/tests';
 import { siteSchemas } from '../data/schema';
+import { middleRate, phones } from '../data/phone-results';
 
 const title = "Touch Screen Test Online — Free Touchscreen & Digitizer Tester";
 const description = "Test your touchscreen online for touch responsiveness, multi-touch limits, and dead zones. Free, privacy-first diagnostic tool that works directly in any browser.";
@@ -170,6 +171,29 @@ const faqs = faqSchema.mainEntity.map(item => ({ question: item.name, answer: it
 		<div class="wrap pb-lg">
 			<AdSlot size="leaderboard" />
 		</div>
+
+		<!-- Our own measurements, read from the same data as the results page -->
+		<section class="wrap section-gap" aria-labelledby="results-heading">
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-x-lg gap-y-xl">
+				<div class="lg:col-span-5">
+					<h2 id="results-heading" class="display-md text-ink">Results from real phones</h2>
+					<p class="body-lg text-ink mt-md max-w-[36ch]">We tested {phones.length} phones by hand to see how fast their touchscreens respond in a browser.</p>
+					<p class="mt-xl"><a href="/phone-touch-test-results" class="btn-secondary">See all phone results</a></p>
+				</div>
+				<div class="lg:col-span-7">
+					<table class="data">
+						<thead>
+							<tr><th scope="col">Phone</th><th scope="col">Screen refresh</th><th scope="col">Touch rate</th></tr>
+						</thead>
+						<tbody>
+							{phones.flatMap(p => p.runs.map(r => (
+								<tr><td>{p.name}</td><td>{r.refresh} Hz</td><td><strong>{Math.round(middleRate(r))} Hz</strong></td></tr>
+							)))}
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</section>
 
 		<!-- Every test, with this device's last result -->
 		<section class="wrap section-gap" aria-labelledby="sheet-heading">

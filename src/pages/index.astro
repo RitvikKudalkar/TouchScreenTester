@@ -13,79 +13,52 @@ import AdSlot from '../components/AdSlot.astro';
 import GuideFaq from '../components/guides/GuideFaq.astro';
 import { tests } from '../data/tests';
 import { siteSchemas } from '../data/schema';
+import { AUTHOR } from '../data/guides';
+import { middleRate, phones } from '../data/phone-results';
 
 const title = "Touch Screen Test Online — Free Touchscreen & Digitizer Tester";
-const description = "Test your touchscreen online for touch responsiveness, multi-touch limits, and dead zones. Free, privacy-first diagnostic tool that works directly in any browser.";
+const description = "Test your touchscreen online for dead zones, missed taps and multi-touch. Free, with no app to install. Works in the browser on phones, tablets and laptops.";
+
+// One list feeds both the visible FAQ and its schema, so the two always match.
+const faqs = [
+  {
+    question: "Why is part of my touchscreen not working?",
+    answer: "If the same area misses every time, the touch layer under the glass may be damaged, often after a drop. A bad screen protector or a stuck app can look the same. Remove the protector, restart the phone, then run the dead zone test again. If the same squares stay empty, the screen probably needs a repair."
+  },
+  {
+    question: "Why does my phone tap by itself when it is charging?",
+    answer: "This is called ghost touch. A faulty or poor-quality charger can send electrical noise that the screen reads as a finger. Unplug the phone and test again. If the taps stop, try another charger and cable before paying for a screen repair."
+  },
+  {
+    question: "Can a screen protector cause missed taps?",
+    answer: "Yes. A thick, loose or badly fitted protector can make taps harder to detect. Test once with it on and once with it off. Many Samsung phones also have a Touch sensitivity setting, under Display, made for screen protectors."
+  },
+  {
+    question: "Does this work on iPhone, Android and laptops?",
+    answer: "Yes. It works in the browser on iPhone, iPad, Android phones and tablets, and touchscreen laptops. You don't need to install anything. A browser can't test the edges it doesn't cover, such as the status bar, so use full screen where your device allows it."
+  },
+  {
+    question: "Can this test fix my screen?",
+    answer: "No. It shows you where touch works and where it doesn't. That helps you decide whether to try a simple fix or visit a repair shop."
+  },
+  {
+    question: "Is it the touch layer or the display that is broken?",
+    answer: "If the picture looks normal but touch fails, the problem is usually in the touch layer or the software. If you see lines, black patches or flickering, the display itself is damaged. On most modern phones both parts are replaced together."
+  },
+  {
+    question: "Is my touch data sent anywhere?",
+    answer: "No. Your touches are read in your browser and are not uploaded. The site does use Google Analytics and Google AdSense, which collect their own usage data. The privacy policy explains this."
+  }
+];
 
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "How does an online browser-based touch screen test work?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "TouchScreenTester utilizes standardized W3C Touch Events and Pointer Events APIs supported by modern web browsers. When your finger or stylus contacts the screen, the display's touch controller IC sends hardware interrupts to the operating system, which dispatches coordinate, pressure, and multi-point events to our client-side canvas engine in real time."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What display hardware issues can this tool detect?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The tool identifies broken Indium Tin Oxide (ITO) digitizer traces (dead zones), multi-touch point limitations (e.g., stopping after 2 or 5 fingers), coordinate tracking jitter and stair-stepping, touch-to-render input latency, and phantom inputs caused by electrical noise (ghost touch)."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does the test work across iPhone, Android, and Windows touchscreen laptops?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Because modern browsers (Safari on iOS, Chrome on Android, and Edge/Firefox on Windows) conform to universal W3C web input standards, our diagnostic suite operates universally across all operating systems without requiring app installations or manufacturer dialer codes."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is my touch data private and secure?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, 100%. TouchScreenTester is engineered strictly client-side. All calculations, coordinate mappings, and diagnostic visual feedback execute locally in your device's memory. No touch coordinates, device serial numbers, or diagnostic logs are ever uploaded to any server."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Why is part of my touchscreen unresponsive?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Unresponsive areas (dead zones) are typically caused by physical drop impact micro-cracks in the conductive digitizer grid, a partially unseated flexible printed circuit (FPC) ribbon cable, or software margin bugs like aggressive palm rejection. Use our Dead Zone Grid to map the exact failure pattern."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Why does my phone screen tap by itself when plugged into a charger?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "This is known as 'ghost touch' and is usually caused by electromagnetic interference (EMI) from cheap, ungrounded, or failing AC chargers. The electrical ripple destabilizes the touch controller's ground voltage reference. Unplug the charger to verify if touch returns to normal on battery power."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is the difference between a touch digitizer and the display panel?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The digitizer is a transparent electrostatic sensor layer that detects where you touch. The display panel (OLED or LCD) sits beneath it and displays pixels. While both are laminated together in modern screens, a failure in the digitizer affects touch input while the picture remains fully visible."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can a thick tempered glass screen protector cause dropped taps?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Capacitive touch controllers rely on your finger's proximity to alter an electrostatic field. A thick glass protector (especially 0.33mm+ with poor adhesive) insulates the field, raising the required touch threshold. Enable 'Touch sensitivity' or 'Screen protector mode' in your device settings to compensate."
-      }
-    }
-  ]
+  "mainEntity": faqs.map(f => ({
+    "@type": "Question",
+    "name": f.question,
+    "acceptedAnswer": { "@type": "Answer", "text": f.answer }
+  }))
 };
 
 const webAppSchema = {
@@ -100,36 +73,85 @@ const webAppSchema = {
     "price": "0",
     "priceCurrency": "USD"
   },
-  "description": "Comprehensive client-side diagnostic suite to test touchscreen responsiveness, dead zones, multi-touch limits, and input latency on any device.",
+  "description": "Free browser test for touchscreens. Find dead zones, missed taps, ghost touches and how many fingers the screen detects.",
   "isAccessibleForFree": true,
   "publisher": { "@id": "https://touchscreentester.com/#organization" }
 };
 
 const heading = "Touch Screen Test Online";
-const intro = "Test your smartphone, tablet, or laptop touchscreen online for touch responsiveness, digitizer dead zones, and multi-touch capabilities.";
+const intro = "Swipe across the screen to find spots that don't respond. Works on phones, tablets and touchscreen laptops.";
+
+// What people come here with, what to try first, and the test that checks it.
+const problems = [
+  {
+    sign: "One area doesn't respond",
+    first: "Take off the screen protector, wipe the screen dry and restart.",
+    test: { href: "/touch-screen-dead-zone-test", label: "Find dead zones" },
+    guide: { href: "/guides/touch-screen-dead-zones-causes-and-repair", label: "Dead zone causes and repair" },
+  },
+  {
+    sign: "The phone taps by itself",
+    first: "Unplug the charger. If the screen is bulging or lifting, stop using and charging the phone: the battery may be swollen.",
+    test: { href: "/ghost-touch-test", label: "Watch for ghost touches" },
+    guide: { href: "/guides/ghost-touch-causes-and-fixes", label: "Ghost touch causes and fixes" },
+  },
+  {
+    sign: "Taps land in the wrong place",
+    first: "Remove the protector and case, then test again.",
+    test: { href: "/touch-screen-accuracy-test", label: "Check tap accuracy" },
+    guide: { href: "/guides/how-to-test-phone-touch-screen", label: "Full phone screen check" },
+  },
+  {
+    sign: "Swipes break or skip",
+    first: "Clean the screen and close heavy apps. Dry your hands too.",
+    test: { href: "/touch-screen-sensitivity-test", label: "Draw a test line" },
+    guide: { href: "/guides/how-to-fix-touch-screen-not-working", label: "7 fixes to try" },
+  },
+  {
+    sign: "Two or more fingers don't register",
+    first: "Turn off three-finger gestures, such as the screenshot swipe.",
+    test: { href: "/multi-touch-test", label: "Count your fingers" },
+    guide: { href: "/guides/how-to-test-android-touch-screen", label: "Android touch settings" },
+  },
+  {
+    sign: "Nothing responds at all",
+    first: "Force a restart with the side buttons. Touch can freeze while the picture still looks normal.",
+    guide: { href: "/guides/how-to-fix-touch-screen-not-working", label: "Restart steps for each device" },
+  },
+];
 
 const featuredGuides = [
   {
-    title: "How to Fix a Touchscreen That Is Not Working (7-Step Diagnostic Workflow)",
+    title: "How to Fix a Touchscreen That Is Not Working",
     href: "/guides/how-to-fix-touch-screen-not-working",
     meta: "7 steps",
-    desc: "A methodical hardware and software troubleshooting triage to isolate operating system freezes, charger EMI noise, and digitizer fractures."
+    desc: "Simple checks first, then how to tell a software freeze from a broken screen."
   },
   {
-    title: "Ghost Touch Explained: Why Screens Tap by Themselves & How to Stop It",
-    href: "/guides/ghost-touch-causes-and-fixes",
-    meta: "Guide",
-    desc: "The science of charger electromagnetic interference (EMI), Indium Tin Oxide micro-fractures, and static electricity."
+    title: "How to Test an iPhone Touch Screen",
+    href: "/guides/how-to-test-iphone-touch-screen",
+    meta: "iPhone",
+    desc: "How to check an iPhone screen in Safari."
   },
   {
-    title: "Touch Screen Digitizer vs. Display Panel: What Is the Difference?",
+    title: "How to Test an Android Touch Screen",
+    href: "/guides/how-to-test-android-touch-screen",
+    meta: "Android",
+    desc: "Built-in touch tools, Samsung's test menu and screen protector settings."
+  },
+  {
+    title: "How to Test a Laptop Touchscreen",
+    href: "/guides/how-to-test-laptop-touchscreen",
+    meta: "Laptop",
+    desc: "For Windows laptops, 2-in-1s and Chromebooks."
+  },
+  {
+    title: "Digitizer or Display: Which Part Is Broken?",
     href: "/guides/digitizer-vs-display-panel",
-    meta: "Guide",
-    desc: "Understand screen anatomy: cover glass, ITO capacitive sensor grid, OCA adhesive, and OLED/LCD matrices."
+    meta: "Repair",
+    desc: "What each part does, and what to ask a repair shop."
   }
 ];
-
-const faqs = faqSchema.mainEntity.map(item => ({ question: item.name, answer: item.acceptedAnswer.text }));
 ---
 
 <Layout title={title} description={description} canonicalUrl="https://touchscreentester.com/">
@@ -171,32 +193,15 @@ const faqs = faqSchema.mainEntity.map(item => ({ question: item.name, answer: it
 			<AdSlot size="leaderboard" />
 		</div>
 
-		<!-- Every test, with this device's last result -->
-		<section class="wrap section-gap" aria-labelledby="sheet-heading">
-			<div class="flex flex-wrap items-end justify-between gap-x-3xl gap-y-xl mb-3xl" data-reveal>
-				<div class="max-w-[40rem]">
-					<h2 id="sheet-heading" class="display-md text-ink">More Device Tests</h2>
-					<p class="body-lg text-ink mt-md">
-						Touch is one part of the check. Run the mic, speakers, mouse, keyboard and controller tests too, and each result lands on your check sheet in this browser.
-					</p>
-				</div>
-				<ResultsBar />
-			</div>
-			<div data-reveal style="--i: 1">
-				<CheckSheetList tests={tests} />
-			</div>
-			<p class="mt-3xl" data-reveal><a href="/tests" class="btn-secondary">Open the tests hub</a></p>
-		</section>
-
-		<!-- How a test works: touch, fill the grid, read the verdict -->
-		<section class="wrap pb-section-sm" aria-labelledby="how-heading">
-			<h2 id="how-heading" class="display-md text-ink mb-xl" data-reveal>How a test works</h2>
+		<!-- How to test: touch, fill the grid, read the result -->
+		<section class="wrap section-gap" aria-labelledby="how-heading">
+			<h2 id="how-heading" class="display-md text-ink mb-xl" data-reveal>How to test your touchscreen</h2>
 			<ol class="how">
 				<li class="how-card" data-reveal>
 					<p class="kicker">Step 1</p>
 					<p class="how-title">Touch</p>
 					<div class="how-art" aria-hidden="true"><span class="how-disc"></span></div>
-					<p class="how-text">First, put a finger on the canvas. One finger, or all ten.</p>
+					<p class="how-text">Wipe the screen and unplug the charger. Press <strong>Start touch test</strong> and put a finger down. A circle should follow it.</p>
 				</li>
 				<li class="how-card" data-reveal style="--i: 1">
 					<p class="kicker">Step 2</p>
@@ -204,77 +209,69 @@ const faqs = faqSchema.mainEntity.map(item => ({ question: item.name, answer: it
 					<div class="how-art" aria-hidden="true">
 						<div class="how-grid">{Array.from({ length: 24 }, (_, i) => <span class:list={[i < 20 && i !== 17 && 'hit', i === 17 && 'miss']}></span>)}</div>
 					</div>
-					<p class="how-text">Then swipe until every square fills. Any square that stays empty is your dead zone.</p>
+					<p class="how-text">Open the <a href="/touch-screen-dead-zone-test" class="how-link">dead zone test</a> and swipe slowly until every square fills.</p>
 				</li>
-				<li class="how-card how-verdict" data-reveal style="--i: 2">
-					<p class="kicker">Step 3 · Verdict</p>
-					<p class="how-title">Failed</p>
-					<p class="how-big">1 dead spot, bottom right</p>
-					<p class="how-text">Every result stays on your check sheet, with a fix guide one tap away.</p>
+				<li class="how-card" data-reveal style="--i: 2">
+					<p class="kicker">Step 3</p>
+					<p class="how-title">Read the result</p>
+					<p class="how-text mt-lg"><strong>Every square filled:</strong> touch is working across the test area.</p>
+					<p class="how-text mt-md"><strong>A square stayed empty:</strong> swipe over it again. If it never fills, you have probably found a dead zone.</p>
+					<p class="how-text mt-md"><strong>It fills sometimes:</strong> remove the screen protector and repeat the test.</p>
 				</li>
 			</ol>
 		</section>
 
-		<!-- In-depth article (existing copy) -->
-		<section class="field-surface section-gap">
-			<div class="wrap article-split">
+		<!-- Symptom, first thing to try, matching test -->
+		<section class="field-surface section-gap" aria-labelledby="problems-heading">
+			<div class="wrap">
+				<h2 id="problems-heading" class="display-md text-ink mb-md">What is your screen doing?</h2>
+				<p class="body-lg text-ink mb-2xl max-w-[40rem]">Find your problem, try the quick fix, then run the test to see if it helped.</p>
+				<ul class="problems">
+					{problems.map(p => (
+						<li>
+							<h3 class="problem-sign">{p.sign}</h3>
+							<p class="problem-first">{p.first}</p>
+							<p class="problem-links">
+								{p.test && <a href={p.test.href}>{p.test.label}</a>}
+								<a href={p.guide.href}>{p.guide.label}</a>
+							</p>
+						</li>
+					))}
+				</ul>
+			</div>
+		</section>
+
+		<!-- Our own measurements, read from the same data as the results page -->
+		<section class="wrap section-gap" aria-labelledby="results-heading">
+			<div class="article-split">
 				<div class="article">
 					<div>
-						<h2>What Is an Online Touch Screen Test?</h2>
-						<p class="mb-md">
-							An online touch screen test is a browser-based hardware diagnostic utility that inspects the health and functionality of your display's touch digitizer. Whether you've just repaired your phone, dropped your tablet on a hard floor, or noticed erratic typing behavior, a touchscreen test verifies that your device is accurately registering touch inputs across every physical quadrant.
-						</p>
-						<p>
-							Because TouchScreenTester executes entirely within modern web rendering engines via standardized W3C Touch and Pointer specifications, you can perform comprehensive hardware diagnostics across iOS, Android, Windows, and ChromeOS without installing untrusted third-party apps.
-						</p>
-					</div>
-
-					<div>
-						<h2>How to Test Your Touchscreen in 4 Steps</h2>
-						<ol class="list-decimal pl-6 flex flex-col gap-2">
-							<li><strong>Launch the Tester:</strong> Tap the <em>Start Touch Test</em> button to focus the interactive canvas.</li>
-							<li><strong>Test General Responsiveness:</strong> Tap and swipe across the canvas. Verify that visual touch circles appear directly beneath your fingers with zero coordinate drift.</li>
-							<li><strong>Map Out Dead Zones:</strong> Switch to the <a href="/touch-screen-dead-zone-test">Dead Zone Mode</a> and swipe methodically across the grid until all blocks turn green.</li>
-							<li><strong>Check Multi-Touch Capacity:</strong> Switch to the <a href="/multi-touch-test">Multi-Touch Mode</a> and place 5 to 10 fingers on the screen to verify simultaneous point detection.</li>
-						</ol>
-					</div>
-
-					<div>
-						<h2>Common Touchscreen Failures You Can Detect</h2>
+						<h2 id="results-heading">Results from real phones</h2>
 						<p class="mb-lg">
-							Our diagnostic suite is engineered to identify the most common physical and electronic touch failures encountered in modern consumer hardware:
+							We test real phones by hand and publish what we find, including the odd results. So far we have tested {phones.length}.
 						</p>
-						<dl class="failures">
-							<div>
-								<dt><span class="disc disc-fail" style="--d: 18px" aria-hidden="true"></span>Digitizer Dead Zones</dt>
-								<dd>Specific bands or corners of the screen where touch is completely ignored, caused by severed Indium Tin Oxide (ITO) sensor traces or a loose ribbon cable.</dd>
-							</div>
-							<div>
-								<dt><span class="disc disc-fail" style="--d: 18px" aria-hidden="true"></span>Ghost Touching (Phantom Taps)</dt>
-								<dd>The screen taps and navigates by itself, commonly triggered by electromagnetic interference (EMI) from noisy chargers or moisture trapped under the glass.</dd>
-							</div>
-							<div>
-								<dt><span class="disc disc-fail" style="--d: 18px" aria-hidden="true"></span>Coordinate Tracking Jitter</dt>
-								<dd>Wavy, jagged lines during straight diagonal swipes, signaling poor digitizer interpolation filters or low-quality aftermarket replacement panels.</dd>
-							</div>
-							<div>
-								<dt><span class="disc disc-fail" style="--d: 18px" aria-hidden="true"></span>Multi-Touch Point Cancellation</dt>
-								<dd>Touches dropping out when placing 3 or more fingers on the screen, common on budget hardware or devices with conflicting OS system gesture binds.</dd>
-							</div>
-						</dl>
+						<table class="data">
+							<thead>
+								<tr><th scope="col">Phone</th><th scope="col">Screen refresh</th><th scope="col">Touch rate</th></tr>
+							</thead>
+							<tbody>
+								{phones.flatMap(p => p.runs.map(r => (
+									<tr><td>{p.name}</td><td>{r.refresh} Hz</td><td><strong>{Math.round(middleRate(r))} Hz</strong></td></tr>
+								)))}
+							</tbody>
+						</table>
+						<p class="mt-lg">
+							Touch rate is how many finger positions reach the browser each second. On the Galaxy S24, changing the screen from 60 Hz to 120 Hz made no difference to it.
+						</p>
+						<p class="mt-md"><a href="/phone-touch-test-results">See every reading and how we test</a></p>
 					</div>
 
 					<div>
-						<h2>Platform-Specific Testing Hubs</h2>
-						<p class="mb-md">
-							Different operating systems process touch input through distinct architectural layers. Explore our specialized testing suites:
+						<h2>Why I made this</h2>
+						<p>
+							My mom told me her phone wasn't responding near the back button. I wanted to know if the touchscreen was the problem or something else. I couldn't find a reliable tool online, so I made this one.
 						</p>
-						<ul class="list-disc pl-6 flex flex-col gap-2">
-							<li><strong><a href="/guides/how-to-test-android-touch-screen">Android Touch Screen Testing Guide</a>:</strong> Detailed guide covering Android Developer Options (Pointer Location & Show Taps), Samsung secret codes, and screen protector sensitivity modes.</li>
-							<li><strong><a href="/guides/how-to-test-iphone-touch-screen">iPhone Touch Screen Testing Guide</a>:</strong> Optimized for Mobile Safari, ProMotion 120Hz displays, 240Hz touch sampling, and iOS system gesture reserve zones.</li>
-							<li><strong><a href="/guides/how-to-test-laptop-touchscreen">Laptop Touchscreen Testing Guide</a>:</strong> Tailored for Windows 11/10 2-in-1s and Chromebooks, covering HID-compliant touch drivers, 360-degree hinge flex fatigue, and active stylus pens.</li>
-							<li><strong><a href="/guides/how-to-test-phone-touch-screen">Phone Touch Screen Testing Guide</a>:</strong> Universal mobile test suite covering drop shockwave damage, hairline crack diagnostics, and thermal throttling latency.</li>
-						</ul>
+						<p class="mt-md">{AUTHOR.name}. <a href="/about">More about this site</a></p>
 					</div>
 				</div>
 				<aside class="article-photo">
@@ -287,8 +284,8 @@ const faqs = faqSchema.mainEntity.map(item => ({ question: item.name, answer: it
 		<section class="wrap section-gap" aria-labelledby="guides-heading">
 			<div class="grid grid-cols-1 lg:grid-cols-12 gap-x-lg gap-y-2xl">
 				<div class="lg:col-span-4" data-reveal>
-					<h2 id="guides-heading" class="display-md text-ink">Touchscreen Troubleshooting Guides</h2>
-					<p class="mt-xl"><a href="/guides" class="btn-secondary">View All Guides</a></p>
+					<h2 id="guides-heading" class="display-md text-ink">Touchscreen guides</h2>
+					<p class="mt-xl"><a href="/guides" class="btn-secondary">View all guides</a></p>
 				</div>
 				<div class="lg:col-span-8 guide-list">
 					{featuredGuides.map((guide, i) => (
@@ -304,11 +301,28 @@ const faqs = faqSchema.mainEntity.map(item => ({ question: item.name, answer: it
 			</div>
 		</section>
 
+		<!-- Every test, with this device's last result -->
+		<section class="wrap section-gap" aria-labelledby="sheet-heading">
+			<div class="flex flex-wrap items-end justify-between gap-x-3xl gap-y-xl mb-3xl" data-reveal>
+				<div class="max-w-[40rem]">
+					<h2 id="sheet-heading" class="display-md text-ink">More device tests</h2>
+					<p class="body-lg text-ink mt-md">
+						You can also test your screen, mic, speakers, mouse, keyboard and controller. Your results are saved in this browser.
+					</p>
+				</div>
+				<ResultsBar />
+			</div>
+			<div data-reveal style="--i: 1">
+				<CheckSheetList tests={tests} />
+			</div>
+			<p class="mt-3xl" data-reveal><a href="/tests" class="btn-secondary">Open the tests hub</a></p>
+		</section>
+
 		<div class="wrap pb-lg">
 			<AdSlot size="leaderboard" />
 		</div>
 
-		<GuideFaq heading="Frequently Asked Questions" faqs={faqs} />
+		<GuideFaq heading="Common questions" faqs={faqs} />
 
 	</main>
 
@@ -316,7 +330,6 @@ const faqs = faqSchema.mainEntity.map(item => ({ question: item.name, answer: it
 </Layout>
 
 <style>
-	.pb-section-sm { padding-bottom: clamp(64px, 8vw, 120px); }
 	/* How a test works: three cards, the last one is a verdict */
 	.how { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
 	.how-card {
@@ -336,9 +349,21 @@ const faqs = faqSchema.mainEntity.map(item => ({ question: item.name, answer: it
 	.how-grid > span.hit { background: var(--color-hit); }
 	.how-grid > span.miss { background: var(--color-fail); }
 	.how-text { font-size: 0.9375rem; line-height: 1.45; }
-	.how-verdict { background: var(--color-fail); border-color: var(--color-fail); color: var(--color-fail-ink); }
-	.how-verdict .kicker { color: inherit; font-weight: 700; }
-	.how-big { margin: auto 0 20px; font-size: clamp(2rem, 1.4rem + 1.6vw, 2.5rem); line-height: 1; font-weight: 900; letter-spacing: -0.04em; }
+	.how-link { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; }
+
+	/* Problem list: three columns on wide screens, stacked on phones */
+	.problems { border-top: 1px solid var(--color-ink); }
+	.problems > li { display: grid; gap: 10px; padding: 24px 0; border-bottom: 1px solid var(--color-ink); }
+	.problem-sign { font-size: var(--step-lead); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+	.problem-first { line-height: 1.5; max-width: 52ch; }
+	.problem-links { display: flex; flex-direction: column; align-items: flex-start; }
+	.problem-links a { padding: 6px 0; text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+	.problem-links a:first-child { font-weight: 700; }
+	.problem-links a:hover { text-decoration-thickness: 3px; }
+	@media (min-width: 900px) {
+		.problems > li { grid-template-columns: 4fr 5fr 3fr; gap: 32px; }
+		.problem-links a:first-child { padding-top: 0; }
+	}
 
 	.guide-list { border-top: 1px solid var(--color-ink); }
 	.guide-feature {
@@ -350,9 +375,4 @@ const faqs = faqSchema.mainEntity.map(item => ({ question: item.name, answer: it
 		border-bottom: 1px solid var(--color-ink);
 	}
 	.guide-link:hover { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 3px; }
-
-	/* Failures list */
-	.failures { display: flex; flex-direction: column; gap: 28px; }
-	.failures dt { display: flex; align-items: center; gap: 14px; font-size: var(--step-lead); font-weight: 700; line-height: 1.2; }
-	.failures dd { margin: 8px 0 0 32px; line-height: 1.6; }
 </style>

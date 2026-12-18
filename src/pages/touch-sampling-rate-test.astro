@@ -17,11 +17,11 @@ const faqs: Faq[] = [
   },
   {
     question: "Why is my result lower than the number my phone advertises?",
-    answer: "Several things lower browser readings. Many phones only switch to their highest advertised rate inside games or a dedicated gaming mode. Battery saver modes can lower the rate. And browsers that do not expose coalesced pointer events only deliver one event per frame, which caps the reading at the display refresh rate.",
+    answer: "This is common. The five phones we tested read between 90Hz and 121Hz in the browser. Several things lower browser readings. Many phones only switch to their highest advertised rate inside games or a dedicated gaming mode. Battery saver modes can lower the rate. And browsers that do not expose coalesced pointer events only deliver one event per frame, which caps the reading at the display refresh rate.",
   },
   {
     question: "Why does my result match my refresh rate exactly?",
-    answer: "If the result reads almost exactly 60Hz or 120Hz and the Method line in your results says 'Dispatched events', your browser is batching touch input to the display refresh rate. The touch hardware may be faster than the browser can show. Try Chrome or Edge, which expose every hardware sample through coalesced pointer events.",
+    answer: "If the result reads almost exactly 60Hz or 120Hz and the Method line in your results says 'Dispatched events', your browser is batching touch input to the display refresh rate. The touch hardware may be faster than the browser can show. Try Chrome or Edge, which can share the extra positions received between frames.",
   },
   {
     question: "Can a low sampling rate indicate a hardware fault?",
@@ -65,7 +65,7 @@ const faqSchema = {
 				Your screen's touch controller scans the capacitive sensor grid many times per second and reports each finger position to the operating system. That report rate is the touch sampling rate. The higher it is, the less time passes between moving your finger and the system knowing where it went, which is why phone makers advertise 240Hz, 360Hz, or higher for gaming.
 			</p>
 			<p class="body-md text-body mb-md">
-				Browsers normally hand a web page only one movement event per animation frame, even when the hardware reported several. This test reads the browser's coalesced pointer events, which carry every sample the hardware reported between frames, and divides the number of samples by the time they span.
+				Browsers normally hand a web page only one movement event per animation frame, even when the hardware reported several. This test reads the browser's coalesced pointer events, which carry the extra positions the browser received between frames, and divides the number of samples by the time they span.
 			</p>
 		</div>
 
@@ -85,7 +85,7 @@ const faqSchema = {
 					<strong>Run it a few times:</strong> Lift your finger between runs. The average covers every stroke in the session, and the peak shows the best half-second window.
 				</li>
 				<li>
-					<strong>Check the Method line:</strong> Open View Results. "Coalesced pointer events" means you're seeing the hardware rate. "Dispatched events" means your browser is capping the reading at the display refresh rate.
+					<strong>Check the Method line:</strong> Open View Results. "Coalesced pointer events" means you're seeing every position the browser received, which can still be below the phone's advertised rate. "Dispatched events" means your browser is capping the reading at the display refresh rate.
 				</li>
 			</ol>
 		</div>
@@ -102,34 +102,37 @@ const faqSchema = {
 					</thead>
 					<tbody>
 						<tr>
-							<td class="p-3 font-medium text-ink">Exactly 60Hz or 120Hz</td>
-							<td class="p-3">Often a browser cap. Check whether the Method line says "Dispatched events" before blaming the hardware.</td>
+							<td class="p-3 font-medium text-ink">About 60Hz</td>
+							<td class="p-3">The browser may be sharing only one position per screen update. Check whether the Method line says "Dispatched events" before blaming the hardware.</td>
 						</tr>
 						<tr>
-							<td class="p-3 font-medium text-ink">Around 120Hz</td>
-							<td class="p-3">Typical of mid-range phones, tablets, and most touchscreen laptops.</td>
+							<td class="p-3 font-medium text-ink">About 90Hz</td>
+							<td class="p-3">Can be normal for a phone with a 90Hz screen. Our Galaxy M14 5G read 90Hz.</td>
 						</tr>
 						<tr>
-							<td class="p-3 font-medium text-ink">180–240Hz</td>
-							<td class="p-3">Typical of current flagship phones in normal use.</td>
+							<td class="p-3 font-medium text-ink">About 120Hz</td>
+							<td class="p-3">Normal. Four of the five phones we tested read 119 to 121Hz, including the Galaxy S24 and iPhone 15 Plus.</td>
 						</tr>
 						<tr>
-							<td class="p-3 font-medium text-ink">Above 240Hz</td>
-							<td class="p-3">Gaming-class touch layer, or a phone that keeps its high-rate mode on outside games.</td>
+							<td class="p-3 font-medium text-ink">Above 130Hz</td>
+							<td class="p-3">Higher than any phone we have tested so far. Your phone and browser are sharing more touch positions than ours did.</td>
 						</tr>
 						<tr>
 							<td class="p-3 font-medium text-ink">Big swings between runs</td>
-							<td class="p-3">Usually thermal throttling or an adaptive power mode. Let the device cool down and test again.</td>
+							<td class="p-3">Usually heat or a power saving mode. Let the device cool down and test again.</td>
 						</tr>
 					</tbody>
 				</table>
 			</div>
+			<p class="body-md text-body mt-4">
+				A reading below the number your phone advertises is not a fault by itself. Phones can save their fastest touch mode for games, and a browser may not receive every reading. See <a href="/phone-touch-test-results" class="text-primary hover:underline font-medium">every result from the phones we tested</a>.
+			</p>
 		</div>
 
 		<div>
 			<h2 class="display-sm text-ink mb-sm">Further reading</h2>
 			<p class="body-md text-body mb-md">
-				For how sampling rate and refresh rate combine into the input lag you feel, read our <a href="/guides/touchscreen-sampling-rate-vs-refresh-rate" class="text-primary hover:underline font-medium">Touch Sampling Rate vs Refresh Rate guide</a>. To check how smoothly the touch path is tracked, try the <a href="/touch-screen-sensitivity-test" class="text-primary hover:underline font-medium">Sensitivity Test</a>. To compare your reading with real phones, see our <a href="/phone-touch-test-results" class="text-primary hover:underline font-medium">touch test results by phone</a>.
+				For how sampling rate and refresh rate combine into the input lag you feel, read our <a href="/guides/touchscreen-sampling-rate-vs-refresh-rate" class="text-primary hover:underline font-medium">Touch Sampling Rate vs Refresh Rate guide</a>. To check how smoothly the touch path is tracked, try the <a href="/touch-screen-sensitivity-test" class="text-primary hover:underline font-medium">Sensitivity Test</a>.
 			</p>
 		</div>
 

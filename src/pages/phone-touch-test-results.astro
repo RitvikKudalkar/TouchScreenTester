@@ -70,7 +70,7 @@ const schemas = [
 										<th scope="row">{p.name}</th>
 										<td>{r.refresh} Hz</td>
 										<td><strong>{Math.round(middleRate(r))} Hz</strong>{r.method === 'Dispatched events' && ' *'}</td>
-										<td>{r.fingersDetected} of {r.fingersUsed} used</td>
+										<td>{r.fingers ? `${r.fingers.detected} of ${r.fingers.used} used` : 'To be retested'}</td>
 										<td>{r.squares[0]} of {r.squares[1]}</td>
 										<td>{r.ghostTouches}</td>
 									</tr>
@@ -88,13 +88,17 @@ const schemas = [
 
 				<section>
 					<h2 class="display-sm text-ink mb-md">What we have found so far</h2>
-					<h3 class="body-md-strong text-ink mb-2">A faster screen setting did not make touch faster</h3>
+					<h3 class="body-md-strong text-ink mb-2">Touch can run twice as fast as the screen</h3>
+					<p>
+						The iPhone 13 updated its screen about 60 times per second, but Safari received about 120 finger positions per second. The Galaxy S24 did the same when its screen ran at 60 Hz.
+					</p>
+					<h3 class="body-md-strong text-ink mb-2 mt-4">A faster screen setting did not make touch faster</h3>
 					<p>
 						We tested the Galaxy S24 with its screen running at 60 Hz, then again at 120 Hz. Chrome received 120 finger positions per second both times. The 120 Hz setting makes movement look smoother, but on this phone it didn't change the touch rate we measured.
 					</p>
 					<h3 class="body-md-strong text-ink mb-2 mt-4">The browser's touch point number can be too low</h3>
 					<p>
-						Chrome reported 5 touch points on the same S24, yet the phone detected 6 fingers when we put 6 down. A website that only shows the reported number can undersell the screen. To know what yours supports, <a href="/multi-touch-test">count real fingers with the multi-touch test</a>.
+						Chrome reported 5 touch points on the S24, yet the phone detected 6 fingers when we put 6 down. A website that only shows the reported number can undersell the screen. To know what yours supports, <a href="/multi-touch-test">count real fingers with the multi-touch test</a>.
 					</p>
 				</section>
 
@@ -102,7 +106,7 @@ const schemas = [
 					<section>
 						<h2 class="display-sm text-ink mb-md">{p.name}: every reading</h2>
 						<p>
-							Model {p.model}, {p.system}, {p.browser}. Screen protector {p.screenProtector ? 'on' : 'off'}. {p.screenReplaced === null ? 'We do not know if the screen was replaced.' : p.screenReplaced ? 'The screen has been replaced.' : 'Original screen.'} Not charging. One phone tested.
+							{[p.model && `Model ${p.model}`, p.system, p.browser].filter(Boolean).join(', ')}. Screen protector {p.screenProtector ? 'on' : 'off'}. {p.screenReplaced === null ? 'We do not know if the screen was replaced.' : p.screenReplaced ? 'The screen has been replaced.' : 'Original screen.'} {p.charging === null ? 'Safari does not report whether the phone was charging.' : p.charging ? 'Charging during the test.' : 'Not charging.'} One phone tested.
 						</p>
 						<div class="overflow-x-auto mt-4" tabindex="0" role="region" aria-label={`${p.name} readings`}>
 							<table class="data">

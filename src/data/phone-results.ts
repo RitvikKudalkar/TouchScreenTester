@@ -9,8 +9,8 @@ export interface PhoneRun {
   /** Browser method reported by the check. */
   method: 'Coalesced pointer events' | 'Dispatched events';
   samplesPerEvent: number;
-  fingersUsed: number;
-  fingersDetected: number;
+  /** null until we know both numbers for sure. */
+  fingers: { used: number; detected: number } | null;
   /** navigator.maxTouchPoints */
   fingersReported: number;
   squares: [filled: number, total: number];
@@ -24,6 +24,8 @@ export interface PhoneResult {
   browser: string;
   screenProtector: boolean;
   screenReplaced: boolean | null;
+  /** null when the browser does not say (Safari). */
+  charging: boolean | null;
   /** YYYY-MM-DD */
   tested: string;
   runs: PhoneRun[];
@@ -40,10 +42,25 @@ export const phones: PhoneResult[] = [
     browser: 'Chrome 159',
     screenProtector: true,
     screenReplaced: false,
+    charging: false,
     tested: '2026-12-18',
     runs: [
-      { refresh: 60, rounds: [[120, 122], [120, 121], [120, 122]], method: 'Coalesced pointer events', samplesPerEvent: 2, fingersUsed: 5, fingersDetected: 5, fingersReported: 5, squares: [91, 91], ghostTouches: 0 },
-      { refresh: 120, rounds: [[120, 122], [120, 121], [120, 122]], method: 'Coalesced pointer events', samplesPerEvent: 1, fingersUsed: 6, fingersDetected: 6, fingersReported: 5, squares: [91, 91], ghostTouches: 0 },
+      { refresh: 60, rounds: [[120, 122], [120, 121], [120, 122]], method: 'Coalesced pointer events', samplesPerEvent: 2, fingers: { used: 5, detected: 5 }, fingersReported: 5, squares: [91, 91], ghostTouches: 0 },
+      { refresh: 120, rounds: [[120, 122], [120, 121], [120, 122]], method: 'Coalesced pointer events', samplesPerEvent: 1, fingers: { used: 6, detected: 6 }, fingersReported: 5, squares: [91, 91], ghostTouches: 0 },
+    ],
+  },
+  {
+    name: 'iPhone 13',
+    model: '',
+    system: 'iOS',
+    browser: 'Safari 27.2',
+    screenProtector: true,
+    screenReplaced: false,
+    charging: null,
+    tested: '2026-12-18',
+    runs: [
+      // Fingers: the check said 4 detected but 2 used, so the count waits for a repeat.
+      { refresh: 59, rounds: [[118, 120], [119, 120], [120, 120]], method: 'Coalesced pointer events', samplesPerEvent: 1.99, fingers: null, fingersReported: 5, squares: [88, 88], ghostTouches: 0 },
     ],
   },
 ];

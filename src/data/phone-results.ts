@@ -76,6 +76,32 @@ export const phones: PhoneResult[] = [
       { refresh: 90, rounds: [[90, 90], [90, 90], [90, 90]], method: 'Coalesced pointer events', samplesPerEvent: 1.01, fingers: { used: 2, detected: 2 }, fingersReported: 5, squares: [72, 72], ghostTouches: 0 },
     ],
   },
+  {
+    name: 'Samsung Galaxy A52s 5G',
+    model: 'SM-A528B',
+    system: 'Android 14',
+    browser: 'Samsung Internet 31',
+    screenProtector: true,
+    screenReplaced: false,
+    charging: false,
+    tested: '2026-12-18',
+    runs: [
+      { refresh: 120, rounds: [[121, 121], [121, 121], [121, 121]], method: 'Coalesced pointer events', samplesPerEvent: 1, fingers: { used: 6, detected: 6 }, fingersReported: 5, squares: [128, 128], ghostTouches: 0 },
+    ],
+  },
+  {
+    name: 'iPhone 15 Plus',
+    model: '',
+    system: 'iOS',
+    browser: 'Safari 27.2',
+    screenProtector: true,
+    screenReplaced: false,
+    charging: null,
+    tested: '2026-12-18',
+    runs: [
+      { refresh: 59, rounds: [[120, 120], [120, 120], [120, 120]], method: 'Coalesced pointer events', samplesPerEvent: 1.97, fingers: { used: 1, detected: 1 }, fingersReported: 5, squares: [104, 104], ghostTouches: 0 },
+    ],
+  },
 ];
 
 export const resultsIndexable = phones.length >= MIN_PHONES_TO_INDEX;

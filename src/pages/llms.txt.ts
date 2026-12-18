@@ -28,6 +28,7 @@ export const GET: APIRoute = ({ site }) => {
     '## Optional',
     '',
     `- [All tests](${url('/tests')})`,
+    `- [Real touch test results by phone](${url('/phone-touch-test-results')}): touch rate, fingers detected and dead zone results measured by hand`,
     `- [All guides](${url('/guides')})`,
     `- [About and methodology](${url('/about')})`,
     `- [Privacy policy](${url('/privacy-policy')})`,
